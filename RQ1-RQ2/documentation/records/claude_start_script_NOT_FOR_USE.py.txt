@@ -1,0 +1,219 @@
+import ctypes
+import shutil
+import subprocess
+import sys
+import threading
+import time
+import traceback
+from pathlib import Path
+
+HERE = Path(__file__).resolve().parent
+sys.path.insert(0, str(HERE / "RQ2_NIMA_ANTHROPIC_EXECUTION_FINAL"))
+
+from src import protocol, runner
+from src.common import Stop, Workspace, load_env, now, read_json, sha256_file, write_json, write_text
+from src.providers import AnthropicProvider, SendFailed
+
+WORKERS = 4
+PROBE_USD = 1.0
+PRIMARY_USD = 60.0
+RESTARTS = 12
+PAUSE_S = 600
+DATES = "approved_by needs the dates"
+SAVED = "stopped; all finished work is saved."
+REJECTED = "the provider rejected the request"
+TEMPORARY = ("failed sends. A person must decide", "still rate limited after", REJECTED)
+ACCOUNT = ("credit", "billing", "usage limit", "spend", "quota", "disabled")
+TRY_AGAIN = "The text was different, so nothing was allowed. Try again.\n"
+check_approval = protocol.approval_problems
+
+NOTE = """# This run started before the group approval was complete
+
+Written by the start script for Omid, {time}.
+
+- Package: `RQ2_NIMA_ANTHROPIC_EXECUTION_FINAL`, the review package. No file in `src/`, `prompts/` or `data/` was changed.
+- Nima decided on 2026-12-23 to start the Claude part without waiting for the approved package. Omid had not confirmed this.
+- `configs/group_approval.json` is unchanged. Both dates in `approved_by` are empty.
+
+## What the start script did differently
+
+1. It left out one check: the two approval dates. All other checks of the package ran.
+2. It did not ask whether Omid has confirmed that both registrations match. `configs/authorizations.json` therefore says
+   `"registration_sent_confirmed": false`.
+3. After a lost connection it waited for the network before the next request. After temporary provider errors it started the
+   package's own runner again. Every request and every failure is in the journals.
+
+The requests are those of the package: same texts, model, effort and limits. The script is `logs/start_claude_run.py`.
+
+## What this means for the merge
+
+`src/merge.py` compares `group_approval_sha256` and `code_sha256`. If the approved package has another approval file or other
+code, the merge stops. Omid then decides: accept this run as a recorded deviation, or ask Nima to repeat it.
+"""
+
+
+class WaitsForNetwork(AnthropicProvider):
+    offline = threading.Event()
+
+    def send(self, text):
+        while self.offline.is_set():
+            try:
+                self.describe_model()
+            except SendFailed as e:
+                if e.kind in ("retryable", "rate_limit"):
+                    print(f"{now()}  no connection, waiting", flush=True)
+                    time.sleep(30)
+                    continue
+            self.offline.clear()
+        try:
+            return super().send(text)
+        except SendFailed as e:
+            if e.kind == "retryable" and e.status is None:
+                self.offline.set()
+            raise
+
+
+class Tee:
+    def __init__(self, stream, path):
+        self.stream, self.file = stream, open(path, "a", encoding="utf-8")
+
+    def write(self, text):
+        self.file.write(text)
+        self.file.flush()
+        return self.stream.write(text)
+
+    def __getattr__(self, name):
+        return getattr(self.stream, name)
+
+
+def without_dates(ws):
+    return [p for p in check_approval(ws) if DATES not in p]
+
+
+def stay_awake():
+    kernel = ctypes.windll.kernel32
+    if not kernel.SetThreadExecutionState(0x80000003):
+        print("WARNING: Windows did not accept the request to stay awake.", flush=True)
+    kernel.GetStdHandle.restype = ctypes.c_void_p
+    handle, mode = ctypes.c_void_p(kernel.GetStdHandle(-10)), ctypes.c_uint32()
+    if kernel.GetConsoleMode(handle, ctypes.byref(mode)):
+        kernel.SetConsoleMode(handle, (mode.value & ~0x0040) | 0x0080)
+
+
+def clear_stale_lock(ws):
+    lock = ws.runs / "runner.lock"
+    if lock.exists():
+        pid = (lock.read_text(encoding="utf-8").split() + ["0", "0"])[1]
+        listed = subprocess.run(["tasklist", "/FI", f"PID eq {pid}", "/NH"], capture_output=True, text=True).stdout
+        if "python" in listed.lower():
+            raise Stop("the run is already active in another window. Leave that window open.")
+        lock.unlink()
+
+
+def authorized(ws, stage):
+    path = ws.configs / "authorizations.json"
+    return path.exists() and stage in read_json(path)
+
+
+def authorize_probe(ws, ask, terminal):
+    while True:
+        try:
+            return protocol.authorize(ws, "connectivity", PROBE_USD, ask=ask, terminal=terminal)
+        except Stop as e:
+            if "not authorized" not in str(e):
+                raise
+            print(TRY_AGAIN)
+
+
+def authorize_run(ws, ask, terminal):
+    if not (sys.stdin.isatty() if terminal is None else terminal):
+        raise Stop("the spending limit must be typed by Nima in a terminal window")
+    phrase = f"I authorize up to {PRIMARY_USD:.2f} USD for primary"
+    print(f"\nPaid API calls for the 582 requests, at most {PRIMARY_USD:.2f} USD in total. The program stops before the amount could be passed.")
+    while ask(f"Type exactly: {phrase}\n> ").strip() != phrase:
+        print(TRY_AGAIN)
+    while not (name := ask("Your name: ").strip()):
+        pass
+    path = ws.configs / "authorizations.json"
+    write_json(path, {**read_json(path), "primary": {
+        "max_usd": PRIMARY_USD, "authorized_by": name, "authorized_utc": now(), "registration_sent_confirmed": False,
+        "protocol_lock_sha256": sha256_file(ws.lock_file)}})
+
+
+def counts(ws):
+    runs = runner.status(ws)["runs"].values()
+    return sum(r["finished"] for r in runs), sum(r["of"] for r in runs), sum(r.get("needs_decision", 0) for r in runs)
+
+
+def run_to_the_end(ws, sleep):
+    for left in range(RESTARTS, -1, -1):
+        before = counts(ws)[0]
+        try:
+            return runner.next_steps(ws, WORKERS)
+        except OSError as e:
+            print(f"{now()}  {type(e).__name__}: {e}", flush=True)
+            if not left:
+                raise
+            pause = 60
+        except Stop as e:
+            print(f"{now()}  {e}", flush=True)
+            finished, planned, stuck = counts(ws)
+            if stuck and finished + stuck == planned:
+                raise Stop(f"{finished} of {planned} requests are finished. {stuck} could not be finished and need a decision by Nima.") from None
+            if not str(e).startswith(SAVED):
+                raise
+            blockers = read_json(ws.runs / "primary" / "last_session.json")["blockers"]
+            rejected = [b for b in blockers if REJECTED in b]
+            temporary = all(any(t in b for t in TEMPORARY) and not any(a in b.lower() for a in ACCOUNT) for b in blockers)
+            if not left or not temporary or (rejected and finished == before):
+                raise
+            pause = 5 if len(rejected) == len(blockers) else PAUSE_S
+        print(f"{now()}  Temporary problem. The other requests go on in {pause} s.", flush=True)
+        sleep(pause)
+
+
+def main(ws=None, ask=input, terminal=None, provider=WaitsForNetwork, sleep=time.sleep):
+    ws = ws or Workspace()
+    runner.PROVIDERS = {"anthropic": provider}
+    protocol.approval_problems = without_dates
+    load_env(HERE / ".env")
+    if changed := runner.changed_files():
+        raise Stop(f"these package files were changed: {changed}")
+    clear_stale_lock(ws)
+    if not ws.lock_file.exists():
+        if not (ws.runs / "START_BEFORE_APPROVAL.md").exists():
+            write_text(ws.runs / "START_BEFORE_APPROVAL.md", NOTE.format(time=now()))
+            shutil.copyfile(__file__, ws.runs / "start_claude_run.py")
+        if not authorized(ws, "connectivity"):
+            print("STEP 1 of 2: one tiny test request (costs less than 0.05 USD)\n")
+            authorize_probe(ws, ask, terminal)
+        print("\nTesting the connection and freezing the settings. This takes about one minute.\n", flush=True)
+        report = runner.next_steps(ws, WORKERS)
+        if not ws.lock_file.exists():
+            raise Stop(f"not ready: {report}")
+        print(f"\nThe test worked. The settings are frozen in {report['send_to_omid_now']}")
+    if not authorized(ws, "primary"):
+        print("\nSTEP 2 of 2: the real run")
+        authorize_run(ws, ask, terminal)
+    stay_awake()
+    print(f"\n{now()}  RUNNING. A line appears after every 10 answers. Keep this window and the laptop lid open.\n", flush=True)
+    result = run_to_the_end(ws, sleep)
+    finished, planned, _ = counts(ws)
+    print(f"\n{now()}  FINISHED: {finished} of {planned} requests, {runner.status(ws)['usd_used_or_reserved']:.2f} USD.")
+    print(f"Archive for Omid: {result['file']}\nand the .sha256 file next to it.")
+    return result
+
+
+if __name__ == "__main__":
+    sys.stdout = Tee(sys.stdout, HERE / "claude_run_log.txt")
+    try:
+        main()
+    except Stop as e:
+        print(f"\n{now()}  STOPPED: {e}\nAll finished answers are saved. Starting the file again goes on from here.")
+        sys.exit(1)
+    except KeyboardInterrupt:
+        print(f"\n{now()}  Interrupted. All finished answers are saved. Starting the file again goes on from here.")
+        sys.exit(1)
+    except Exception:
+        print(f"\n{now()}  UNEXPECTED ERROR\n{traceback.format_exc()}\nAll finished answers are saved. Starting the file again goes on from here.")
+        sys.exit(1)

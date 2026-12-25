@@ -1,0 +1,25 @@
+{
+  "corpus": "without the nine verified temporal-leakage pairs",
+  "n_pairs": 185,
+  "splitter": "sklearn.model_selection.StratifiedGroupKFold(shuffle=True)",
+  "outer_k": 4,
+  "inner_k": 3,
+  "repeats": 10,
+  "outer_seed": "588 + repeat",
+  "inner_seed": "1588 + repeat",
+  "primary_repeat": 0,
+  "seeds_changed_or_searched": false,
+  "labels_sha256": "89adb1a858bf15afad4b66b5ac2b8b791b75e2638ca51e3622ec38fbdba502aa",
+  "metadata_sha256": "9c26576a3c9794506b4927870ccb7474cfc459e43ef6e05f6d51963295378a06",
+  "files": {
+    "outer_folds.csv": "f598ea3119adbb073c4cd23cb5c362450ca61746b52280c01a87c7ff5c32728a",
+    "inner_folds.csv": "6376b9d48712b236efd48f9f8ed3912a93fd93b35231df1415705611d260e313",
+    "fold_class_counts.csv": "456388cdd7301542c1decfba1eaea42395d0b4b95934b787301ba56d78bc19e3"
+  },
+  "software": {
+    "python": "3.13.18",
+    "numpy": "2.5.5",
+    "pandas": "3.1.2",
+    "scikit-learn": "1.10.0"
+  }
+}

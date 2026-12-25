@@ -1,0 +1,5 @@
+truth,Exact,Missing,Tangling,Missing and Tangling,Uncovered
+Exact,91,14,18,9,0
+Missing,14,8,2,2,0
+Tangling,10,1,15,6,0
+Missing and Tangling,3,1,0,0,0

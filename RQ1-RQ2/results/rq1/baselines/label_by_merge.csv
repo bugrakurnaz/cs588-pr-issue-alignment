@@ -1,0 +1,5 @@
+label,Merged,Unmerged
+Exact,123,9
+Missing,10,16
+Tangling,30,2
+Missing and Tangling,0,4

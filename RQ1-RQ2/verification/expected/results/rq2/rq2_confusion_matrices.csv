@@ -1,0 +1,97 @@
+truth,Exact,Missing,Tangling,Missing and Tangling,Uncovered,subset,n,model_version,condition
+Exact,101,14,10,7,0,all_pairs,194,claude-sonnet-5-6,minimal
+Missing,12,10,4,0,0,all_pairs,194,claude-sonnet-5-6,minimal
+Tangling,9,3,18,2,0,all_pairs,194,claude-sonnet-5-6,minimal
+Missing and Tangling,3,1,0,0,0,all_pairs,194,claude-sonnet-5-6,minimal
+Exact,97,16,11,8,0,all_pairs,194,claude-sonnet-5-6,rubric
+Missing,14,12,0,0,0,all_pairs,194,claude-sonnet-5-6,rubric
+Tangling,11,3,15,3,0,all_pairs,194,claude-sonnet-5-6,rubric
+Missing and Tangling,3,1,0,0,0,all_pairs,194,claude-sonnet-5-6,rubric
+Exact,92,20,12,8,0,all_pairs,194,claude-sonnet-5-6,decomposed
+Missing,15,11,0,0,0,all_pairs,194,claude-sonnet-5-6,decomposed
+Tangling,11,3,15,3,0,all_pairs,194,claude-sonnet-5-6,decomposed
+Missing and Tangling,3,1,0,0,0,all_pairs,194,claude-sonnet-5-6,decomposed
+Exact,91,14,18,9,0,all_pairs,194,gpt-6.1-sol,minimal
+Missing,14,8,2,2,0,all_pairs,194,gpt-6.1-sol,minimal
+Tangling,10,1,15,6,0,all_pairs,194,gpt-6.1-sol,minimal
+Missing and Tangling,3,1,0,0,0,all_pairs,194,gpt-6.1-sol,minimal
+Exact,78,24,18,12,0,all_pairs,194,gpt-6.1-sol,rubric
+Missing,14,11,1,0,0,all_pairs,194,gpt-6.1-sol,rubric
+Tangling,8,3,14,7,0,all_pairs,194,gpt-6.1-sol,rubric
+Missing and Tangling,3,1,0,0,0,all_pairs,194,gpt-6.1-sol,rubric
+Exact,71,22,28,11,0,all_pairs,194,gpt-6.1-sol,decomposed
+Missing,14,10,1,1,0,all_pairs,194,gpt-6.1-sol,decomposed
+Tangling,6,3,14,9,0,all_pairs,194,gpt-6.1-sol,decomposed
+Missing and Tangling,3,1,0,0,0,all_pairs,194,gpt-6.1-sol,decomposed
+Exact,101,14,10,7,0,common_full_input,194,claude-sonnet-5-6,minimal
+Missing,12,10,4,0,0,common_full_input,194,claude-sonnet-5-6,minimal
+Tangling,9,3,18,2,0,common_full_input,194,claude-sonnet-5-6,minimal
+Missing and Tangling,3,1,0,0,0,common_full_input,194,claude-sonnet-5-6,minimal
+Exact,97,16,11,8,0,common_full_input,194,claude-sonnet-5-6,rubric
+Missing,14,12,0,0,0,common_full_input,194,claude-sonnet-5-6,rubric
+Tangling,11,3,15,3,0,common_full_input,194,claude-sonnet-5-6,rubric
+Missing and Tangling,3,1,0,0,0,common_full_input,194,claude-sonnet-5-6,rubric
+Exact,92,20,12,8,0,common_full_input,194,claude-sonnet-5-6,decomposed
+Missing,15,11,0,0,0,common_full_input,194,claude-sonnet-5-6,decomposed
+Tangling,11,3,15,3,0,common_full_input,194,claude-sonnet-5-6,decomposed
+Missing and Tangling,3,1,0,0,0,common_full_input,194,claude-sonnet-5-6,decomposed
+Exact,91,14,18,9,0,common_full_input,194,gpt-6.1-sol,minimal
+Missing,14,8,2,2,0,common_full_input,194,gpt-6.1-sol,minimal
+Tangling,10,1,15,6,0,common_full_input,194,gpt-6.1-sol,minimal
+Missing and Tangling,3,1,0,0,0,common_full_input,194,gpt-6.1-sol,minimal
+Exact,78,24,18,12,0,common_full_input,194,gpt-6.1-sol,rubric
+Missing,14,11,1,0,0,common_full_input,194,gpt-6.1-sol,rubric
+Tangling,8,3,14,7,0,common_full_input,194,gpt-6.1-sol,rubric
+Missing and Tangling,3,1,0,0,0,common_full_input,194,gpt-6.1-sol,rubric
+Exact,71,22,28,11,0,common_full_input,194,gpt-6.1-sol,decomposed
+Missing,14,10,1,1,0,common_full_input,194,gpt-6.1-sol,decomposed
+Tangling,6,3,14,9,0,common_full_input,194,gpt-6.1-sol,decomposed
+Missing and Tangling,3,1,0,0,0,common_full_input,194,gpt-6.1-sol,decomposed
+Exact,101,14,10,7,0,common_answered,194,claude-sonnet-5-6,minimal
+Missing,12,10,4,0,0,common_answered,194,claude-sonnet-5-6,minimal
+Tangling,9,3,18,2,0,common_answered,194,claude-sonnet-5-6,minimal
+Missing and Tangling,3,1,0,0,0,common_answered,194,claude-sonnet-5-6,minimal
+Exact,97,16,11,8,0,common_answered,194,claude-sonnet-5-6,rubric
+Missing,14,12,0,0,0,common_answered,194,claude-sonnet-5-6,rubric
+Tangling,11,3,15,3,0,common_answered,194,claude-sonnet-5-6,rubric
+Missing and Tangling,3,1,0,0,0,common_answered,194,claude-sonnet-5-6,rubric
+Exact,92,20,12,8,0,common_answered,194,claude-sonnet-5-6,decomposed
+Missing,15,11,0,0,0,common_answered,194,claude-sonnet-5-6,decomposed
+Tangling,11,3,15,3,0,common_answered,194,claude-sonnet-5-6,decomposed
+Missing and Tangling,3,1,0,0,0,common_answered,194,claude-sonnet-5-6,decomposed
+Exact,91,14,18,9,0,common_answered,194,gpt-6.1-sol,minimal
+Missing,14,8,2,2,0,common_answered,194,gpt-6.1-sol,minimal
+Tangling,10,1,15,6,0,common_answered,194,gpt-6.1-sol,minimal
+Missing and Tangling,3,1,0,0,0,common_answered,194,gpt-6.1-sol,minimal
+Exact,78,24,18,12,0,common_answered,194,gpt-6.1-sol,rubric
+Missing,14,11,1,0,0,common_answered,194,gpt-6.1-sol,rubric
+Tangling,8,3,14,7,0,common_answered,194,gpt-6.1-sol,rubric
+Missing and Tangling,3,1,0,0,0,common_answered,194,gpt-6.1-sol,rubric
+Exact,71,22,28,11,0,common_answered,194,gpt-6.1-sol,decomposed
+Missing,14,10,1,1,0,common_answered,194,gpt-6.1-sol,decomposed
+Tangling,6,3,14,9,0,common_answered,194,gpt-6.1-sol,decomposed
+Missing and Tangling,3,1,0,0,0,common_answered,194,gpt-6.1-sol,decomposed
+Exact,100,13,9,7,0,without_later_text,185,claude-sonnet-5-6,minimal
+Missing,10,10,3,0,0,without_later_text,185,claude-sonnet-5-6,minimal
+Tangling,8,3,16,2,0,without_later_text,185,claude-sonnet-5-6,minimal
+Missing and Tangling,3,1,0,0,0,without_later_text,185,claude-sonnet-5-6,minimal
+Exact,96,15,10,8,0,without_later_text,185,claude-sonnet-5-6,rubric
+Missing,12,11,0,0,0,without_later_text,185,claude-sonnet-5-6,rubric
+Tangling,10,3,13,3,0,without_later_text,185,claude-sonnet-5-6,rubric
+Missing and Tangling,3,1,0,0,0,without_later_text,185,claude-sonnet-5-6,rubric
+Exact,91,19,11,8,0,without_later_text,185,claude-sonnet-5-6,decomposed
+Missing,13,10,0,0,0,without_later_text,185,claude-sonnet-5-6,decomposed
+Tangling,10,3,13,3,0,without_later_text,185,claude-sonnet-5-6,decomposed
+Missing and Tangling,3,1,0,0,0,without_later_text,185,claude-sonnet-5-6,decomposed
+Exact,89,14,17,9,0,without_later_text,185,gpt-6.1-sol,minimal
+Missing,12,8,2,1,0,without_later_text,185,gpt-6.1-sol,minimal
+Tangling,9,1,13,6,0,without_later_text,185,gpt-6.1-sol,minimal
+Missing and Tangling,3,1,0,0,0,without_later_text,185,gpt-6.1-sol,minimal
+Exact,78,22,17,12,0,without_later_text,185,gpt-6.1-sol,rubric
+Missing,12,10,1,0,0,without_later_text,185,gpt-6.1-sol,rubric
+Tangling,7,3,14,5,0,without_later_text,185,gpt-6.1-sol,rubric
+Missing and Tangling,3,1,0,0,0,without_later_text,185,gpt-6.1-sol,rubric
+Exact,70,21,27,11,0,without_later_text,185,gpt-6.1-sol,decomposed
+Missing,12,9,1,1,0,without_later_text,185,gpt-6.1-sol,decomposed
+Tangling,5,3,14,7,0,without_later_text,185,gpt-6.1-sol,decomposed
+Missing and Tangling,3,1,0,0,0,without_later_text,185,gpt-6.1-sol,decomposed

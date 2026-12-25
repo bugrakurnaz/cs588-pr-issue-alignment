@@ -1,0 +1,8 @@
+pair_id,issue_opened_after_pr,pr_linked_to_multiple_issues_in_corpus
+tr-pr5558-is5490,0,1
+tr-pr12514-is12505,0,1
+tr-pr12514-is12495,0,1
+tr-pr4243-is4272,1,0
+tr-pr28881-is29626,1,0
+tr-pr31661-is31664,1,0
+tr-pr5558-is5482,0,1

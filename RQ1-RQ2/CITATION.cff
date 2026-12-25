@@ -1,0 +1,41 @@
+cff-version: 1.2.0
+message: "If you use this package, please cite it and the original dataset by Isik et al."
+title: "Replication package: PR-Issue Alignment Validator (RQ1 and RQ2)"
+type: software
+authors:
+  - family-names: Bagherzadeh
+    given-names: Nima
+    affiliation: Bilkent University
+  - family-names: Feizi
+    given-names: Omid
+    affiliation: Bilkent University
+  - family-names: Nasiri
+    given-names: Mahsa
+    affiliation: Bilkent University
+  - family-names: Kurnaz
+    given-names: Muammer Buğra
+    affiliation: Bilkent University
+date-released: "2026-12-25"
+references:
+  - type: conference-paper
+    title: "Enhancing Pull Request Reviews: Leveraging Large Language Models to Detect Inconsistencies Between Issues and Pull Requests"
+    authors:
+      - family-names: Işık
+        given-names: Ali Tunahan
+      - family-names: Çağlar
+        given-names: Hatice Kübra
+      - family-names: Tüzün
+        given-names: Eray
+    year: 2025
+    doi: 10.1109/Forge66646.2025.00027
+    collection-title: "2025 IEEE/ACM Second International Conference on AI Foundation Models and Software Engineering (Forge)"
+  - type: data
+    title: "Replication package of Enhancing Pull Request Reviews (figshare)"
+    authors:
+      - family-names: Işık
+        given-names: Ali Tunahan
+      - family-names: Çağlar
+        given-names: Hatice Kübra
+      - family-names: Tüzün
+        given-names: Eray
+    doi: 10.6084/m9.figshare.27896433.v1

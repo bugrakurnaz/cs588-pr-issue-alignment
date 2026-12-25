@@ -1,0 +1,20 @@
+{
+  "locked_utc": "2026-12-23T02:15:39.756+00:00",
+  "protocol_frozen_utc": "2026-12-23T02:08:42.394+00:00",
+  "protocol_lock_sha256": "fd66b936ec38ee04b52e41125295b940053c581efa7114fc7efea3247b5e8893",
+  "journals": {
+    "claude-sonnet-5-6__minimal__r1": "f87743f1259cd51529dfda82605afbb35913072af99cb6a2584b9d222b2b09f4",
+    "claude-sonnet-5-6__rubric__r1": "43206c1b20a7c112e491a30de1f25f7cbb355ea84e8bb4612b830b372ebf5ef6",
+    "claude-sonnet-5-6__decomposed__r1": "98536cc61032ca85ef21bd6f8017ecb264f536c0afa1bed874f44ba131cc0a0d"
+  },
+  "deliverables": {
+    "cost_and_latency.csv": "6ca2e68e28d679612bcc035eec2b34ee1cec716996fe7796641785995108e8f3",
+    "predictions/claude-sonnet-5-6__decomposed__r1.csv": "f1aa58416d9971d2abdb1a306754e8f40d858cea7ab192f0d9bfcd44ab87c165",
+    "predictions/claude-sonnet-5-6__minimal__r1.csv": "2c155c7d263f663a5136f4dc90def98833e53c41b577583fc0218494a6645cb6",
+    "predictions/claude-sonnet-5-6__rubric__r1.csv": "eb8b0ed55c9c493732d1fb282ea19e4424de3004a802cb1bca9fbb129d375b6b",
+    "responses/claude-sonnet-5-6__decomposed__r1.jsonl": "7e4ad313ac50fb4a0074068b4448c622605fedccbc0daf47f40d87ba26805c05",
+    "responses/claude-sonnet-5-6__minimal__r1.jsonl": "cce20ec445e4899ee686711db0bd245a57189238b8796b22aec68d403868a37c",
+    "responses/claude-sonnet-5-6__rubric__r1.jsonl": "06dfb4c4e83a9ce8ee5a6676f34f65cb9ae763a51f40ceb9eaca9d630a2fd09f",
+    "validation_report.json": "e46ab878be6524c44c387e9a001bb64fce769cc94fa813e6a029db7752bece32"
+  }
+}

@@ -1,0 +1,5 @@
+model_version,group,pairs,median_diff_characters,median_changed_files,median_issue_characters
+claude-sonnet-5-6,stable,165,2656.000000,2.000000,1965.000000
+claude-sonnet-5-6,changed,29,6472.000000,2.000000,1891.000000
+gpt-6.1-sol,stable,149,2502.000000,2.000000,1904.000000
+gpt-6.1-sol,changed,45,6450.000000,3.000000,2083.000000

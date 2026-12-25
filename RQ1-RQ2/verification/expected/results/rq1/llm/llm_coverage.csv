@@ -1,0 +1,7 @@
+target,system,model_version,condition,run_id,delivered,n_pairs,answered,abstained,rejected,no_response,not_sent,missing_row,uncovered,coverage,truncated_pairs,retried_pairs,rendered_inputs_verified
+claude-sonnet-5-6 / minimal,Anthropic Claude,claude-sonnet-5-6,minimal,r1,True,194,194,0,0,0,0,0,0,1.000000,0,0,194
+claude-sonnet-5-6 / rubric,Anthropic Claude,claude-sonnet-5-6,rubric,r1,True,194,194,0,0,0,0,0,0,1.000000,0,0,194
+claude-sonnet-5-6 / decomposed,Anthropic Claude,claude-sonnet-5-6,decomposed,r1,True,194,194,0,0,0,0,0,0,1.000000,0,0,194
+gpt-6.1-sol / minimal,OpenAI GPT,gpt-6.1-sol,minimal,r1,True,194,194,0,0,0,0,0,0,1.000000,0,0,194
+gpt-6.1-sol / rubric,OpenAI GPT,gpt-6.1-sol,rubric,r1,True,194,194,0,0,0,0,0,0,1.000000,0,0,194
+gpt-6.1-sol / decomposed,OpenAI GPT,gpt-6.1-sol,decomposed,r1,True,194,194,0,0,0,0,0,0,1.000000,0,0,194

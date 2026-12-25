@@ -1,0 +1,244 @@
+{
+  "n_pairs": 194,
+  "input_fields": [
+    "changed_paths",
+    "diff",
+    "issue_body",
+    "issue_number",
+    "issue_title",
+    "pair_id",
+    "pr_body",
+    "pr_number",
+    "pr_title",
+    "repo"
+  ],
+  "forbidden_fields_in_inputs": [],
+  "post_pr_number_references": {
+    "issue_title": {
+      "n_pairs": 0,
+      "cases": []
+    },
+    "issue_body": {
+      "n_pairs": 1,
+      "cases": [
+        {
+          "pair_id": "tr-pr21772-is21737",
+          "pr_number": 21772,
+          "later_refs": [
+            21815,
+            21816,
+            21818,
+            21840,
+            21841,
+            21842,
+            21844,
+            21866,
+            21882,
+            21918
+          ]
+        }
+      ]
+    },
+    "pr_title": {
+      "n_pairs": 0,
+      "cases": []
+    },
+    "pr_body": {
+      "n_pairs": 5,
+      "cases": [
+        {
+          "pair_id": "tr-pr23909-is20734",
+          "pr_number": 23909,
+          "later_refs": [
+            23930,
+            25232
+          ]
+        },
+        {
+          "pair_id": "tr-pr26138-is18413",
+          "pr_number": 26138,
+          "later_refs": [
+            26355
+          ]
+        },
+        {
+          "pair_id": "tr-pr28881-is29626",
+          "pr_number": 28881,
+          "later_refs": [
+            29617,
+            29626,
+            29694,
+            29868,
+            29872,
+            30416
+          ]
+        },
+        {
+          "pair_id": "tr-pr31661-is31664",
+          "pr_number": 31661,
+          "later_refs": [
+            31664
+          ]
+        },
+        {
+          "pair_id": "tr-pr10956-is10819",
+          "pr_number": 10956,
+          "later_refs": [
+            14189
+          ]
+        }
+      ]
+    }
+  },
+  "issue_text_mentions_linked_pr_number": [
+    "tr-pr21772-is21737",
+    "tr-pr9988-is9814",
+    "tr-pr30379-is29786",
+    "tr-pr31661-is31664"
+  ],
+  "edit_markers": {
+    "issue_body": [],
+    "pr_body": []
+  },
+  "label_vocabulary_in_text": {
+    "issue_title": [],
+    "issue_body": [],
+    "pr_title": [],
+    "pr_body": []
+  },
+  "label_vocabulary_in_diff_pairs": [],
+  "merge_review_vocabulary_in_text": {
+    "pr_title": [],
+    "pr_body": [
+      "tr-pr9532-is9527",
+      "tr-pr13888-is13881",
+      "tr-pr23409-is23390",
+      "tr-pr11994-is11992",
+      "tr-pr17324-is17305",
+      "tr-pr12514-is12505",
+      "tr-pr26771-is26638",
+      "tr-pr9150-is9121",
+      "tr-pr9978-is9955",
+      "tr-pr23999-is21821",
+      "tr-pr17064-is16059",
+      "tr-pr9673-is9653",
+      "tr-pr29446-is29408",
+      "tr-pr7872-is7829",
+      "tr-pr21772-is21737",
+      "tr-pr13824-is13663",
+      "tr-pr7947-is7745",
+      "tr-pr20305-is19877",
+      "tr-pr8016-is7698",
+      "tr-pr16176-is15947",
+      "tr-pr29544-is27650",
+      "tr-pr11764-is10459",
+      "tr-pr11596-is8323",
+      "tr-pr12514-is12495",
+      "tr-pr18051-is18003",
+      "tr-pr26685-is26638",
+      "tr-pr12449-is12448",
+      "tr-pr9299-is9298",
+      "tr-pr6929-is5075",
+      "tr-pr2134-is1960",
+      "tr-pr19880-is19876",
+      "tr-pr10703-is10258",
+      "tr-pr19538-is19537",
+      "tr-pr22857-is22855",
+      "tr-pr19477-is19182",
+      "tr-pr29000-is28999",
+      "tr-pr19191-is19079",
+      "tr-pr28051-is27917",
+      "tr-pr18119-is15505",
+      "tr-pr7305-is7304",
+      "tr-pr22040-is22037",
+      "tr-pr19287-is19283",
+      "tr-pr27797-is27676",
+      "tr-pr22032-is22009",
+      "tr-pr14910-is14908",
+      "tr-pr13796-is13728",
+      "tr-pr28537-is28488",
+      "tr-pr26138-is18413",
+      "tr-pr30379-is29786",
+      "tr-pr5546-is5517",
+      "tr-pr17162-is17161",
+      "tr-pr7384-is7146",
+      "tr-pr10357-is10294",
+      "tr-pr22518-is15666",
+      "tr-pr17849-is17848",
+      "tr-pr27104-is26986",
+      "tr-pr26782-is26638",
+      "tr-pr19725-is19487",
+      "tr-pr28378-is28377",
+      "tr-pr24422-is24135",
+      "tr-pr28881-is29626",
+      "tr-pr10551-is10437",
+      "tr-pr18072-is17962",
+      "tr-pr22031-is21971",
+      "tr-pr20984-is17265",
+      "tr-pr28710-is27957",
+      "tr-pr22564-is22563",
+      "tr-pr5310-is5293",
+      "tr-pr27734-is20815",
+      "tr-pr10956-is10819",
+      "tr-pr18601-is18436",
+      "tr-pr20717-is20055",
+      "tr-pr17190-is17128",
+      "tr-pr14765-is14758",
+      "tr-pr24035-is23980",
+      "tr-pr25670-is25669",
+      "tr-pr26238-is22505",
+      "tr-pr25308-is25306",
+      "tr-pr20707-is20703",
+      "tr-pr10301-is9560",
+      "tr-pr8991-is8968",
+      "tr-pr15009-is14603"
+    ]
+  },
+  "wip_or_draft_in_pr_title": {
+    "pairs": [
+      "tr-pr28984-is28977",
+      "tr-pr12454-is12411",
+      "tr-pr29478-is27453",
+      "tr-pr10301-is9560"
+    ],
+    "merge_status_counts": {
+      "Unmerged": 4
+    },
+    "label_counts": {
+      "Missing": 4
+    }
+  },
+  "shared_pr_or_issue_groups": {
+    "14": [
+      "tr-pr5558-is5490",
+      "tr-pr5558-is5482"
+    ],
+    "15": [
+      "tr-pr12514-is12505",
+      "tr-pr12514-is12495"
+    ],
+    "19": [
+      "tr-pr26771-is26638",
+      "tr-pr26685-is26638",
+      "tr-pr26782-is26638"
+    ],
+    "127": [
+      "tr-pr26134-is23848",
+      "tr-pr23910-is23848"
+    ]
+  },
+  "identical_diff_pairs": [
+    [
+      "tr-pr12514-is12495",
+      "tr-pr12514-is12505"
+    ],
+    [
+      "tr-pr5558-is5482",
+      "tr-pr5558-is5490"
+    ]
+  ],
+  "identical_nonempty_issue_bodies_across_distinct_issues": 0,
+  "text_snapshot": [
+    "fetched_by_original_authors_date_unknown"
+  ]
+}

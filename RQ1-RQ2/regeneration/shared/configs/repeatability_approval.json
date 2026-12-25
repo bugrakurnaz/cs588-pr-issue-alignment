@@ -1,0 +1,8 @@
+{
+  "_help": "Optional extra runs. Everything must be filled in after the group approves the scope, the budget and the fixed pair list.",
+  "approved": false,
+  "approved_by": [],
+  "date": null,
+  "max_usd_per_member": null,
+  "pair_list_sha256": null
+}

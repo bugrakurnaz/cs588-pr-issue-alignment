@@ -1,0 +1,97 @@
+subset,n,model_version,condition,class,precision,recall,f1,support
+all_pairs,194,claude-sonnet-5-6,minimal,Exact,0.808000,0.765152,0.785992,132
+all_pairs,194,claude-sonnet-5-6,minimal,Missing,0.357143,0.384615,0.370370,26
+all_pairs,194,claude-sonnet-5-6,minimal,Tangling,0.562500,0.562500,0.562500,32
+all_pairs,194,claude-sonnet-5-6,minimal,Missing and Tangling,0.000000,0.000000,0.000000,4
+all_pairs,194,claude-sonnet-5-6,rubric,Exact,0.776000,0.734848,0.754864,132
+all_pairs,194,claude-sonnet-5-6,rubric,Missing,0.375000,0.461538,0.413793,26
+all_pairs,194,claude-sonnet-5-6,rubric,Tangling,0.576923,0.468750,0.517241,32
+all_pairs,194,claude-sonnet-5-6,rubric,Missing and Tangling,0.000000,0.000000,0.000000,4
+all_pairs,194,claude-sonnet-5-6,decomposed,Exact,0.760331,0.696970,0.727273,132
+all_pairs,194,claude-sonnet-5-6,decomposed,Missing,0.314286,0.423077,0.360656,26
+all_pairs,194,claude-sonnet-5-6,decomposed,Tangling,0.555556,0.468750,0.508475,32
+all_pairs,194,claude-sonnet-5-6,decomposed,Missing and Tangling,0.000000,0.000000,0.000000,4
+all_pairs,194,gpt-6.1-sol,minimal,Exact,0.771186,0.689394,0.728000,132
+all_pairs,194,gpt-6.1-sol,minimal,Missing,0.333333,0.307692,0.320000,26
+all_pairs,194,gpt-6.1-sol,minimal,Tangling,0.428571,0.468750,0.447761,32
+all_pairs,194,gpt-6.1-sol,minimal,Missing and Tangling,0.000000,0.000000,0.000000,4
+all_pairs,194,gpt-6.1-sol,rubric,Exact,0.757282,0.590909,0.663830,132
+all_pairs,194,gpt-6.1-sol,rubric,Missing,0.282051,0.423077,0.338462,26
+all_pairs,194,gpt-6.1-sol,rubric,Tangling,0.424242,0.437500,0.430769,32
+all_pairs,194,gpt-6.1-sol,rubric,Missing and Tangling,0.000000,0.000000,0.000000,4
+all_pairs,194,gpt-6.1-sol,decomposed,Exact,0.755319,0.537879,0.628319,132
+all_pairs,194,gpt-6.1-sol,decomposed,Missing,0.277778,0.384615,0.322581,26
+all_pairs,194,gpt-6.1-sol,decomposed,Tangling,0.325581,0.437500,0.373333,32
+all_pairs,194,gpt-6.1-sol,decomposed,Missing and Tangling,0.000000,0.000000,0.000000,4
+common_full_input,194,claude-sonnet-5-6,minimal,Exact,0.808000,0.765152,0.785992,132
+common_full_input,194,claude-sonnet-5-6,minimal,Missing,0.357143,0.384615,0.370370,26
+common_full_input,194,claude-sonnet-5-6,minimal,Tangling,0.562500,0.562500,0.562500,32
+common_full_input,194,claude-sonnet-5-6,minimal,Missing and Tangling,0.000000,0.000000,0.000000,4
+common_full_input,194,claude-sonnet-5-6,rubric,Exact,0.776000,0.734848,0.754864,132
+common_full_input,194,claude-sonnet-5-6,rubric,Missing,0.375000,0.461538,0.413793,26
+common_full_input,194,claude-sonnet-5-6,rubric,Tangling,0.576923,0.468750,0.517241,32
+common_full_input,194,claude-sonnet-5-6,rubric,Missing and Tangling,0.000000,0.000000,0.000000,4
+common_full_input,194,claude-sonnet-5-6,decomposed,Exact,0.760331,0.696970,0.727273,132
+common_full_input,194,claude-sonnet-5-6,decomposed,Missing,0.314286,0.423077,0.360656,26
+common_full_input,194,claude-sonnet-5-6,decomposed,Tangling,0.555556,0.468750,0.508475,32
+common_full_input,194,claude-sonnet-5-6,decomposed,Missing and Tangling,0.000000,0.000000,0.000000,4
+common_full_input,194,gpt-6.1-sol,minimal,Exact,0.771186,0.689394,0.728000,132
+common_full_input,194,gpt-6.1-sol,minimal,Missing,0.333333,0.307692,0.320000,26
+common_full_input,194,gpt-6.1-sol,minimal,Tangling,0.428571,0.468750,0.447761,32
+common_full_input,194,gpt-6.1-sol,minimal,Missing and Tangling,0.000000,0.000000,0.000000,4
+common_full_input,194,gpt-6.1-sol,rubric,Exact,0.757282,0.590909,0.663830,132
+common_full_input,194,gpt-6.1-sol,rubric,Missing,0.282051,0.423077,0.338462,26
+common_full_input,194,gpt-6.1-sol,rubric,Tangling,0.424242,0.437500,0.430769,32
+common_full_input,194,gpt-6.1-sol,rubric,Missing and Tangling,0.000000,0.000000,0.000000,4
+common_full_input,194,gpt-6.1-sol,decomposed,Exact,0.755319,0.537879,0.628319,132
+common_full_input,194,gpt-6.1-sol,decomposed,Missing,0.277778,0.384615,0.322581,26
+common_full_input,194,gpt-6.1-sol,decomposed,Tangling,0.325581,0.437500,0.373333,32
+common_full_input,194,gpt-6.1-sol,decomposed,Missing and Tangling,0.000000,0.000000,0.000000,4
+common_answered,194,claude-sonnet-5-6,minimal,Exact,0.808000,0.765152,0.785992,132
+common_answered,194,claude-sonnet-5-6,minimal,Missing,0.357143,0.384615,0.370370,26
+common_answered,194,claude-sonnet-5-6,minimal,Tangling,0.562500,0.562500,0.562500,32
+common_answered,194,claude-sonnet-5-6,minimal,Missing and Tangling,0.000000,0.000000,0.000000,4
+common_answered,194,claude-sonnet-5-6,rubric,Exact,0.776000,0.734848,0.754864,132
+common_answered,194,claude-sonnet-5-6,rubric,Missing,0.375000,0.461538,0.413793,26
+common_answered,194,claude-sonnet-5-6,rubric,Tangling,0.576923,0.468750,0.517241,32
+common_answered,194,claude-sonnet-5-6,rubric,Missing and Tangling,0.000000,0.000000,0.000000,4
+common_answered,194,claude-sonnet-5-6,decomposed,Exact,0.760331,0.696970,0.727273,132
+common_answered,194,claude-sonnet-5-6,decomposed,Missing,0.314286,0.423077,0.360656,26
+common_answered,194,claude-sonnet-5-6,decomposed,Tangling,0.555556,0.468750,0.508475,32
+common_answered,194,claude-sonnet-5-6,decomposed,Missing and Tangling,0.000000,0.000000,0.000000,4
+common_answered,194,gpt-6.1-sol,minimal,Exact,0.771186,0.689394,0.728000,132
+common_answered,194,gpt-6.1-sol,minimal,Missing,0.333333,0.307692,0.320000,26
+common_answered,194,gpt-6.1-sol,minimal,Tangling,0.428571,0.468750,0.447761,32
+common_answered,194,gpt-6.1-sol,minimal,Missing and Tangling,0.000000,0.000000,0.000000,4
+common_answered,194,gpt-6.1-sol,rubric,Exact,0.757282,0.590909,0.663830,132
+common_answered,194,gpt-6.1-sol,rubric,Missing,0.282051,0.423077,0.338462,26
+common_answered,194,gpt-6.1-sol,rubric,Tangling,0.424242,0.437500,0.430769,32
+common_answered,194,gpt-6.1-sol,rubric,Missing and Tangling,0.000000,0.000000,0.000000,4
+common_answered,194,gpt-6.1-sol,decomposed,Exact,0.755319,0.537879,0.628319,132
+common_answered,194,gpt-6.1-sol,decomposed,Missing,0.277778,0.384615,0.322581,26
+common_answered,194,gpt-6.1-sol,decomposed,Tangling,0.325581,0.437500,0.373333,32
+common_answered,194,gpt-6.1-sol,decomposed,Missing and Tangling,0.000000,0.000000,0.000000,4
+without_later_text,185,claude-sonnet-5-6,minimal,Exact,0.826446,0.775194,0.800000,129
+without_later_text,185,claude-sonnet-5-6,minimal,Missing,0.370370,0.434783,0.400000,23
+without_later_text,185,claude-sonnet-5-6,minimal,Tangling,0.571429,0.551724,0.561404,29
+without_later_text,185,claude-sonnet-5-6,minimal,Missing and Tangling,0.000000,0.000000,0.000000,4
+without_later_text,185,claude-sonnet-5-6,rubric,Exact,0.793388,0.744186,0.768000,129
+without_later_text,185,claude-sonnet-5-6,rubric,Missing,0.366667,0.478261,0.415094,23
+without_later_text,185,claude-sonnet-5-6,rubric,Tangling,0.565217,0.448276,0.500000,29
+without_later_text,185,claude-sonnet-5-6,rubric,Missing and Tangling,0.000000,0.000000,0.000000,4
+without_later_text,185,claude-sonnet-5-6,decomposed,Exact,0.777778,0.705426,0.739837,129
+without_later_text,185,claude-sonnet-5-6,decomposed,Missing,0.303030,0.434783,0.357143,23
+without_later_text,185,claude-sonnet-5-6,decomposed,Tangling,0.541667,0.448276,0.490566,29
+without_later_text,185,claude-sonnet-5-6,decomposed,Missing and Tangling,0.000000,0.000000,0.000000,4
+without_later_text,185,gpt-6.1-sol,minimal,Exact,0.787611,0.689922,0.735537,129
+without_later_text,185,gpt-6.1-sol,minimal,Missing,0.333333,0.347826,0.340426,23
+without_later_text,185,gpt-6.1-sol,minimal,Tangling,0.406250,0.448276,0.426230,29
+without_later_text,185,gpt-6.1-sol,minimal,Missing and Tangling,0.000000,0.000000,0.000000,4
+without_later_text,185,gpt-6.1-sol,rubric,Exact,0.780000,0.604651,0.681223,129
+without_later_text,185,gpt-6.1-sol,rubric,Missing,0.277778,0.434783,0.338983,23
+without_later_text,185,gpt-6.1-sol,rubric,Tangling,0.437500,0.482759,0.459016,29
+without_later_text,185,gpt-6.1-sol,rubric,Missing and Tangling,0.000000,0.000000,0.000000,4
+without_later_text,185,gpt-6.1-sol,decomposed,Exact,0.777778,0.542636,0.639269,129
+without_later_text,185,gpt-6.1-sol,decomposed,Missing,0.264706,0.391304,0.315789,23
+without_later_text,185,gpt-6.1-sol,decomposed,Tangling,0.333333,0.482759,0.394366,29
+without_later_text,185,gpt-6.1-sol,decomposed,Missing and Tangling,0.000000,0.000000,0.000000,4

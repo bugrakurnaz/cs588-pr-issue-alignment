@@ -1,0 +1,32 @@
+{
+  "protocol_id": "distributed-v1.1",
+  "prepared_on": "2026-12-22",
+  "run_id": "r1",
+  "pairs": 194,
+  "classes": ["Exact", "Missing", "Tangling", "Missing and Tangling"],
+  "dataset": {
+    "pairs_inputs_sha256": "b772cd6b0f38e6ef6b710ebcebf64b052f37c388e072dfb423fa1c039275874f",
+    "input_manifest_sha256": "d57fba7bc52e41f675eed7683fdf375c8c4aeb6aafca2008621525324d6e7c27",
+    "order": "sorted by PR number"
+  },
+  "input_fields": ["issue_title", "issue_body", "pr_title", "pr_body", "diff"],
+  "prompt_versions": {"minimal": "minimal-v1", "rubric": "rubric-v1", "decomposed": "decomposed-v1"},
+  "prompt_sha256": {
+    "minimal": "c4b1e473a5f6f771299965f2db6b1db353c6b44c00c5234f440d8a5b7cd72b07",
+    "rubric": "bb33c4cd98aa6293b59c75f91191158b131e837ab0b5d3b94838372e4870069d",
+    "decomposed": "40710bab7402cf0b4b059c78fb6e32d15efdc431b0b4affaf872bf4802a8b8de",
+    "format_retry": "70c251391f12da6bb101a4a9a0b42e54d7a0459fd55d44c119b8e754581531ec"
+  },
+  "rendered_inputs_sha256_untruncated": "7c0f404bc8cb6f708147622cdc8f558300d0e86705bccc220044a4f940768467",
+  "response_format": {"minimal": "label only", "rubric": "label only", "decomposed": "evidence lists, two decisions, label"},
+  "temperature": "not_sent",
+  "tools": "none",
+  "timeout_s": 1200,
+  "run_order_seed": 5890,
+  "retry": {"format_retries": 1, "failed_sends_per_attempt": 5, "rate_limit_waits": 20, "backoff_s": [5, 20, 80, 300], "longest_wait_s": 900},
+  "token_budget": {"source": "the provider's own count for every text that can be sent", "margin_fraction": 0.02, "margin_tokens": 100},
+  "final_status": "a refusal or an incomplete answer declared by the provider is never a classification; see src/status.py",
+  "repeatability": {"repetitions": 5, "status": "optional; off until configs/repeatability_approval.json is complete"},
+  "estimate": {"chars_per_token_low": 2.5, "chars_per_token_high": 4.0, "output_tokens_low": 300, "output_tokens_high": 4000,
+               "seconds_per_request_low": 10, "seconds_per_request_high": 90}
+}

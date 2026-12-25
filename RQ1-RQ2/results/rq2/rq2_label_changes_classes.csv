@@ -1,0 +1,9 @@
+model_version,true_label,pairs,changed,share_changed
+claude-sonnet-5-6,Exact,132,15,0.113636
+claude-sonnet-5-6,Missing,26,6,0.230769
+claude-sonnet-5-6,Tangling,32,8,0.250000
+claude-sonnet-5-6,Missing and Tangling,4,0,0.000000
+gpt-6.1-sol,Exact,132,29,0.219697
+gpt-6.1-sol,Missing,26,5,0.192308
+gpt-6.1-sol,Tangling,32,11,0.343750
+gpt-6.1-sol,Missing and Tangling,4,0,0.000000

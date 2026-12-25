@@ -1,0 +1,682 @@
+[
+  {
+    "repeat": 0,
+    "outer_fold": 0,
+    "params": {
+      "C": 1,
+      "ngram_range": [
+        1,
+        1
+      ],
+      "class_weight": "balanced",
+      "min_df": 1
+    },
+    "inner_macro_f1": 0.2532579787234043,
+    "n_configs_tied_for_best": 1,
+    "warnings": {},
+    "seconds": 4.77
+  },
+  {
+    "repeat": 0,
+    "outer_fold": 1,
+    "params": {
+      "C": 1,
+      "ngram_range": [
+        1,
+        1
+      ],
+      "class_weight": "balanced",
+      "min_df": 2
+    },
+    "inner_macro_f1": 0.304537995455693,
+    "n_configs_tied_for_best": 1,
+    "warnings": {},
+    "seconds": 3.98
+  },
+  {
+    "repeat": 0,
+    "outer_fold": 2,
+    "params": {
+      "C": 1,
+      "ngram_range": [
+        1,
+        1
+      ],
+      "class_weight": "balanced",
+      "min_df": 2
+    },
+    "inner_macro_f1": 0.3292490118577075,
+    "n_configs_tied_for_best": 1,
+    "warnings": {},
+    "seconds": 3.64
+  },
+  {
+    "repeat": 0,
+    "outer_fold": 3,
+    "params": {
+      "C": 10,
+      "ngram_range": [
+        1,
+        2
+      ],
+      "class_weight": null,
+      "min_df": 2
+    },
+    "inner_macro_f1": 0.27662284407773746,
+    "n_configs_tied_for_best": 2,
+    "warnings": {},
+    "seconds": 5.05
+  },
+  {
+    "repeat": 1,
+    "outer_fold": 0,
+    "params": {
+      "C": 10,
+      "ngram_range": [
+        1,
+        1
+      ],
+      "class_weight": "balanced",
+      "min_df": 2
+    },
+    "inner_macro_f1": 0.3268398268398268,
+    "n_configs_tied_for_best": 1,
+    "warnings": {},
+    "seconds": 4.62
+  },
+  {
+    "repeat": 1,
+    "outer_fold": 1,
+    "params": {
+      "C": 1,
+      "ngram_range": [
+        1,
+        1
+      ],
+      "class_weight": "balanced",
+      "min_df": 2
+    },
+    "inner_macro_f1": 0.28088578088578087,
+    "n_configs_tied_for_best": 1,
+    "warnings": {},
+    "seconds": 5.21
+  },
+  {
+    "repeat": 1,
+    "outer_fold": 2,
+    "params": {
+      "C": 1,
+      "ngram_range": [
+        1,
+        1
+      ],
+      "class_weight": "balanced",
+      "min_df": 2
+    },
+    "inner_macro_f1": 0.32765700483091786,
+    "n_configs_tied_for_best": 1,
+    "warnings": {},
+    "seconds": 4.45
+  },
+  {
+    "repeat": 1,
+    "outer_fold": 3,
+    "params": {
+      "C": 10,
+      "ngram_range": [
+        1,
+        2
+      ],
+      "class_weight": null,
+      "min_df": 2
+    },
+    "inner_macro_f1": 0.25859234907352063,
+    "n_configs_tied_for_best": 1,
+    "warnings": {},
+    "seconds": 3.44
+  },
+  {
+    "repeat": 2,
+    "outer_fold": 0,
+    "params": {
+      "C": 1,
+      "ngram_range": [
+        1,
+        2
+      ],
+      "class_weight": null,
+      "min_df": 2
+    },
+    "inner_macro_f1": 0.220836820083682,
+    "n_configs_tied_for_best": 1,
+    "warnings": {},
+    "seconds": 4.42
+  },
+  {
+    "repeat": 2,
+    "outer_fold": 1,
+    "params": {
+      "C": 1,
+      "ngram_range": [
+        1,
+        1
+      ],
+      "class_weight": "balanced",
+      "min_df": 2
+    },
+    "inner_macro_f1": 0.37365638766519826,
+    "n_configs_tied_for_best": 1,
+    "warnings": {},
+    "seconds": 5.08
+  },
+  {
+    "repeat": 2,
+    "outer_fold": 2,
+    "params": {
+      "C": 1,
+      "ngram_range": [
+        1,
+        1
+      ],
+      "class_weight": "balanced",
+      "min_df": 2
+    },
+    "inner_macro_f1": 0.28760282021151584,
+    "n_configs_tied_for_best": 1,
+    "warnings": {},
+    "seconds": 4.1
+  },
+  {
+    "repeat": 2,
+    "outer_fold": 3,
+    "params": {
+      "C": 10,
+      "ngram_range": [
+        1,
+        1
+      ],
+      "class_weight": "balanced",
+      "min_df": 2
+    },
+    "inner_macro_f1": 0.3832815734989648,
+    "n_configs_tied_for_best": 1,
+    "warnings": {},
+    "seconds": 3.38
+  },
+  {
+    "repeat": 3,
+    "outer_fold": 0,
+    "params": {
+      "C": 10,
+      "ngram_range": [
+        1,
+        1
+      ],
+      "class_weight": "balanced",
+      "min_df": 2
+    },
+    "inner_macro_f1": 0.2857521186440678,
+    "n_configs_tied_for_best": 1,
+    "warnings": {},
+    "seconds": 4.52
+  },
+  {
+    "repeat": 3,
+    "outer_fold": 1,
+    "params": {
+      "C": 10,
+      "ngram_range": [
+        1,
+        2
+      ],
+      "class_weight": null,
+      "min_df": 2
+    },
+    "inner_macro_f1": 0.2560085836909871,
+    "n_configs_tied_for_best": 2,
+    "warnings": {},
+    "seconds": 4.7
+  },
+  {
+    "repeat": 3,
+    "outer_fold": 2,
+    "params": {
+      "C": 10,
+      "ngram_range": [
+        1,
+        1
+      ],
+      "class_weight": null,
+      "min_df": 2
+    },
+    "inner_macro_f1": 0.2788955713504647,
+    "n_configs_tied_for_best": 1,
+    "warnings": {},
+    "seconds": 4.99
+  },
+  {
+    "repeat": 3,
+    "outer_fold": 3,
+    "params": {
+      "C": 10,
+      "ngram_range": [
+        1,
+        1
+      ],
+      "class_weight": null,
+      "min_df": 1
+    },
+    "inner_macro_f1": 0.2887415824915825,
+    "n_configs_tied_for_best": 2,
+    "warnings": {},
+    "seconds": 3.87
+  },
+  {
+    "repeat": 4,
+    "outer_fold": 0,
+    "params": {
+      "C": 1,
+      "ngram_range": [
+        1,
+        1
+      ],
+      "class_weight": "balanced",
+      "min_df": 2
+    },
+    "inner_macro_f1": 0.3293882978723404,
+    "n_configs_tied_for_best": 1,
+    "warnings": {},
+    "seconds": 4.3
+  },
+  {
+    "repeat": 4,
+    "outer_fold": 1,
+    "params": {
+      "C": 1,
+      "ngram_range": [
+        1,
+        1
+      ],
+      "class_weight": "balanced",
+      "min_df": 2
+    },
+    "inner_macro_f1": 0.24897698209718672,
+    "n_configs_tied_for_best": 1,
+    "warnings": {},
+    "seconds": 4.85
+  },
+  {
+    "repeat": 4,
+    "outer_fold": 2,
+    "params": {
+      "C": 1,
+      "ngram_range": [
+        1,
+        2
+      ],
+      "class_weight": "balanced",
+      "min_df": 2
+    },
+    "inner_macro_f1": 0.3526706354700263,
+    "n_configs_tied_for_best": 1,
+    "warnings": {},
+    "seconds": 4.29
+  },
+  {
+    "repeat": 4,
+    "outer_fold": 3,
+    "params": {
+      "C": 1,
+      "ngram_range": [
+        1,
+        1
+      ],
+      "class_weight": null,
+      "min_df": 2
+    },
+    "inner_macro_f1": 0.2703984819734345,
+    "n_configs_tied_for_best": 1,
+    "warnings": {},
+    "seconds": 4.66
+  },
+  {
+    "repeat": 5,
+    "outer_fold": 0,
+    "params": {
+      "C": 10,
+      "ngram_range": [
+        1,
+        1
+      ],
+      "class_weight": null,
+      "min_df": 2
+    },
+    "inner_macro_f1": 0.30936291102514507,
+    "n_configs_tied_for_best": 2,
+    "warnings": {},
+    "seconds": 5.08
+  },
+  {
+    "repeat": 5,
+    "outer_fold": 1,
+    "params": {
+      "C": 10,
+      "ngram_range": [
+        1,
+        2
+      ],
+      "class_weight": null,
+      "min_df": 2
+    },
+    "inner_macro_f1": 0.2988782051282051,
+    "n_configs_tied_for_best": 2,
+    "warnings": {},
+    "seconds": 4.86
+  },
+  {
+    "repeat": 5,
+    "outer_fold": 2,
+    "params": {
+      "C": 1,
+      "ngram_range": [
+        1,
+        1
+      ],
+      "class_weight": null,
+      "min_df": 2
+    },
+    "inner_macro_f1": 0.22171010807374442,
+    "n_configs_tied_for_best": 1,
+    "warnings": {},
+    "seconds": 4.13
+  },
+  {
+    "repeat": 5,
+    "outer_fold": 3,
+    "params": {
+      "C": 1,
+      "ngram_range": [
+        1,
+        1
+      ],
+      "class_weight": null,
+      "min_df": 2
+    },
+    "inner_macro_f1": 0.24300699300699302,
+    "n_configs_tied_for_best": 1,
+    "warnings": {},
+    "seconds": 3.91
+  },
+  {
+    "repeat": 6,
+    "outer_fold": 0,
+    "params": {
+      "C": 1,
+      "ngram_range": [
+        1,
+        1
+      ],
+      "class_weight": "balanced",
+      "min_df": 2
+    },
+    "inner_macro_f1": 0.3187547746371276,
+    "n_configs_tied_for_best": 3,
+    "warnings": {},
+    "seconds": 3.74
+  },
+  {
+    "repeat": 6,
+    "outer_fold": 1,
+    "params": {
+      "C": 10,
+      "ngram_range": [
+        1,
+        2
+      ],
+      "class_weight": null,
+      "min_df": 2
+    },
+    "inner_macro_f1": 0.3087434518886132,
+    "n_configs_tied_for_best": 1,
+    "warnings": {},
+    "seconds": 5.19
+  },
+  {
+    "repeat": 6,
+    "outer_fold": 2,
+    "params": {
+      "C": 1,
+      "ngram_range": [
+        1,
+        1
+      ],
+      "class_weight": "balanced",
+      "min_df": 2
+    },
+    "inner_macro_f1": 0.26260486777887654,
+    "n_configs_tied_for_best": 3,
+    "warnings": {},
+    "seconds": 4.23
+  },
+  {
+    "repeat": 6,
+    "outer_fold": 3,
+    "params": {
+      "C": 10,
+      "ngram_range": [
+        1,
+        1
+      ],
+      "class_weight": "balanced",
+      "min_df": 2
+    },
+    "inner_macro_f1": 0.2893673355629877,
+    "n_configs_tied_for_best": 1,
+    "warnings": {},
+    "seconds": 5.02
+  },
+  {
+    "repeat": 7,
+    "outer_fold": 0,
+    "params": {
+      "C": 10,
+      "ngram_range": [
+        1,
+        2
+      ],
+      "class_weight": null,
+      "min_df": 2
+    },
+    "inner_macro_f1": 0.31648783977110156,
+    "n_configs_tied_for_best": 1,
+    "warnings": {},
+    "seconds": 5.39
+  },
+  {
+    "repeat": 7,
+    "outer_fold": 1,
+    "params": {
+      "C": 1,
+      "ngram_range": [
+        1,
+        1
+      ],
+      "class_weight": "balanced",
+      "min_df": 1
+    },
+    "inner_macro_f1": 0.30899086607241116,
+    "n_configs_tied_for_best": 1,
+    "warnings": {},
+    "seconds": 4.94
+  },
+  {
+    "repeat": 7,
+    "outer_fold": 2,
+    "params": {
+      "C": 10,
+      "ngram_range": [
+        1,
+        1
+      ],
+      "class_weight": "balanced",
+      "min_df": 2
+    },
+    "inner_macro_f1": 0.28674315645070775,
+    "n_configs_tied_for_best": 1,
+    "warnings": {},
+    "seconds": 3.89
+  },
+  {
+    "repeat": 7,
+    "outer_fold": 3,
+    "params": {
+      "C": 1,
+      "ngram_range": [
+        1,
+        1
+      ],
+      "class_weight": "balanced",
+      "min_df": 2
+    },
+    "inner_macro_f1": 0.32792829775588395,
+    "n_configs_tied_for_best": 1,
+    "warnings": {},
+    "seconds": 3.93
+  },
+  {
+    "repeat": 8,
+    "outer_fold": 0,
+    "params": {
+      "C": 1,
+      "ngram_range": [
+        1,
+        1
+      ],
+      "class_weight": "balanced",
+      "min_df": 2
+    },
+    "inner_macro_f1": 0.26946883128948346,
+    "n_configs_tied_for_best": 2,
+    "warnings": {},
+    "seconds": 5.09
+  },
+  {
+    "repeat": 8,
+    "outer_fold": 1,
+    "params": {
+      "C": 1,
+      "ngram_range": [
+        1,
+        1
+      ],
+      "class_weight": "balanced",
+      "min_df": 2
+    },
+    "inner_macro_f1": 0.24844599844599846,
+    "n_configs_tied_for_best": 1,
+    "warnings": {},
+    "seconds": 3.55
+  },
+  {
+    "repeat": 8,
+    "outer_fold": 2,
+    "params": {
+      "C": 10,
+      "ngram_range": [
+        1,
+        1
+      ],
+      "class_weight": null,
+      "min_df": 2
+    },
+    "inner_macro_f1": 0.27429378531073445,
+    "n_configs_tied_for_best": 1,
+    "warnings": {},
+    "seconds": 4.42
+  },
+  {
+    "repeat": 8,
+    "outer_fold": 3,
+    "params": {
+      "C": 1,
+      "ngram_range": [
+        1,
+        1
+      ],
+      "class_weight": "balanced",
+      "min_df": 2
+    },
+    "inner_macro_f1": 0.28461150918047473,
+    "n_configs_tied_for_best": 1,
+    "warnings": {},
+    "seconds": 5.07
+  },
+  {
+    "repeat": 9,
+    "outer_fold": 0,
+    "params": {
+      "C": 10,
+      "ngram_range": [
+        1,
+        1
+      ],
+      "class_weight": null,
+      "min_df": 2
+    },
+    "inner_macro_f1": 0.31073338426279606,
+    "n_configs_tied_for_best": 1,
+    "warnings": {},
+    "seconds": 5.18
+  },
+  {
+    "repeat": 9,
+    "outer_fold": 1,
+    "params": {
+      "C": 10,
+      "ngram_range": [
+        1,
+        1
+      ],
+      "class_weight": "balanced",
+      "min_df": 2
+    },
+    "inner_macro_f1": 0.3077216060048678,
+    "n_configs_tied_for_best": 1,
+    "warnings": {},
+    "seconds": 4.99
+  },
+  {
+    "repeat": 9,
+    "outer_fold": 2,
+    "params": {
+      "C": 10,
+      "ngram_range": [
+        1,
+        1
+      ],
+      "class_weight": null,
+      "min_df": 2
+    },
+    "inner_macro_f1": 0.2688829787234043,
+    "n_configs_tied_for_best": 2,
+    "warnings": {},
+    "seconds": 4.54
+  },
+  {
+    "repeat": 9,
+    "outer_fold": 3,
+    "params": {
+      "C": 1,
+      "ngram_range": [
+        1,
+        1
+      ],
+      "class_weight": "balanced",
+      "min_df": 2
+    },
+    "inner_macro_f1": 0.2727470298464213,
+    "n_configs_tied_for_best": 1,
+    "warnings": {},
+    "seconds": 3.95
+  }
+]

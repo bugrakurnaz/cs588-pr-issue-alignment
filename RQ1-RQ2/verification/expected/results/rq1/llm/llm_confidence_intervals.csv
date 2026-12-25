@@ -1,0 +1,811 @@
+bootstrap,type,target,minus_baseline,metric,estimate,ci_low,ci_high,resamples,resamples_lacking_a_class,ci_low_all_classes_present,ci_high_all_classes_present
+pair_stratified,system,majority,,macro_f1,0.202454,0.202454,0.202454,10000,0,0.202454,0.202454
+pair_stratified,system,majority,,weighted_f1,0.551009,0.551009,0.551009,10000,0,0.551009,0.551009
+pair_stratified,system,majority,,accuracy,0.680412,0.680412,0.680412,10000,0,0.680412,0.680412
+pair_stratified,system,majority,,balanced_accuracy,0.250000,0.250000,0.250000,10000,0,0.250000,0.250000
+pair_stratified,system,majority,,coverage,1.000000,1.000000,1.000000,10000,0,1.000000,1.000000
+pair_stratified,system,majority,,misalignment_precision_conservative,0.000000,0.000000,0.000000,10000,0,0.000000,0.000000
+pair_stratified,system,majority,,misalignment_recall_conservative,0.000000,0.000000,0.000000,10000,0,0.000000,0.000000
+pair_stratified,system,majority,,misalignment_f1_conservative,0.000000,0.000000,0.000000,10000,0,0.000000,0.000000
+pair_stratified,system,majority,,misalignment_precision_covered_only,0.000000,0.000000,0.000000,10000,0,0.000000,0.000000
+pair_stratified,system,majority,,misalignment_recall_covered_only,0.000000,0.000000,0.000000,10000,0,0.000000,0.000000
+pair_stratified,system,majority,,misalignment_f1_covered_only,0.000000,0.000000,0.000000,10000,0,0.000000,0.000000
+pair_stratified,system,majority,,f1[Exact],0.809816,0.809816,0.809816,10000,0,0.809816,0.809816
+pair_stratified,system,majority,,f1[Missing],0.000000,0.000000,0.000000,10000,0,0.000000,0.000000
+pair_stratified,system,majority,,f1[Tangling],0.000000,0.000000,0.000000,10000,0,0.000000,0.000000
+pair_stratified,system,majority,,f1[Missing and Tangling],0.000000,0.000000,0.000000,10000,0,0.000000,0.000000
+pair_stratified,system,tfidf_logreg,,macro_f1,0.367811,0.304713,0.430392,10000,0,0.304713,0.430392
+pair_stratified,system,tfidf_logreg,,weighted_f1,0.646788,0.592510,0.699854,10000,0,0.592510,0.699854
+pair_stratified,system,tfidf_logreg,,accuracy,0.664948,0.608247,0.721649,10000,0,0.608247,0.721649
+pair_stratified,system,tfidf_logreg,,balanced_accuracy,0.367078,0.307073,0.428977,10000,0,0.307073,0.428977
+pair_stratified,system,tfidf_logreg,,coverage,1.000000,1.000000,1.000000,10000,0,1.000000,1.000000
+pair_stratified,system,tfidf_logreg,,misalignment_precision_conservative,0.580000,0.466667,0.700000,10000,0,0.466667,0.700000
+pair_stratified,system,tfidf_logreg,,misalignment_recall_conservative,0.467742,0.338710,0.596774,10000,0,0.338710,0.596774
+pair_stratified,system,tfidf_logreg,,misalignment_f1_conservative,0.517857,0.407407,0.619469,10000,0,0.407407,0.619469
+pair_stratified,system,tfidf_logreg,,misalignment_precision_covered_only,0.580000,0.466667,0.700000,10000,0,0.466667,0.700000
+pair_stratified,system,tfidf_logreg,,misalignment_recall_covered_only,0.467742,0.338710,0.596774,10000,0,0.338710,0.596774
+pair_stratified,system,tfidf_logreg,,misalignment_f1_covered_only,0.517857,0.407407,0.619469,10000,0,0.407407,0.619469
+pair_stratified,system,tfidf_logreg,,f1[Exact],0.804348,0.760870,0.844765,10000,0,0.760870,0.844765
+pair_stratified,system,tfidf_logreg,,f1[Missing],0.339623,0.178552,0.490583,10000,0,0.178552,0.490583
+pair_stratified,system,tfidf_logreg,,f1[Tangling],0.327273,0.163265,0.481481,10000,0,0.163265,0.481481
+pair_stratified,system,tfidf_logreg,,f1[Missing and Tangling],0.000000,0.000000,0.000000,10000,0,0.000000,0.000000
+pair_stratified,system,tfidf_linsvm,,macro_f1,0.263268,0.218685,0.307500,10000,0,0.218685,0.307500
+pair_stratified,system,tfidf_linsvm,,weighted_f1,0.596647,0.560837,0.633063,10000,0,0.560837,0.633063
+pair_stratified,system,tfidf_linsvm,,accuracy,0.685567,0.654639,0.711340,10000,0,0.654639,0.711340
+pair_stratified,system,tfidf_linsvm,,balanced_accuracy,0.281487,0.252131,0.316525,10000,0,0.252131,0.316525
+pair_stratified,system,tfidf_linsvm,,coverage,1.000000,1.000000,1.000000,10000,0,1.000000,1.000000
+pair_stratified,system,tfidf_linsvm,,misalignment_precision_conservative,0.714286,0.466667,0.928571,10000,0,0.466667,0.928571
+pair_stratified,system,tfidf_linsvm,,misalignment_recall_conservative,0.161290,0.080645,0.258065,10000,0,0.080645,0.258065
+pair_stratified,system,tfidf_linsvm,,misalignment_f1_conservative,0.263158,0.138889,0.390244,10000,0,0.138889,0.390244
+pair_stratified,system,tfidf_linsvm,,misalignment_precision_covered_only,0.714286,0.466667,0.928571,10000,0,0.466667,0.928571
+pair_stratified,system,tfidf_linsvm,,misalignment_recall_covered_only,0.161290,0.080645,0.258065,10000,0,0.080645,0.258065
+pair_stratified,system,tfidf_linsvm,,misalignment_f1_covered_only,0.263158,0.138889,0.390244,10000,0,0.138889,0.390244
+pair_stratified,system,tfidf_linsvm,,f1[Exact],0.820513,0.798742,0.841424,10000,0,0.798742,0.841424
+pair_stratified,system,tfidf_linsvm,,f1[Missing],0.000000,0.000000,0.000000,10000,0,0.000000,0.000000
+pair_stratified,system,tfidf_linsvm,,f1[Tangling],0.232558,0.055556,0.400000,10000,0,0.055556,0.400000
+pair_stratified,system,tfidf_linsvm,,f1[Missing and Tangling],0.000000,0.000000,0.000000,10000,0,0.000000,0.000000
+pair_stratified,system,claude-sonnet-5-6 / minimal,,macro_f1,0.429716,0.365793,0.491803,10000,0,0.365793,0.491803
+pair_stratified,system,claude-sonnet-5-6 / minimal,,weighted_f1,0.677220,0.618564,0.734172,10000,0,0.618564,0.734172
+pair_stratified,system,claude-sonnet-5-6 / minimal,,accuracy,0.664948,0.603093,0.726804,10000,0,0.603093,0.726804
+pair_stratified,system,claude-sonnet-5-6 / minimal,,balanced_accuracy,0.428067,0.362051,0.494172,10000,0,0.362051,0.494172
+pair_stratified,system,claude-sonnet-5-6 / minimal,,coverage,1.000000,1.000000,1.000000,10000,0,1.000000,1.000000
+pair_stratified,system,claude-sonnet-5-6 / minimal,,misalignment_precision_conservative,0.550725,0.464789,0.644095,10000,0,0.464789,0.644095
+pair_stratified,system,claude-sonnet-5-6 / minimal,,misalignment_recall_conservative,0.612903,0.500000,0.725806,10000,0,0.500000,0.725806
+pair_stratified,system,claude-sonnet-5-6 / minimal,,misalignment_f1_conservative,0.580153,0.489209,0.666667,10000,0,0.489209,0.666667
+pair_stratified,system,claude-sonnet-5-6 / minimal,,misalignment_precision_covered_only,0.550725,0.464789,0.644095,10000,0,0.464789,0.644095
+pair_stratified,system,claude-sonnet-5-6 / minimal,,misalignment_recall_covered_only,0.612903,0.500000,0.725806,10000,0,0.500000,0.725806
+pair_stratified,system,claude-sonnet-5-6 / minimal,,misalignment_f1_covered_only,0.580153,0.489209,0.666667,10000,0,0.489209,0.666667
+pair_stratified,system,claude-sonnet-5-6 / minimal,,f1[Exact],0.785992,0.734694,0.833992,10000,0,0.734694,0.833992
+pair_stratified,system,claude-sonnet-5-6 / minimal,,f1[Missing],0.370370,0.208333,0.526316,10000,0,0.208333,0.526316
+pair_stratified,system,claude-sonnet-5-6 / minimal,,f1[Tangling],0.562500,0.413793,0.696970,10000,0,0.413793,0.696970
+pair_stratified,system,claude-sonnet-5-6 / minimal,,f1[Missing and Tangling],0.000000,0.000000,0.000000,10000,0,0.000000,0.000000
+pair_stratified,system,claude-sonnet-5-6 / rubric,,macro_f1,0.421475,0.358591,0.482630,10000,0,0.358591,0.482630
+pair_stratified,system,claude-sonnet-5-6 / rubric,,weighted_f1,0.654394,0.593196,0.713316,10000,0,0.593196,0.713316
+pair_stratified,system,claude-sonnet-5-6 / rubric,,accuracy,0.639175,0.577320,0.701031,10000,0,0.577320,0.701031
+pair_stratified,system,claude-sonnet-5-6 / rubric,,balanced_accuracy,0.416284,0.350214,0.484157,10000,0,0.350214,0.484157
+pair_stratified,system,claude-sonnet-5-6 / rubric,,coverage,1.000000,1.000000,1.000000,10000,0,1.000000,1.000000
+pair_stratified,system,claude-sonnet-5-6 / rubric,,misalignment_precision_conservative,0.492754,0.405797,0.588235,10000,0,0.405797,0.588235
+pair_stratified,system,claude-sonnet-5-6 / rubric,,misalignment_recall_conservative,0.548387,0.435484,0.677419,10000,0,0.435484,0.677419
+pair_stratified,system,claude-sonnet-5-6 / rubric,,misalignment_f1_conservative,0.519084,0.423729,0.611570,10000,0,0.423729,0.611570
+pair_stratified,system,claude-sonnet-5-6 / rubric,,misalignment_precision_covered_only,0.492754,0.405797,0.588235,10000,0,0.405797,0.588235
+pair_stratified,system,claude-sonnet-5-6 / rubric,,misalignment_recall_covered_only,0.548387,0.435484,0.677419,10000,0,0.435484,0.677419
+pair_stratified,system,claude-sonnet-5-6 / rubric,,misalignment_f1_covered_only,0.519084,0.423729,0.611570,10000,0,0.423729,0.611570
+pair_stratified,system,claude-sonnet-5-6 / rubric,,f1[Exact],0.754864,0.700787,0.806202,10000,0,0.700787,0.806202
+pair_stratified,system,claude-sonnet-5-6 / rubric,,f1[Missing],0.413793,0.262259,0.560000,10000,0,0.262259,0.560000
+pair_stratified,system,claude-sonnet-5-6 / rubric,,f1[Tangling],0.517241,0.357143,0.666667,10000,0,0.357143,0.666667
+pair_stratified,system,claude-sonnet-5-6 / rubric,,f1[Missing and Tangling],0.000000,0.000000,0.000000,10000,0,0.000000,0.000000
+pair_stratified,system,claude-sonnet-5-6 / decomposed,,macro_f1,0.399101,0.337082,0.457995,10000,0,0.337082,0.457995
+pair_stratified,system,claude-sonnet-5-6 / decomposed,,weighted_f1,0.627053,0.565274,0.686730,10000,0,0.565274,0.686730
+pair_stratified,system,claude-sonnet-5-6 / decomposed,,accuracy,0.608247,0.541237,0.670103,10000,0,0.541237,0.670103
+pair_stratified,system,claude-sonnet-5-6 / decomposed,,balanced_accuracy,0.397199,0.331092,0.463123,10000,0,0.331092,0.463123
+pair_stratified,system,claude-sonnet-5-6 / decomposed,,coverage,1.000000,1.000000,1.000000,10000,0,1.000000,1.000000
+pair_stratified,system,claude-sonnet-5-6 / decomposed,,misalignment_precision_conservative,0.452055,0.369231,0.540552,10000,0,0.369231,0.540552
+pair_stratified,system,claude-sonnet-5-6 / decomposed,,misalignment_recall_conservative,0.532258,0.419355,0.645161,10000,0,0.419355,0.645161
+pair_stratified,system,claude-sonnet-5-6 / decomposed,,misalignment_f1_conservative,0.488889,0.396825,0.578125,10000,0,0.396825,0.578125
+pair_stratified,system,claude-sonnet-5-6 / decomposed,,misalignment_precision_covered_only,0.452055,0.369231,0.540552,10000,0,0.369231,0.540552
+pair_stratified,system,claude-sonnet-5-6 / decomposed,,misalignment_recall_covered_only,0.532258,0.419355,0.645161,10000,0,0.419355,0.645161
+pair_stratified,system,claude-sonnet-5-6 / decomposed,,misalignment_f1_covered_only,0.488889,0.396825,0.578125,10000,0,0.396825,0.578125
+pair_stratified,system,claude-sonnet-5-6 / decomposed,,f1[Exact],0.727273,0.669456,0.781618,10000,0,0.669456,0.781618
+pair_stratified,system,claude-sonnet-5-6 / decomposed,,f1[Missing],0.360656,0.214286,0.500000,10000,0,0.214286,0.500000
+pair_stratified,system,claude-sonnet-5-6 / decomposed,,f1[Tangling],0.508475,0.350877,0.655172,10000,0,0.350877,0.655172
+pair_stratified,system,claude-sonnet-5-6 / decomposed,,f1[Missing and Tangling],0.000000,0.000000,0.000000,10000,0,0.000000,0.000000
+pair_stratified,system,gpt-6.1-sol / minimal,,macro_f1,0.373940,0.312211,0.435120,10000,0,0.312211,0.435120
+pair_stratified,system,gpt-6.1-sol / minimal,,weighted_f1,0.612084,0.552223,0.671336,10000,0,0.552223,0.671336
+pair_stratified,system,gpt-6.1-sol / minimal,,accuracy,0.587629,0.520619,0.649613,10000,0,0.520619,0.649613
+pair_stratified,system,gpt-6.1-sol / minimal,,balanced_accuracy,0.366459,0.302866,0.432184,10000,0,0.302866,0.432184
+pair_stratified,system,gpt-6.1-sol / minimal,,coverage,1.000000,1.000000,1.000000,10000,0,1.000000,1.000000
+pair_stratified,system,gpt-6.1-sol / minimal,,misalignment_precision_conservative,0.460526,0.380952,0.546667,10000,0,0.380952,0.546667
+pair_stratified,system,gpt-6.1-sol / minimal,,misalignment_recall_conservative,0.564516,0.451613,0.677419,10000,0,0.451613,0.677419
+pair_stratified,system,gpt-6.1-sol / minimal,,misalignment_f1_conservative,0.507246,0.416667,0.594203,10000,0,0.416667,0.594203
+pair_stratified,system,gpt-6.1-sol / minimal,,misalignment_precision_covered_only,0.460526,0.380952,0.546667,10000,0,0.380952,0.546667
+pair_stratified,system,gpt-6.1-sol / minimal,,misalignment_recall_covered_only,0.564516,0.451613,0.677419,10000,0,0.451613,0.677419
+pair_stratified,system,gpt-6.1-sol / minimal,,misalignment_f1_covered_only,0.507246,0.416667,0.594203,10000,0,0.416667,0.594203
+pair_stratified,system,gpt-6.1-sol / minimal,,f1[Exact],0.728000,0.669491,0.782609,10000,0,0.669491,0.782609
+pair_stratified,system,gpt-6.1-sol / minimal,,f1[Missing],0.320000,0.156863,0.481481,10000,0,0.156863,0.481481
+pair_stratified,system,gpt-6.1-sol / minimal,,f1[Tangling],0.447761,0.301887,0.584615,10000,0,0.301887,0.584615
+pair_stratified,system,gpt-6.1-sol / minimal,,f1[Missing and Tangling],0.000000,0.000000,0.000000,10000,0,0.000000,0.000000
+pair_stratified,system,gpt-6.1-sol / rubric,,macro_f1,0.358265,0.299457,0.417562,10000,0,0.299457,0.417562
+pair_stratified,system,gpt-6.1-sol / rubric,,weighted_f1,0.568094,0.503709,0.631114,10000,0,0.503709,0.631114
+pair_stratified,system,gpt-6.1-sol / rubric,,accuracy,0.530928,0.463918,0.597938,10000,0,0.463918,0.597938
+pair_stratified,system,gpt-6.1-sol / rubric,,balanced_accuracy,0.362872,0.295345,0.432530,10000,0,0.295345,0.432530
+pair_stratified,system,gpt-6.1-sol / rubric,,coverage,1.000000,1.000000,1.000000,10000,0,1.000000,1.000000
+pair_stratified,system,gpt-6.1-sol / rubric,,misalignment_precision_conservative,0.406593,0.340206,0.478261,10000,0,0.340206,0.478261
+pair_stratified,system,gpt-6.1-sol / rubric,,misalignment_recall_conservative,0.596774,0.483871,0.709677,10000,0,0.483871,0.709677
+pair_stratified,system,gpt-6.1-sol / rubric,,misalignment_f1_conservative,0.483660,0.402597,0.563390,10000,0,0.402597,0.563390
+pair_stratified,system,gpt-6.1-sol / rubric,,misalignment_precision_covered_only,0.406593,0.340206,0.478261,10000,0,0.340206,0.478261
+pair_stratified,system,gpt-6.1-sol / rubric,,misalignment_recall_covered_only,0.596774,0.483871,0.709677,10000,0,0.483871,0.709677
+pair_stratified,system,gpt-6.1-sol / rubric,,misalignment_f1_covered_only,0.483660,0.402597,0.563390,10000,0,0.402597,0.563390
+pair_stratified,system,gpt-6.1-sol / rubric,,f1[Exact],0.663830,0.596491,0.728000,10000,0,0.596491,0.728000
+pair_stratified,system,gpt-6.1-sol / rubric,,f1[Missing],0.338462,0.200000,0.474576,10000,0,0.200000,0.474576
+pair_stratified,system,gpt-6.1-sol / rubric,,f1[Tangling],0.430769,0.280702,0.571429,10000,0,0.280702,0.571429
+pair_stratified,system,gpt-6.1-sol / rubric,,f1[Missing and Tangling],0.000000,0.000000,0.000000,10000,0,0.000000,0.000000
+pair_stratified,system,gpt-6.1-sol / decomposed,,macro_f1,0.331058,0.274320,0.388207,10000,0,0.274320,0.388207
+pair_stratified,system,gpt-6.1-sol / decomposed,,weighted_f1,0.532329,0.467664,0.596688,10000,0,0.467664,0.596688
+pair_stratified,system,gpt-6.1-sol / decomposed,,accuracy,0.489691,0.422680,0.561856,10000,0,0.422680,0.561856
+pair_stratified,system,gpt-6.1-sol / decomposed,,balanced_accuracy,0.339999,0.274366,0.409238,10000,0,0.274366,0.409238
+pair_stratified,system,gpt-6.1-sol / decomposed,,coverage,1.000000,1.000000,1.000000,10000,0,1.000000,1.000000
+pair_stratified,system,gpt-6.1-sol / decomposed,,misalignment_precision_conservative,0.390000,0.330355,0.453608,10000,0,0.330355,0.453608
+pair_stratified,system,gpt-6.1-sol / decomposed,,misalignment_recall_conservative,0.629032,0.516129,0.741935,10000,0,0.516129,0.741935
+pair_stratified,system,gpt-6.1-sol / decomposed,,misalignment_f1_conservative,0.481481,0.407407,0.553459,10000,0,0.407407,0.553459
+pair_stratified,system,gpt-6.1-sol / decomposed,,misalignment_precision_covered_only,0.390000,0.330355,0.453608,10000,0,0.330355,0.453608
+pair_stratified,system,gpt-6.1-sol / decomposed,,misalignment_recall_covered_only,0.629032,0.516129,0.741935,10000,0,0.516129,0.741935
+pair_stratified,system,gpt-6.1-sol / decomposed,,misalignment_f1_covered_only,0.481481,0.407407,0.553459,10000,0,0.407407,0.553459
+pair_stratified,system,gpt-6.1-sol / decomposed,,f1[Exact],0.628319,0.557066,0.696052,10000,0,0.557066,0.696052
+pair_stratified,system,gpt-6.1-sol / decomposed,,f1[Missing],0.322581,0.181818,0.463781,10000,0,0.181818,0.463781
+pair_stratified,system,gpt-6.1-sol / decomposed,,f1[Tangling],0.373333,0.242424,0.500000,10000,0,0.242424,0.500000
+pair_stratified,system,gpt-6.1-sol / decomposed,,f1[Missing and Tangling],0.000000,0.000000,0.000000,10000,0,0.000000,0.000000
+pair_stratified,difference,claude-sonnet-5-6 / minimal,majority,macro_f1,0.227262,0.163339,0.289349,10000,0,0.163339,0.289349
+pair_stratified,difference,claude-sonnet-5-6 / minimal,majority,weighted_f1,0.126211,0.067555,0.183164,10000,0,0.067555,0.183164
+pair_stratified,difference,claude-sonnet-5-6 / minimal,majority,accuracy,-0.015464,-0.077320,0.046392,10000,0,-0.077320,0.046392
+pair_stratified,difference,claude-sonnet-5-6 / minimal,majority,balanced_accuracy,0.178067,0.112051,0.244172,10000,0,0.112051,0.244172
+pair_stratified,difference,claude-sonnet-5-6 / minimal,majority,coverage,0.000000,0.000000,0.000000,10000,0,0.000000,0.000000
+pair_stratified,difference,claude-sonnet-5-6 / minimal,majority,misalignment_precision_conservative,0.550725,0.464789,0.644095,10000,0,0.464789,0.644095
+pair_stratified,difference,claude-sonnet-5-6 / minimal,majority,misalignment_recall_conservative,0.612903,0.500000,0.725806,10000,0,0.500000,0.725806
+pair_stratified,difference,claude-sonnet-5-6 / minimal,majority,misalignment_f1_conservative,0.580153,0.489209,0.666667,10000,0,0.489209,0.666667
+pair_stratified,difference,claude-sonnet-5-6 / minimal,majority,misalignment_precision_covered_only,0.550725,0.464789,0.644095,10000,0,0.464789,0.644095
+pair_stratified,difference,claude-sonnet-5-6 / minimal,majority,misalignment_recall_covered_only,0.612903,0.500000,0.725806,10000,0,0.500000,0.725806
+pair_stratified,difference,claude-sonnet-5-6 / minimal,majority,misalignment_f1_covered_only,0.580153,0.489209,0.666667,10000,0,0.489209,0.666667
+pair_stratified,difference,claude-sonnet-5-6 / minimal,majority,f1[Exact],-0.023824,-0.075122,0.024176,10000,0,-0.075122,0.024176
+pair_stratified,difference,claude-sonnet-5-6 / minimal,majority,f1[Missing],0.370370,0.208333,0.526316,10000,0,0.208333,0.526316
+pair_stratified,difference,claude-sonnet-5-6 / minimal,majority,f1[Tangling],0.562500,0.413793,0.696970,10000,0,0.413793,0.696970
+pair_stratified,difference,claude-sonnet-5-6 / minimal,majority,f1[Missing and Tangling],0.000000,0.000000,0.000000,10000,0,0.000000,0.000000
+pair_stratified,difference,claude-sonnet-5-6 / minimal,tfidf_logreg,macro_f1,0.061905,-0.026680,0.151950,10000,0,-0.026680,0.151950
+pair_stratified,difference,claude-sonnet-5-6 / minimal,tfidf_logreg,weighted_f1,0.030432,-0.045796,0.106947,10000,0,-0.045796,0.106947
+pair_stratified,difference,claude-sonnet-5-6 / minimal,tfidf_logreg,accuracy,0.000000,-0.077320,0.077320,10000,0,-0.077320,0.077320
+pair_stratified,difference,claude-sonnet-5-6 / minimal,tfidf_logreg,balanced_accuracy,0.060988,-0.031090,0.153539,10000,0,-0.031090,0.153539
+pair_stratified,difference,claude-sonnet-5-6 / minimal,tfidf_logreg,coverage,0.000000,0.000000,0.000000,10000,0,0.000000,0.000000
+pair_stratified,difference,claude-sonnet-5-6 / minimal,tfidf_logreg,misalignment_precision_conservative,-0.029275,-0.162393,0.103369,10000,0,-0.162393,0.103369
+pair_stratified,difference,claude-sonnet-5-6 / minimal,tfidf_logreg,misalignment_recall_conservative,0.145161,-0.016129,0.306452,10000,0,-0.016129,0.306452
+pair_stratified,difference,claude-sonnet-5-6 / minimal,tfidf_logreg,misalignment_f1_conservative,0.062296,-0.065944,0.193073,10000,0,-0.065944,0.193073
+pair_stratified,difference,claude-sonnet-5-6 / minimal,tfidf_logreg,misalignment_precision_covered_only,-0.029275,-0.162393,0.103369,10000,0,-0.162393,0.103369
+pair_stratified,difference,claude-sonnet-5-6 / minimal,tfidf_logreg,misalignment_recall_covered_only,0.145161,-0.016129,0.306452,10000,0,-0.016129,0.306452
+pair_stratified,difference,claude-sonnet-5-6 / minimal,tfidf_logreg,misalignment_f1_covered_only,0.062296,-0.065944,0.193073,10000,0,-0.065944,0.193073
+pair_stratified,difference,claude-sonnet-5-6 / minimal,tfidf_logreg,f1[Exact],-0.018356,-0.078321,0.040178,10000,0,-0.078321,0.040178
+pair_stratified,difference,claude-sonnet-5-6 / minimal,tfidf_logreg,f1[Missing],0.030748,-0.215318,0.277217,10000,0,-0.215318,0.277217
+pair_stratified,difference,claude-sonnet-5-6 / minimal,tfidf_logreg,f1[Tangling],0.235227,0.041133,0.433876,10000,0,0.041133,0.433876
+pair_stratified,difference,claude-sonnet-5-6 / minimal,tfidf_logreg,f1[Missing and Tangling],0.000000,0.000000,0.000000,10000,0,0.000000,0.000000
+pair_stratified,difference,claude-sonnet-5-6 / minimal,tfidf_linsvm,macro_f1,0.166448,0.088223,0.245541,10000,0,0.088223,0.245541
+pair_stratified,difference,claude-sonnet-5-6 / minimal,tfidf_linsvm,weighted_f1,0.080572,0.010915,0.150125,10000,0,0.010915,0.150125
+pair_stratified,difference,claude-sonnet-5-6 / minimal,tfidf_linsvm,accuracy,-0.020619,-0.087629,0.046392,10000,0,-0.087629,0.046392
+pair_stratified,difference,claude-sonnet-5-6 / minimal,tfidf_linsvm,balanced_accuracy,0.146580,0.070950,0.222397,10000,0,0.070950,0.222397
+pair_stratified,difference,claude-sonnet-5-6 / minimal,tfidf_linsvm,coverage,0.000000,0.000000,0.000000,10000,0,0.000000,0.000000
+pair_stratified,difference,claude-sonnet-5-6 / minimal,tfidf_linsvm,misalignment_precision_conservative,-0.163561,-0.401043,0.088821,10000,0,-0.401043,0.088821
+pair_stratified,difference,claude-sonnet-5-6 / minimal,tfidf_linsvm,misalignment_recall_conservative,0.451613,0.306452,0.596774,10000,0,0.306452,0.596774
+pair_stratified,difference,claude-sonnet-5-6 / minimal,tfidf_linsvm,misalignment_f1_conservative,0.316995,0.165214,0.470331,10000,0,0.165214,0.470331
+pair_stratified,difference,claude-sonnet-5-6 / minimal,tfidf_linsvm,misalignment_precision_covered_only,-0.163561,-0.401043,0.088821,10000,0,-0.401043,0.088821
+pair_stratified,difference,claude-sonnet-5-6 / minimal,tfidf_linsvm,misalignment_recall_covered_only,0.451613,0.306452,0.596774,10000,0,0.306452,0.596774
+pair_stratified,difference,claude-sonnet-5-6 / minimal,tfidf_linsvm,misalignment_f1_covered_only,0.316995,0.165214,0.470331,10000,0,0.165214,0.470331
+pair_stratified,difference,claude-sonnet-5-6 / minimal,tfidf_linsvm,f1[Exact],-0.034521,-0.088190,0.016648,10000,0,-0.088190,0.016648
+pair_stratified,difference,claude-sonnet-5-6 / minimal,tfidf_linsvm,f1[Missing],0.370370,0.208333,0.526316,10000,0,0.208333,0.526316
+pair_stratified,difference,claude-sonnet-5-6 / minimal,tfidf_linsvm,f1[Tangling],0.329942,0.099079,0.549513,10000,0,0.099079,0.549513
+pair_stratified,difference,claude-sonnet-5-6 / minimal,tfidf_linsvm,f1[Missing and Tangling],0.000000,0.000000,0.000000,10000,0,0.000000,0.000000
+pair_stratified,difference,claude-sonnet-5-6 / rubric,majority,macro_f1,0.219021,0.156137,0.280176,10000,0,0.156137,0.280176
+pair_stratified,difference,claude-sonnet-5-6 / rubric,majority,weighted_f1,0.103385,0.042187,0.162307,10000,0,0.042187,0.162307
+pair_stratified,difference,claude-sonnet-5-6 / rubric,majority,accuracy,-0.041237,-0.103093,0.020619,10000,0,-0.103093,0.020619
+pair_stratified,difference,claude-sonnet-5-6 / rubric,majority,balanced_accuracy,0.166284,0.100214,0.234157,10000,0,0.100214,0.234157
+pair_stratified,difference,claude-sonnet-5-6 / rubric,majority,coverage,0.000000,0.000000,0.000000,10000,0,0.000000,0.000000
+pair_stratified,difference,claude-sonnet-5-6 / rubric,majority,misalignment_precision_conservative,0.492754,0.405797,0.588235,10000,0,0.405797,0.588235
+pair_stratified,difference,claude-sonnet-5-6 / rubric,majority,misalignment_recall_conservative,0.548387,0.435484,0.677419,10000,0,0.435484,0.677419
+pair_stratified,difference,claude-sonnet-5-6 / rubric,majority,misalignment_f1_conservative,0.519084,0.423729,0.611570,10000,0,0.423729,0.611570
+pair_stratified,difference,claude-sonnet-5-6 / rubric,majority,misalignment_precision_covered_only,0.492754,0.405797,0.588235,10000,0,0.405797,0.588235
+pair_stratified,difference,claude-sonnet-5-6 / rubric,majority,misalignment_recall_covered_only,0.548387,0.435484,0.677419,10000,0,0.435484,0.677419
+pair_stratified,difference,claude-sonnet-5-6 / rubric,majority,misalignment_f1_covered_only,0.519084,0.423729,0.611570,10000,0,0.423729,0.611570
+pair_stratified,difference,claude-sonnet-5-6 / rubric,majority,f1[Exact],-0.054952,-0.109029,-0.003614,10000,0,-0.109029,-0.003614
+pair_stratified,difference,claude-sonnet-5-6 / rubric,majority,f1[Missing],0.413793,0.262259,0.560000,10000,0,0.262259,0.560000
+pair_stratified,difference,claude-sonnet-5-6 / rubric,majority,f1[Tangling],0.517241,0.357143,0.666667,10000,0,0.357143,0.666667
+pair_stratified,difference,claude-sonnet-5-6 / rubric,majority,f1[Missing and Tangling],0.000000,0.000000,0.000000,10000,0,0.000000,0.000000
+pair_stratified,difference,claude-sonnet-5-6 / rubric,tfidf_logreg,macro_f1,0.053664,-0.031263,0.139034,10000,0,-0.031263,0.139034
+pair_stratified,difference,claude-sonnet-5-6 / rubric,tfidf_logreg,weighted_f1,0.007606,-0.068175,0.083625,10000,0,-0.068175,0.083625
+pair_stratified,difference,claude-sonnet-5-6 / rubric,tfidf_logreg,accuracy,-0.025773,-0.103093,0.051546,10000,0,-0.103093,0.051546
+pair_stratified,difference,claude-sonnet-5-6 / rubric,tfidf_logreg,balanced_accuracy,0.049206,-0.037697,0.136163,10000,0,-0.037697,0.136163
+pair_stratified,difference,claude-sonnet-5-6 / rubric,tfidf_logreg,coverage,0.000000,0.000000,0.000000,10000,0,0.000000,0.000000
+pair_stratified,difference,claude-sonnet-5-6 / rubric,tfidf_logreg,misalignment_precision_conservative,-0.087246,-0.227947,0.051949,10000,0,-0.227947,0.051949
+pair_stratified,difference,claude-sonnet-5-6 / rubric,tfidf_logreg,misalignment_recall_conservative,0.080645,-0.080645,0.241935,10000,0,-0.080645,0.241935
+pair_stratified,difference,claude-sonnet-5-6 / rubric,tfidf_logreg,misalignment_f1_conservative,0.001227,-0.130330,0.132239,10000,0,-0.130330,0.132239
+pair_stratified,difference,claude-sonnet-5-6 / rubric,tfidf_logreg,misalignment_precision_covered_only,-0.087246,-0.227947,0.051949,10000,0,-0.227947,0.051949
+pair_stratified,difference,claude-sonnet-5-6 / rubric,tfidf_logreg,misalignment_recall_covered_only,0.080645,-0.080645,0.241935,10000,0,-0.080645,0.241935
+pair_stratified,difference,claude-sonnet-5-6 / rubric,tfidf_logreg,misalignment_f1_covered_only,0.001227,-0.130330,0.132239,10000,0,-0.130330,0.132239
+pair_stratified,difference,claude-sonnet-5-6 / rubric,tfidf_logreg,f1[Exact],-0.049484,-0.113530,0.014187,10000,0,-0.113530,0.014187
+pair_stratified,difference,claude-sonnet-5-6 / rubric,tfidf_logreg,f1[Missing],0.074170,-0.148155,0.295710,10000,0,-0.148155,0.295710
+pair_stratified,difference,claude-sonnet-5-6 / rubric,tfidf_logreg,f1[Tangling],0.189969,0.000000,0.382135,10000,0,0.000000,0.382135
+pair_stratified,difference,claude-sonnet-5-6 / rubric,tfidf_logreg,f1[Missing and Tangling],0.000000,0.000000,0.000000,10000,0,0.000000,0.000000
+pair_stratified,difference,claude-sonnet-5-6 / rubric,tfidf_linsvm,macro_f1,0.158207,0.081587,0.234040,10000,0,0.081587,0.234040
+pair_stratified,difference,claude-sonnet-5-6 / rubric,tfidf_linsvm,weighted_f1,0.057746,-0.012399,0.126012,10000,0,-0.012399,0.126012
+pair_stratified,difference,claude-sonnet-5-6 / rubric,tfidf_linsvm,accuracy,-0.046392,-0.113402,0.020619,10000,0,-0.113402,0.020619
+pair_stratified,difference,claude-sonnet-5-6 / rubric,tfidf_linsvm,balanced_accuracy,0.134797,0.059313,0.208773,10000,0,0.059313,0.208773
+pair_stratified,difference,claude-sonnet-5-6 / rubric,tfidf_linsvm,coverage,0.000000,0.000000,0.000000,10000,0,0.000000,0.000000
+pair_stratified,difference,claude-sonnet-5-6 / rubric,tfidf_linsvm,misalignment_precision_conservative,-0.221532,-0.459312,0.032473,10000,0,-0.459312,0.032473
+pair_stratified,difference,claude-sonnet-5-6 / rubric,tfidf_linsvm,misalignment_recall_conservative,0.387097,0.241935,0.532258,10000,0,0.241935,0.532258
+pair_stratified,difference,claude-sonnet-5-6 / rubric,tfidf_linsvm,misalignment_f1_conservative,0.255926,0.096916,0.417499,10000,0,0.096916,0.417499
+pair_stratified,difference,claude-sonnet-5-6 / rubric,tfidf_linsvm,misalignment_precision_covered_only,-0.221532,-0.459312,0.032473,10000,0,-0.459312,0.032473
+pair_stratified,difference,claude-sonnet-5-6 / rubric,tfidf_linsvm,misalignment_recall_covered_only,0.387097,0.241935,0.532258,10000,0,0.241935,0.532258
+pair_stratified,difference,claude-sonnet-5-6 / rubric,tfidf_linsvm,misalignment_f1_covered_only,0.255926,0.096916,0.417499,10000,0,0.096916,0.417499
+pair_stratified,difference,claude-sonnet-5-6 / rubric,tfidf_linsvm,f1[Exact],-0.065649,-0.121738,-0.010850,10000,0,-0.121738,-0.010850
+pair_stratified,difference,claude-sonnet-5-6 / rubric,tfidf_linsvm,f1[Missing],0.413793,0.262259,0.560000,10000,0,0.262259,0.560000
+pair_stratified,difference,claude-sonnet-5-6 / rubric,tfidf_linsvm,f1[Tangling],0.284683,0.051333,0.507642,10000,0,0.051333,0.507642
+pair_stratified,difference,claude-sonnet-5-6 / rubric,tfidf_linsvm,f1[Missing and Tangling],0.000000,0.000000,0.000000,10000,0,0.000000,0.000000
+pair_stratified,difference,claude-sonnet-5-6 / decomposed,majority,macro_f1,0.196647,0.134628,0.255541,10000,0,0.134628,0.255541
+pair_stratified,difference,claude-sonnet-5-6 / decomposed,majority,weighted_f1,0.076044,0.014266,0.135721,10000,0,0.014266,0.135721
+pair_stratified,difference,claude-sonnet-5-6 / decomposed,majority,accuracy,-0.072165,-0.139175,-0.010309,10000,0,-0.139175,-0.010309
+pair_stratified,difference,claude-sonnet-5-6 / decomposed,majority,balanced_accuracy,0.147199,0.081092,0.213123,10000,0,0.081092,0.213123
+pair_stratified,difference,claude-sonnet-5-6 / decomposed,majority,coverage,0.000000,0.000000,0.000000,10000,0,0.000000,0.000000
+pair_stratified,difference,claude-sonnet-5-6 / decomposed,majority,misalignment_precision_conservative,0.452055,0.369231,0.540552,10000,0,0.369231,0.540552
+pair_stratified,difference,claude-sonnet-5-6 / decomposed,majority,misalignment_recall_conservative,0.532258,0.419355,0.645161,10000,0,0.419355,0.645161
+pair_stratified,difference,claude-sonnet-5-6 / decomposed,majority,misalignment_f1_conservative,0.488889,0.396825,0.578125,10000,0,0.396825,0.578125
+pair_stratified,difference,claude-sonnet-5-6 / decomposed,majority,misalignment_precision_covered_only,0.452055,0.369231,0.540552,10000,0,0.369231,0.540552
+pair_stratified,difference,claude-sonnet-5-6 / decomposed,majority,misalignment_recall_covered_only,0.532258,0.419355,0.645161,10000,0,0.419355,0.645161
+pair_stratified,difference,claude-sonnet-5-6 / decomposed,majority,misalignment_f1_covered_only,0.488889,0.396825,0.578125,10000,0,0.396825,0.578125
+pair_stratified,difference,claude-sonnet-5-6 / decomposed,majority,f1[Exact],-0.082543,-0.140360,-0.028198,10000,0,-0.140360,-0.028198
+pair_stratified,difference,claude-sonnet-5-6 / decomposed,majority,f1[Missing],0.360656,0.214286,0.500000,10000,0,0.214286,0.500000
+pair_stratified,difference,claude-sonnet-5-6 / decomposed,majority,f1[Tangling],0.508475,0.350877,0.655172,10000,0,0.350877,0.655172
+pair_stratified,difference,claude-sonnet-5-6 / decomposed,majority,f1[Missing and Tangling],0.000000,0.000000,0.000000,10000,0,0.000000,0.000000
+pair_stratified,difference,claude-sonnet-5-6 / decomposed,tfidf_logreg,macro_f1,0.031290,-0.050970,0.115322,10000,0,-0.050970,0.115322
+pair_stratified,difference,claude-sonnet-5-6 / decomposed,tfidf_logreg,weighted_f1,-0.019735,-0.095862,0.055914,10000,0,-0.095862,0.055914
+pair_stratified,difference,claude-sonnet-5-6 / decomposed,tfidf_logreg,accuracy,-0.056701,-0.134021,0.020619,10000,0,-0.134021,0.020619
+pair_stratified,difference,claude-sonnet-5-6 / decomposed,tfidf_logreg,balanced_accuracy,0.030121,-0.054889,0.115312,10000,0,-0.054889,0.115312
+pair_stratified,difference,claude-sonnet-5-6 / decomposed,tfidf_logreg,coverage,0.000000,0.000000,0.000000,10000,0,0.000000,0.000000
+pair_stratified,difference,claude-sonnet-5-6 / decomposed,tfidf_logreg,misalignment_precision_conservative,-0.127945,-0.262885,0.003508,10000,0,-0.262885,0.003508
+pair_stratified,difference,claude-sonnet-5-6 / decomposed,tfidf_logreg,misalignment_recall_conservative,0.064516,-0.096774,0.225806,10000,0,-0.096774,0.225806
+pair_stratified,difference,claude-sonnet-5-6 / decomposed,tfidf_logreg,misalignment_f1_conservative,-0.028968,-0.158019,0.100775,10000,0,-0.158019,0.100775
+pair_stratified,difference,claude-sonnet-5-6 / decomposed,tfidf_logreg,misalignment_precision_covered_only,-0.127945,-0.262885,0.003508,10000,0,-0.262885,0.003508
+pair_stratified,difference,claude-sonnet-5-6 / decomposed,tfidf_logreg,misalignment_recall_covered_only,0.064516,-0.096774,0.225806,10000,0,-0.096774,0.225806
+pair_stratified,difference,claude-sonnet-5-6 / decomposed,tfidf_logreg,misalignment_f1_covered_only,-0.028968,-0.158019,0.100775,10000,0,-0.158019,0.100775
+pair_stratified,difference,claude-sonnet-5-6 / decomposed,tfidf_logreg,f1[Exact],-0.077075,-0.142501,-0.013079,10000,0,-0.142501,-0.013079
+pair_stratified,difference,claude-sonnet-5-6 / decomposed,tfidf_logreg,f1[Missing],0.021033,-0.187679,0.232864,10000,0,-0.187679,0.232864
+pair_stratified,difference,claude-sonnet-5-6 / decomposed,tfidf_logreg,f1[Tangling],0.181202,-0.009745,0.374552,10000,0,-0.009745,0.374552
+pair_stratified,difference,claude-sonnet-5-6 / decomposed,tfidf_logreg,f1[Missing and Tangling],0.000000,0.000000,0.000000,10000,0,0.000000,0.000000
+pair_stratified,difference,claude-sonnet-5-6 / decomposed,tfidf_linsvm,macro_f1,0.135833,0.059470,0.209599,10000,0,0.059470,0.209599
+pair_stratified,difference,claude-sonnet-5-6 / decomposed,tfidf_linsvm,weighted_f1,0.030406,-0.040805,0.099772,10000,0,-0.040805,0.099772
+pair_stratified,difference,claude-sonnet-5-6 / decomposed,tfidf_linsvm,accuracy,-0.077320,-0.149485,-0.005155,10000,0,-0.149485,-0.005155
+pair_stratified,difference,claude-sonnet-5-6 / decomposed,tfidf_linsvm,balanced_accuracy,0.115712,0.038984,0.189723,10000,0,0.038984,0.189723
+pair_stratified,difference,claude-sonnet-5-6 / decomposed,tfidf_linsvm,coverage,0.000000,0.000000,0.000000,10000,0,0.000000,0.000000
+pair_stratified,difference,claude-sonnet-5-6 / decomposed,tfidf_linsvm,misalignment_precision_conservative,-0.262231,-0.498148,-0.009523,10000,0,-0.498148,-0.009523
+pair_stratified,difference,claude-sonnet-5-6 / decomposed,tfidf_linsvm,misalignment_recall_conservative,0.370968,0.225806,0.516129,10000,0,0.225806,0.516129
+pair_stratified,difference,claude-sonnet-5-6 / decomposed,tfidf_linsvm,misalignment_f1_conservative,0.225731,0.070334,0.383768,10000,0,0.070334,0.383768
+pair_stratified,difference,claude-sonnet-5-6 / decomposed,tfidf_linsvm,misalignment_precision_covered_only,-0.262231,-0.498148,-0.009523,10000,0,-0.498148,-0.009523
+pair_stratified,difference,claude-sonnet-5-6 / decomposed,tfidf_linsvm,misalignment_recall_covered_only,0.370968,0.225806,0.516129,10000,0,0.225806,0.516129
+pair_stratified,difference,claude-sonnet-5-6 / decomposed,tfidf_linsvm,misalignment_f1_covered_only,0.225731,0.070334,0.383768,10000,0,0.070334,0.383768
+pair_stratified,difference,claude-sonnet-5-6 / decomposed,tfidf_linsvm,f1[Exact],-0.093240,-0.152491,-0.035052,10000,0,-0.152491,-0.035052
+pair_stratified,difference,claude-sonnet-5-6 / decomposed,tfidf_linsvm,f1[Missing],0.360656,0.214286,0.500000,10000,0,0.214286,0.500000
+pair_stratified,difference,claude-sonnet-5-6 / decomposed,tfidf_linsvm,f1[Tangling],0.275916,0.043813,0.499258,10000,0,0.043813,0.499258
+pair_stratified,difference,claude-sonnet-5-6 / decomposed,tfidf_linsvm,f1[Missing and Tangling],0.000000,0.000000,0.000000,10000,0,0.000000,0.000000
+pair_stratified,difference,gpt-6.1-sol / minimal,majority,macro_f1,0.171486,0.109757,0.232666,10000,0,0.109757,0.232666
+pair_stratified,difference,gpt-6.1-sol / minimal,majority,weighted_f1,0.061076,0.001215,0.120327,10000,0,0.001215,0.120327
+pair_stratified,difference,gpt-6.1-sol / minimal,majority,accuracy,-0.092784,-0.159794,-0.030799,10000,0,-0.159794,-0.030799
+pair_stratified,difference,gpt-6.1-sol / minimal,majority,balanced_accuracy,0.116459,0.052866,0.182184,10000,0,0.052866,0.182184
+pair_stratified,difference,gpt-6.1-sol / minimal,majority,coverage,0.000000,0.000000,0.000000,10000,0,0.000000,0.000000
+pair_stratified,difference,gpt-6.1-sol / minimal,majority,misalignment_precision_conservative,0.460526,0.380952,0.546667,10000,0,0.380952,0.546667
+pair_stratified,difference,gpt-6.1-sol / minimal,majority,misalignment_recall_conservative,0.564516,0.451613,0.677419,10000,0,0.451613,0.677419
+pair_stratified,difference,gpt-6.1-sol / minimal,majority,misalignment_f1_conservative,0.507246,0.416667,0.594203,10000,0,0.416667,0.594203
+pair_stratified,difference,gpt-6.1-sol / minimal,majority,misalignment_precision_covered_only,0.460526,0.380952,0.546667,10000,0,0.380952,0.546667
+pair_stratified,difference,gpt-6.1-sol / minimal,majority,misalignment_recall_covered_only,0.564516,0.451613,0.677419,10000,0,0.451613,0.677419
+pair_stratified,difference,gpt-6.1-sol / minimal,majority,misalignment_f1_covered_only,0.507246,0.416667,0.594203,10000,0,0.416667,0.594203
+pair_stratified,difference,gpt-6.1-sol / minimal,majority,f1[Exact],-0.081816,-0.140325,-0.027207,10000,0,-0.140325,-0.027207
+pair_stratified,difference,gpt-6.1-sol / minimal,majority,f1[Missing],0.320000,0.156863,0.481481,10000,0,0.156863,0.481481
+pair_stratified,difference,gpt-6.1-sol / minimal,majority,f1[Tangling],0.447761,0.301887,0.584615,10000,0,0.301887,0.584615
+pair_stratified,difference,gpt-6.1-sol / minimal,majority,f1[Missing and Tangling],0.000000,0.000000,0.000000,10000,0,0.000000,0.000000
+pair_stratified,difference,gpt-6.1-sol / minimal,tfidf_logreg,macro_f1,0.006129,-0.079705,0.092306,10000,0,-0.079705,0.092306
+pair_stratified,difference,gpt-6.1-sol / minimal,tfidf_logreg,weighted_f1,-0.034703,-0.111835,0.042266,10000,0,-0.111835,0.042266
+pair_stratified,difference,gpt-6.1-sol / minimal,tfidf_logreg,accuracy,-0.077320,-0.159794,0.005155,10000,0,-0.159794,0.005155
+pair_stratified,difference,gpt-6.1-sol / minimal,tfidf_logreg,balanced_accuracy,-0.000619,-0.087768,0.088069,10000,0,-0.087768,0.088069
+pair_stratified,difference,gpt-6.1-sol / minimal,tfidf_logreg,coverage,0.000000,0.000000,0.000000,10000,0,0.000000,0.000000
+pair_stratified,difference,gpt-6.1-sol / minimal,tfidf_logreg,misalignment_precision_conservative,-0.119474,-0.253089,0.013607,10000,0,-0.253089,0.013607
+pair_stratified,difference,gpt-6.1-sol / minimal,tfidf_logreg,misalignment_recall_conservative,0.096774,-0.064516,0.258065,10000,0,-0.064516,0.258065
+pair_stratified,difference,gpt-6.1-sol / minimal,tfidf_logreg,misalignment_f1_conservative,-0.010611,-0.138695,0.121435,10000,0,-0.138695,0.121435
+pair_stratified,difference,gpt-6.1-sol / minimal,tfidf_logreg,misalignment_precision_covered_only,-0.119474,-0.253089,0.013607,10000,0,-0.253089,0.013607
+pair_stratified,difference,gpt-6.1-sol / minimal,tfidf_logreg,misalignment_recall_covered_only,0.096774,-0.064516,0.258065,10000,0,-0.064516,0.258065
+pair_stratified,difference,gpt-6.1-sol / minimal,tfidf_logreg,misalignment_f1_covered_only,-0.010611,-0.138695,0.121435,10000,0,-0.138695,0.121435
+pair_stratified,difference,gpt-6.1-sol / minimal,tfidf_logreg,f1[Exact],-0.076348,-0.142931,-0.010424,10000,0,-0.142931,-0.010424
+pair_stratified,difference,gpt-6.1-sol / minimal,tfidf_logreg,f1[Missing],-0.019623,-0.257456,0.221866,10000,0,-0.257456,0.221866
+pair_stratified,difference,gpt-6.1-sol / minimal,tfidf_logreg,f1[Tangling],0.120488,-0.062701,0.309094,10000,0,-0.062701,0.309094
+pair_stratified,difference,gpt-6.1-sol / minimal,tfidf_logreg,f1[Missing and Tangling],0.000000,0.000000,0.000000,10000,0,0.000000,0.000000
+pair_stratified,difference,gpt-6.1-sol / minimal,tfidf_linsvm,macro_f1,0.110673,0.033689,0.187343,10000,0,0.033689,0.187343
+pair_stratified,difference,gpt-6.1-sol / minimal,tfidf_linsvm,weighted_f1,0.015437,-0.053833,0.086524,10000,0,-0.053833,0.086524
+pair_stratified,difference,gpt-6.1-sol / minimal,tfidf_linsvm,accuracy,-0.097938,-0.170103,-0.025773,10000,0,-0.170103,-0.025773
+pair_stratified,difference,gpt-6.1-sol / minimal,tfidf_linsvm,balanced_accuracy,0.084972,0.011619,0.158472,10000,0,0.011619,0.158472
+pair_stratified,difference,gpt-6.1-sol / minimal,tfidf_linsvm,coverage,0.000000,0.000000,0.000000,10000,0,0.000000,0.000000
+pair_stratified,difference,gpt-6.1-sol / minimal,tfidf_linsvm,misalignment_precision_conservative,-0.253759,-0.491182,0.001849,10000,0,-0.491182,0.001849
+pair_stratified,difference,gpt-6.1-sol / minimal,tfidf_linsvm,misalignment_recall_conservative,0.403226,0.258065,0.548387,10000,0,0.258065,0.548387
+pair_stratified,difference,gpt-6.1-sol / minimal,tfidf_linsvm,misalignment_f1_conservative,0.244088,0.094453,0.394981,10000,0,0.094453,0.394981
+pair_stratified,difference,gpt-6.1-sol / minimal,tfidf_linsvm,misalignment_precision_covered_only,-0.253759,-0.491182,0.001849,10000,0,-0.491182,0.001849
+pair_stratified,difference,gpt-6.1-sol / minimal,tfidf_linsvm,misalignment_recall_covered_only,0.403226,0.258065,0.548387,10000,0,0.258065,0.548387
+pair_stratified,difference,gpt-6.1-sol / minimal,tfidf_linsvm,misalignment_f1_covered_only,0.244088,0.094453,0.394981,10000,0,0.094453,0.394981
+pair_stratified,difference,gpt-6.1-sol / minimal,tfidf_linsvm,f1[Exact],-0.092513,-0.153327,-0.033272,10000,0,-0.153327,-0.033272
+pair_stratified,difference,gpt-6.1-sol / minimal,tfidf_linsvm,f1[Missing],0.320000,0.156863,0.481481,10000,0,0.156863,0.481481
+pair_stratified,difference,gpt-6.1-sol / minimal,tfidf_linsvm,f1[Tangling],0.215203,-0.008082,0.432053,10000,0,-0.008082,0.432053
+pair_stratified,difference,gpt-6.1-sol / minimal,tfidf_linsvm,f1[Missing and Tangling],0.000000,0.000000,0.000000,10000,0,0.000000,0.000000
+pair_stratified,difference,gpt-6.1-sol / rubric,majority,macro_f1,0.155811,0.097003,0.215108,10000,0,0.097003,0.215108
+pair_stratified,difference,gpt-6.1-sol / rubric,majority,weighted_f1,0.017085,-0.047300,0.080105,10000,0,-0.047300,0.080105
+pair_stratified,difference,gpt-6.1-sol / rubric,majority,accuracy,-0.149485,-0.216495,-0.082474,10000,0,-0.216495,-0.082474
+pair_stratified,difference,gpt-6.1-sol / rubric,majority,balanced_accuracy,0.112872,0.045345,0.182530,10000,0,0.045345,0.182530
+pair_stratified,difference,gpt-6.1-sol / rubric,majority,coverage,0.000000,0.000000,0.000000,10000,0,0.000000,0.000000
+pair_stratified,difference,gpt-6.1-sol / rubric,majority,misalignment_precision_conservative,0.406593,0.340206,0.478261,10000,0,0.340206,0.478261
+pair_stratified,difference,gpt-6.1-sol / rubric,majority,misalignment_recall_conservative,0.596774,0.483871,0.709677,10000,0,0.483871,0.709677
+pair_stratified,difference,gpt-6.1-sol / rubric,majority,misalignment_f1_conservative,0.483660,0.402597,0.563390,10000,0,0.402597,0.563390
+pair_stratified,difference,gpt-6.1-sol / rubric,majority,misalignment_precision_covered_only,0.406593,0.340206,0.478261,10000,0,0.340206,0.478261
+pair_stratified,difference,gpt-6.1-sol / rubric,majority,misalignment_recall_covered_only,0.596774,0.483871,0.709677,10000,0,0.483871,0.709677
+pair_stratified,difference,gpt-6.1-sol / rubric,majority,misalignment_f1_covered_only,0.483660,0.402597,0.563390,10000,0,0.402597,0.563390
+pair_stratified,difference,gpt-6.1-sol / rubric,majority,f1[Exact],-0.145986,-0.213325,-0.081816,10000,0,-0.213325,-0.081816
+pair_stratified,difference,gpt-6.1-sol / rubric,majority,f1[Missing],0.338462,0.200000,0.474576,10000,0,0.200000,0.474576
+pair_stratified,difference,gpt-6.1-sol / rubric,majority,f1[Tangling],0.430769,0.280702,0.571429,10000,0,0.280702,0.571429
+pair_stratified,difference,gpt-6.1-sol / rubric,majority,f1[Missing and Tangling],0.000000,0.000000,0.000000,10000,0,0.000000,0.000000
+pair_stratified,difference,gpt-6.1-sol / rubric,tfidf_logreg,macro_f1,-0.009546,-0.098780,0.081142,10000,0,-0.098780,0.081142
+pair_stratified,difference,gpt-6.1-sol / rubric,tfidf_logreg,weighted_f1,-0.078694,-0.161988,0.006006,10000,0,-0.161988,0.006006
+pair_stratified,difference,gpt-6.1-sol / rubric,tfidf_logreg,accuracy,-0.134021,-0.221649,-0.046392,10000,0,-0.221649,-0.046392
+pair_stratified,difference,gpt-6.1-sol / rubric,tfidf_logreg,balanced_accuracy,-0.004207,-0.099598,0.092640,10000,0,-0.099598,0.092640
+pair_stratified,difference,gpt-6.1-sol / rubric,tfidf_logreg,coverage,0.000000,0.000000,0.000000,10000,0,0.000000,0.000000
+pair_stratified,difference,gpt-6.1-sol / rubric,tfidf_logreg,misalignment_precision_conservative,-0.173407,-0.306374,-0.042881,10000,0,-0.306374,-0.042881
+pair_stratified,difference,gpt-6.1-sol / rubric,tfidf_logreg,misalignment_recall_conservative,0.129032,-0.032258,0.290323,10000,0,-0.032258,0.290323
+pair_stratified,difference,gpt-6.1-sol / rubric,tfidf_logreg,misalignment_f1_conservative,-0.034197,-0.165634,0.101853,10000,0,-0.165634,0.101853
+pair_stratified,difference,gpt-6.1-sol / rubric,tfidf_logreg,misalignment_precision_covered_only,-0.173407,-0.306374,-0.042881,10000,0,-0.306374,-0.042881
+pair_stratified,difference,gpt-6.1-sol / rubric,tfidf_logreg,misalignment_recall_covered_only,0.129032,-0.032258,0.290323,10000,0,-0.032258,0.290323
+pair_stratified,difference,gpt-6.1-sol / rubric,tfidf_logreg,misalignment_f1_covered_only,-0.034197,-0.165634,0.101853,10000,0,-0.165634,0.101853
+pair_stratified,difference,gpt-6.1-sol / rubric,tfidf_logreg,f1[Exact],-0.140518,-0.216024,-0.065453,10000,0,-0.216024,-0.065453
+pair_stratified,difference,gpt-6.1-sol / rubric,tfidf_logreg,f1[Missing],-0.001161,-0.222728,0.221770,10000,0,-0.222728,0.221770
+pair_stratified,difference,gpt-6.1-sol / rubric,tfidf_logreg,f1[Tangling],0.103497,-0.123305,0.333348,10000,0,-0.123305,0.333348
+pair_stratified,difference,gpt-6.1-sol / rubric,tfidf_logreg,f1[Missing and Tangling],0.000000,0.000000,0.000000,10000,0,0.000000,0.000000
+pair_stratified,difference,gpt-6.1-sol / rubric,tfidf_linsvm,macro_f1,0.094997,0.013553,0.175829,10000,0,0.013553,0.175829
+pair_stratified,difference,gpt-6.1-sol / rubric,tfidf_linsvm,weighted_f1,-0.028554,-0.106336,0.046981,10000,0,-0.106336,0.046981
+pair_stratified,difference,gpt-6.1-sol / rubric,tfidf_linsvm,accuracy,-0.154639,-0.231959,-0.077320,10000,0,-0.231959,-0.077320
+pair_stratified,difference,gpt-6.1-sol / rubric,tfidf_linsvm,balanced_accuracy,0.081385,-0.000201,0.162225,10000,0,-0.000201,0.162225
+pair_stratified,difference,gpt-6.1-sol / rubric,tfidf_linsvm,coverage,0.000000,0.000000,0.000000,10000,0,0.000000,0.000000
+pair_stratified,difference,gpt-6.1-sol / rubric,tfidf_linsvm,misalignment_precision_conservative,-0.307692,-0.538472,-0.060959,10000,0,-0.538472,-0.060959
+pair_stratified,difference,gpt-6.1-sol / rubric,tfidf_linsvm,misalignment_recall_conservative,0.435484,0.290323,0.564516,10000,0,0.290323,0.564516
+pair_stratified,difference,gpt-6.1-sol / rubric,tfidf_linsvm,misalignment_f1_conservative,0.220502,0.080981,0.364865,10000,0,0.080981,0.364865
+pair_stratified,difference,gpt-6.1-sol / rubric,tfidf_linsvm,misalignment_precision_covered_only,-0.307692,-0.538472,-0.060959,10000,0,-0.538472,-0.060959
+pair_stratified,difference,gpt-6.1-sol / rubric,tfidf_linsvm,misalignment_recall_covered_only,0.435484,0.290323,0.564516,10000,0,0.290323,0.564516
+pair_stratified,difference,gpt-6.1-sol / rubric,tfidf_linsvm,misalignment_f1_covered_only,0.220502,0.080981,0.364865,10000,0,0.080981,0.364865
+pair_stratified,difference,gpt-6.1-sol / rubric,tfidf_linsvm,f1[Exact],-0.156683,-0.225945,-0.090619,10000,0,-0.225945,-0.090619
+pair_stratified,difference,gpt-6.1-sol / rubric,tfidf_linsvm,f1[Missing],0.338462,0.200000,0.474576,10000,0,0.200000,0.474576
+pair_stratified,difference,gpt-6.1-sol / rubric,tfidf_linsvm,f1[Tangling],0.198211,-0.062511,0.450000,10000,0,-0.062511,0.450000
+pair_stratified,difference,gpt-6.1-sol / rubric,tfidf_linsvm,f1[Missing and Tangling],0.000000,0.000000,0.000000,10000,0,0.000000,0.000000
+pair_stratified,difference,gpt-6.1-sol / decomposed,majority,macro_f1,0.128604,0.071866,0.185753,10000,0,0.071866,0.185753
+pair_stratified,difference,gpt-6.1-sol / decomposed,majority,weighted_f1,-0.018680,-0.083344,0.045679,10000,0,-0.083344,0.045679
+pair_stratified,difference,gpt-6.1-sol / decomposed,majority,accuracy,-0.190722,-0.257732,-0.118557,10000,0,-0.257732,-0.118557
+pair_stratified,difference,gpt-6.1-sol / decomposed,majority,balanced_accuracy,0.089999,0.024366,0.159238,10000,0,0.024366,0.159238
+pair_stratified,difference,gpt-6.1-sol / decomposed,majority,coverage,0.000000,0.000000,0.000000,10000,0,0.000000,0.000000
+pair_stratified,difference,gpt-6.1-sol / decomposed,majority,misalignment_precision_conservative,0.390000,0.330355,0.453608,10000,0,0.330355,0.453608
+pair_stratified,difference,gpt-6.1-sol / decomposed,majority,misalignment_recall_conservative,0.629032,0.516129,0.741935,10000,0,0.516129,0.741935
+pair_stratified,difference,gpt-6.1-sol / decomposed,majority,misalignment_f1_conservative,0.481481,0.407407,0.553459,10000,0,0.407407,0.553459
+pair_stratified,difference,gpt-6.1-sol / decomposed,majority,misalignment_precision_covered_only,0.390000,0.330355,0.453608,10000,0,0.330355,0.453608
+pair_stratified,difference,gpt-6.1-sol / decomposed,majority,misalignment_recall_covered_only,0.629032,0.516129,0.741935,10000,0,0.516129,0.741935
+pair_stratified,difference,gpt-6.1-sol / decomposed,majority,misalignment_f1_covered_only,0.481481,0.407407,0.553459,10000,0,0.407407,0.553459
+pair_stratified,difference,gpt-6.1-sol / decomposed,majority,f1[Exact],-0.181497,-0.252750,-0.113764,10000,0,-0.252750,-0.113764
+pair_stratified,difference,gpt-6.1-sol / decomposed,majority,f1[Missing],0.322581,0.181818,0.463781,10000,0,0.181818,0.463781
+pair_stratified,difference,gpt-6.1-sol / decomposed,majority,f1[Tangling],0.373333,0.242424,0.500000,10000,0,0.242424,0.500000
+pair_stratified,difference,gpt-6.1-sol / decomposed,majority,f1[Missing and Tangling],0.000000,0.000000,0.000000,10000,0,0.000000,0.000000
+pair_stratified,difference,gpt-6.1-sol / decomposed,tfidf_logreg,macro_f1,-0.036753,-0.123556,0.052487,10000,0,-0.123556,0.052487
+pair_stratified,difference,gpt-6.1-sol / decomposed,tfidf_logreg,weighted_f1,-0.114459,-0.198943,-0.027702,10000,0,-0.198943,-0.027702
+pair_stratified,difference,gpt-6.1-sol / decomposed,tfidf_logreg,accuracy,-0.175258,-0.262887,-0.082474,10000,0,-0.262887,-0.082474
+pair_stratified,difference,gpt-6.1-sol / decomposed,tfidf_logreg,balanced_accuracy,-0.027080,-0.121850,0.067872,10000,0,-0.121850,0.067872
+pair_stratified,difference,gpt-6.1-sol / decomposed,tfidf_logreg,coverage,0.000000,0.000000,0.000000,10000,0,0.000000,0.000000
+pair_stratified,difference,gpt-6.1-sol / decomposed,tfidf_logreg,misalignment_precision_conservative,-0.190000,-0.320057,-0.062963,10000,0,-0.320057,-0.062963
+pair_stratified,difference,gpt-6.1-sol / decomposed,tfidf_logreg,misalignment_recall_conservative,0.161290,0.000000,0.322581,10000,0,0.000000,0.322581
+pair_stratified,difference,gpt-6.1-sol / decomposed,tfidf_logreg,misalignment_f1_conservative,-0.036376,-0.158917,0.092599,10000,0,-0.158917,0.092599
+pair_stratified,difference,gpt-6.1-sol / decomposed,tfidf_logreg,misalignment_precision_covered_only,-0.190000,-0.320057,-0.062963,10000,0,-0.320057,-0.062963
+pair_stratified,difference,gpt-6.1-sol / decomposed,tfidf_logreg,misalignment_recall_covered_only,0.161290,0.000000,0.322581,10000,0,0.000000,0.322581
+pair_stratified,difference,gpt-6.1-sol / decomposed,tfidf_logreg,misalignment_f1_covered_only,-0.036376,-0.158917,0.092599,10000,0,-0.158917,0.092599
+pair_stratified,difference,gpt-6.1-sol / decomposed,tfidf_logreg,f1[Exact],-0.176029,-0.257178,-0.096243,10000,0,-0.257178,-0.096243
+pair_stratified,difference,gpt-6.1-sol / decomposed,tfidf_logreg,f1[Missing],-0.017042,-0.234783,0.204859,10000,0,-0.234783,0.204859
+pair_stratified,difference,gpt-6.1-sol / decomposed,tfidf_logreg,f1[Tangling],0.046061,-0.170182,0.265910,10000,0,-0.170182,0.265910
+pair_stratified,difference,gpt-6.1-sol / decomposed,tfidf_logreg,f1[Missing and Tangling],0.000000,0.000000,0.000000,10000,0,0.000000,0.000000
+pair_stratified,difference,gpt-6.1-sol / decomposed,tfidf_linsvm,macro_f1,0.067790,-0.011012,0.146548,10000,0,-0.011012,0.146548
+pair_stratified,difference,gpt-6.1-sol / decomposed,tfidf_linsvm,weighted_f1,-0.064318,-0.141404,0.012751,10000,0,-0.141404,0.012751
+pair_stratified,difference,gpt-6.1-sol / decomposed,tfidf_linsvm,accuracy,-0.195876,-0.273196,-0.118557,10000,0,-0.273196,-0.118557
+pair_stratified,difference,gpt-6.1-sol / decomposed,tfidf_linsvm,balanced_accuracy,0.058512,-0.022710,0.139879,10000,0,-0.022710,0.139879
+pair_stratified,difference,gpt-6.1-sol / decomposed,tfidf_linsvm,coverage,0.000000,0.000000,0.000000,10000,0,0.000000,0.000000
+pair_stratified,difference,gpt-6.1-sol / decomposed,tfidf_linsvm,misalignment_precision_conservative,-0.324286,-0.553195,-0.078779,10000,0,-0.553195,-0.078779
+pair_stratified,difference,gpt-6.1-sol / decomposed,tfidf_linsvm,misalignment_recall_conservative,0.467742,0.338710,0.596774,10000,0,0.338710,0.596774
+pair_stratified,difference,gpt-6.1-sol / decomposed,tfidf_linsvm,misalignment_f1_conservative,0.218324,0.077904,0.360079,10000,0,0.077904,0.360079
+pair_stratified,difference,gpt-6.1-sol / decomposed,tfidf_linsvm,misalignment_precision_covered_only,-0.324286,-0.553195,-0.078779,10000,0,-0.553195,-0.078779
+pair_stratified,difference,gpt-6.1-sol / decomposed,tfidf_linsvm,misalignment_recall_covered_only,0.467742,0.338710,0.596774,10000,0,0.338710,0.596774
+pair_stratified,difference,gpt-6.1-sol / decomposed,tfidf_linsvm,misalignment_f1_covered_only,0.218324,0.077904,0.360079,10000,0,0.077904,0.360079
+pair_stratified,difference,gpt-6.1-sol / decomposed,tfidf_linsvm,f1[Exact],-0.192194,-0.266176,-0.120096,10000,0,-0.266176,-0.120096
+pair_stratified,difference,gpt-6.1-sol / decomposed,tfidf_linsvm,f1[Missing],0.322581,0.181818,0.463781,10000,0,0.181818,0.463781
+pair_stratified,difference,gpt-6.1-sol / decomposed,tfidf_linsvm,f1[Tangling],0.140775,-0.106047,0.381705,10000,0,-0.106047,0.381705
+pair_stratified,difference,gpt-6.1-sol / decomposed,tfidf_linsvm,f1[Missing and Tangling],0.000000,0.000000,0.000000,10000,0,0.000000,0.000000
+dependency_group,system,majority,,macro_f1,0.202454,0.189655,0.214072,10000,176,0.189655,0.213864
+dependency_group,system,majority,,weighted_f1,0.551009,0.463602,0.641095,10000,176,0.463602,0.639388
+dependency_group,system,majority,,accuracy,0.680412,0.611111,0.748691,10000,176,0.611111,0.747423
+dependency_group,system,majority,,balanced_accuracy,0.250000,0.250000,0.250000,10000,176,0.250000,0.250000
+dependency_group,system,majority,,coverage,1.000000,1.000000,1.000000,10000,176,1.000000,1.000000
+dependency_group,system,majority,,misalignment_precision_conservative,0.000000,0.000000,0.000000,10000,176,0.000000,0.000000
+dependency_group,system,majority,,misalignment_recall_conservative,0.000000,0.000000,0.000000,10000,176,0.000000,0.000000
+dependency_group,system,majority,,misalignment_f1_conservative,0.000000,0.000000,0.000000,10000,176,0.000000,0.000000
+dependency_group,system,majority,,misalignment_precision_covered_only,0.000000,0.000000,0.000000,10000,176,0.000000,0.000000
+dependency_group,system,majority,,misalignment_recall_covered_only,0.000000,0.000000,0.000000,10000,176,0.000000,0.000000
+dependency_group,system,majority,,misalignment_f1_covered_only,0.000000,0.000000,0.000000,10000,176,0.000000,0.000000
+dependency_group,system,majority,,f1[Exact],0.809816,0.758621,0.856287,10000,176,0.758621,0.855457
+dependency_group,system,majority,,f1[Missing],0.000000,0.000000,0.000000,10000,176,0.000000,0.000000
+dependency_group,system,majority,,f1[Tangling],0.000000,0.000000,0.000000,10000,176,0.000000,0.000000
+dependency_group,system,majority,,f1[Missing and Tangling],0.000000,0.000000,0.000000,10000,176,0.000000,0.000000
+dependency_group,system,tfidf_logreg,,macro_f1,0.367811,0.294312,0.435205,10000,176,0.294420,0.435189
+dependency_group,system,tfidf_logreg,,weighted_f1,0.646788,0.571883,0.719907,10000,176,0.571724,0.719321
+dependency_group,system,tfidf_logreg,,accuracy,0.664948,0.596939,0.730964,10000,176,0.596859,0.730570
+dependency_group,system,tfidf_logreg,,balanced_accuracy,0.367078,0.297667,0.436692,10000,176,0.297671,0.436604
+dependency_group,system,tfidf_logreg,,coverage,1.000000,1.000000,1.000000,10000,176,1.000000,1.000000
+dependency_group,system,tfidf_logreg,,misalignment_precision_conservative,0.580000,0.428571,0.719316,10000,176,0.428571,0.719298
+dependency_group,system,tfidf_logreg,,misalignment_recall_conservative,0.467742,0.333333,0.600068,10000,176,0.333333,0.600000
+dependency_group,system,tfidf_logreg,,misalignment_f1_conservative,0.517857,0.388350,0.631579,10000,176,0.388350,0.631173
+dependency_group,system,tfidf_logreg,,misalignment_precision_covered_only,0.580000,0.428571,0.719316,10000,176,0.428571,0.719298
+dependency_group,system,tfidf_logreg,,misalignment_recall_covered_only,0.467742,0.333333,0.600068,10000,176,0.333333,0.600000
+dependency_group,system,tfidf_logreg,,misalignment_f1_covered_only,0.517857,0.388350,0.631579,10000,176,0.388350,0.631173
+dependency_group,system,tfidf_logreg,,f1[Exact],0.804348,0.750000,0.852944,10000,176,0.750000,0.852234
+dependency_group,system,tfidf_logreg,,f1[Missing],0.339623,0.125000,0.526316,10000,176,0.125000,0.526316
+dependency_group,system,tfidf_logreg,,f1[Tangling],0.327273,0.163265,0.489796,10000,176,0.163265,0.489796
+dependency_group,system,tfidf_logreg,,f1[Missing and Tangling],0.000000,0.000000,0.000000,10000,176,0.000000,0.000000
+dependency_group,system,tfidf_linsvm,,macro_f1,0.263268,0.218543,0.310855,10000,176,0.218526,0.310863
+dependency_group,system,tfidf_linsvm,,weighted_f1,0.596647,0.511297,0.683981,10000,176,0.511111,0.683768
+dependency_group,system,tfidf_linsvm,,accuracy,0.685567,0.616580,0.753927,10000,176,0.616162,0.753927
+dependency_group,system,tfidf_linsvm,,balanced_accuracy,0.281487,0.251923,0.318045,10000,176,0.251921,0.318220
+dependency_group,system,tfidf_linsvm,,coverage,1.000000,1.000000,1.000000,10000,176,1.000000,1.000000
+dependency_group,system,tfidf_linsvm,,misalignment_precision_conservative,0.714286,0.444444,0.933333,10000,176,0.444444,0.933333
+dependency_group,system,tfidf_linsvm,,misalignment_recall_conservative,0.161290,0.073529,0.263158,10000,176,0.073189,0.262662
+dependency_group,system,tfidf_linsvm,,misalignment_f1_conservative,0.263158,0.129870,0.395349,10000,176,0.129032,0.395184
+dependency_group,system,tfidf_linsvm,,misalignment_precision_covered_only,0.714286,0.444444,0.933333,10000,176,0.444444,0.933333
+dependency_group,system,tfidf_linsvm,,misalignment_recall_covered_only,0.161290,0.073529,0.263158,10000,176,0.073189,0.262662
+dependency_group,system,tfidf_linsvm,,misalignment_f1_covered_only,0.263158,0.129870,0.395349,10000,176,0.129032,0.395184
+dependency_group,system,tfidf_linsvm,,f1[Exact],0.820513,0.770227,0.866044,10000,176,0.770227,0.866044
+dependency_group,system,tfidf_linsvm,,f1[Missing],0.000000,0.000000,0.000000,10000,176,0.000000,0.000000
+dependency_group,system,tfidf_linsvm,,f1[Tangling],0.232558,0.058824,0.406780,10000,176,0.058824,0.407407
+dependency_group,system,tfidf_linsvm,,f1[Missing and Tangling],0.000000,0.000000,0.000000,10000,176,0.000000,0.000000
+dependency_group,system,claude-sonnet-5-6 / minimal,,macro_f1,0.429716,0.362840,0.488699,10000,176,0.362704,0.488518
+dependency_group,system,claude-sonnet-5-6 / minimal,,weighted_f1,0.677220,0.604724,0.744919,10000,176,0.604569,0.744375
+dependency_group,system,claude-sonnet-5-6 / minimal,,accuracy,0.664948,0.596859,0.731959,10000,176,0.596859,0.731579
+dependency_group,system,claude-sonnet-5-6 / minimal,,balanced_accuracy,0.428067,0.360872,0.497418,10000,176,0.360862,0.497247
+dependency_group,system,claude-sonnet-5-6 / minimal,,coverage,1.000000,1.000000,1.000000,10000,176,1.000000,1.000000
+dependency_group,system,claude-sonnet-5-6 / minimal,,misalignment_precision_conservative,0.550725,0.433333,0.666667,10000,176,0.433333,0.666667
+dependency_group,system,claude-sonnet-5-6 / minimal,,misalignment_recall_conservative,0.612903,0.476923,0.741948,10000,176,0.476923,0.741935
+dependency_group,system,claude-sonnet-5-6 / minimal,,misalignment_f1_conservative,0.580153,0.468750,0.676056,10000,176,0.468750,0.675862
+dependency_group,system,claude-sonnet-5-6 / minimal,,misalignment_precision_covered_only,0.550725,0.433333,0.666667,10000,176,0.433333,0.666667
+dependency_group,system,claude-sonnet-5-6 / minimal,,misalignment_recall_covered_only,0.612903,0.476923,0.741948,10000,176,0.476923,0.741935
+dependency_group,system,claude-sonnet-5-6 / minimal,,misalignment_f1_covered_only,0.580153,0.468750,0.676056,10000,176,0.468750,0.675862
+dependency_group,system,claude-sonnet-5-6 / minimal,,f1[Exact],0.785992,0.725738,0.839511,10000,176,0.725100,0.839416
+dependency_group,system,claude-sonnet-5-6 / minimal,,f1[Missing],0.370370,0.190476,0.526316,10000,176,0.190476,0.524590
+dependency_group,system,claude-sonnet-5-6 / minimal,,f1[Tangling],0.562500,0.400000,0.698825,10000,176,0.400000,0.698795
+dependency_group,system,claude-sonnet-5-6 / minimal,,f1[Missing and Tangling],0.000000,0.000000,0.000000,10000,176,0.000000,0.000000
+dependency_group,system,claude-sonnet-5-6 / rubric,,macro_f1,0.421475,0.353449,0.481330,10000,176,0.353244,0.481185
+dependency_group,system,claude-sonnet-5-6 / rubric,,weighted_f1,0.654394,0.581705,0.723508,10000,176,0.581489,0.723069
+dependency_group,system,claude-sonnet-5-6 / rubric,,accuracy,0.639175,0.569948,0.706186,10000,176,0.569948,0.706186
+dependency_group,system,claude-sonnet-5-6 / rubric,,balanced_accuracy,0.416284,0.345474,0.488212,10000,176,0.345306,0.488173
+dependency_group,system,claude-sonnet-5-6 / rubric,,coverage,1.000000,1.000000,1.000000,10000,176,1.000000,1.000000
+dependency_group,system,claude-sonnet-5-6 / rubric,,misalignment_precision_conservative,0.492754,0.372549,0.610169,10000,176,0.372549,0.610169
+dependency_group,system,claude-sonnet-5-6 / rubric,,misalignment_recall_conservative,0.548387,0.415074,0.677966,10000,176,0.414286,0.677419
+dependency_group,system,claude-sonnet-5-6 / rubric,,misalignment_f1_conservative,0.519084,0.403842,0.618421,10000,176,0.403670,0.618421
+dependency_group,system,claude-sonnet-5-6 / rubric,,misalignment_precision_covered_only,0.492754,0.372549,0.610169,10000,176,0.372549,0.610169
+dependency_group,system,claude-sonnet-5-6 / rubric,,misalignment_recall_covered_only,0.548387,0.415074,0.677966,10000,176,0.414286,0.677419
+dependency_group,system,claude-sonnet-5-6 / rubric,,misalignment_f1_covered_only,0.519084,0.403842,0.618421,10000,176,0.403670,0.618421
+dependency_group,system,claude-sonnet-5-6 / rubric,,f1[Exact],0.754864,0.691983,0.812030,10000,176,0.691983,0.811808
+dependency_group,system,claude-sonnet-5-6 / rubric,,f1[Missing],0.413793,0.241379,0.562500,10000,176,0.241379,0.561404
+dependency_group,system,claude-sonnet-5-6 / rubric,,f1[Tangling],0.517241,0.338983,0.658236,10000,176,0.338983,0.658359
+dependency_group,system,claude-sonnet-5-6 / rubric,,f1[Missing and Tangling],0.000000,0.000000,0.000000,10000,176,0.000000,0.000000
+dependency_group,system,claude-sonnet-5-6 / decomposed,,macro_f1,0.399101,0.332691,0.458561,10000,176,0.332498,0.458525
+dependency_group,system,claude-sonnet-5-6 / decomposed,,weighted_f1,0.627053,0.554522,0.697029,10000,176,0.554020,0.696755
+dependency_group,system,claude-sonnet-5-6 / decomposed,,accuracy,0.608247,0.538860,0.677083,10000,176,0.538860,0.676923
+dependency_group,system,claude-sonnet-5-6 / decomposed,,balanced_accuracy,0.397199,0.328071,0.470102,10000,176,0.328004,0.470134
+dependency_group,system,claude-sonnet-5-6 / decomposed,,coverage,1.000000,1.000000,1.000000,10000,176,1.000000,1.000000
+dependency_group,system,claude-sonnet-5-6 / decomposed,,misalignment_precision_conservative,0.452055,0.337346,0.565217,10000,176,0.337290,0.565789
+dependency_group,system,claude-sonnet-5-6 / decomposed,,misalignment_recall_conservative,0.532258,0.397059,0.666667,10000,176,0.396825,0.663967
+dependency_group,system,claude-sonnet-5-6 / decomposed,,misalignment_f1_conservative,0.488889,0.375000,0.589147,10000,176,0.375000,0.589147
+dependency_group,system,claude-sonnet-5-6 / decomposed,,misalignment_precision_covered_only,0.452055,0.337346,0.565217,10000,176,0.337290,0.565789
+dependency_group,system,claude-sonnet-5-6 / decomposed,,misalignment_recall_covered_only,0.532258,0.397059,0.666667,10000,176,0.396825,0.663967
+dependency_group,system,claude-sonnet-5-6 / decomposed,,misalignment_f1_covered_only,0.488889,0.375000,0.589147,10000,176,0.375000,0.589147
+dependency_group,system,claude-sonnet-5-6 / decomposed,,f1[Exact],0.727273,0.661290,0.788104,10000,176,0.661290,0.787879
+dependency_group,system,claude-sonnet-5-6 / decomposed,,f1[Missing],0.360656,0.193517,0.507463,10000,176,0.193021,0.507042
+dependency_group,system,claude-sonnet-5-6 / decomposed,,f1[Tangling],0.508475,0.333333,0.655172,10000,176,0.333333,0.655172
+dependency_group,system,claude-sonnet-5-6 / decomposed,,f1[Missing and Tangling],0.000000,0.000000,0.000000,10000,176,0.000000,0.000000
+dependency_group,system,gpt-6.1-sol / minimal,,macro_f1,0.373940,0.305614,0.434056,10000,176,0.305531,0.433898
+dependency_group,system,gpt-6.1-sol / minimal,,weighted_f1,0.612084,0.535676,0.683491,10000,176,0.535310,0.683086
+dependency_group,system,gpt-6.1-sol / minimal,,accuracy,0.587629,0.515306,0.656566,10000,176,0.515306,0.656410
+dependency_group,system,gpt-6.1-sol / minimal,,balanced_accuracy,0.366459,0.299186,0.435475,10000,176,0.299200,0.435252
+dependency_group,system,gpt-6.1-sol / minimal,,coverage,1.000000,1.000000,1.000000,10000,176,1.000000,1.000000
+dependency_group,system,gpt-6.1-sol / minimal,,misalignment_precision_conservative,0.460526,0.347826,0.573333,10000,176,0.348485,0.573333
+dependency_group,system,gpt-6.1-sol / minimal,,misalignment_recall_conservative,0.564516,0.430769,0.698413,10000,176,0.430769,0.698413
+dependency_group,system,gpt-6.1-sol / minimal,,misalignment_f1_conservative,0.507246,0.396825,0.606903,10000,176,0.396825,0.606897
+dependency_group,system,gpt-6.1-sol / minimal,,misalignment_precision_covered_only,0.460526,0.347826,0.573333,10000,176,0.348485,0.573333
+dependency_group,system,gpt-6.1-sol / minimal,,misalignment_recall_covered_only,0.564516,0.430769,0.698413,10000,176,0.430769,0.698413
+dependency_group,system,gpt-6.1-sol / minimal,,misalignment_f1_covered_only,0.507246,0.396825,0.606903,10000,176,0.396825,0.606897
+dependency_group,system,gpt-6.1-sol / minimal,,f1[Exact],0.728000,0.660793,0.788621,10000,176,0.660680,0.788568
+dependency_group,system,gpt-6.1-sol / minimal,,f1[Missing],0.320000,0.139535,0.481481,10000,176,0.139535,0.480000
+dependency_group,system,gpt-6.1-sol / minimal,,f1[Tangling],0.447761,0.280702,0.588235,10000,176,0.280702,0.588235
+dependency_group,system,gpt-6.1-sol / minimal,,f1[Missing and Tangling],0.000000,0.000000,0.000000,10000,176,0.000000,0.000000
+dependency_group,system,gpt-6.1-sol / rubric,,macro_f1,0.358265,0.292362,0.417463,10000,176,0.292328,0.417399
+dependency_group,system,gpt-6.1-sol / rubric,,weighted_f1,0.568094,0.494582,0.638757,10000,176,0.494304,0.637623
+dependency_group,system,gpt-6.1-sol / rubric,,accuracy,0.530928,0.459586,0.601036,10000,176,0.459184,0.601010
+dependency_group,system,gpt-6.1-sol / rubric,,balanced_accuracy,0.362872,0.291287,0.435900,10000,176,0.291135,0.435566
+dependency_group,system,gpt-6.1-sol / rubric,,coverage,1.000000,1.000000,1.000000,10000,176,1.000000,1.000000
+dependency_group,system,gpt-6.1-sol / rubric,,misalignment_precision_conservative,0.406593,0.305263,0.510204,10000,176,0.305556,0.510294
+dependency_group,system,gpt-6.1-sol / rubric,,misalignment_recall_conservative,0.596774,0.461538,0.727273,10000,176,0.461108,0.727273
+dependency_group,system,gpt-6.1-sol / rubric,,misalignment_f1_conservative,0.483660,0.377944,0.578321,10000,176,0.377622,0.578313
+dependency_group,system,gpt-6.1-sol / rubric,,misalignment_precision_covered_only,0.406593,0.305263,0.510204,10000,176,0.305556,0.510294
+dependency_group,system,gpt-6.1-sol / rubric,,misalignment_recall_covered_only,0.596774,0.461538,0.727273,10000,176,0.461108,0.727273
+dependency_group,system,gpt-6.1-sol / rubric,,misalignment_f1_covered_only,0.483660,0.377944,0.578321,10000,176,0.377622,0.578313
+dependency_group,system,gpt-6.1-sol / rubric,,f1[Exact],0.663830,0.590301,0.731092,10000,176,0.589862,0.730924
+dependency_group,system,gpt-6.1-sol / rubric,,f1[Missing],0.338462,0.181818,0.480000,10000,176,0.181818,0.480000
+dependency_group,system,gpt-6.1-sol / rubric,,f1[Tangling],0.430769,0.259259,0.575770,10000,176,0.259259,0.575758
+dependency_group,system,gpt-6.1-sol / rubric,,f1[Missing and Tangling],0.000000,0.000000,0.000000,10000,176,0.000000,0.000000
+dependency_group,system,gpt-6.1-sol / decomposed,,macro_f1,0.331058,0.267410,0.387590,10000,176,0.267348,0.387477
+dependency_group,system,gpt-6.1-sol / decomposed,,weighted_f1,0.532329,0.459303,0.602746,10000,176,0.458806,0.602126
+dependency_group,system,gpt-6.1-sol / decomposed,,accuracy,0.489691,0.417526,0.560209,10000,176,0.417526,0.559585
+dependency_group,system,gpt-6.1-sol / decomposed,,balanced_accuracy,0.339999,0.269510,0.412099,10000,176,0.269408,0.411821
+dependency_group,system,gpt-6.1-sol / decomposed,,coverage,1.000000,1.000000,1.000000,10000,176,1.000000,1.000000
+dependency_group,system,gpt-6.1-sol / decomposed,,misalignment_precision_conservative,0.390000,0.293478,0.485437,10000,176,0.293578,0.485437
+dependency_group,system,gpt-6.1-sol / decomposed,,misalignment_recall_conservative,0.629032,0.492308,0.757576,10000,176,0.492308,0.755102
+dependency_group,system,gpt-6.1-sol / decomposed,,misalignment_f1_conservative,0.481481,0.379085,0.573248,10000,176,0.379085,0.573204
+dependency_group,system,gpt-6.1-sol / decomposed,,misalignment_precision_covered_only,0.390000,0.293478,0.485437,10000,176,0.293578,0.485437
+dependency_group,system,gpt-6.1-sol / decomposed,,misalignment_recall_covered_only,0.629032,0.492308,0.757576,10000,176,0.492308,0.755102
+dependency_group,system,gpt-6.1-sol / decomposed,,misalignment_f1_covered_only,0.481481,0.379085,0.573248,10000,176,0.379085,0.573204
+dependency_group,system,gpt-6.1-sol / decomposed,,f1[Exact],0.628319,0.549763,0.700000,10000,176,0.549763,0.699588
+dependency_group,system,gpt-6.1-sol / decomposed,,f1[Missing],0.322581,0.163265,0.466667,10000,176,0.163265,0.466667
+dependency_group,system,gpt-6.1-sol / decomposed,,f1[Tangling],0.373333,0.218736,0.511111,10000,176,0.217846,0.511111
+dependency_group,system,gpt-6.1-sol / decomposed,,f1[Missing and Tangling],0.000000,0.000000,0.000000,10000,176,0.000000,0.000000
+dependency_group,difference,claude-sonnet-5-6 / minimal,majority,macro_f1,0.227262,0.157983,0.288417,10000,176,0.157924,0.288402
+dependency_group,difference,claude-sonnet-5-6 / minimal,majority,weighted_f1,0.126211,0.044992,0.206859,10000,176,0.044933,0.206957
+dependency_group,difference,claude-sonnet-5-6 / minimal,majority,accuracy,-0.015464,-0.093264,0.061224,10000,176,-0.093264,0.061224
+dependency_group,difference,claude-sonnet-5-6 / minimal,majority,balanced_accuracy,0.178067,0.110872,0.247418,10000,176,0.110862,0.247247
+dependency_group,difference,claude-sonnet-5-6 / minimal,majority,coverage,0.000000,0.000000,0.000000,10000,176,0.000000,0.000000
+dependency_group,difference,claude-sonnet-5-6 / minimal,majority,misalignment_precision_conservative,0.550725,0.433333,0.666667,10000,176,0.433333,0.666667
+dependency_group,difference,claude-sonnet-5-6 / minimal,majority,misalignment_recall_conservative,0.612903,0.476923,0.741948,10000,176,0.476923,0.741935
+dependency_group,difference,claude-sonnet-5-6 / minimal,majority,misalignment_f1_conservative,0.580153,0.468750,0.676056,10000,176,0.468750,0.675862
+dependency_group,difference,claude-sonnet-5-6 / minimal,majority,misalignment_precision_covered_only,0.550725,0.433333,0.666667,10000,176,0.433333,0.666667
+dependency_group,difference,claude-sonnet-5-6 / minimal,majority,misalignment_recall_covered_only,0.612903,0.476923,0.741948,10000,176,0.476923,0.741935
+dependency_group,difference,claude-sonnet-5-6 / minimal,majority,misalignment_f1_covered_only,0.580153,0.468750,0.676056,10000,176,0.468750,0.675862
+dependency_group,difference,claude-sonnet-5-6 / minimal,majority,f1[Exact],-0.023824,-0.079858,0.030509,10000,176,-0.079794,0.030743
+dependency_group,difference,claude-sonnet-5-6 / minimal,majority,f1[Missing],0.370370,0.190476,0.526316,10000,176,0.190476,0.524590
+dependency_group,difference,claude-sonnet-5-6 / minimal,majority,f1[Tangling],0.562500,0.400000,0.698825,10000,176,0.400000,0.698795
+dependency_group,difference,claude-sonnet-5-6 / minimal,majority,f1[Missing and Tangling],0.000000,0.000000,0.000000,10000,176,0.000000,0.000000
+dependency_group,difference,claude-sonnet-5-6 / minimal,tfidf_logreg,macro_f1,0.061905,-0.036417,0.159096,10000,176,-0.036436,0.159072
+dependency_group,difference,claude-sonnet-5-6 / minimal,tfidf_logreg,weighted_f1,0.030432,-0.055593,0.113081,10000,176,-0.055609,0.113088
+dependency_group,difference,claude-sonnet-5-6 / minimal,tfidf_logreg,accuracy,0.000000,-0.084211,0.082485,10000,176,-0.084211,0.082656
+dependency_group,difference,claude-sonnet-5-6 / minimal,tfidf_logreg,balanced_accuracy,0.060988,-0.042877,0.166654,10000,176,-0.042907,0.166162
+dependency_group,difference,claude-sonnet-5-6 / minimal,tfidf_logreg,coverage,0.000000,0.000000,0.000000,10000,176,0.000000,0.000000
+dependency_group,difference,claude-sonnet-5-6 / minimal,tfidf_logreg,misalignment_precision_conservative,-0.029275,-0.168518,0.111524,10000,176,-0.168209,0.111760
+dependency_group,difference,claude-sonnet-5-6 / minimal,tfidf_logreg,misalignment_recall_conservative,0.145161,-0.045455,0.333333,10000,176,-0.044397,0.333333
+dependency_group,difference,claude-sonnet-5-6 / minimal,tfidf_logreg,misalignment_f1_conservative,0.062296,-0.087216,0.210334,10000,176,-0.087120,0.210189
+dependency_group,difference,claude-sonnet-5-6 / minimal,tfidf_logreg,misalignment_precision_covered_only,-0.029275,-0.168518,0.111524,10000,176,-0.168209,0.111760
+dependency_group,difference,claude-sonnet-5-6 / minimal,tfidf_logreg,misalignment_recall_covered_only,0.145161,-0.045455,0.333333,10000,176,-0.044397,0.333333
+dependency_group,difference,claude-sonnet-5-6 / minimal,tfidf_logreg,misalignment_f1_covered_only,0.062296,-0.087216,0.210334,10000,176,-0.087120,0.210189
+dependency_group,difference,claude-sonnet-5-6 / minimal,tfidf_logreg,f1[Exact],-0.018356,-0.080640,0.041671,10000,176,-0.080360,0.041654
+dependency_group,difference,claude-sonnet-5-6 / minimal,tfidf_logreg,f1[Missing],0.030748,-0.253340,0.313100,10000,176,-0.253444,0.312753
+dependency_group,difference,claude-sonnet-5-6 / minimal,tfidf_logreg,f1[Tangling],0.235227,0.032677,0.429315,10000,176,0.032301,0.429328
+dependency_group,difference,claude-sonnet-5-6 / minimal,tfidf_logreg,f1[Missing and Tangling],0.000000,0.000000,0.000000,10000,176,0.000000,0.000000
+dependency_group,difference,claude-sonnet-5-6 / minimal,tfidf_linsvm,macro_f1,0.166448,0.081078,0.241900,10000,176,0.080967,0.241847
+dependency_group,difference,claude-sonnet-5-6 / minimal,tfidf_linsvm,weighted_f1,0.080572,-0.000627,0.162091,10000,176,-0.000642,0.162029
+dependency_group,difference,claude-sonnet-5-6 / minimal,tfidf_linsvm,accuracy,-0.020619,-0.097938,0.052356,10000,176,-0.097938,0.052356
+dependency_group,difference,claude-sonnet-5-6 / minimal,tfidf_linsvm,balanced_accuracy,0.146580,0.067281,0.223492,10000,176,0.066995,0.223247
+dependency_group,difference,claude-sonnet-5-6 / minimal,tfidf_linsvm,coverage,0.000000,0.000000,0.000000,10000,176,0.000000,0.000000
+dependency_group,difference,claude-sonnet-5-6 / minimal,tfidf_linsvm,misalignment_precision_conservative,-0.163561,-0.396825,0.090767,10000,176,-0.396825,0.090767
+dependency_group,difference,claude-sonnet-5-6 / minimal,tfidf_linsvm,misalignment_recall_conservative,0.451613,0.295058,0.603175,10000,176,0.294118,0.603040
+dependency_group,difference,claude-sonnet-5-6 / minimal,tfidf_linsvm,misalignment_f1_conservative,0.316995,0.153585,0.468707,10000,176,0.154275,0.469135
+dependency_group,difference,claude-sonnet-5-6 / minimal,tfidf_linsvm,misalignment_precision_covered_only,-0.163561,-0.396825,0.090767,10000,176,-0.396825,0.090767
+dependency_group,difference,claude-sonnet-5-6 / minimal,tfidf_linsvm,misalignment_recall_covered_only,0.451613,0.295058,0.603175,10000,176,0.294118,0.603040
+dependency_group,difference,claude-sonnet-5-6 / minimal,tfidf_linsvm,misalignment_f1_covered_only,0.316995,0.153585,0.468707,10000,176,0.154275,0.469135
+dependency_group,difference,claude-sonnet-5-6 / minimal,tfidf_linsvm,f1[Exact],-0.034521,-0.089632,0.019119,10000,176,-0.089791,0.019247
+dependency_group,difference,claude-sonnet-5-6 / minimal,tfidf_linsvm,f1[Missing],0.370370,0.190476,0.526316,10000,176,0.190476,0.524590
+dependency_group,difference,claude-sonnet-5-6 / minimal,tfidf_linsvm,f1[Tangling],0.329942,0.085111,0.551822,10000,176,0.084656,0.552093
+dependency_group,difference,claude-sonnet-5-6 / minimal,tfidf_linsvm,f1[Missing and Tangling],0.000000,0.000000,0.000000,10000,176,0.000000,0.000000
+dependency_group,difference,claude-sonnet-5-6 / rubric,majority,macro_f1,0.219021,0.147799,0.280732,10000,176,0.147670,0.280689
+dependency_group,difference,claude-sonnet-5-6 / rubric,majority,weighted_f1,0.103385,0.019917,0.186202,10000,176,0.019637,0.186229
+dependency_group,difference,claude-sonnet-5-6 / rubric,majority,accuracy,-0.041237,-0.119792,0.036082,10000,176,-0.119880,0.036082
+dependency_group,difference,claude-sonnet-5-6 / rubric,majority,balanced_accuracy,0.166284,0.095474,0.238212,10000,176,0.095306,0.238173
+dependency_group,difference,claude-sonnet-5-6 / rubric,majority,coverage,0.000000,0.000000,0.000000,10000,176,0.000000,0.000000
+dependency_group,difference,claude-sonnet-5-6 / rubric,majority,misalignment_precision_conservative,0.492754,0.372549,0.610169,10000,176,0.372549,0.610169
+dependency_group,difference,claude-sonnet-5-6 / rubric,majority,misalignment_recall_conservative,0.548387,0.415074,0.677966,10000,176,0.414286,0.677419
+dependency_group,difference,claude-sonnet-5-6 / rubric,majority,misalignment_f1_conservative,0.519084,0.403842,0.618421,10000,176,0.403670,0.618421
+dependency_group,difference,claude-sonnet-5-6 / rubric,majority,misalignment_precision_covered_only,0.492754,0.372549,0.610169,10000,176,0.372549,0.610169
+dependency_group,difference,claude-sonnet-5-6 / rubric,majority,misalignment_recall_covered_only,0.548387,0.415074,0.677966,10000,176,0.414286,0.677419
+dependency_group,difference,claude-sonnet-5-6 / rubric,majority,misalignment_f1_covered_only,0.519084,0.403842,0.618421,10000,176,0.403670,0.618421
+dependency_group,difference,claude-sonnet-5-6 / rubric,majority,f1[Exact],-0.054952,-0.111941,0.000881,10000,176,-0.112052,0.000903
+dependency_group,difference,claude-sonnet-5-6 / rubric,majority,f1[Missing],0.413793,0.241379,0.562500,10000,176,0.241379,0.561404
+dependency_group,difference,claude-sonnet-5-6 / rubric,majority,f1[Tangling],0.517241,0.338983,0.658236,10000,176,0.338983,0.658359
+dependency_group,difference,claude-sonnet-5-6 / rubric,majority,f1[Missing and Tangling],0.000000,0.000000,0.000000,10000,176,0.000000,0.000000
+dependency_group,difference,claude-sonnet-5-6 / rubric,tfidf_logreg,macro_f1,0.053664,-0.041098,0.143998,10000,176,-0.041116,0.143934
+dependency_group,difference,claude-sonnet-5-6 / rubric,tfidf_logreg,weighted_f1,0.007606,-0.077266,0.087742,10000,176,-0.077125,0.087802
+dependency_group,difference,claude-sonnet-5-6 / rubric,tfidf_logreg,accuracy,-0.025773,-0.110567,0.056410,10000,176,-0.111351,0.056410
+dependency_group,difference,claude-sonnet-5-6 / rubric,tfidf_logreg,balanced_accuracy,0.049206,-0.051054,0.148028,10000,176,-0.050951,0.147748
+dependency_group,difference,claude-sonnet-5-6 / rubric,tfidf_logreg,coverage,0.000000,0.000000,0.000000,10000,176,0.000000,0.000000
+dependency_group,difference,claude-sonnet-5-6 / rubric,tfidf_logreg,misalignment_precision_conservative,-0.087246,-0.230042,0.054847,10000,176,-0.229768,0.054988
+dependency_group,difference,claude-sonnet-5-6 / rubric,tfidf_logreg,misalignment_recall_conservative,0.080645,-0.102076,0.258621,10000,176,-0.101695,0.259259
+dependency_group,difference,claude-sonnet-5-6 / rubric,tfidf_logreg,misalignment_f1_conservative,0.001227,-0.146743,0.147858,10000,176,-0.146200,0.148711
+dependency_group,difference,claude-sonnet-5-6 / rubric,tfidf_logreg,misalignment_precision_covered_only,-0.087246,-0.230042,0.054847,10000,176,-0.229768,0.054988
+dependency_group,difference,claude-sonnet-5-6 / rubric,tfidf_logreg,misalignment_recall_covered_only,0.080645,-0.102076,0.258621,10000,176,-0.101695,0.259259
+dependency_group,difference,claude-sonnet-5-6 / rubric,tfidf_logreg,misalignment_f1_covered_only,0.001227,-0.146743,0.147858,10000,176,-0.146200,0.148711
+dependency_group,difference,claude-sonnet-5-6 / rubric,tfidf_logreg,f1[Exact],-0.049484,-0.114917,0.013954,10000,176,-0.114861,0.013931
+dependency_group,difference,claude-sonnet-5-6 / rubric,tfidf_logreg,f1[Missing],0.074170,-0.189795,0.332101,10000,176,-0.189838,0.331300
+dependency_group,difference,claude-sonnet-5-6 / rubric,tfidf_logreg,f1[Tangling],0.189969,-0.016667,0.381826,10000,176,-0.016667,0.381681
+dependency_group,difference,claude-sonnet-5-6 / rubric,tfidf_logreg,f1[Missing and Tangling],0.000000,0.000000,0.000000,10000,176,0.000000,0.000000
+dependency_group,difference,claude-sonnet-5-6 / rubric,tfidf_linsvm,macro_f1,0.158207,0.071798,0.233514,10000,176,0.071653,0.233462
+dependency_group,difference,claude-sonnet-5-6 / rubric,tfidf_linsvm,weighted_f1,0.057746,-0.025602,0.140488,10000,176,-0.026145,0.140171
+dependency_group,difference,claude-sonnet-5-6 / rubric,tfidf_linsvm,accuracy,-0.046392,-0.125000,0.030928,10000,176,-0.125000,0.030837
+dependency_group,difference,claude-sonnet-5-6 / rubric,tfidf_linsvm,balanced_accuracy,0.134797,0.054645,0.213296,10000,176,0.053920,0.213319
+dependency_group,difference,claude-sonnet-5-6 / rubric,tfidf_linsvm,coverage,0.000000,0.000000,0.000000,10000,176,0.000000,0.000000
+dependency_group,difference,claude-sonnet-5-6 / rubric,tfidf_linsvm,misalignment_precision_conservative,-0.221532,-0.460615,0.036369,10000,176,-0.460482,0.036458
+dependency_group,difference,claude-sonnet-5-6 / rubric,tfidf_linsvm,misalignment_recall_conservative,0.387097,0.226400,0.538492,10000,176,0.226415,0.538462
+dependency_group,difference,claude-sonnet-5-6 / rubric,tfidf_linsvm,misalignment_f1_conservative,0.255926,0.086835,0.410285,10000,176,0.087505,0.410537
+dependency_group,difference,claude-sonnet-5-6 / rubric,tfidf_linsvm,misalignment_precision_covered_only,-0.221532,-0.460615,0.036369,10000,176,-0.460482,0.036458
+dependency_group,difference,claude-sonnet-5-6 / rubric,tfidf_linsvm,misalignment_recall_covered_only,0.387097,0.226400,0.538492,10000,176,0.226415,0.538462
+dependency_group,difference,claude-sonnet-5-6 / rubric,tfidf_linsvm,misalignment_f1_covered_only,0.255926,0.086835,0.410285,10000,176,0.087505,0.410537
+dependency_group,difference,claude-sonnet-5-6 / rubric,tfidf_linsvm,f1[Exact],-0.065649,-0.122953,-0.009644,10000,176,-0.123221,-0.009633
+dependency_group,difference,claude-sonnet-5-6 / rubric,tfidf_linsvm,f1[Missing],0.413793,0.241379,0.562500,10000,176,0.241379,0.561404
+dependency_group,difference,claude-sonnet-5-6 / rubric,tfidf_linsvm,f1[Tangling],0.284683,0.030702,0.509809,10000,176,0.030303,0.509887
+dependency_group,difference,claude-sonnet-5-6 / rubric,tfidf_linsvm,f1[Missing and Tangling],0.000000,0.000000,0.000000,10000,176,0.000000,0.000000
+dependency_group,difference,claude-sonnet-5-6 / decomposed,majority,macro_f1,0.196647,0.127358,0.258613,10000,176,0.127332,0.258625
+dependency_group,difference,claude-sonnet-5-6 / decomposed,majority,weighted_f1,0.076044,-0.008641,0.159707,10000,176,-0.008996,0.159755
+dependency_group,difference,claude-sonnet-5-6 / decomposed,majority,accuracy,-0.072165,-0.153061,0.010101,10000,176,-0.153061,0.010101
+dependency_group,difference,claude-sonnet-5-6 / decomposed,majority,balanced_accuracy,0.147199,0.078071,0.220102,10000,176,0.078004,0.220134
+dependency_group,difference,claude-sonnet-5-6 / decomposed,majority,coverage,0.000000,0.000000,0.000000,10000,176,0.000000,0.000000
+dependency_group,difference,claude-sonnet-5-6 / decomposed,majority,misalignment_precision_conservative,0.452055,0.337346,0.565217,10000,176,0.337290,0.565789
+dependency_group,difference,claude-sonnet-5-6 / decomposed,majority,misalignment_recall_conservative,0.532258,0.397059,0.666667,10000,176,0.396825,0.663967
+dependency_group,difference,claude-sonnet-5-6 / decomposed,majority,misalignment_f1_conservative,0.488889,0.375000,0.589147,10000,176,0.375000,0.589147
+dependency_group,difference,claude-sonnet-5-6 / decomposed,majority,misalignment_precision_covered_only,0.452055,0.337346,0.565217,10000,176,0.337290,0.565789
+dependency_group,difference,claude-sonnet-5-6 / decomposed,majority,misalignment_recall_covered_only,0.532258,0.397059,0.666667,10000,176,0.396825,0.663967
+dependency_group,difference,claude-sonnet-5-6 / decomposed,majority,misalignment_f1_covered_only,0.488889,0.375000,0.589147,10000,176,0.375000,0.589147
+dependency_group,difference,claude-sonnet-5-6 / decomposed,majority,f1[Exact],-0.082543,-0.143615,-0.024181,10000,176,-0.143865,-0.024138
+dependency_group,difference,claude-sonnet-5-6 / decomposed,majority,f1[Missing],0.360656,0.193517,0.507463,10000,176,0.193021,0.507042
+dependency_group,difference,claude-sonnet-5-6 / decomposed,majority,f1[Tangling],0.508475,0.333333,0.655172,10000,176,0.333333,0.655172
+dependency_group,difference,claude-sonnet-5-6 / decomposed,majority,f1[Missing and Tangling],0.000000,0.000000,0.000000,10000,176,0.000000,0.000000
+dependency_group,difference,claude-sonnet-5-6 / decomposed,tfidf_logreg,macro_f1,0.031290,-0.060501,0.119734,10000,176,-0.060545,0.119784
+dependency_group,difference,claude-sonnet-5-6 / decomposed,tfidf_logreg,weighted_f1,-0.019735,-0.103423,0.061029,10000,176,-0.103507,0.061048
+dependency_group,difference,claude-sonnet-5-6 / decomposed,tfidf_logreg,accuracy,-0.056701,-0.140625,0.025641,10000,176,-0.140625,0.025641
+dependency_group,difference,claude-sonnet-5-6 / decomposed,tfidf_logreg,balanced_accuracy,0.030121,-0.066866,0.127946,10000,176,-0.066871,0.127746
+dependency_group,difference,claude-sonnet-5-6 / decomposed,tfidf_logreg,coverage,0.000000,0.000000,0.000000,10000,176,0.000000,0.000000
+dependency_group,difference,claude-sonnet-5-6 / decomposed,tfidf_logreg,misalignment_precision_conservative,-0.127945,-0.266886,0.008603,10000,176,-0.266563,0.008982
+dependency_group,difference,claude-sonnet-5-6 / decomposed,tfidf_logreg,misalignment_recall_conservative,0.064516,-0.118644,0.241379,10000,176,-0.118644,0.241379
+dependency_group,difference,claude-sonnet-5-6 / decomposed,tfidf_logreg,misalignment_f1_conservative,-0.028968,-0.174483,0.115839,10000,176,-0.174079,0.115971
+dependency_group,difference,claude-sonnet-5-6 / decomposed,tfidf_logreg,misalignment_precision_covered_only,-0.127945,-0.266886,0.008603,10000,176,-0.266563,0.008982
+dependency_group,difference,claude-sonnet-5-6 / decomposed,tfidf_logreg,misalignment_recall_covered_only,0.064516,-0.118644,0.241379,10000,176,-0.118644,0.241379
+dependency_group,difference,claude-sonnet-5-6 / decomposed,tfidf_logreg,misalignment_f1_covered_only,-0.028968,-0.174483,0.115839,10000,176,-0.174079,0.115971
+dependency_group,difference,claude-sonnet-5-6 / decomposed,tfidf_logreg,f1[Exact],-0.077075,-0.144036,-0.013341,10000,176,-0.144044,-0.013246
+dependency_group,difference,claude-sonnet-5-6 / decomposed,tfidf_logreg,f1[Missing],0.021033,-0.230581,0.269745,10000,176,-0.230658,0.269532
+dependency_group,difference,claude-sonnet-5-6 / decomposed,tfidf_logreg,f1[Tangling],0.181202,-0.021460,0.371457,10000,176,-0.021505,0.371397
+dependency_group,difference,claude-sonnet-5-6 / decomposed,tfidf_logreg,f1[Missing and Tangling],0.000000,0.000000,0.000000,10000,176,0.000000,0.000000
+dependency_group,difference,claude-sonnet-5-6 / decomposed,tfidf_linsvm,macro_f1,0.135833,0.051987,0.210960,10000,176,0.052005,0.210954
+dependency_group,difference,claude-sonnet-5-6 / decomposed,tfidf_linsvm,weighted_f1,0.030406,-0.052058,0.115585,10000,176,-0.052069,0.115582
+dependency_group,difference,claude-sonnet-5-6 / decomposed,tfidf_linsvm,accuracy,-0.077320,-0.157068,0.005025,10000,176,-0.157192,0.002104
+dependency_group,difference,claude-sonnet-5-6 / decomposed,tfidf_linsvm,balanced_accuracy,0.115712,0.035298,0.195169,10000,176,0.035477,0.195192
+dependency_group,difference,claude-sonnet-5-6 / decomposed,tfidf_linsvm,coverage,0.000000,0.000000,0.000000,10000,176,0.000000,0.000000
+dependency_group,difference,claude-sonnet-5-6 / decomposed,tfidf_linsvm,misalignment_precision_conservative,-0.262231,-0.500846,-0.003975,10000,176,-0.500717,-0.004087
+dependency_group,difference,claude-sonnet-5-6 / decomposed,tfidf_linsvm,misalignment_recall_conservative,0.370968,0.209677,0.524590,10000,176,0.210166,0.523810
+dependency_group,difference,claude-sonnet-5-6 / decomposed,tfidf_linsvm,misalignment_f1_conservative,0.225731,0.059686,0.379151,10000,176,0.059716,0.379250
+dependency_group,difference,claude-sonnet-5-6 / decomposed,tfidf_linsvm,misalignment_precision_covered_only,-0.262231,-0.500846,-0.003975,10000,176,-0.500717,-0.004087
+dependency_group,difference,claude-sonnet-5-6 / decomposed,tfidf_linsvm,misalignment_recall_covered_only,0.370968,0.209677,0.524590,10000,176,0.210166,0.523810
+dependency_group,difference,claude-sonnet-5-6 / decomposed,tfidf_linsvm,misalignment_f1_covered_only,0.225731,0.059686,0.379151,10000,176,0.059716,0.379250
+dependency_group,difference,claude-sonnet-5-6 / decomposed,tfidf_linsvm,f1[Exact],-0.093240,-0.154406,-0.033999,10000,176,-0.154493,-0.033898
+dependency_group,difference,claude-sonnet-5-6 / decomposed,tfidf_linsvm,f1[Missing],0.360656,0.193517,0.507463,10000,176,0.193021,0.507042
+dependency_group,difference,claude-sonnet-5-6 / decomposed,tfidf_linsvm,f1[Tangling],0.275916,0.023789,0.502884,10000,176,0.023659,0.502750
+dependency_group,difference,claude-sonnet-5-6 / decomposed,tfidf_linsvm,f1[Missing and Tangling],0.000000,0.000000,0.000000,10000,176,0.000000,0.000000
+dependency_group,difference,gpt-6.1-sol / minimal,majority,macro_f1,0.171486,0.100801,0.233390,10000,176,0.100722,0.233318
+dependency_group,difference,gpt-6.1-sol / minimal,majority,weighted_f1,0.061076,-0.022409,0.144411,10000,176,-0.022352,0.144383
+dependency_group,difference,gpt-6.1-sol / minimal,majority,accuracy,-0.092784,-0.173475,-0.015383,10000,176,-0.173469,-0.015385
+dependency_group,difference,gpt-6.1-sol / minimal,majority,balanced_accuracy,0.116459,0.049186,0.185475,10000,176,0.049200,0.185252
+dependency_group,difference,gpt-6.1-sol / minimal,majority,coverage,0.000000,0.000000,0.000000,10000,176,0.000000,0.000000
+dependency_group,difference,gpt-6.1-sol / minimal,majority,misalignment_precision_conservative,0.460526,0.347826,0.573333,10000,176,0.348485,0.573333
+dependency_group,difference,gpt-6.1-sol / minimal,majority,misalignment_recall_conservative,0.564516,0.430769,0.698413,10000,176,0.430769,0.698413
+dependency_group,difference,gpt-6.1-sol / minimal,majority,misalignment_f1_conservative,0.507246,0.396825,0.606903,10000,176,0.396825,0.606897
+dependency_group,difference,gpt-6.1-sol / minimal,majority,misalignment_precision_covered_only,0.460526,0.347826,0.573333,10000,176,0.348485,0.573333
+dependency_group,difference,gpt-6.1-sol / minimal,majority,misalignment_recall_covered_only,0.564516,0.430769,0.698413,10000,176,0.430769,0.698413
+dependency_group,difference,gpt-6.1-sol / minimal,majority,misalignment_f1_covered_only,0.507246,0.396825,0.606903,10000,176,0.396825,0.606897
+dependency_group,difference,gpt-6.1-sol / minimal,majority,f1[Exact],-0.081816,-0.146090,-0.021369,10000,176,-0.146101,-0.021338
+dependency_group,difference,gpt-6.1-sol / minimal,majority,f1[Missing],0.320000,0.139535,0.481481,10000,176,0.139535,0.480000
+dependency_group,difference,gpt-6.1-sol / minimal,majority,f1[Tangling],0.447761,0.280702,0.588235,10000,176,0.280702,0.588235
+dependency_group,difference,gpt-6.1-sol / minimal,majority,f1[Missing and Tangling],0.000000,0.000000,0.000000,10000,176,0.000000,0.000000
+dependency_group,difference,gpt-6.1-sol / minimal,tfidf_logreg,macro_f1,0.006129,-0.088479,0.098784,10000,176,-0.088786,0.098731
+dependency_group,difference,gpt-6.1-sol / minimal,tfidf_logreg,weighted_f1,-0.034703,-0.121738,0.047343,10000,176,-0.121786,0.047328
+dependency_group,difference,gpt-6.1-sol / minimal,tfidf_logreg,accuracy,-0.077320,-0.165803,0.005181,10000,176,-0.165312,0.005181
+dependency_group,difference,gpt-6.1-sol / minimal,tfidf_logreg,balanced_accuracy,-0.000619,-0.098463,0.100214,10000,176,-0.098692,0.100152
+dependency_group,difference,gpt-6.1-sol / minimal,tfidf_logreg,coverage,0.000000,0.000000,0.000000,10000,176,0.000000,0.000000
+dependency_group,difference,gpt-6.1-sol / minimal,tfidf_logreg,misalignment_precision_conservative,-0.119474,-0.259971,0.019057,10000,176,-0.259384,0.019355
+dependency_group,difference,gpt-6.1-sol / minimal,tfidf_logreg,misalignment_recall_conservative,0.096774,-0.092105,0.281250,10000,176,-0.091417,0.281250
+dependency_group,difference,gpt-6.1-sol / minimal,tfidf_logreg,misalignment_f1_conservative,-0.010611,-0.155064,0.134226,10000,176,-0.154215,0.134386
+dependency_group,difference,gpt-6.1-sol / minimal,tfidf_logreg,misalignment_precision_covered_only,-0.119474,-0.259971,0.019057,10000,176,-0.259384,0.019355
+dependency_group,difference,gpt-6.1-sol / minimal,tfidf_logreg,misalignment_recall_covered_only,0.096774,-0.092105,0.281250,10000,176,-0.091417,0.281250
+dependency_group,difference,gpt-6.1-sol / minimal,tfidf_logreg,misalignment_f1_covered_only,-0.010611,-0.155064,0.134226,10000,176,-0.154215,0.134386
+dependency_group,difference,gpt-6.1-sol / minimal,tfidf_logreg,f1[Exact],-0.076348,-0.146555,-0.009632,10000,176,-0.146700,-0.009622
+dependency_group,difference,gpt-6.1-sol / minimal,tfidf_logreg,f1[Missing],-0.019623,-0.293513,0.261440,10000,176,-0.293613,0.260490
+dependency_group,difference,gpt-6.1-sol / minimal,tfidf_logreg,f1[Tangling],0.120488,-0.078249,0.309682,10000,176,-0.078280,0.309605
+dependency_group,difference,gpt-6.1-sol / minimal,tfidf_logreg,f1[Missing and Tangling],0.000000,0.000000,0.000000,10000,176,0.000000,0.000000
+dependency_group,difference,gpt-6.1-sol / minimal,tfidf_linsvm,macro_f1,0.110673,0.026429,0.186934,10000,176,0.026074,0.186957
+dependency_group,difference,gpt-6.1-sol / minimal,tfidf_linsvm,weighted_f1,0.015437,-0.067405,0.097232,10000,176,-0.067415,0.097079
+dependency_group,difference,gpt-6.1-sol / minimal,tfidf_linsvm,accuracy,-0.097938,-0.178947,-0.019897,10000,176,-0.178947,-0.020101
+dependency_group,difference,gpt-6.1-sol / minimal,tfidf_linsvm,balanced_accuracy,0.084972,0.007245,0.161282,10000,176,0.006977,0.161210
+dependency_group,difference,gpt-6.1-sol / minimal,tfidf_linsvm,coverage,0.000000,0.000000,0.000000,10000,176,0.000000,0.000000
+dependency_group,difference,gpt-6.1-sol / minimal,tfidf_linsvm,misalignment_precision_conservative,-0.253759,-0.496591,0.006498,10000,176,-0.496487,0.006494
+dependency_group,difference,gpt-6.1-sol / minimal,tfidf_linsvm,misalignment_recall_conservative,0.403226,0.250000,0.553846,10000,176,0.248620,0.553846
+dependency_group,difference,gpt-6.1-sol / minimal,tfidf_linsvm,misalignment_f1_conservative,0.244088,0.082540,0.396747,10000,176,0.082745,0.397101
+dependency_group,difference,gpt-6.1-sol / minimal,tfidf_linsvm,misalignment_precision_covered_only,-0.253759,-0.496591,0.006498,10000,176,-0.496487,0.006494
+dependency_group,difference,gpt-6.1-sol / minimal,tfidf_linsvm,misalignment_recall_covered_only,0.403226,0.250000,0.553846,10000,176,0.248620,0.553846
+dependency_group,difference,gpt-6.1-sol / minimal,tfidf_linsvm,misalignment_f1_covered_only,0.244088,0.082540,0.396747,10000,176,0.082745,0.397101
+dependency_group,difference,gpt-6.1-sol / minimal,tfidf_linsvm,f1[Exact],-0.092513,-0.157562,-0.030629,10000,176,-0.157577,-0.030732
+dependency_group,difference,gpt-6.1-sol / minimal,tfidf_linsvm,f1[Missing],0.320000,0.139535,0.481481,10000,176,0.139535,0.480000
+dependency_group,difference,gpt-6.1-sol / minimal,tfidf_linsvm,f1[Tangling],0.215203,-0.028871,0.436364,10000,176,-0.030561,0.436374
+dependency_group,difference,gpt-6.1-sol / minimal,tfidf_linsvm,f1[Missing and Tangling],0.000000,0.000000,0.000000,10000,176,0.000000,0.000000
+dependency_group,difference,gpt-6.1-sol / rubric,majority,macro_f1,0.155811,0.087006,0.218065,10000,176,0.086992,0.218106
+dependency_group,difference,gpt-6.1-sol / rubric,majority,weighted_f1,0.017085,-0.074059,0.107338,10000,176,-0.074077,0.107276
+dependency_group,difference,gpt-6.1-sol / rubric,majority,accuracy,-0.149485,-0.238579,-0.061856,10000,176,-0.238579,-0.061856
+dependency_group,difference,gpt-6.1-sol / rubric,majority,balanced_accuracy,0.112872,0.041287,0.185900,10000,176,0.041135,0.185566
+dependency_group,difference,gpt-6.1-sol / rubric,majority,coverage,0.000000,0.000000,0.000000,10000,176,0.000000,0.000000
+dependency_group,difference,gpt-6.1-sol / rubric,majority,misalignment_precision_conservative,0.406593,0.305263,0.510204,10000,176,0.305556,0.510294
+dependency_group,difference,gpt-6.1-sol / rubric,majority,misalignment_recall_conservative,0.596774,0.461538,0.727273,10000,176,0.461108,0.727273
+dependency_group,difference,gpt-6.1-sol / rubric,majority,misalignment_f1_conservative,0.483660,0.377944,0.578321,10000,176,0.377622,0.578313
+dependency_group,difference,gpt-6.1-sol / rubric,majority,misalignment_precision_covered_only,0.406593,0.305263,0.510204,10000,176,0.305556,0.510294
+dependency_group,difference,gpt-6.1-sol / rubric,majority,misalignment_recall_covered_only,0.596774,0.461538,0.727273,10000,176,0.461108,0.727273
+dependency_group,difference,gpt-6.1-sol / rubric,majority,misalignment_f1_covered_only,0.483660,0.377944,0.578321,10000,176,0.377622,0.578313
+dependency_group,difference,gpt-6.1-sol / rubric,majority,f1[Exact],-0.145986,-0.218025,-0.075957,10000,176,-0.218219,-0.075753
+dependency_group,difference,gpt-6.1-sol / rubric,majority,f1[Missing],0.338462,0.181818,0.480000,10000,176,0.181818,0.480000
+dependency_group,difference,gpt-6.1-sol / rubric,majority,f1[Tangling],0.430769,0.259259,0.575770,10000,176,0.259259,0.575758
+dependency_group,difference,gpt-6.1-sol / rubric,majority,f1[Missing and Tangling],0.000000,0.000000,0.000000,10000,176,0.000000,0.000000
+dependency_group,difference,gpt-6.1-sol / rubric,tfidf_logreg,macro_f1,-0.009546,-0.108970,0.086355,10000,176,-0.108971,0.086378
+dependency_group,difference,gpt-6.1-sol / rubric,tfidf_logreg,weighted_f1,-0.078694,-0.171763,0.011423,10000,176,-0.171792,0.011641
+dependency_group,difference,gpt-6.1-sol / rubric,tfidf_logreg,accuracy,-0.134021,-0.227979,-0.041885,10000,176,-0.227979,-0.041885
+dependency_group,difference,gpt-6.1-sol / rubric,tfidf_logreg,balanced_accuracy,-0.004207,-0.114994,0.103778,10000,176,-0.114997,0.103752
+dependency_group,difference,gpt-6.1-sol / rubric,tfidf_logreg,coverage,0.000000,0.000000,0.000000,10000,176,0.000000,0.000000
+dependency_group,difference,gpt-6.1-sol / rubric,tfidf_logreg,misalignment_precision_conservative,-0.173407,-0.310835,-0.037987,10000,176,-0.310675,-0.037743
+dependency_group,difference,gpt-6.1-sol / rubric,tfidf_logreg,misalignment_recall_conservative,0.129032,-0.067797,0.321429,10000,176,-0.067797,0.321429
+dependency_group,difference,gpt-6.1-sol / rubric,tfidf_logreg,misalignment_f1_conservative,-0.034197,-0.185013,0.113514,10000,176,-0.184783,0.113592
+dependency_group,difference,gpt-6.1-sol / rubric,tfidf_logreg,misalignment_precision_covered_only,-0.173407,-0.310835,-0.037987,10000,176,-0.310675,-0.037743
+dependency_group,difference,gpt-6.1-sol / rubric,tfidf_logreg,misalignment_recall_covered_only,0.129032,-0.067797,0.321429,10000,176,-0.067797,0.321429
+dependency_group,difference,gpt-6.1-sol / rubric,tfidf_logreg,misalignment_f1_covered_only,-0.034197,-0.185013,0.113514,10000,176,-0.184783,0.113592
+dependency_group,difference,gpt-6.1-sol / rubric,tfidf_logreg,f1[Exact],-0.140518,-0.221158,-0.065046,10000,176,-0.221228,-0.065248
+dependency_group,difference,gpt-6.1-sol / rubric,tfidf_logreg,f1[Missing],-0.001161,-0.261194,0.254548,10000,176,-0.261202,0.254180
+dependency_group,difference,gpt-6.1-sol / rubric,tfidf_logreg,f1[Tangling],0.103497,-0.142377,0.330985,10000,176,-0.142560,0.330989
+dependency_group,difference,gpt-6.1-sol / rubric,tfidf_logreg,f1[Missing and Tangling],0.000000,0.000000,0.000000,10000,176,0.000000,0.000000
+dependency_group,difference,gpt-6.1-sol / rubric,tfidf_linsvm,macro_f1,0.094997,0.005227,0.175643,10000,176,0.005144,0.175552
+dependency_group,difference,gpt-6.1-sol / rubric,tfidf_linsvm,weighted_f1,-0.028554,-0.119845,0.063885,10000,176,-0.120003,0.063777
+dependency_group,difference,gpt-6.1-sol / rubric,tfidf_linsvm,accuracy,-0.154639,-0.246073,-0.065648,10000,176,-0.246073,-0.065516
+dependency_group,difference,gpt-6.1-sol / rubric,tfidf_linsvm,balanced_accuracy,0.081385,-0.006097,0.166282,10000,176,-0.006434,0.165887
+dependency_group,difference,gpt-6.1-sol / rubric,tfidf_linsvm,coverage,0.000000,0.000000,0.000000,10000,176,0.000000,0.000000
+dependency_group,difference,gpt-6.1-sol / rubric,tfidf_linsvm,misalignment_precision_conservative,-0.307692,-0.543481,-0.056195,10000,176,-0.543524,-0.055779
+dependency_group,difference,gpt-6.1-sol / rubric,tfidf_linsvm,misalignment_recall_conservative,0.435484,0.287879,0.578966,10000,176,0.287879,0.578947
+dependency_group,difference,gpt-6.1-sol / rubric,tfidf_linsvm,misalignment_f1_conservative,0.220502,0.063502,0.365816,10000,176,0.064081,0.366038
+dependency_group,difference,gpt-6.1-sol / rubric,tfidf_linsvm,misalignment_precision_covered_only,-0.307692,-0.543481,-0.056195,10000,176,-0.543524,-0.055779
+dependency_group,difference,gpt-6.1-sol / rubric,tfidf_linsvm,misalignment_recall_covered_only,0.435484,0.287879,0.578966,10000,176,0.287879,0.578947
+dependency_group,difference,gpt-6.1-sol / rubric,tfidf_linsvm,misalignment_f1_covered_only,0.220502,0.063502,0.365816,10000,176,0.064081,0.366038
+dependency_group,difference,gpt-6.1-sol / rubric,tfidf_linsvm,f1[Exact],-0.156683,-0.229676,-0.087182,10000,176,-0.229791,-0.087155
+dependency_group,difference,gpt-6.1-sol / rubric,tfidf_linsvm,f1[Missing],0.338462,0.181818,0.480000,10000,176,0.181818,0.480000
+dependency_group,difference,gpt-6.1-sol / rubric,tfidf_linsvm,f1[Tangling],0.198211,-0.079884,0.448166,10000,176,-0.080167,0.448438
+dependency_group,difference,gpt-6.1-sol / rubric,tfidf_linsvm,f1[Missing and Tangling],0.000000,0.000000,0.000000,10000,176,0.000000,0.000000
+dependency_group,difference,gpt-6.1-sol / decomposed,majority,macro_f1,0.128604,0.061907,0.188791,10000,176,0.061883,0.188924
+dependency_group,difference,gpt-6.1-sol / decomposed,majority,weighted_f1,-0.018680,-0.111916,0.072955,10000,176,-0.112049,0.072845
+dependency_group,difference,gpt-6.1-sol / decomposed,majority,accuracy,-0.190722,-0.281250,-0.102564,10000,176,-0.281250,-0.102564
+dependency_group,difference,gpt-6.1-sol / decomposed,majority,balanced_accuracy,0.089999,0.019510,0.162099,10000,176,0.019408,0.161821
+dependency_group,difference,gpt-6.1-sol / decomposed,majority,coverage,0.000000,0.000000,0.000000,10000,176,0.000000,0.000000
+dependency_group,difference,gpt-6.1-sol / decomposed,majority,misalignment_precision_conservative,0.390000,0.293478,0.485437,10000,176,0.293578,0.485437
+dependency_group,difference,gpt-6.1-sol / decomposed,majority,misalignment_recall_conservative,0.629032,0.492308,0.757576,10000,176,0.492308,0.755102
+dependency_group,difference,gpt-6.1-sol / decomposed,majority,misalignment_f1_conservative,0.481481,0.379085,0.573248,10000,176,0.379085,0.573204
+dependency_group,difference,gpt-6.1-sol / decomposed,majority,misalignment_precision_covered_only,0.390000,0.293478,0.485437,10000,176,0.293578,0.485437
+dependency_group,difference,gpt-6.1-sol / decomposed,majority,misalignment_recall_covered_only,0.629032,0.492308,0.757576,10000,176,0.492308,0.755102
+dependency_group,difference,gpt-6.1-sol / decomposed,majority,misalignment_f1_covered_only,0.481481,0.379085,0.573248,10000,176,0.379085,0.573204
+dependency_group,difference,gpt-6.1-sol / decomposed,majority,f1[Exact],-0.181497,-0.257901,-0.107647,10000,176,-0.258251,-0.107667
+dependency_group,difference,gpt-6.1-sol / decomposed,majority,f1[Missing],0.322581,0.163265,0.466667,10000,176,0.163265,0.466667
+dependency_group,difference,gpt-6.1-sol / decomposed,majority,f1[Tangling],0.373333,0.218736,0.511111,10000,176,0.217846,0.511111
+dependency_group,difference,gpt-6.1-sol / decomposed,majority,f1[Missing and Tangling],0.000000,0.000000,0.000000,10000,176,0.000000,0.000000
+dependency_group,difference,gpt-6.1-sol / decomposed,tfidf_logreg,macro_f1,-0.036753,-0.135560,0.057802,10000,176,-0.135573,0.057776
+dependency_group,difference,gpt-6.1-sol / decomposed,tfidf_logreg,weighted_f1,-0.114459,-0.208998,-0.023091,10000,176,-0.209029,-0.023118
+dependency_group,difference,gpt-6.1-sol / decomposed,tfidf_logreg,accuracy,-0.175258,-0.270408,-0.082474,10000,176,-0.270408,-0.082474
+dependency_group,difference,gpt-6.1-sol / decomposed,tfidf_logreg,balanced_accuracy,-0.027080,-0.133875,0.079516,10000,176,-0.133897,0.079326
+dependency_group,difference,gpt-6.1-sol / decomposed,tfidf_logreg,coverage,0.000000,0.000000,0.000000,10000,176,0.000000,0.000000
+dependency_group,difference,gpt-6.1-sol / decomposed,tfidf_logreg,misalignment_precision_conservative,-0.190000,-0.326316,-0.059287,10000,176,-0.326201,-0.059219
+dependency_group,difference,gpt-6.1-sol / decomposed,tfidf_logreg,misalignment_recall_conservative,0.161290,-0.031746,0.345455,10000,176,-0.031461,0.345550
+dependency_group,difference,gpt-6.1-sol / decomposed,tfidf_logreg,misalignment_f1_conservative,-0.036376,-0.180771,0.105576,10000,176,-0.180380,0.105731
+dependency_group,difference,gpt-6.1-sol / decomposed,tfidf_logreg,misalignment_precision_covered_only,-0.190000,-0.326316,-0.059287,10000,176,-0.326201,-0.059219
+dependency_group,difference,gpt-6.1-sol / decomposed,tfidf_logreg,misalignment_recall_covered_only,0.161290,-0.031746,0.345455,10000,176,-0.031461,0.345550
+dependency_group,difference,gpt-6.1-sol / decomposed,tfidf_logreg,misalignment_f1_covered_only,-0.036376,-0.180771,0.105576,10000,176,-0.180380,0.105731
+dependency_group,difference,gpt-6.1-sol / decomposed,tfidf_logreg,f1[Exact],-0.176029,-0.259823,-0.095758,10000,176,-0.259407,-0.095793
+dependency_group,difference,gpt-6.1-sol / decomposed,tfidf_logreg,f1[Missing],-0.017042,-0.273048,0.238099,10000,176,-0.273077,0.237143
+dependency_group,difference,gpt-6.1-sol / decomposed,tfidf_logreg,f1[Tangling],0.046061,-0.186062,0.265245,10000,176,-0.186431,0.265308
+dependency_group,difference,gpt-6.1-sol / decomposed,tfidf_logreg,f1[Missing and Tangling],0.000000,0.000000,0.000000,10000,176,0.000000,0.000000
+dependency_group,difference,gpt-6.1-sol / decomposed,tfidf_linsvm,macro_f1,0.067790,-0.020064,0.146853,10000,176,-0.020282,0.146866
+dependency_group,difference,gpt-6.1-sol / decomposed,tfidf_linsvm,weighted_f1,-0.064318,-0.158825,0.029928,10000,176,-0.158877,0.029875
+dependency_group,difference,gpt-6.1-sol / decomposed,tfidf_linsvm,accuracy,-0.195876,-0.288660,-0.104153,10000,176,-0.288660,-0.104167
+dependency_group,difference,gpt-6.1-sol / decomposed,tfidf_linsvm,balanced_accuracy,0.058512,-0.027292,0.144138,10000,176,-0.027902,0.143956
+dependency_group,difference,gpt-6.1-sol / decomposed,tfidf_linsvm,coverage,0.000000,0.000000,0.000000,10000,176,0.000000,0.000000
+dependency_group,difference,gpt-6.1-sol / decomposed,tfidf_linsvm,misalignment_precision_conservative,-0.324286,-0.557444,-0.069998,10000,176,-0.557270,-0.069970
+dependency_group,difference,gpt-6.1-sol / decomposed,tfidf_linsvm,misalignment_recall_conservative,0.467742,0.317460,0.612903,10000,176,0.317460,0.612245
+dependency_group,difference,gpt-6.1-sol / decomposed,tfidf_linsvm,misalignment_f1_conservative,0.218324,0.062366,0.364232,10000,176,0.063075,0.364558
+dependency_group,difference,gpt-6.1-sol / decomposed,tfidf_linsvm,misalignment_precision_covered_only,-0.324286,-0.557444,-0.069998,10000,176,-0.557270,-0.069970
+dependency_group,difference,gpt-6.1-sol / decomposed,tfidf_linsvm,misalignment_recall_covered_only,0.467742,0.317460,0.612903,10000,176,0.317460,0.612245
+dependency_group,difference,gpt-6.1-sol / decomposed,tfidf_linsvm,misalignment_f1_covered_only,0.218324,0.062366,0.364232,10000,176,0.063075,0.364558
+dependency_group,difference,gpt-6.1-sol / decomposed,tfidf_linsvm,f1[Exact],-0.192194,-0.269767,-0.117116,10000,176,-0.269779,-0.117208
+dependency_group,difference,gpt-6.1-sol / decomposed,tfidf_linsvm,f1[Missing],0.322581,0.163265,0.466667,10000,176,0.163265,0.466667
+dependency_group,difference,gpt-6.1-sol / decomposed,tfidf_linsvm,f1[Tangling],0.140775,-0.126787,0.381765,10000,176,-0.127273,0.381977
+dependency_group,difference,gpt-6.1-sol / decomposed,tfidf_linsvm,f1[Missing and Tangling],0.000000,0.000000,0.000000,10000,176,0.000000,0.000000

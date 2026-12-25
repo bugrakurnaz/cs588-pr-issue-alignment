@@ -1,0 +1,161 @@
+{
+  "synthetic_test_data": false,
+  "registered": 6,
+  "scored": 6,
+  "interim": false,
+  "family_size": 18,
+  "primary_analysis": "all 194 pairs",
+  "common_subset_sizes": {
+    "common_full_input": 194,
+    "common_answered": 194,
+    "without_later_text": 185
+  },
+  "conditional_on": "fixed predictions; intervals and tests do not cover retraining or repeated sampling of the LLM",
+  "rules": {
+    "_status": "Frozen on 22 Dec 2026 before any benchmark prediction existed (reports/DECISION_LOG.md). Do not edit after execution; record changes as deviations.",
+    "classes": [
+      "Exact",
+      "Missing",
+      "Tangling",
+      "Missing and Tangling"
+    ],
+    "four_class": {
+      "zero_division": 0,
+      "primary_metric": "macro_f1",
+      "abstain_or_missing": "stays in the denominator: a false negative for its true class, a false positive for no class, and wrong for accuracy; shown in its own confusion-matrix column"
+    },
+    "binary_misalignment": {
+      "positive": [
+        "Missing",
+        "Tangling",
+        "Missing and Tangling"
+      ],
+      "conservative": "every uncovered pair is an error: on a misaligned pair it is a false negative; on an Exact pair it is added to the precision denominator like a false positive",
+      "covered_only": "computed on covered pairs only, always shown together with coverage"
+    },
+    "bootstrap": {
+      "resamples": 10000,
+      "ci": "percentile 95%",
+      "primary": {
+        "unit": "pair",
+        "stratified_by": "true label",
+        "seed": 5880
+      },
+      "sensitivity": {
+        "unit": "group_id",
+        "stratified_by": null,
+        "seed": 5882
+      },
+      "paired": "the same resampled indices are used for every system",
+      "absent_class": "its F1 and recall are 0 by zero_division=0, so macro averages always divide by 4; the number of such resamples is reported, with the interval recomputed without them. Stratified resampling cannot lose a class."
+    },
+    "permutation": {
+      "permutations": 10000,
+      "statistic": "absolute difference in four-class macro-F1",
+      "p_value": "(1 + number of permuted statistics >= observed) / (1 + permutations)",
+      "primary": {
+        "unit": "pair",
+        "seed": 5881
+      },
+      "sensitivity": {
+        "unit": "group_id",
+        "seed": 5883
+      }
+    },
+    "comparison_families": {
+      "correction": "Holm, alpha 0.05, applied within each family",
+      "baseline_vs_baseline": [
+        [
+          "tfidf_logreg",
+          "majority"
+        ],
+        [
+          "tfidf_linsvm",
+          "majority"
+        ],
+        [
+          "tfidf_logreg",
+          "tfidf_linsvm"
+        ]
+      ],
+      "llm_vs_baseline": {
+        "baselines": [
+          "majority",
+          "tfidf_logreg",
+          "tfidf_linsvm"
+        ],
+        "baseline_run": "repeat0 of the primary experiment",
+        "metric": "macro_f1",
+        "members": "every delivered LLM configuration (model version x prompt condition) against each of the three baselines, on all 194 pairs",
+        "size": "3 x number of LLM configurations",
+        "rule": "All configurations must be listed in llm_configurations before any of their predictions are scored. None may be dropped afterwards.",
+        "llm_configurations": [
+          {
+            "system": "Anthropic Claude",
+            "model_version": "claude-sonnet-5-6",
+            "condition": "minimal",
+            "run_id": "r1",
+            "prompt_version": "minimal-v1"
+          },
+          {
+            "system": "Anthropic Claude",
+            "model_version": "claude-sonnet-5-6",
+            "condition": "rubric",
+            "run_id": "r1",
+            "prompt_version": "rubric-v1"
+          },
+          {
+            "system": "Anthropic Claude",
+            "model_version": "claude-sonnet-5-6",
+            "condition": "decomposed",
+            "run_id": "r1",
+            "prompt_version": "decomposed-v1"
+          },
+          {
+            "system": "OpenAI GPT",
+            "model_version": "gpt-6.1-sol",
+            "condition": "minimal",
+            "run_id": "r1",
+            "prompt_version": "minimal-v1"
+          },
+          {
+            "system": "OpenAI GPT",
+            "model_version": "gpt-6.1-sol",
+            "condition": "rubric",
+            "run_id": "r1",
+            "prompt_version": "rubric-v1"
+          },
+          {
+            "system": "OpenAI GPT",
+            "model_version": "gpt-6.1-sol",
+            "condition": "decomposed",
+            "run_id": "r1",
+            "prompt_version": "decomposed-v1"
+          }
+        ]
+      }
+    }
+  },
+  "labels_sha256": "89adb1a858bf15afad4b66b5ac2b8b791b75e2638ca51e3622ec38fbdba502aa",
+  "baseline_predictions_sha256": {
+    "majority": "c874670b07702c0f478935ce21d29f4962d1dbe5838fab5910fd734fdda9f643",
+    "tfidf_logreg": "213dbd11ffeeeb61b036f31586b269db4c498783fcdf0a7e6c4f462792761471",
+    "tfidf_linsvm": "0141f6b5cae476393a3d0cd25189f4f288ebab53ef9ae5d7028823ca47e02dd4"
+  },
+  "outputs": {
+    "confusion_matrix_claude-sonnet-5-6_decomposed.csv": "55597b5d1140a6832d4073591d6362c7bf82dbb2de45a54510be394ca1ac8ed6",
+    "confusion_matrix_claude-sonnet-5-6_minimal.csv": "a1ef8061958f8c0955dba4fe614de899846d1cfd50b3a77dd067e661678c855e",
+    "confusion_matrix_claude-sonnet-5-6_rubric.csv": "d98d7674582ae971cf88b384e6b572072de84912e971ed825471b4538a0a520f",
+    "confusion_matrix_gpt-6.1-sol_decomposed.csv": "6246406d92383cd87665ee9e518d8aec629e7eb9d67df8e4e7da0642b7ea5891",
+    "confusion_matrix_gpt-6.1-sol_minimal.csv": "e5152368c00d3ae6d018cf7b9f7b9c455bc8f40f0df73dc87013b22a2fba2e89",
+    "confusion_matrix_gpt-6.1-sol_rubric.csv": "684519b4e05ed4c68d15912217d93c916d9a75834a9ba8cd32460f1783701e1e",
+    "llm_common_subset_metrics.csv": "f6289f2a31125e8b347cd789c0669d368f701100ac6d5922d46cffab8bf10242",
+    "llm_common_subset_pairs.csv": "e24fa36a4f9315d3c4896f7a07a7878ca3f2359f8ec1fbc57815dcf5e7e1919d",
+    "llm_confidence_intervals.csv": "a3b1cc323cb7ed308ffad502a19380a05862d11a69721882bd368abd6c48f636",
+    "llm_cost_and_latency.csv": "c23dec2027111846fc70de2fe092c70c678d5f2b87ff9f0602d7648cd3acaa18",
+    "llm_coverage.csv": "44c385838ccd1c817b805a03db126210c16557b75795e8d0a1836f0a644d414d",
+    "llm_metrics.csv": "f848402f534d5398d1e9e89083f26c9a55fa6c74e4a83c8fc17cf5a377e54844",
+    "llm_per_class_metrics.csv": "b8d16ae19459060229f356874b12baadee7ef698cf6b9c952a25006216bfc3f9",
+    "llm_vs_baseline_comparisons.csv": "3bf8e2eb254b0164aaf618ec72a3d2f1ad914be0c0ac9712d09c05261f224cc2"
+  }
+}

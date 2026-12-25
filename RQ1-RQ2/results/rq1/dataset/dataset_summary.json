@@ -1,0 +1,30 @@
+{
+  "pairs": 194,
+  "unique_prs": 192,
+  "unique_issues": 191,
+  "dependency_groups": 189,
+  "labels": {
+    "Exact": 132,
+    "Missing": 26,
+    "Tangling": 32,
+    "Missing and Tangling": 4
+  },
+  "label_percent": {
+    "Exact": 68.04,
+    "Missing": 13.4,
+    "Tangling": 16.49,
+    "Missing and Tangling": 2.06
+  },
+  "merge_status": {
+    "Merged": 163,
+    "Unmerged": 31
+  },
+  "exact_percent_of_merged": 75.46,
+  "exact_percent_of_unmerged": 29.03,
+  "original_annotators": {
+    "raw_agreement": 0.8402,
+    "cohen_kappa": 0.6435
+  },
+  "pairs_with_verified_later_text": 9,
+  "pr_bodies_citing_a_later_number": 5
+}

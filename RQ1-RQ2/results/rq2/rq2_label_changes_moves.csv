@@ -1,0 +1,97 @@
+model_version,from_condition,to_condition,from_label,to_label,pairs
+claude-sonnet-5-6,minimal,rubric,Exact,Exact,116
+claude-sonnet-5-6,minimal,rubric,Exact,Missing,4
+claude-sonnet-5-6,minimal,rubric,Exact,Tangling,5
+claude-sonnet-5-6,minimal,rubric,Exact,Missing and Tangling,0
+claude-sonnet-5-6,minimal,rubric,Missing,Exact,0
+claude-sonnet-5-6,minimal,rubric,Missing,Missing,27
+claude-sonnet-5-6,minimal,rubric,Missing,Tangling,0
+claude-sonnet-5-6,minimal,rubric,Missing,Missing and Tangling,1
+claude-sonnet-5-6,minimal,rubric,Tangling,Exact,9
+claude-sonnet-5-6,minimal,rubric,Tangling,Missing,1
+claude-sonnet-5-6,minimal,rubric,Tangling,Tangling,21
+claude-sonnet-5-6,minimal,rubric,Tangling,Missing and Tangling,1
+claude-sonnet-5-6,minimal,rubric,Missing and Tangling,Exact,0
+claude-sonnet-5-6,minimal,rubric,Missing and Tangling,Missing,0
+claude-sonnet-5-6,minimal,rubric,Missing and Tangling,Tangling,0
+claude-sonnet-5-6,minimal,rubric,Missing and Tangling,Missing and Tangling,9
+claude-sonnet-5-6,rubric,decomposed,Exact,Exact,119
+claude-sonnet-5-6,rubric,decomposed,Exact,Missing,3
+claude-sonnet-5-6,rubric,decomposed,Exact,Tangling,3
+claude-sonnet-5-6,rubric,decomposed,Exact,Missing and Tangling,0
+claude-sonnet-5-6,rubric,decomposed,Missing,Exact,1
+claude-sonnet-5-6,rubric,decomposed,Missing,Missing,31
+claude-sonnet-5-6,rubric,decomposed,Missing,Tangling,0
+claude-sonnet-5-6,rubric,decomposed,Missing,Missing and Tangling,0
+claude-sonnet-5-6,rubric,decomposed,Tangling,Exact,1
+claude-sonnet-5-6,rubric,decomposed,Tangling,Missing,0
+claude-sonnet-5-6,rubric,decomposed,Tangling,Tangling,24
+claude-sonnet-5-6,rubric,decomposed,Tangling,Missing and Tangling,1
+claude-sonnet-5-6,rubric,decomposed,Missing and Tangling,Exact,0
+claude-sonnet-5-6,rubric,decomposed,Missing and Tangling,Missing,1
+claude-sonnet-5-6,rubric,decomposed,Missing and Tangling,Tangling,0
+claude-sonnet-5-6,rubric,decomposed,Missing and Tangling,Missing and Tangling,10
+claude-sonnet-5-6,minimal,decomposed,Exact,Exact,112
+claude-sonnet-5-6,minimal,decomposed,Exact,Missing,7
+claude-sonnet-5-6,minimal,decomposed,Exact,Tangling,6
+claude-sonnet-5-6,minimal,decomposed,Exact,Missing and Tangling,0
+claude-sonnet-5-6,minimal,decomposed,Missing,Exact,1
+claude-sonnet-5-6,minimal,decomposed,Missing,Missing,26
+claude-sonnet-5-6,minimal,decomposed,Missing,Tangling,0
+claude-sonnet-5-6,minimal,decomposed,Missing,Missing and Tangling,1
+claude-sonnet-5-6,minimal,decomposed,Tangling,Exact,8
+claude-sonnet-5-6,minimal,decomposed,Tangling,Missing,1
+claude-sonnet-5-6,minimal,decomposed,Tangling,Tangling,21
+claude-sonnet-5-6,minimal,decomposed,Tangling,Missing and Tangling,2
+claude-sonnet-5-6,minimal,decomposed,Missing and Tangling,Exact,0
+claude-sonnet-5-6,minimal,decomposed,Missing and Tangling,Missing,1
+claude-sonnet-5-6,minimal,decomposed,Missing and Tangling,Tangling,0
+claude-sonnet-5-6,minimal,decomposed,Missing and Tangling,Missing and Tangling,8
+gpt-6.1-sol,minimal,rubric,Exact,Exact,98
+gpt-6.1-sol,minimal,rubric,Exact,Missing,12
+gpt-6.1-sol,minimal,rubric,Exact,Tangling,7
+gpt-6.1-sol,minimal,rubric,Exact,Missing and Tangling,1
+gpt-6.1-sol,minimal,rubric,Missing,Exact,0
+gpt-6.1-sol,minimal,rubric,Missing,Missing,24
+gpt-6.1-sol,minimal,rubric,Missing,Tangling,0
+gpt-6.1-sol,minimal,rubric,Missing,Missing and Tangling,0
+gpt-6.1-sol,minimal,rubric,Tangling,Exact,4
+gpt-6.1-sol,minimal,rubric,Tangling,Missing,0
+gpt-6.1-sol,minimal,rubric,Tangling,Tangling,26
+gpt-6.1-sol,minimal,rubric,Tangling,Missing and Tangling,5
+gpt-6.1-sol,minimal,rubric,Missing and Tangling,Exact,1
+gpt-6.1-sol,minimal,rubric,Missing and Tangling,Missing,3
+gpt-6.1-sol,minimal,rubric,Missing and Tangling,Tangling,0
+gpt-6.1-sol,minimal,rubric,Missing and Tangling,Missing and Tangling,13
+gpt-6.1-sol,rubric,decomposed,Exact,Exact,93
+gpt-6.1-sol,rubric,decomposed,Exact,Missing,0
+gpt-6.1-sol,rubric,decomposed,Exact,Tangling,9
+gpt-6.1-sol,rubric,decomposed,Exact,Missing and Tangling,1
+gpt-6.1-sol,rubric,decomposed,Missing,Exact,1
+gpt-6.1-sol,rubric,decomposed,Missing,Missing,35
+gpt-6.1-sol,rubric,decomposed,Missing,Tangling,0
+gpt-6.1-sol,rubric,decomposed,Missing,Missing and Tangling,3
+gpt-6.1-sol,rubric,decomposed,Tangling,Exact,0
+gpt-6.1-sol,rubric,decomposed,Tangling,Missing,0
+gpt-6.1-sol,rubric,decomposed,Tangling,Tangling,32
+gpt-6.1-sol,rubric,decomposed,Tangling,Missing and Tangling,1
+gpt-6.1-sol,rubric,decomposed,Missing and Tangling,Exact,0
+gpt-6.1-sol,rubric,decomposed,Missing and Tangling,Missing,1
+gpt-6.1-sol,rubric,decomposed,Missing and Tangling,Tangling,2
+gpt-6.1-sol,rubric,decomposed,Missing and Tangling,Missing and Tangling,16
+gpt-6.1-sol,minimal,decomposed,Exact,Exact,91
+gpt-6.1-sol,minimal,decomposed,Exact,Missing,11
+gpt-6.1-sol,minimal,decomposed,Exact,Tangling,14
+gpt-6.1-sol,minimal,decomposed,Exact,Missing and Tangling,2
+gpt-6.1-sol,minimal,decomposed,Missing,Exact,0
+gpt-6.1-sol,minimal,decomposed,Missing,Missing,21
+gpt-6.1-sol,minimal,decomposed,Missing,Tangling,0
+gpt-6.1-sol,minimal,decomposed,Missing,Missing and Tangling,3
+gpt-6.1-sol,minimal,decomposed,Tangling,Exact,2
+gpt-6.1-sol,minimal,decomposed,Tangling,Missing,0
+gpt-6.1-sol,minimal,decomposed,Tangling,Tangling,29
+gpt-6.1-sol,minimal,decomposed,Tangling,Missing and Tangling,4
+gpt-6.1-sol,minimal,decomposed,Missing and Tangling,Exact,1
+gpt-6.1-sol,minimal,decomposed,Missing and Tangling,Missing,4
+gpt-6.1-sol,minimal,decomposed,Missing and Tangling,Tangling,0
+gpt-6.1-sol,minimal,decomposed,Missing and Tangling,Missing and Tangling,12

@@ -1,0 +1,19 @@
+family,target,baseline,delivered,macro_f1_difference,p_pair_level,p_group_level,family_size,p_holm_pair_level,p_holm_group_level
+llm_vs_baseline,claude-sonnet-5-6 / minimal,majority,True,0.227262,0.000100,0.000100,18,0.001800,0.001800
+llm_vs_baseline,claude-sonnet-5-6 / minimal,tfidf_logreg,True,0.061905,0.192181,0.234977,18,1.000000,1.000000
+llm_vs_baseline,claude-sonnet-5-6 / minimal,tfidf_linsvm,True,0.166448,0.001400,0.001100,18,0.019598,0.016498
+llm_vs_baseline,claude-sonnet-5-6 / rubric,majority,True,0.219021,0.000200,0.000100,18,0.003400,0.001800
+llm_vs_baseline,claude-sonnet-5-6 / rubric,tfidf_logreg,True,0.053664,0.222478,0.282372,18,1.000000,1.000000
+llm_vs_baseline,claude-sonnet-5-6 / rubric,tfidf_linsvm,True,0.158207,0.002200,0.002200,18,0.028597,0.028597
+llm_vs_baseline,claude-sonnet-5-6 / decomposed,majority,True,0.196647,0.000400,0.000400,18,0.006399,0.006399
+llm_vs_baseline,claude-sonnet-5-6 / decomposed,tfidf_logreg,True,0.031290,0.469053,0.529947,18,1.000000,1.000000
+llm_vs_baseline,claude-sonnet-5-6 / decomposed,tfidf_linsvm,True,0.135833,0.006799,0.009299,18,0.074793,0.102290
+llm_vs_baseline,gpt-6.1-sol / minimal,majority,True,0.171486,0.001000,0.001200,18,0.014999,0.016798
+llm_vs_baseline,gpt-6.1-sol / minimal,tfidf_logreg,True,0.006129,0.897310,0.905409,18,1.000000,1.000000
+llm_vs_baseline,gpt-6.1-sol / minimal,tfidf_linsvm,True,0.110673,0.024298,0.025497,18,0.218678,0.229477
+llm_vs_baseline,gpt-6.1-sol / rubric,majority,True,0.155811,0.002500,0.003200,18,0.029997,0.038396
+llm_vs_baseline,gpt-6.1-sol / rubric,tfidf_logreg,True,-0.009546,0.839016,0.850715,18,1.000000,1.000000
+llm_vs_baseline,gpt-6.1-sol / rubric,tfidf_linsvm,True,0.094997,0.071893,0.072593,18,0.575142,0.580742
+llm_vs_baseline,gpt-6.1-sol / decomposed,majority,True,0.128604,0.010699,0.010999,18,0.106989,0.109989
+llm_vs_baseline,gpt-6.1-sol / decomposed,tfidf_logreg,True,-0.036753,0.425857,0.463754,18,1.000000,1.000000
+llm_vs_baseline,gpt-6.1-sol / decomposed,tfidf_linsvm,True,0.067790,0.183182,0.185681,18,1.000000,1.000000

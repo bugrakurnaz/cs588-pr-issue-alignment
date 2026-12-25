@@ -1,0 +1,88 @@
+{
+  "registration_format": 1,
+  "protocol_id": "distributed-v1.1",
+  "member": "Omid",
+  "provider": "openai",
+  "frozen_utc": "2026-12-23T08:20:53.748+00:00",
+  "configurations": [
+    {
+      "system": "OpenAI GPT",
+      "model_version": "gpt-6.1-sol",
+      "condition": "minimal",
+      "run_id": "r1",
+      "prompt_version": "minimal-v1"
+    },
+    {
+      "system": "OpenAI GPT",
+      "model_version": "gpt-6.1-sol",
+      "condition": "rubric",
+      "run_id": "r1",
+      "prompt_version": "rubric-v1"
+    },
+    {
+      "system": "OpenAI GPT",
+      "model_version": "gpt-6.1-sol",
+      "condition": "decomposed",
+      "run_id": "r1",
+      "prompt_version": "decomposed-v1"
+    }
+  ],
+  "planned_requests": 582,
+  "model": {
+    "system": "OpenAI GPT",
+    "model_version": "gpt-6.1-sol",
+    "returned_model": "gpt-6.1-sol",
+    "effort": "medium",
+    "temperature": "not_sent",
+    "max_output_tokens": 32000,
+    "max_input_tokens": 922000,
+    "context_window": 1050000
+  },
+  "counted_input_tokens": {
+    "total_first_requests": 4736713,
+    "longest": 262250,
+    "longest_with_format_retry": 262310
+  },
+  "truncation_max_source_chars": "none",
+  "run_id": "r1",
+  "rq2_primary_test": "macro_f1_permutation",
+  "software": {
+    "python": "3.12.0",
+    "openai": "3.74.1"
+  },
+  "shared_protocol_sha256": "0716541c2c2992a1d1e940558ff5d5fde5bf1f1a0c08dd28cbafda5b92c705f4",
+  "group_approval_sha256": "0f538fec537398cadcb9cb074a971ab0f4f26aa80ac68f942d257888893137bc",
+  "rq2_analysis_sha256": "1e4b6e9f02ba7adc0eb56ff9ea7ef416e4323a6664491853e992cfa7247e5b34",
+  "prompt_sha256": {
+    "minimal": "c4b1e473a5f6f771299965f2db6b1db353c6b44c00c5234f440d8a5b7cd72b07",
+    "rubric": "bb33c4cd98aa6293b59c75f91191158b131e837ab0b5d3b94838372e4870069d",
+    "decomposed": "40710bab7402cf0b4b059c78fb6e32d15efdc431b0b4affaf872bf4802a8b8de",
+    "format_retry": "70c251391f12da6bb101a4a9a0b42e54d7a0459fd55d44c119b8e754581531ec"
+  },
+  "data_sha256": {
+    "pairs_inputs.jsonl": "b772cd6b0f38e6ef6b710ebcebf64b052f37c388e072dfb423fa1c039275874f",
+    "input_manifest.csv": "d57fba7bc52e41f675eed7683fdf375c8c4aeb6aafca2008621525324d6e7c27"
+  },
+  "code_sha256": {
+    "common.py": "86c294fda909a09fe4c8d2799ed904859b770982c2a567b6c16f73a3b210be8e",
+    "render.py": "a0aace3c79f9a520c5e3bde0b144e09c04df5e2ae491e4c052ac62974197eb18",
+    "providers.py": "88dac15241a34db08172359c9f8054c7e1e4a25e39961b7c18ab695557f63e93",
+    "runner.py": "6699c2e022bd3ec434f7c3f7c281542eb736c5f961dd74cb070a21190cd5fd5e",
+    "protocol.py": "b1d6ebb48310b26ff9aeeba1f2a645d69e5e5cbd112cf42fe975ed212d7a17a5",
+    "export.py": "c0b857ab7636a3aeec46d1e6301bc123d6bb021eb155887b331a2895380b6bb7",
+    "merge.py": "9d2085254012345e511fa5a074074a81b23276aa11b20ef48413f154c0ec435b",
+    "importer_check.py": "0a4b5bd022f18c0c27be62f7ee290603f9e2d4eb9b4cc1c7db519673e4940f89",
+    "status.py": "6b728efdebbc175eda15600fee0bf229a4101f550847a0406062b10103bc6513",
+    "tokens.py": "58bf870b2306b47fa400cef611ef3723009cf8fbb64c0a8aa3a240ad5eee4d1d",
+    "preflight.py": "40eda03ffcd8654d9cf2f6e7a9af0104526b7b5b71b0d49df845013ce12f1fa9",
+    "response_parser.py": "d551d9d9d8df2e583a1d609b501a767f55b2081361419bb19861646536735bf0",
+    "label_parser.py": "6d3ca95bfda0dbba1a35e17dc836c397f784b4a82ace87715539b2a075ccc34f",
+    "metrics.py": "72149b7d4191406d1cc2872f688931d0fb3cfe910afc4f45b8ee02fe14d1770f",
+    "inference.py": "c8d40ab843aee004253da38f31a42c460494587a706348c70aa0eb85c3abed93",
+    "evaluate_rq2.py": "20cb9891fcc58f8faaa04123aee5acd63202ee4d8b75184ff67600f2920342fb",
+    "report.py": "702f3a58b165c861b2265afed191fd312019641ecf8b2c5a4d860c42e3d05c5e"
+  },
+  "rendered_inputs_sha256": "7c0f404bc8cb6f708147622cdc8f558300d0e86705bccc220044a4f940768467",
+  "provider_sha256": "e4af5eb833970ea11fb6f484dc5b3c1badd5b561204d8e9df533e635ea3ed3b6",
+  "status": "frozen before the primary run; no benchmark request has been sent"
+}

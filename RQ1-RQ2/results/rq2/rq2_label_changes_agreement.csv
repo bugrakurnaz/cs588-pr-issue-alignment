@@ -1,0 +1,4 @@
+first_model,second_model,condition,pairs,same_label,share,kappa
+claude-sonnet-5-6,gpt-6.1-sol,minimal,194,160,0.824742,0.685020
+claude-sonnet-5-6,gpt-6.1-sol,rubric,194,158,0.814433,0.688853
+claude-sonnet-5-6,gpt-6.1-sol,decomposed,194,151,0.778351,0.646675

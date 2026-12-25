@@ -1,0 +1,46 @@
+system,metric,mean,sd,min,max
+majority,macro_f1,0.202454,0.000000,0.202454,0.202454
+majority,weighted_f1,0.551009,0.000000,0.551009,0.551009
+majority,accuracy,0.680412,0.000000,0.680412,0.680412
+majority,balanced_accuracy,0.250000,0.000000,0.250000,0.250000
+majority,coverage,1.000000,0.000000,1.000000,1.000000
+majority,misalignment_precision_conservative,0.000000,0.000000,0.000000,0.000000
+majority,misalignment_recall_conservative,0.000000,0.000000,0.000000,0.000000
+majority,misalignment_f1_conservative,0.000000,0.000000,0.000000,0.000000
+majority,misalignment_precision_covered_only,0.000000,0.000000,0.000000,0.000000
+majority,misalignment_recall_covered_only,0.000000,0.000000,0.000000,0.000000
+majority,misalignment_f1_covered_only,0.000000,0.000000,0.000000,0.000000
+majority,f1[Exact],0.809816,0.000000,0.809816,0.809816
+majority,f1[Missing],0.000000,0.000000,0.000000,0.000000
+majority,f1[Tangling],0.000000,0.000000,0.000000,0.000000
+majority,f1[Missing and Tangling],0.000000,0.000000,0.000000,0.000000
+tfidf_logreg,macro_f1,0.372532,0.027416,0.333140,0.415148
+tfidf_logreg,weighted_f1,0.638247,0.021361,0.608603,0.673793
+tfidf_logreg,accuracy,0.649485,0.023052,0.623711,0.690722
+tfidf_logreg,balanced_accuracy,0.374543,0.025788,0.336994,0.410256
+tfidf_logreg,coverage,1.000000,0.000000,1.000000,1.000000
+tfidf_logreg,misalignment_precision_conservative,0.520455,0.033764,0.481481,0.580000
+tfidf_logreg,misalignment_recall_conservative,0.466129,0.032659,0.419355,0.516129
+tfidf_logreg,misalignment_f1_conservative,0.490948,0.024746,0.448276,0.524590
+tfidf_logreg,misalignment_precision_covered_only,0.520455,0.033764,0.481481,0.580000
+tfidf_logreg,misalignment_recall_covered_only,0.466129,0.032659,0.419355,0.516129
+tfidf_logreg,misalignment_f1_covered_only,0.490948,0.024746,0.448276,0.524590
+tfidf_logreg,f1[Exact],0.778208,0.015566,0.757576,0.804348
+tfidf_logreg,f1[Missing],0.280849,0.072033,0.163265,0.355556
+tfidf_logreg,f1[Tangling],0.431072,0.056153,0.327273,0.507937
+tfidf_logreg,f1[Missing and Tangling],0.000000,0.000000,0.000000,0.000000
+tfidf_linsvm,macro_f1,0.296619,0.025008,0.259471,0.334675
+tfidf_linsvm,weighted_f1,0.620176,0.018476,0.589842,0.649071
+tfidf_linsvm,accuracy,0.702577,0.011917,0.685567,0.721649
+tfidf_linsvm,balanced_accuracy,0.304799,0.017826,0.277371,0.332059
+tfidf_linsvm,coverage,1.000000,0.000000,1.000000,1.000000
+tfidf_linsvm,misalignment_precision_conservative,0.766912,0.052696,0.700000,0.857143
+tfidf_linsvm,misalignment_recall_conservative,0.180645,0.033833,0.112903,0.225806
+tfidf_linsvm,misalignment_f1_conservative,0.291139,0.046699,0.194444,0.354430
+tfidf_linsvm,misalignment_precision_covered_only,0.766912,0.052696,0.700000,0.857143
+tfidf_linsvm,misalignment_recall_covered_only,0.180645,0.033833,0.112903,0.225806
+tfidf_linsvm,misalignment_f1_covered_only,0.291139,0.046699,0.194444,0.354430
+tfidf_linsvm,f1[Exact],0.825969,0.005501,0.816456,0.834951
+tfidf_linsvm,f1[Missing],0.041658,0.035896,0.000000,0.071429
+tfidf_linsvm,f1[Tangling],0.318849,0.085271,0.150000,0.434783
+tfidf_linsvm,f1[Missing and Tangling],0.000000,0.000000,0.000000,0.000000

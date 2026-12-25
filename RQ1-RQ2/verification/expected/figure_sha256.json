@@ -1,0 +1,21 @@
+{
+  "figures/rq1/baseline_confusion_matrices.pdf": "2d1984fa7fc7b66e3fa3759a86e4e3fa7a67fd2fbba23b45686e786dfcdabc93",
+  "figures/rq1/baseline_macro_f1.pdf": "d7e065bac1a1ee7e6f942b474267b667d3f13ece2eb900b7586ed103b4851a33",
+  "figures/rq1/baseline_per_class_f1.pdf": "cea1cef80a0553bd689c3184f0fe50936a07f7d3e2be9ccb6a88bbf40e0a1f95",
+  "figures/rq1/fig_baseline_confusion.pdf": "efae981b2f14672851c3e0156f3c9ee050bba12c5a4554cb79125a2607550d13",
+  "figures/rq1/fig_controls.pdf": "0978bf9828886e28a03d35af4202a65b810b4da22e4a9c646107ee8ab96607df",
+  "figures/rq1/fig_llm_classes.pdf": "72e9cf9f42cc8ded8f05911b315f8a39f0045b2b02dd146e83eab170bf5987f4",
+  "figures/rq1/fig_llm_confusion.pdf": "e0229d9eb83ba1786a3d7355f7b13b79416e49a9d21079e7f776c2a4136e5663",
+  "figures/rq1/fig_llm_cost.pdf": "8a210381de9595e01821262fb3b43b2970e5ad5c73205d6974b9f779d17a19a3",
+  "figures/rq1/fig_llm_differences.pdf": "d089f586b9381b2603c2922ca15c891d30c32cba3640b93dc11f223dcb72ec30",
+  "figures/rq1/fig_llm_leakage.pdf": "c3e343e69b0d3c9ce8fd4b5b5addd09f8fcdc4923f636b5a796f1574bdff10f5",
+  "figures/rq1/fig_llm_scores.pdf": "b70b57d785525104ad329a1804c56cc0f7ae42ab9216f861eb261cb0aeab1ea3",
+  "figures/rq1/llm_confusion_matrices.pdf": "b52361988c11ecd253ca3e156f47f388d1182e7b7f8f5b2ded8ab0f0e7572e68",
+  "figures/rq1/llm_macro_f1.pdf": "76a916f803f45264d7a3fb8ba7907508aefa7d81f3dd8e062ca0b1ac88d13239",
+  "figures/rq1/llm_minus_baselines.pdf": "d90feeafbef468fe669444900c893422b5f811bde2afb2133fc14b64a748159e",
+  "figures/rq1/robustness_control_macro_f1.pdf": "04bad888bb91bf441d5d1dc7fcf41cb3791612c5c504239fcdb98ed908fd3f8d",
+  "figures/rq1/sensitivity_macro_f1.pdf": "2b8e157831d1531a3e5ef80ceb3b66957e1ca629a3a2370a66140ba2ddd93019",
+  "figures/rq2/rq2_confusion_matrices.pdf": "a6d51d8b58bb97a256ca9671453804101693530089b3bd02aa550718884fcb49",
+  "figures/rq2/rq2_macro_f1.pdf": "8c65e7c25724cfc9e208a2fcbbb34f0a05efee2e13136cd47d2b8920080a7e81",
+  "figures/rq2/rq2_macro_f1_differences.pdf": "b678c7625ff9cf83981500b74260b6274d6af777d84d0deb93316450055ca488"
+}

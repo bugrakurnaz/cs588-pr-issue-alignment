@@ -1,0 +1,757 @@
+scope,set_id,system,metric,rescored,retrained,change,repeats_with_lower_retrained
+mean_10_repeats,control_01,tfidf_linsvm,accuracy,0.711892,0.701081,-0.010811,9
+mean_10_repeats,control_01,tfidf_linsvm,balanced_accuracy,0.296672,0.274971,-0.021701,10
+mean_10_repeats,control_01,tfidf_linsvm,f1[Exact],0.830975,0.824561,-0.006414,10
+mean_10_repeats,control_01,tfidf_linsvm,f1[Missing and Tangling],0.000000,0.000000,0.000000,0
+mean_10_repeats,control_01,tfidf_linsvm,f1[Missing],0.023741,0.008333,-0.015407,2
+mean_10_repeats,control_01,tfidf_linsvm,f1[Tangling],0.295310,0.185941,-0.109369,10
+mean_10_repeats,control_01,tfidf_linsvm,macro_f1,0.287506,0.254709,-0.032798,10
+mean_10_repeats,control_01,tfidf_linsvm,misalignment_f1_conservative,0.243946,0.158727,-0.085219,10
+mean_10_repeats,control_01,tfidf_linsvm,weighted_f1,0.628680,0.605147,-0.023533,10
+mean_10_repeats,control_01,tfidf_logreg,accuracy,0.652973,0.633514,-0.019459,6
+mean_10_repeats,control_01,tfidf_logreg,balanced_accuracy,0.371476,0.360933,-0.010543,7
+mean_10_repeats,control_01,tfidf_logreg,f1[Exact],0.777647,0.761271,-0.016377,8
+mean_10_repeats,control_01,tfidf_logreg,f1[Missing and Tangling],0.000000,0.000000,0.000000,0
+mean_10_repeats,control_01,tfidf_logreg,f1[Missing],0.298619,0.297869,-0.000750,6
+mean_10_repeats,control_01,tfidf_logreg,f1[Tangling],0.402258,0.369675,-0.032583,8
+mean_10_repeats,control_01,tfidf_logreg,macro_f1,0.369631,0.357204,-0.012427,6
+mean_10_repeats,control_01,tfidf_logreg,misalignment_f1_conservative,0.448056,0.425967,-0.022089,7
+mean_10_repeats,control_01,tfidf_logreg,weighted_f1,0.642434,0.625813,-0.016620,8
+mean_10_repeats,control_02,tfidf_linsvm,accuracy,0.718919,0.712432,-0.006486,7
+mean_10_repeats,control_02,tfidf_linsvm,balanced_accuracy,0.308553,0.295985,-0.012568,9
+mean_10_repeats,control_02,tfidf_linsvm,f1[Exact],0.837353,0.832786,-0.004567,8
+mean_10_repeats,control_02,tfidf_linsvm,f1[Missing and Tangling],0.000000,0.000000,0.000000,0
+mean_10_repeats,control_02,tfidf_linsvm,f1[Missing],0.047100,0.061561,0.014462,2
+mean_10_repeats,control_02,tfidf_linsvm,f1[Tangling],0.329962,0.260392,-0.069570,10
+mean_10_repeats,control_02,tfidf_linsvm,macro_f1,0.303604,0.288685,-0.014919,9
+mean_10_repeats,control_02,tfidf_linsvm,misalignment_f1_conservative,0.301598,0.248346,-0.053252,10
+mean_10_repeats,control_02,tfidf_linsvm,weighted_f1,0.641463,0.629171,-0.012292,9
+mean_10_repeats,control_02,tfidf_logreg,accuracy,0.659459,0.647027,-0.012432,7
+mean_10_repeats,control_02,tfidf_logreg,balanced_accuracy,0.381596,0.365103,-0.016493,8
+mean_10_repeats,control_02,tfidf_logreg,f1[Exact],0.785683,0.778811,-0.006872,7
+mean_10_repeats,control_02,tfidf_logreg,f1[Missing and Tangling],0.000000,0.000000,0.000000,0
+mean_10_repeats,control_02,tfidf_logreg,f1[Missing],0.297004,0.282242,-0.014762,8
+mean_10_repeats,control_02,tfidf_logreg,f1[Tangling],0.424716,0.386808,-0.037908,8
+mean_10_repeats,control_02,tfidf_logreg,macro_f1,0.376851,0.361965,-0.014886,8
+mean_10_repeats,control_02,tfidf_logreg,misalignment_f1_conservative,0.486663,0.466158,-0.020506,9
+mean_10_repeats,control_02,tfidf_logreg,weighted_f1,0.651356,0.638787,-0.012570,8
+mean_10_repeats,control_03,tfidf_linsvm,accuracy,0.716216,0.715135,-0.001081,5
+mean_10_repeats,control_03,tfidf_linsvm,balanced_accuracy,0.303568,0.301838,-0.001731,7
+mean_10_repeats,control_03,tfidf_linsvm,f1[Exact],0.835397,0.833877,-0.001520,7
+mean_10_repeats,control_03,tfidf_linsvm,f1[Missing and Tangling],0.000000,0.000000,0.000000,0
+mean_10_repeats,control_03,tfidf_linsvm,f1[Missing],0.023100,0.000000,-0.023100,3
+mean_10_repeats,control_03,tfidf_linsvm,f1[Tangling],0.326720,0.329500,0.002780,6
+mean_10_repeats,control_03,tfidf_linsvm,macro_f1,0.296304,0.290844,-0.005460,7
+mean_10_repeats,control_03,tfidf_linsvm,misalignment_f1_conservative,0.284732,0.274103,-0.010628,6
+mean_10_repeats,control_03,tfidf_linsvm,weighted_f1,0.636608,0.633112,-0.003496,7
+mean_10_repeats,control_03,tfidf_logreg,accuracy,0.662162,0.657297,-0.004865,5
+mean_10_repeats,control_03,tfidf_logreg,balanced_accuracy,0.377206,0.379465,0.002259,4
+mean_10_repeats,control_03,tfidf_logreg,f1[Exact],0.789007,0.781126,-0.007881,6
+mean_10_repeats,control_03,tfidf_logreg,f1[Missing and Tangling],0.000000,0.000000,0.000000,0
+mean_10_repeats,control_03,tfidf_logreg,f1[Missing],0.277673,0.263943,-0.013729,6
+mean_10_repeats,control_03,tfidf_logreg,f1[Tangling],0.429858,0.455948,0.026090,2
+mean_10_repeats,control_03,tfidf_logreg,macro_f1,0.374134,0.375254,0.001120,4
+mean_10_repeats,control_03,tfidf_logreg,misalignment_f1_conservative,0.483206,0.475119,-0.008086,8
+mean_10_repeats,control_03,tfidf_logreg,weighted_f1,0.652077,0.648964,-0.003112,6
+mean_10_repeats,control_04,tfidf_linsvm,accuracy,0.714595,0.707568,-0.007027,6
+mean_10_repeats,control_04,tfidf_linsvm,balanced_accuracy,0.300982,0.289550,-0.011432,8
+mean_10_repeats,control_04,tfidf_linsvm,f1[Exact],0.834572,0.829326,-0.005246,8
+mean_10_repeats,control_04,tfidf_linsvm,f1[Missing and Tangling],0.000000,0.000000,0.000000,0
+mean_10_repeats,control_04,tfidf_linsvm,f1[Missing],0.023692,0.015741,-0.007952,2
+mean_10_repeats,control_04,tfidf_linsvm,f1[Tangling],0.312423,0.261702,-0.050722,8
+mean_10_repeats,control_04,tfidf_linsvm,macro_f1,0.292672,0.276692,-0.015980,9
+mean_10_repeats,control_04,tfidf_linsvm,misalignment_f1_conservative,0.276602,0.228020,-0.048582,8
+mean_10_repeats,control_04,tfidf_linsvm,weighted_f1,0.633865,0.621267,-0.012598,9
+mean_10_repeats,control_04,tfidf_logreg,accuracy,0.652973,0.650270,-0.002703,5
+mean_10_repeats,control_04,tfidf_logreg,balanced_accuracy,0.369902,0.349964,-0.019937,7
+mean_10_repeats,control_04,tfidf_logreg,f1[Exact],0.781498,0.782076,0.000577,6
+mean_10_repeats,control_04,tfidf_logreg,f1[Missing and Tangling],0.000000,0.000000,0.000000,0
+mean_10_repeats,control_04,tfidf_logreg,f1[Missing],0.272695,0.215820,-0.056875,6
+mean_10_repeats,control_04,tfidf_logreg,f1[Tangling],0.412395,0.397996,-0.014398,5
+mean_10_repeats,control_04,tfidf_logreg,macro_f1,0.366647,0.348973,-0.017674,7
+mean_10_repeats,control_04,tfidf_logreg,misalignment_f1_conservative,0.466752,0.436940,-0.029812,7
+mean_10_repeats,control_04,tfidf_logreg,weighted_f1,0.643485,0.634559,-0.008925,6
+mean_10_repeats,control_05,tfidf_linsvm,accuracy,0.720541,0.716216,-0.004324,6
+mean_10_repeats,control_05,tfidf_linsvm,balanced_accuracy,0.311139,0.298010,-0.013129,7
+mean_10_repeats,control_05,tfidf_linsvm,f1[Exact],0.839035,0.838131,-0.000904,6
+mean_10_repeats,control_05,tfidf_linsvm,f1[Missing and Tangling],0.000000,0.000000,0.000000,0
+mean_10_repeats,control_05,tfidf_linsvm,f1[Missing],0.046507,0.061630,0.015123,0
+mean_10_repeats,control_05,tfidf_linsvm,f1[Tangling],0.341922,0.265675,-0.076247,9
+mean_10_repeats,control_05,tfidf_linsvm,macro_f1,0.306866,0.291359,-0.015507,7
+mean_10_repeats,control_05,tfidf_linsvm,misalignment_f1_conservative,0.315790,0.279136,-0.036654,8
+mean_10_repeats,control_05,tfidf_linsvm,weighted_f1,0.644437,0.633735,-0.010703,7
+mean_10_repeats,control_05,tfidf_logreg,accuracy,0.660541,0.660000,-0.000541,5
+mean_10_repeats,control_05,tfidf_logreg,balanced_accuracy,0.383975,0.361928,-0.022047,8
+mean_10_repeats,control_05,tfidf_logreg,f1[Exact],0.788213,0.791825,0.003612,5
+mean_10_repeats,control_05,tfidf_logreg,f1[Missing and Tangling],0.000000,0.000000,0.000000,0
+mean_10_repeats,control_05,tfidf_logreg,f1[Missing],0.269368,0.233097,-0.036270,6
+mean_10_repeats,control_05,tfidf_logreg,f1[Tangling],0.452486,0.419315,-0.033171,7
+mean_10_repeats,control_05,tfidf_logreg,macro_f1,0.377517,0.361059,-0.016457,6
+mean_10_repeats,control_05,tfidf_logreg,misalignment_f1_conservative,0.503285,0.472044,-0.031241,8
+mean_10_repeats,control_05,tfidf_logreg,weighted_f1,0.654038,0.646848,-0.007191,6
+mean_10_repeats,control_06,tfidf_linsvm,accuracy,0.714595,0.705946,-0.008649,7
+mean_10_repeats,control_06,tfidf_linsvm,balanced_accuracy,0.300982,0.285184,-0.015798,8
+mean_10_repeats,control_06,tfidf_linsvm,f1[Exact],0.835961,0.831572,-0.004389,7
+mean_10_repeats,control_06,tfidf_linsvm,f1[Missing and Tangling],0.000000,0.000000,0.000000,0
+mean_10_repeats,control_06,tfidf_linsvm,f1[Missing],0.023100,0.023433,0.000333,2
+mean_10_repeats,control_06,tfidf_linsvm,f1[Tangling],0.309429,0.233140,-0.076289,9
+mean_10_repeats,control_06,tfidf_linsvm,macro_f1,0.292123,0.272036,-0.020086,8
+mean_10_repeats,control_06,tfidf_linsvm,misalignment_f1_conservative,0.289189,0.239861,-0.049328,7
+mean_10_repeats,control_06,tfidf_linsvm,weighted_f1,0.634290,0.619312,-0.014978,8
+mean_10_repeats,control_06,tfidf_logreg,accuracy,0.650811,0.645946,-0.004865,5
+mean_10_repeats,control_06,tfidf_logreg,balanced_accuracy,0.368458,0.358695,-0.009763,5
+mean_10_repeats,control_06,tfidf_logreg,f1[Exact],0.783422,0.780471,-0.002951,7
+mean_10_repeats,control_06,tfidf_logreg,f1[Missing and Tangling],0.000000,0.000000,0.000000,0
+mean_10_repeats,control_06,tfidf_logreg,f1[Missing],0.270481,0.263987,-0.006494,6
+mean_10_repeats,control_06,tfidf_logreg,f1[Tangling],0.402600,0.384924,-0.017677,5
+mean_10_repeats,control_06,tfidf_logreg,macro_f1,0.364126,0.357346,-0.006780,5
+mean_10_repeats,control_06,tfidf_logreg,misalignment_f1_conservative,0.481048,0.461759,-0.019290,6
+mean_10_repeats,control_06,tfidf_logreg,weighted_f1,0.643016,0.637380,-0.005636,5
+mean_10_repeats,control_07,tfidf_linsvm,accuracy,0.716216,0.712973,-0.003243,6
+mean_10_repeats,control_07,tfidf_linsvm,balanced_accuracy,0.303568,0.296834,-0.006734,6
+mean_10_repeats,control_07,tfidf_linsvm,f1[Exact],0.835687,0.833107,-0.002580,7
+mean_10_repeats,control_07,tfidf_linsvm,f1[Missing and Tangling],0.000000,0.000000,0.000000,0
+mean_10_repeats,control_07,tfidf_linsvm,f1[Missing],0.023407,0.016333,-0.007074,1
+mean_10_repeats,control_07,tfidf_linsvm,f1[Tangling],0.324653,0.293678,-0.030975,6
+mean_10_repeats,control_07,tfidf_linsvm,macro_f1,0.295937,0.285780,-0.010157,6
+mean_10_repeats,control_07,tfidf_linsvm,misalignment_f1_conservative,0.286438,0.258303,-0.028135,6
+mean_10_repeats,control_07,tfidf_linsvm,weighted_f1,0.636524,0.628990,-0.007534,7
+mean_10_repeats,control_07,tfidf_logreg,accuracy,0.666486,0.641622,-0.024865,10
+mean_10_repeats,control_07,tfidf_logreg,balanced_accuracy,0.389686,0.395268,0.005582,3
+mean_10_repeats,control_07,tfidf_logreg,f1[Exact],0.788356,0.761233,-0.027123,10
+mean_10_repeats,control_07,tfidf_logreg,f1[Missing and Tangling],0.000000,0.000000,0.000000,0
+mean_10_repeats,control_07,tfidf_logreg,f1[Missing],0.303923,0.302531,-0.001393,4
+mean_10_repeats,control_07,tfidf_logreg,f1[Tangling],0.449010,0.470678,0.021668,1
+mean_10_repeats,control_07,tfidf_logreg,macro_f1,0.385322,0.383610,-0.001712,4
+mean_10_repeats,control_07,tfidf_logreg,misalignment_f1_conservative,0.490247,0.479197,-0.011050,8
+mean_10_repeats,control_07,tfidf_logreg,weighted_f1,0.657889,0.642200,-0.015689,9
+mean_10_repeats,control_08,tfidf_linsvm,accuracy,0.716216,0.707568,-0.008649,8
+mean_10_repeats,control_08,tfidf_linsvm,balanced_accuracy,0.304243,0.292455,-0.011788,8
+mean_10_repeats,control_08,tfidf_linsvm,f1[Exact],0.836512,0.829834,-0.006679,8
+mean_10_repeats,control_08,tfidf_linsvm,f1[Missing and Tangling],0.000000,0.000000,0.000000,0
+mean_10_repeats,control_08,tfidf_linsvm,f1[Missing],0.046792,0.047385,0.000593,2
+mean_10_repeats,control_08,tfidf_linsvm,f1[Tangling],0.309429,0.252272,-0.057157,10
+mean_10_repeats,control_08,tfidf_linsvm,macro_f1,0.298183,0.282373,-0.015811,9
+mean_10_repeats,control_08,tfidf_linsvm,misalignment_f1_conservative,0.294411,0.241709,-0.052702,8
+mean_10_repeats,control_08,tfidf_linsvm,weighted_f1,0.637620,0.624077,-0.013543,9
+mean_10_repeats,control_08,tfidf_logreg,accuracy,0.654595,0.658378,0.003784,3
+mean_10_repeats,control_08,tfidf_logreg,balanced_accuracy,0.371588,0.367136,-0.004452,5
+mean_10_repeats,control_08,tfidf_logreg,f1[Exact],0.781832,0.787031,0.005199,3
+mean_10_repeats,control_08,tfidf_logreg,f1[Missing and Tangling],0.000000,0.000000,0.000000,0
+mean_10_repeats,control_08,tfidf_logreg,f1[Missing],0.262044,0.236611,-0.025433,5
+mean_10_repeats,control_08,tfidf_logreg,f1[Tangling],0.426606,0.432570,0.005964,4
+mean_10_repeats,control_08,tfidf_logreg,macro_f1,0.367621,0.364053,-0.003567,6
+mean_10_repeats,control_08,tfidf_logreg,misalignment_f1_conservative,0.468197,0.468934,0.000737,3
+mean_10_repeats,control_08,tfidf_logreg,weighted_f1,0.644621,0.646020,0.001398,3
+mean_10_repeats,control_09,tfidf_linsvm,accuracy,0.720541,0.720000,-0.000541,5
+mean_10_repeats,control_09,tfidf_linsvm,balanced_accuracy,0.311139,0.309179,-0.001961,5
+mean_10_repeats,control_09,tfidf_linsvm,f1[Exact],0.838753,0.836921,-0.001832,6
+mean_10_repeats,control_09,tfidf_linsvm,f1[Missing and Tangling],0.000000,0.000000,0.000000,0
+mean_10_repeats,control_09,tfidf_linsvm,f1[Missing],0.046792,0.097077,0.050285,0
+mean_10_repeats,control_09,tfidf_linsvm,f1[Tangling],0.341922,0.305386,-0.036536,7
+mean_10_repeats,control_09,tfidf_linsvm,macro_f1,0.306867,0.309846,0.002979,5
+mean_10_repeats,control_09,tfidf_linsvm,misalignment_f1_conservative,0.313532,0.286641,-0.026891,8
+mean_10_repeats,control_09,tfidf_linsvm,weighted_f1,0.644276,0.643523,-0.000753,7
+mean_10_repeats,control_09,tfidf_logreg,accuracy,0.668649,0.671892,0.003243,3
+mean_10_repeats,control_09,tfidf_logreg,balanced_accuracy,0.390455,0.381806,-0.008649,5
+mean_10_repeats,control_09,tfidf_logreg,f1[Exact],0.791873,0.793679,0.001807,5
+mean_10_repeats,control_09,tfidf_logreg,f1[Missing and Tangling],0.000000,0.000000,0.000000,0
+mean_10_repeats,control_09,tfidf_logreg,f1[Missing],0.295724,0.267950,-0.027774,6
+mean_10_repeats,control_09,tfidf_logreg,f1[Tangling],0.453038,0.468110,0.015071,4
+mean_10_repeats,control_09,tfidf_logreg,macro_f1,0.385159,0.382435,-0.002724,5
+mean_10_repeats,control_09,tfidf_logreg,misalignment_f1_conservative,0.501192,0.479384,-0.021808,7
+mean_10_repeats,control_09,tfidf_logreg,weighted_f1,0.659953,0.660123,0.000169,3
+mean_10_repeats,control_10,tfidf_linsvm,accuracy,0.717838,0.715135,-0.002703,6
+mean_10_repeats,control_10,tfidf_linsvm,balanced_accuracy,0.306829,0.301414,-0.005416,5
+mean_10_repeats,control_10,tfidf_linsvm,f1[Exact],0.837345,0.837093,-0.000252,4
+mean_10_repeats,control_10,tfidf_linsvm,f1[Missing and Tangling],0.000000,0.000000,0.000000,0
+mean_10_repeats,control_10,tfidf_linsvm,f1[Missing],0.046507,0.074484,0.027976,1
+mean_10_repeats,control_10,tfidf_linsvm,f1[Tangling],0.323445,0.274104,-0.049341,7
+mean_10_repeats,control_10,tfidf_linsvm,macro_f1,0.301824,0.296420,-0.005404,5
+mean_10_repeats,control_10,tfidf_linsvm,misalignment_f1_conservative,0.301812,0.291449,-0.010363,7
+mean_10_repeats,control_10,tfidf_linsvm,weighted_f1,0.640363,0.635930,-0.004432,5
+mean_10_repeats,control_10,tfidf_logreg,accuracy,0.662703,0.672432,0.009730,2
+mean_10_repeats,control_10,tfidf_logreg,balanced_accuracy,0.385657,0.384898,-0.000759,5
+mean_10_repeats,control_10,tfidf_logreg,f1[Exact],0.790599,0.798928,0.008329,3
+mean_10_repeats,control_10,tfidf_logreg,f1[Missing and Tangling],0.000000,0.000000,0.000000,0
+mean_10_repeats,control_10,tfidf_logreg,f1[Missing],0.296912,0.277168,-0.019743,6
+mean_10_repeats,control_10,tfidf_logreg,f1[Tangling],0.432930,0.452672,0.019742,3
+mean_10_repeats,control_10,tfidf_logreg,macro_f1,0.380110,0.382192,0.002082,4
+mean_10_repeats,control_10,tfidf_logreg,misalignment_f1_conservative,0.505383,0.506694,0.001311,4
+mean_10_repeats,control_10,tfidf_logreg,weighted_f1,0.656061,0.662509,0.006448,4
+mean_10_repeats,control_11,tfidf_linsvm,accuracy,0.711351,0.709189,-0.002162,5
+mean_10_repeats,control_11,tfidf_linsvm,balanced_accuracy,0.295810,0.282112,-0.013697,9
+mean_10_repeats,control_11,tfidf_linsvm,f1[Exact],0.833185,0.832637,-0.000548,5
+mean_10_repeats,control_11,tfidf_linsvm,f1[Missing and Tangling],0.000000,0.000000,0.000000,0
+mean_10_repeats,control_11,tfidf_linsvm,f1[Missing],0.023407,0.016333,-0.007074,2
+mean_10_repeats,control_11,tfidf_linsvm,f1[Tangling],0.286616,0.209770,-0.076846,10
+mean_10_repeats,control_11,tfidf_linsvm,macro_f1,0.285802,0.264685,-0.021117,9
+mean_10_repeats,control_11,tfidf_linsvm,misalignment_f1_conservative,0.264122,0.209057,-0.055065,9
+mean_10_repeats,control_11,tfidf_linsvm,weighted_f1,0.628817,0.615509,-0.013308,8
+mean_10_repeats,control_11,tfidf_logreg,accuracy,0.653514,0.643784,-0.009730,6
+mean_10_repeats,control_11,tfidf_logreg,balanced_accuracy,0.375236,0.382022,0.006786,4
+mean_10_repeats,control_11,tfidf_logreg,f1[Exact],0.781748,0.771268,-0.010480,8
+mean_10_repeats,control_11,tfidf_logreg,f1[Missing and Tangling],0.000000,0.000000,0.000000,0
+mean_10_repeats,control_11,tfidf_logreg,f1[Missing],0.298722,0.313770,0.015048,5
+mean_10_repeats,control_11,tfidf_logreg,f1[Tangling],0.403623,0.414139,0.010516,4
+mean_10_repeats,control_11,tfidf_logreg,macro_f1,0.371023,0.374794,0.003771,4
+mean_10_repeats,control_11,tfidf_logreg,misalignment_f1_conservative,0.474979,0.479131,0.004152,4
+mean_10_repeats,control_11,tfidf_logreg,weighted_f1,0.645520,0.641732,-0.003788,6
+mean_10_repeats,control_12,tfidf_linsvm,accuracy,0.713514,0.704865,-0.008649,6
+mean_10_repeats,control_12,tfidf_linsvm,balanced_accuracy,0.299258,0.279444,-0.019814,9
+mean_10_repeats,control_12,tfidf_linsvm,f1[Exact],0.833200,0.828872,-0.004328,6
+mean_10_repeats,control_12,tfidf_linsvm,f1[Missing and Tangling],0.000000,0.000000,0.000000,0
+mean_10_repeats,control_12,tfidf_linsvm,f1[Missing],0.023100,0.000000,-0.023100,3
+mean_10_repeats,control_12,tfidf_linsvm,f1[Tangling],0.307049,0.217611,-0.089438,9
+mean_10_repeats,control_12,tfidf_linsvm,macro_f1,0.290837,0.261621,-0.029216,9
+mean_10_repeats,control_12,tfidf_linsvm,misalignment_f1_conservative,0.263579,0.195754,-0.067825,9
+mean_10_repeats,control_12,tfidf_linsvm,weighted_f1,0.631992,0.612082,-0.019910,8
+mean_10_repeats,control_12,tfidf_logreg,accuracy,0.652432,0.628108,-0.024324,9
+mean_10_repeats,control_12,tfidf_logreg,balanced_accuracy,0.371713,0.372579,0.000866,5
+mean_10_repeats,control_12,tfidf_logreg,f1[Exact],0.779650,0.756834,-0.022816,10
+mean_10_repeats,control_12,tfidf_logreg,f1[Missing and Tangling],0.000000,0.000000,0.000000,0
+mean_10_repeats,control_12,tfidf_logreg,f1[Missing],0.273011,0.255847,-0.017164,6
+mean_10_repeats,control_12,tfidf_logreg,f1[Tangling],0.420419,0.435907,0.015488,3
+mean_10_repeats,control_12,tfidf_logreg,macro_f1,0.368270,0.362147,-0.006123,5
+mean_10_repeats,control_12,tfidf_logreg,misalignment_f1_conservative,0.465053,0.462015,-0.003039,6
+mean_10_repeats,control_12,tfidf_logreg,weighted_f1,0.643493,0.627877,-0.015616,7
+mean_10_repeats,control_13,tfidf_linsvm,accuracy,0.716757,0.715135,-0.001622,4
+mean_10_repeats,control_13,tfidf_linsvm,balanced_accuracy,0.300421,0.304973,0.004553,4
+mean_10_repeats,control_13,tfidf_linsvm,f1[Exact],0.837711,0.836742,-0.000969,4
+mean_10_repeats,control_13,tfidf_linsvm,f1[Missing and Tangling],0.000000,0.000000,0.000000,0
+mean_10_repeats,control_13,tfidf_linsvm,f1[Missing],0.023433,0.059341,0.035908,1
+mean_10_repeats,control_13,tfidf_linsvm,f1[Tangling],0.303786,0.303203,-0.000583,6
+mean_10_repeats,control_13,tfidf_linsvm,macro_f1,0.291233,0.299821,0.008589,4
+mean_10_repeats,control_13,tfidf_linsvm,misalignment_f1_conservative,0.287124,0.304120,0.016996,4
+mean_10_repeats,control_13,tfidf_linsvm,weighted_f1,0.634668,0.638365,0.003697,4
+mean_10_repeats,control_13,tfidf_logreg,accuracy,0.655135,0.651892,-0.003243,4
+mean_10_repeats,control_13,tfidf_logreg,balanced_accuracy,0.369115,0.354112,-0.015004,6
+mean_10_repeats,control_13,tfidf_logreg,f1[Exact],0.785785,0.784376,-0.001409,6
+mean_10_repeats,control_13,tfidf_logreg,f1[Missing and Tangling],0.000000,0.000000,0.000000,0
+mean_10_repeats,control_13,tfidf_logreg,f1[Missing],0.271391,0.217072,-0.054319,7
+mean_10_repeats,control_13,tfidf_logreg,f1[Tangling],0.407329,0.408446,0.001117,4
+mean_10_repeats,control_13,tfidf_logreg,macro_f1,0.366126,0.352474,-0.013653,7
+mean_10_repeats,control_13,tfidf_logreg,misalignment_f1_conservative,0.476704,0.450685,-0.026019,7
+mean_10_repeats,control_13,tfidf_logreg,weighted_f1,0.645518,0.637958,-0.007561,6
+mean_10_repeats,control_14,tfidf_linsvm,accuracy,0.717297,0.711351,-0.005946,7
+mean_10_repeats,control_14,tfidf_linsvm,balanced_accuracy,0.305967,0.290688,-0.015279,8
+mean_10_repeats,control_14,tfidf_linsvm,f1[Exact],0.836229,0.834049,-0.002180,6
+mean_10_repeats,control_14,tfidf_linsvm,f1[Missing and Tangling],0.000000,0.000000,0.000000,0
+mean_10_repeats,control_14,tfidf_linsvm,f1[Missing],0.047125,0.031385,-0.015741,4
+mean_10_repeats,control_14,tfidf_linsvm,f1[Tangling],0.318759,0.253876,-0.064883,7
+mean_10_repeats,control_14,tfidf_linsvm,macro_f1,0.300528,0.279827,-0.020701,9
+mean_10_repeats,control_14,tfidf_linsvm,misalignment_f1_conservative,0.292090,0.247264,-0.044825,8
+mean_10_repeats,control_14,tfidf_linsvm,weighted_f1,0.638927,0.625279,-0.013648,9
+mean_10_repeats,control_14,tfidf_logreg,accuracy,0.659459,0.642703,-0.016757,6
+mean_10_repeats,control_14,tfidf_logreg,balanced_accuracy,0.374695,0.370486,-0.004209,6
+mean_10_repeats,control_14,tfidf_logreg,f1[Exact],0.789318,0.777571,-0.011747,7
+mean_10_repeats,control_14,tfidf_logreg,f1[Missing and Tangling],0.000000,0.000000,0.000000,0
+mean_10_repeats,control_14,tfidf_logreg,f1[Missing],0.305914,0.296417,-0.009497,6
+mean_10_repeats,control_14,tfidf_logreg,f1[Tangling],0.390580,0.383967,-0.006613,4
+mean_10_repeats,control_14,tfidf_logreg,macro_f1,0.371453,0.364489,-0.006964,6
+mean_10_repeats,control_14,tfidf_logreg,misalignment_f1_conservative,0.484517,0.482645,-0.001872,6
+mean_10_repeats,control_14,tfidf_logreg,weighted_f1,0.649648,0.639239,-0.010409,6
+mean_10_repeats,control_15,tfidf_linsvm,accuracy,0.717297,0.713514,-0.003784,5
+mean_10_repeats,control_15,tfidf_linsvm,balanced_accuracy,0.305967,0.299701,-0.006266,7
+mean_10_repeats,control_15,tfidf_linsvm,f1[Exact],0.835948,0.832221,-0.003728,8
+mean_10_repeats,control_15,tfidf_linsvm,f1[Missing and Tangling],0.000000,0.000000,0.000000,0
+mean_10_repeats,control_15,tfidf_linsvm,f1[Missing],0.046507,0.016333,-0.030174,4
+mean_10_repeats,control_15,tfidf_linsvm,f1[Tangling],0.322954,0.312732,-0.010222,6
+mean_10_repeats,control_15,tfidf_linsvm,macro_f1,0.301352,0.290322,-0.011031,7
+mean_10_repeats,control_15,tfidf_linsvm,misalignment_f1_conservative,0.289923,0.259785,-0.030138,7
+mean_10_repeats,control_15,tfidf_linsvm,weighted_f1,0.639312,0.631359,-0.007953,7
+mean_10_repeats,control_15,tfidf_logreg,accuracy,0.662703,0.654595,-0.008108,5
+mean_10_repeats,control_15,tfidf_logreg,balanced_accuracy,0.381647,0.388102,0.006455,4
+mean_10_repeats,control_15,tfidf_logreg,f1[Exact],0.788207,0.777641,-0.010565,7
+mean_10_repeats,control_15,tfidf_logreg,f1[Missing and Tangling],0.000000,0.000000,0.000000,0
+mean_10_repeats,control_15,tfidf_logreg,f1[Missing],0.300948,0.310188,0.009240,5
+mean_10_repeats,control_15,tfidf_logreg,f1[Tangling],0.425495,0.440919,0.015424,4
+mean_10_repeats,control_15,tfidf_logreg,macro_f1,0.378662,0.382187,0.003525,4
+mean_10_repeats,control_15,tfidf_logreg,misalignment_f1_conservative,0.484810,0.483033,-0.001777,2
+mean_10_repeats,control_15,tfidf_logreg,weighted_f1,0.653729,0.649928,-0.003801,5
+mean_10_repeats,control_16,tfidf_linsvm,accuracy,0.713514,0.712432,-0.001081,5
+mean_10_repeats,control_16,tfidf_linsvm,balanced_accuracy,0.299933,0.294199,-0.005734,8
+mean_10_repeats,control_16,tfidf_linsvm,f1[Exact],0.835117,0.834669,-0.000448,5
+mean_10_repeats,control_16,tfidf_linsvm,f1[Missing and Tangling],0.000000,0.000000,0.000000,0
+mean_10_repeats,control_16,tfidf_linsvm,f1[Missing],0.046792,0.046576,-0.000216,3
+mean_10_repeats,control_16,tfidf_linsvm,f1[Tangling],0.289133,0.259915,-0.029218,8
+mean_10_repeats,control_16,tfidf_linsvm,macro_f1,0.292760,0.285290,-0.007471,8
+mean_10_repeats,control_16,tfidf_linsvm,misalignment_f1_conservative,0.282162,0.258867,-0.023296,7
+mean_10_repeats,control_16,tfidf_linsvm,weighted_f1,0.633466,0.628546,-0.004919,7
+mean_10_repeats,control_16,tfidf_logreg,accuracy,0.651892,0.648108,-0.003784,6
+mean_10_repeats,control_16,tfidf_logreg,balanced_accuracy,0.365280,0.342281,-0.022998,9
+mean_10_repeats,control_16,tfidf_logreg,f1[Exact],0.782770,0.783479,0.000710,4
+mean_10_repeats,control_16,tfidf_logreg,f1[Missing and Tangling],0.000000,0.000000,0.000000,0
+mean_10_repeats,control_16,tfidf_logreg,f1[Missing],0.270238,0.213443,-0.056795,7
+mean_10_repeats,control_16,tfidf_logreg,f1[Tangling],0.398267,0.371443,-0.026824,8
+mean_10_repeats,control_16,tfidf_logreg,macro_f1,0.362819,0.342091,-0.020727,9
+mean_10_repeats,control_16,tfidf_logreg,misalignment_f1_conservative,0.465605,0.432245,-0.033360,7
+mean_10_repeats,control_16,tfidf_logreg,weighted_f1,0.641851,0.631080,-0.010771,6
+mean_10_repeats,control_17,tfidf_linsvm,accuracy,0.720000,0.716216,-0.003784,5
+mean_10_repeats,control_17,tfidf_linsvm,balanced_accuracy,0.310277,0.301788,-0.008489,6
+mean_10_repeats,control_17,tfidf_linsvm,f1[Exact],0.838753,0.838782,0.000029,4
+mean_10_repeats,control_17,tfidf_linsvm,f1[Missing and Tangling],0.000000,0.000000,0.000000,0
+mean_10_repeats,control_17,tfidf_linsvm,f1[Missing],0.046507,0.030840,-0.015667,3
+mean_10_repeats,control_17,tfidf_linsvm,f1[Tangling],0.338328,0.306867,-0.031461,6
+mean_10_repeats,control_17,tfidf_linsvm,macro_f1,0.305897,0.294122,-0.011775,6
+mean_10_repeats,control_17,tfidf_linsvm,misalignment_f1_conservative,0.313507,0.305744,-0.007763,6
+mean_10_repeats,control_17,tfidf_linsvm,weighted_f1,0.643677,0.636818,-0.006859,6
+mean_10_repeats,control_17,tfidf_logreg,accuracy,0.664324,0.658919,-0.005405,5
+mean_10_repeats,control_17,tfidf_logreg,balanced_accuracy,0.381991,0.366443,-0.015547,6
+mean_10_repeats,control_17,tfidf_logreg,f1[Exact],0.792331,0.787797,-0.004534,5
+mean_10_repeats,control_17,tfidf_logreg,f1[Missing and Tangling],0.000000,0.000000,0.000000,0
+mean_10_repeats,control_17,tfidf_logreg,f1[Missing],0.274269,0.233957,-0.040312,7
+mean_10_repeats,control_17,tfidf_logreg,f1[Tangling],0.442639,0.438077,-0.004562,4
+mean_10_repeats,control_17,tfidf_logreg,macro_f1,0.377310,0.364958,-0.012352,5
+mean_10_repeats,control_17,tfidf_logreg,misalignment_f1_conservative,0.501866,0.468432,-0.033434,7
+mean_10_repeats,control_17,tfidf_logreg,weighted_f1,0.655975,0.647087,-0.008888,5
+mean_10_repeats,control_18,tfidf_linsvm,accuracy,0.717838,0.720000,0.002162,3
+mean_10_repeats,control_18,tfidf_linsvm,balanced_accuracy,0.306829,0.306730,-0.000099,5
+mean_10_repeats,control_18,tfidf_linsvm,f1[Exact],0.836521,0.836831,0.000311,5
+mean_10_repeats,control_18,tfidf_linsvm,f1[Missing and Tangling],0.000000,0.000000,0.000000,0
+mean_10_repeats,control_18,tfidf_linsvm,f1[Missing],0.047125,0.105212,0.058087,0
+mean_10_repeats,control_18,tfidf_linsvm,f1[Tangling],0.321708,0.285187,-0.036521,8
+mean_10_repeats,control_18,tfidf_linsvm,macro_f1,0.301339,0.306808,0.005469,5
+mean_10_repeats,control_18,tfidf_linsvm,misalignment_f1_conservative,0.293990,0.272847,-0.021144,8
+mean_10_repeats,control_18,tfidf_linsvm,weighted_f1,0.639592,0.641306,0.001713,5
+mean_10_repeats,control_18,tfidf_logreg,accuracy,0.654054,0.652973,-0.001081,5
+mean_10_repeats,control_18,tfidf_logreg,balanced_accuracy,0.374074,0.354275,-0.019799,8
+mean_10_repeats,control_18,tfidf_logreg,f1[Exact],0.782342,0.784929,0.002587,5
+mean_10_repeats,control_18,tfidf_logreg,f1[Missing and Tangling],0.000000,0.000000,0.000000,0
+mean_10_repeats,control_18,tfidf_logreg,f1[Missing],0.270110,0.213452,-0.056659,7
+mean_10_repeats,control_18,tfidf_logreg,f1[Tangling],0.423630,0.414569,-0.009061,5
+mean_10_repeats,control_18,tfidf_logreg,macro_f1,0.369021,0.353238,-0.015783,8
+mean_10_repeats,control_18,tfidf_logreg,misalignment_f1_conservative,0.477653,0.449700,-0.027952,9
+mean_10_repeats,control_18,tfidf_logreg,weighted_f1,0.645513,0.638853,-0.006660,7
+mean_10_repeats,control_19,tfidf_linsvm,accuracy,0.715676,0.707027,-0.008649,6
+mean_10_repeats,control_19,tfidf_linsvm,balanced_accuracy,0.301376,0.282674,-0.018702,8
+mean_10_repeats,control_19,tfidf_linsvm,f1[Exact],0.833798,0.829550,-0.004248,7
+mean_10_repeats,control_19,tfidf_linsvm,f1[Missing and Tangling],0.000000,0.000000,0.000000,0
+mean_10_repeats,control_19,tfidf_linsvm,f1[Missing],0.047100,0.016000,-0.031100,4
+mean_10_repeats,control_19,tfidf_linsvm,f1[Tangling],0.301766,0.218885,-0.082881,7
+mean_10_repeats,control_19,tfidf_linsvm,macro_f1,0.295666,0.266109,-0.029557,8
+mean_10_repeats,control_19,tfidf_linsvm,misalignment_f1_conservative,0.260512,0.198063,-0.062449,8
+mean_10_repeats,control_19,tfidf_linsvm,weighted_f1,0.634565,0.614744,-0.019821,8
+mean_10_repeats,control_19,tfidf_logreg,accuracy,0.657297,0.648108,-0.009189,6
+mean_10_repeats,control_19,tfidf_logreg,balanced_accuracy,0.373457,0.373941,0.000484,6
+mean_10_repeats,control_19,tfidf_logreg,f1[Exact],0.781168,0.773232,-0.007936,7
+mean_10_repeats,control_19,tfidf_logreg,f1[Missing and Tangling],0.000000,0.000000,0.000000,0
+mean_10_repeats,control_19,tfidf_logreg,f1[Missing],0.278097,0.245534,-0.032563,7
+mean_10_repeats,control_19,tfidf_logreg,f1[Tangling],0.427771,0.461550,0.033779,2
+mean_10_repeats,control_19,tfidf_logreg,macro_f1,0.371759,0.370079,-0.001680,6
+mean_10_repeats,control_19,tfidf_logreg,misalignment_f1_conservative,0.455995,0.461130,0.005134,6
+mean_10_repeats,control_19,tfidf_logreg,weighted_f1,0.646337,0.642050,-0.004287,6
+mean_10_repeats,control_20,tfidf_linsvm,accuracy,0.709730,0.707568,-0.002162,5
+mean_10_repeats,control_20,tfidf_linsvm,balanced_accuracy,0.293223,0.281531,-0.011692,7
+mean_10_repeats,control_20,tfidf_linsvm,f1[Exact],0.832350,0.831197,-0.001153,5
+mean_10_repeats,control_20,tfidf_linsvm,f1[Missing and Tangling],0.000000,0.000000,0.000000,0
+mean_10_repeats,control_20,tfidf_linsvm,f1[Missing],0.023407,0.016667,-0.006741,1
+mean_10_repeats,control_20,tfidf_linsvm,f1[Tangling],0.273814,0.209066,-0.064748,8
+mean_10_repeats,control_20,tfidf_linsvm,macro_f1,0.282393,0.264232,-0.018160,8
+mean_10_repeats,control_20,tfidf_linsvm,misalignment_f1_conservative,0.256930,0.205524,-0.051405,8
+mean_10_repeats,control_20,tfidf_linsvm,weighted_f1,0.626227,0.614436,-0.011791,7
+mean_10_repeats,control_20,tfidf_logreg,accuracy,0.651351,0.613514,-0.037838,9
+mean_10_repeats,control_20,tfidf_logreg,balanced_accuracy,0.366878,0.338386,-0.028493,10
+mean_10_repeats,control_20,tfidf_logreg,f1[Exact],0.781269,0.753311,-0.027958,9
+mean_10_repeats,control_20,tfidf_logreg,f1[Missing and Tangling],0.000000,0.000000,0.000000,0
+mean_10_repeats,control_20,tfidf_logreg,f1[Missing],0.287344,0.259331,-0.028014,8
+mean_10_repeats,control_20,tfidf_logreg,f1[Tangling],0.388513,0.319391,-0.069122,10
+mean_10_repeats,control_20,tfidf_logreg,macro_f1,0.364282,0.333008,-0.031274,10
+mean_10_repeats,control_20,tfidf_logreg,misalignment_f1_conservative,0.461988,0.416699,-0.045289,9
+mean_10_repeats,control_20,tfidf_logreg,weighted_f1,0.641403,0.607589,-0.033813,10
+mean_10_repeats,flagged,tfidf_linsvm,accuracy,0.712973,0.707568,-0.005405,6
+mean_10_repeats,flagged,tfidf_linsvm,balanced_accuracy,0.296397,0.287770,-0.008627,8
+mean_10_repeats,flagged,tfidf_linsvm,f1[Exact],0.833356,0.828309,-0.005047,8
+mean_10_repeats,flagged,tfidf_linsvm,f1[Missing and Tangling],0.000000,0.000000,0.000000,0
+mean_10_repeats,flagged,tfidf_linsvm,f1[Missing],0.046507,0.024000,-0.022507,3
+mean_10_repeats,flagged,tfidf_linsvm,f1[Tangling],0.274582,0.247098,-0.027484,8
+mean_10_repeats,flagged,tfidf_linsvm,macro_f1,0.288611,0.274852,-0.013759,8
+mean_10_repeats,flagged,tfidf_linsvm,misalignment_f1_conservative,0.253024,0.207902,-0.045122,9
+mean_10_repeats,flagged,tfidf_linsvm,weighted_f1,0.629921,0.619296,-0.010626,8
+mean_10_repeats,flagged,tfidf_logreg,accuracy,0.657297,0.652432,-0.004865,6
+mean_10_repeats,flagged,tfidf_logreg,balanced_accuracy,0.363863,0.331077,-0.032786,9
+mean_10_repeats,flagged,tfidf_logreg,f1[Exact],0.789388,0.788230,-0.001158,5
+mean_10_repeats,flagged,tfidf_logreg,f1[Missing and Tangling],0.000000,0.000000,0.000000,0
+mean_10_repeats,flagged,tfidf_logreg,f1[Missing],0.245281,0.099002,-0.146279,10
+mean_10_repeats,flagged,tfidf_logreg,f1[Tangling],0.413150,0.409118,-0.004032,5
+mean_10_repeats,flagged,tfidf_logreg,macro_f1,0.361955,0.324087,-0.037867,10
+mean_10_repeats,flagged,tfidf_logreg,misalignment_f1_conservative,0.474272,0.422036,-0.052236,9
+mean_10_repeats,flagged,tfidf_logreg,weighted_f1,0.645696,0.626071,-0.019625,10
+repeat_0,control_01,tfidf_linsvm,accuracy,0.702703,0.691892,-0.010811,9
+repeat_0,control_01,tfidf_linsvm,balanced_accuracy,0.285352,0.268110,-0.017241,10
+repeat_0,control_01,tfidf_linsvm,f1[Exact],0.827815,0.819672,-0.008142,10
+repeat_0,control_01,tfidf_linsvm,f1[Missing and Tangling],0.000000,0.000000,0.000000,0
+repeat_0,control_01,tfidf_linsvm,f1[Missing],0.000000,0.000000,0.000000,2
+repeat_0,control_01,tfidf_linsvm,f1[Tangling],0.256410,0.157895,-0.098516,10
+repeat_0,control_01,tfidf_linsvm,macro_f1,0.271056,0.244392,-0.026664,10
+repeat_0,control_01,tfidf_linsvm,misalignment_f1_conservative,0.235294,0.153846,-0.081448,10
+repeat_0,control_01,tfidf_linsvm,weighted_f1,0.617427,0.596306,-0.021121,10
+repeat_0,control_01,tfidf_logreg,accuracy,0.670270,0.637838,-0.032432,6
+repeat_0,control_01,tfidf_logreg,balanced_accuracy,0.367473,0.353596,-0.013877,7
+repeat_0,control_01,tfidf_logreg,f1[Exact],0.802974,0.769811,-0.033163,8
+repeat_0,control_01,tfidf_logreg,f1[Missing and Tangling],0.000000,0.000000,0.000000,0
+repeat_0,control_01,tfidf_logreg,f1[Missing],0.367347,0.340426,-0.026921,6
+repeat_0,control_01,tfidf_logreg,f1[Tangling],0.291667,0.296296,0.004630,8
+repeat_0,control_01,tfidf_logreg,macro_f1,0.365497,0.351633,-0.013864,6
+repeat_0,control_01,tfidf_logreg,misalignment_f1_conservative,0.475248,0.419048,-0.056200,7
+repeat_0,control_01,tfidf_logreg,weighted_f1,0.651302,0.625557,-0.025745,8
+repeat_0,control_02,tfidf_linsvm,accuracy,0.702703,0.708108,0.005405,7
+repeat_0,control_02,tfidf_linsvm,balanced_accuracy,0.285352,0.280607,-0.004745,9
+repeat_0,control_02,tfidf_linsvm,f1[Exact],0.830565,0.835526,0.004962,8
+repeat_0,control_02,tfidf_linsvm,f1[Missing and Tangling],0.000000,0.000000,0.000000,0
+repeat_0,control_02,tfidf_linsvm,f1[Missing],0.000000,0.000000,0.000000,2
+repeat_0,control_02,tfidf_linsvm,f1[Tangling],0.250000,0.216216,-0.033784,10
+repeat_0,control_02,tfidf_linsvm,macro_f1,0.270141,0.262936,-0.007206,9
+repeat_0,control_02,tfidf_linsvm,misalignment_f1_conservative,0.260870,0.242424,-0.018445,10
+repeat_0,control_02,tfidf_linsvm,weighted_f1,0.618340,0.616504,-0.001836,9
+repeat_0,control_02,tfidf_logreg,accuracy,0.670270,0.643243,-0.027027,7
+repeat_0,control_02,tfidf_logreg,balanced_accuracy,0.365224,0.346603,-0.018622,8
+repeat_0,control_02,tfidf_logreg,f1[Exact],0.808989,0.793893,-0.015096,7
+repeat_0,control_02,tfidf_logreg,f1[Missing and Tangling],0.000000,0.000000,0.000000,0
+repeat_0,control_02,tfidf_logreg,f1[Missing],0.333333,0.285714,-0.047619,8
+repeat_0,control_02,tfidf_logreg,f1[Tangling],0.313725,0.290909,-0.022816,8
+repeat_0,control_02,tfidf_logreg,macro_f1,0.364012,0.342629,-0.021383,8
+repeat_0,control_02,tfidf_logreg,misalignment_f1_conservative,0.504854,0.500000,-0.004854,9
+repeat_0,control_02,tfidf_logreg,weighted_f1,0.654726,0.634703,-0.020023,8
+repeat_0,control_03,tfidf_linsvm,accuracy,0.702703,0.708108,0.005405,5
+repeat_0,control_03,tfidf_linsvm,balanced_accuracy,0.285352,0.293972,0.008621,7
+repeat_0,control_03,tfidf_linsvm,f1[Exact],0.830565,0.827815,-0.002750,7
+repeat_0,control_03,tfidf_linsvm,f1[Missing and Tangling],0.000000,0.000000,0.000000,0
+repeat_0,control_03,tfidf_linsvm,f1[Missing],0.000000,0.000000,0.000000,3
+repeat_0,control_03,tfidf_linsvm,f1[Tangling],0.256410,0.292683,0.036273,6
+repeat_0,control_03,tfidf_linsvm,macro_f1,0.271744,0.280124,0.008381,7
+repeat_0,control_03,tfidf_linsvm,misalignment_f1_conservative,0.260870,0.235294,-0.025575,6
+repeat_0,control_03,tfidf_linsvm,weighted_f1,0.619345,0.623113,0.003768,7
+repeat_0,control_03,tfidf_logreg,accuracy,0.681081,0.664865,-0.016216,5
+repeat_0,control_03,tfidf_logreg,balanced_accuracy,0.375783,0.374403,-0.001380,4
+repeat_0,control_03,tfidf_logreg,f1[Exact],0.816479,0.798479,-0.018000,6
+repeat_0,control_03,tfidf_logreg,f1[Missing and Tangling],0.000000,0.000000,0.000000,0
+repeat_0,control_03,tfidf_logreg,f1[Missing],0.333333,0.291667,-0.041667,6
+repeat_0,control_03,tfidf_logreg,f1[Tangling],0.352941,0.400000,0.047059,2
+repeat_0,control_03,tfidf_logreg,macro_f1,0.375688,0.372536,-0.003152,4
+repeat_0,control_03,tfidf_logreg,misalignment_f1_conservative,0.524272,0.504673,-0.019599,8
+repeat_0,control_03,tfidf_logreg,weighted_f1,0.666096,0.655741,-0.010355,6
+repeat_0,control_04,tfidf_linsvm,accuracy,0.702703,0.708108,0.005405,6
+repeat_0,control_04,tfidf_linsvm,balanced_accuracy,0.285352,0.280607,-0.004745,8
+repeat_0,control_04,tfidf_linsvm,f1[Exact],0.833333,0.838284,0.004950,8
+repeat_0,control_04,tfidf_linsvm,f1[Missing and Tangling],0.000000,0.000000,0.000000,0
+repeat_0,control_04,tfidf_linsvm,f1[Missing],0.000000,0.000000,0.000000,2
+repeat_0,control_04,tfidf_linsvm,f1[Tangling],0.250000,0.216216,-0.033784,8
+repeat_0,control_04,tfidf_linsvm,macro_f1,0.270833,0.263625,-0.007208,9
+repeat_0,control_04,tfidf_linsvm,misalignment_f1_conservative,0.285714,0.268657,-0.017058,8
+repeat_0,control_04,tfidf_linsvm,weighted_f1,0.620270,0.618426,-0.001844,9
+repeat_0,control_04,tfidf_logreg,accuracy,0.675676,0.654054,-0.021622,5
+repeat_0,control_04,tfidf_logreg,balanced_accuracy,0.367162,0.348230,-0.018932,7
+repeat_0,control_04,tfidf_logreg,f1[Exact],0.810409,0.788104,-0.022305,6
+repeat_0,control_04,tfidf_logreg,f1[Missing and Tangling],0.000000,0.000000,0.000000,0
+repeat_0,control_04,tfidf_logreg,f1[Missing],0.340426,0.279070,-0.061356,6
+repeat_0,control_04,tfidf_logreg,f1[Tangling],0.320000,0.333333,0.013333,5
+repeat_0,control_04,tfidf_logreg,macro_f1,0.367709,0.350127,-0.017582,7
+repeat_0,control_04,tfidf_logreg,misalignment_f1_conservative,0.495050,0.435644,-0.059406,7
+repeat_0,control_04,tfidf_logreg,weighted_f1,0.657581,0.636490,-0.021091,6
+repeat_0,control_05,tfidf_linsvm,accuracy,0.702703,0.713514,0.010811,6
+repeat_0,control_05,tfidf_linsvm,balanced_accuracy,0.285352,0.291476,0.006125,7
+repeat_0,control_05,tfidf_linsvm,f1[Exact],0.833333,0.841060,0.007726,6
+repeat_0,control_05,tfidf_linsvm,f1[Missing and Tangling],0.000000,0.000000,0.000000,0
+repeat_0,control_05,tfidf_linsvm,f1[Missing],0.000000,0.074074,0.074074,0
+repeat_0,control_05,tfidf_linsvm,f1[Tangling],0.250000,0.216216,-0.033784,9
+repeat_0,control_05,tfidf_linsvm,macro_f1,0.270833,0.282837,0.012004,7
+repeat_0,control_05,tfidf_linsvm,misalignment_f1_conservative,0.285714,0.294118,0.008403,8
+repeat_0,control_05,tfidf_linsvm,weighted_f1,0.620270,0.629571,0.009301,7
+repeat_0,control_05,tfidf_logreg,accuracy,0.675676,0.648649,-0.027027,5
+repeat_0,control_05,tfidf_logreg,balanced_accuracy,0.373845,0.355224,-0.018622,8
+repeat_0,control_05,tfidf_logreg,f1[Exact],0.815094,0.790875,-0.024220,5
+repeat_0,control_05,tfidf_logreg,f1[Missing and Tangling],0.000000,0.000000,0.000000,0
+repeat_0,control_05,tfidf_logreg,f1[Missing],0.326531,0.291667,-0.034864,6
+repeat_0,control_05,tfidf_logreg,f1[Tangling],0.346154,0.333333,-0.012821,7
+repeat_0,control_05,tfidf_logreg,macro_f1,0.371945,0.353969,-0.017976,6
+repeat_0,control_05,tfidf_logreg,misalignment_f1_conservative,0.533333,0.485981,-0.047352,8
+repeat_0,control_05,tfidf_logreg,weighted_f1,0.663221,0.639988,-0.023233,6
+repeat_0,control_06,tfidf_linsvm,accuracy,0.697297,0.713514,0.016216,7
+repeat_0,control_06,tfidf_linsvm,balanced_accuracy,0.276731,0.282545,0.005814,8
+repeat_0,control_06,tfidf_linsvm,f1[Exact],0.830565,0.844884,0.014320,7
+repeat_0,control_06,tfidf_linsvm,f1[Missing and Tangling],0.000000,0.000000,0.000000,0
+repeat_0,control_06,tfidf_linsvm,f1[Missing],0.000000,0.000000,0.000000,2
+repeat_0,control_06,tfidf_linsvm,f1[Tangling],0.205128,0.222222,0.017094,9
+repeat_0,control_06,tfidf_linsvm,macro_f1,0.258923,0.266777,0.007853,8
+repeat_0,control_06,tfidf_linsvm,misalignment_f1_conservative,0.260870,0.298507,0.037638,7
+repeat_0,control_06,tfidf_linsvm,weighted_f1,0.611306,0.623971,0.012665,8
+repeat_0,control_06,tfidf_logreg,accuracy,0.670270,0.686486,0.016216,5
+repeat_0,control_06,tfidf_logreg,balanced_accuracy,0.365224,0.368789,0.003565,5
+repeat_0,control_06,tfidf_logreg,f1[Exact],0.812030,0.816176,0.004146,7
+repeat_0,control_06,tfidf_logreg,f1[Missing and Tangling],0.000000,0.000000,0.000000,0
+repeat_0,control_06,tfidf_logreg,f1[Missing],0.326531,0.333333,0.006803,6
+repeat_0,control_06,tfidf_logreg,f1[Tangling],0.313725,0.346154,0.032428,5
+repeat_0,control_06,tfidf_logreg,macro_f1,0.363072,0.373916,0.010844,5
+repeat_0,control_06,tfidf_logreg,misalignment_f1_conservative,0.519231,0.489796,-0.029435,6
+repeat_0,control_06,tfidf_logreg,weighted_f1,0.656001,0.664821,0.008820,5
+repeat_0,control_07,tfidf_linsvm,accuracy,0.697297,0.708108,0.010811,6
+repeat_0,control_07,tfidf_linsvm,balanced_accuracy,0.276731,0.287289,0.010559,6
+repeat_0,control_07,tfidf_linsvm,f1[Exact],0.830565,0.837209,0.006645,7
+repeat_0,control_07,tfidf_linsvm,f1[Missing and Tangling],0.000000,0.000000,0.000000,0
+repeat_0,control_07,tfidf_linsvm,f1[Missing],0.000000,0.000000,0.000000,1
+repeat_0,control_07,tfidf_linsvm,f1[Tangling],0.205128,0.250000,0.044872,6
+repeat_0,control_07,tfidf_linsvm,macro_f1,0.258923,0.271802,0.012879,6
+repeat_0,control_07,tfidf_linsvm,misalignment_f1_conservative,0.260870,0.289855,0.028986,6
+repeat_0,control_07,tfidf_linsvm,weighted_f1,0.611306,0.622973,0.011667,7
+repeat_0,control_07,tfidf_logreg,accuracy,0.686486,0.675676,-0.010811,10
+repeat_0,control_07,tfidf_logreg,balanced_accuracy,0.386653,0.389459,0.002807,3
+repeat_0,control_07,tfidf_logreg,f1[Exact],0.816479,0.794007,-0.022472,10
+repeat_0,control_07,tfidf_logreg,f1[Missing and Tangling],0.000000,0.000000,0.000000,0
+repeat_0,control_07,tfidf_logreg,f1[Missing],0.375000,0.382979,0.007979,4
+repeat_0,control_07,tfidf_logreg,f1[Tangling],0.352941,0.384615,0.031674,1
+repeat_0,control_07,tfidf_logreg,macro_f1,0.386105,0.390400,0.004295,4
+repeat_0,control_07,tfidf_logreg,misalignment_f1_conservative,0.524272,0.466019,-0.058252,8
+repeat_0,control_07,tfidf_logreg,weighted_f1,0.671276,0.661564,-0.009713,9
+repeat_0,control_08,tfidf_linsvm,accuracy,0.697297,0.697297,0.000000,8
+repeat_0,control_08,tfidf_linsvm,balanced_accuracy,0.276731,0.263365,-0.013365,8
+repeat_0,control_08,tfidf_linsvm,f1[Exact],0.830565,0.827362,-0.003203,8
+repeat_0,control_08,tfidf_linsvm,f1[Missing and Tangling],0.000000,0.000000,0.000000,0
+repeat_0,control_08,tfidf_linsvm,f1[Missing],0.000000,0.000000,0.000000,2
+repeat_0,control_08,tfidf_linsvm,f1[Tangling],0.205128,0.121212,-0.083916,10
+repeat_0,control_08,tfidf_linsvm,macro_f1,0.258923,0.237143,-0.021780,9
+repeat_0,control_08,tfidf_linsvm,misalignment_f1_conservative,0.260870,0.158730,-0.102139,8
+repeat_0,control_08,tfidf_linsvm,weighted_f1,0.611306,0.595918,-0.015388,9
+repeat_0,control_08,tfidf_logreg,accuracy,0.670270,0.664865,-0.005405,3
+repeat_0,control_08,tfidf_logreg,balanced_accuracy,0.356293,0.354355,-0.001938,5
+repeat_0,control_08,tfidf_logreg,f1[Exact],0.807407,0.797048,-0.010359,3
+repeat_0,control_08,tfidf_logreg,f1[Missing and Tangling],0.000000,0.000000,0.000000,0
+repeat_0,control_08,tfidf_logreg,f1[Missing],0.304348,0.311111,0.006763,5
+repeat_0,control_08,tfidf_logreg,f1[Tangling],0.320000,0.320000,0.000000,4
+repeat_0,control_08,tfidf_logreg,macro_f1,0.357939,0.357040,-0.000899,6
+repeat_0,control_08,tfidf_logreg,misalignment_f1_conservative,0.480000,0.444444,-0.035556,3
+repeat_0,control_08,tfidf_logreg,weighted_f1,0.651003,0.644620,-0.006383,3
+repeat_0,control_09,tfidf_linsvm,accuracy,0.702703,0.724324,0.021622,5
+repeat_0,control_09,tfidf_linsvm,balanced_accuracy,0.285352,0.308718,0.023366,5
+repeat_0,control_09,tfidf_linsvm,f1[Exact],0.833333,0.846667,0.013333,6
+repeat_0,control_09,tfidf_linsvm,f1[Missing and Tangling],0.000000,0.000000,0.000000,0
+repeat_0,control_09,tfidf_linsvm,f1[Missing],0.000000,0.071429,0.071429,0
+repeat_0,control_09,tfidf_linsvm,f1[Tangling],0.250000,0.315789,0.065789,7
+repeat_0,control_09,tfidf_linsvm,macro_f1,0.270833,0.308471,0.037638,5
+repeat_0,control_09,tfidf_linsvm,misalignment_f1_conservative,0.285714,0.342857,0.057143,8
+repeat_0,control_09,tfidf_linsvm,weighted_f1,0.620270,0.648761,0.028491,7
+repeat_0,control_09,tfidf_logreg,accuracy,0.681081,0.697297,0.016216,3
+repeat_0,control_09,tfidf_logreg,balanced_accuracy,0.375783,0.377099,0.001316,5
+repeat_0,control_09,tfidf_logreg,f1[Exact],0.816479,0.814545,-0.001934,5
+repeat_0,control_09,tfidf_logreg,f1[Missing and Tangling],0.000000,0.000000,0.000000,0
+repeat_0,control_09,tfidf_logreg,f1[Missing],0.340426,0.285714,-0.054711,6
+repeat_0,control_09,tfidf_logreg,f1[Tangling],0.346154,0.448980,0.102826,4
+repeat_0,control_09,tfidf_logreg,macro_f1,0.375765,0.387310,0.011545,5
+repeat_0,control_09,tfidf_logreg,misalignment_f1_conservative,0.524272,0.463158,-0.061114,7
+repeat_0,control_09,tfidf_logreg,weighted_f1,0.665914,0.673882,0.007968,3
+repeat_0,control_10,tfidf_linsvm,accuracy,0.702703,0.713514,0.010811,6
+repeat_0,control_10,tfidf_linsvm,balanced_accuracy,0.285352,0.289227,0.003876,5
+repeat_0,control_10,tfidf_linsvm,f1[Exact],0.833333,0.838284,0.004950,4
+repeat_0,control_10,tfidf_linsvm,f1[Missing and Tangling],0.000000,0.000000,0.000000,0
+repeat_0,control_10,tfidf_linsvm,f1[Missing],0.000000,0.000000,0.000000,1
+repeat_0,control_10,tfidf_linsvm,f1[Tangling],0.250000,0.263158,0.013158,7
+repeat_0,control_10,tfidf_linsvm,macro_f1,0.270833,0.275360,0.004527,5
+repeat_0,control_10,tfidf_linsvm,misalignment_f1_conservative,0.285714,0.268657,-0.017058,7
+repeat_0,control_10,tfidf_linsvm,weighted_f1,0.620270,0.625785,0.005515,5
+repeat_0,control_10,tfidf_logreg,accuracy,0.686486,0.686486,0.000000,2
+repeat_0,control_10,tfidf_logreg,balanced_accuracy,0.386653,0.384404,-0.002249,5
+repeat_0,control_10,tfidf_logreg,f1[Exact],0.822642,0.816479,-0.006162,3
+repeat_0,control_10,tfidf_logreg,f1[Missing and Tangling],0.000000,0.000000,0.000000,0
+repeat_0,control_10,tfidf_logreg,f1[Missing],0.360000,0.347826,-0.012174,6
+repeat_0,control_10,tfidf_logreg,f1[Tangling],0.352941,0.377358,0.024417,3
+repeat_0,control_10,tfidf_logreg,macro_f1,0.383896,0.385416,0.001520,4
+repeat_0,control_10,tfidf_logreg,misalignment_f1_conservative,0.552381,0.524272,-0.028109,4
+repeat_0,control_10,tfidf_logreg,weighted_f1,0.673708,0.671726,-0.001983,4
+repeat_0,control_11,tfidf_linsvm,accuracy,0.697297,0.708108,0.010811,5
+repeat_0,control_11,tfidf_linsvm,balanced_accuracy,0.276731,0.273924,-0.002807,9
+repeat_0,control_11,tfidf_linsvm,f1[Exact],0.830565,0.839344,0.008779,5
+repeat_0,control_11,tfidf_linsvm,f1[Missing and Tangling],0.000000,0.000000,0.000000,0
+repeat_0,control_11,tfidf_linsvm,f1[Missing],0.000000,0.000000,0.000000,2
+repeat_0,control_11,tfidf_linsvm,f1[Tangling],0.205128,0.166667,-0.038462,10
+repeat_0,control_11,tfidf_linsvm,macro_f1,0.258923,0.251503,-0.007421,9
+repeat_0,control_11,tfidf_linsvm,misalignment_f1_conservative,0.260870,0.246154,-0.014716,9
+repeat_0,control_11,tfidf_linsvm,weighted_f1,0.611306,0.611399,0.000093,8
+repeat_0,control_11,tfidf_logreg,accuracy,0.670270,0.664865,-0.005405,6
+repeat_0,control_11,tfidf_logreg,balanced_accuracy,0.367473,0.347672,-0.019801,4
+repeat_0,control_11,tfidf_logreg,f1[Exact],0.808989,0.804428,-0.004561,8
+repeat_0,control_11,tfidf_logreg,f1[Missing and Tangling],0.000000,0.000000,0.000000,0
+repeat_0,control_11,tfidf_logreg,f1[Missing],0.360000,0.311111,-0.048889,5
+repeat_0,control_11,tfidf_logreg,f1[Tangling],0.285714,0.280000,-0.005714,4
+repeat_0,control_11,tfidf_logreg,macro_f1,0.363676,0.348885,-0.014791,4
+repeat_0,control_11,tfidf_logreg,misalignment_f1_conservative,0.504854,0.464646,-0.040208,4
+repeat_0,control_11,tfidf_logreg,weighted_f1,0.653650,0.643496,-0.010154,6
+repeat_0,control_12,tfidf_linsvm,accuracy,0.697297,0.708108,0.010811,6
+repeat_0,control_12,tfidf_linsvm,balanced_accuracy,0.276731,0.273924,-0.002807,9
+repeat_0,control_12,tfidf_linsvm,f1[Exact],0.827815,0.836601,0.008787,6
+repeat_0,control_12,tfidf_linsvm,f1[Missing and Tangling],0.000000,0.000000,0.000000,0
+repeat_0,control_12,tfidf_linsvm,f1[Missing],0.000000,0.000000,0.000000,3
+repeat_0,control_12,tfidf_linsvm,f1[Tangling],0.210526,0.176471,-0.034056,9
+repeat_0,control_12,tfidf_linsvm,macro_f1,0.259585,0.253268,-0.006317,9
+repeat_0,control_12,tfidf_linsvm,misalignment_f1_conservative,0.235294,0.218750,-0.016544,9
+repeat_0,control_12,tfidf_linsvm,weighted_f1,0.610234,0.611023,0.000789,8
+repeat_0,control_12,tfidf_logreg,accuracy,0.670270,0.643243,-0.027027,9
+repeat_0,control_12,tfidf_logreg,balanced_accuracy,0.365224,0.355534,-0.009690,5
+repeat_0,control_12,tfidf_logreg,f1[Exact],0.805970,0.777358,-0.028612,10
+repeat_0,control_12,tfidf_logreg,f1[Missing and Tangling],0.000000,0.000000,0.000000,0
+repeat_0,control_12,tfidf_logreg,f1[Missing],0.333333,0.313725,-0.019608,6
+repeat_0,control_12,tfidf_logreg,f1[Tangling],0.320000,0.320000,0.000000,3
+repeat_0,control_12,tfidf_logreg,macro_f1,0.364826,0.352771,-0.012055,5
+repeat_0,control_12,tfidf_logreg,misalignment_f1_conservative,0.490196,0.438095,-0.052101,6
+repeat_0,control_12,tfidf_logreg,weighted_f1,0.653604,0.631216,-0.022389,7
+repeat_0,control_13,tfidf_linsvm,accuracy,0.708108,0.708108,0.000000,4
+repeat_0,control_13,tfidf_linsvm,balanced_accuracy,0.287289,0.289538,0.002249,4
+repeat_0,control_13,tfidf_linsvm,f1[Exact],0.837209,0.837209,0.000000,4
+repeat_0,control_13,tfidf_linsvm,f1[Missing and Tangling],0.000000,0.000000,0.000000,0
+repeat_0,control_13,tfidf_linsvm,f1[Missing],0.000000,0.076923,0.076923,1
+repeat_0,control_13,tfidf_linsvm,f1[Tangling],0.250000,0.205128,-0.044872,6
+repeat_0,control_13,tfidf_linsvm,macro_f1,0.271802,0.279815,0.008013,4
+repeat_0,control_13,tfidf_linsvm,misalignment_f1_conservative,0.289855,0.289855,0.000000,4
+repeat_0,control_13,tfidf_linsvm,weighted_f1,0.622973,0.625502,0.002529,4
+repeat_0,control_13,tfidf_logreg,accuracy,0.675676,0.664865,-0.010811,4
+repeat_0,control_13,tfidf_logreg,balanced_accuracy,0.367162,0.318628,-0.048534,6
+repeat_0,control_13,tfidf_logreg,f1[Exact],0.813433,0.805755,-0.007677,6
+repeat_0,control_13,tfidf_logreg,f1[Missing and Tangling],0.000000,0.000000,0.000000,0
+repeat_0,control_13,tfidf_logreg,f1[Missing],0.340426,0.162162,-0.178263,7
+repeat_0,control_13,tfidf_logreg,f1[Tangling],0.313725,0.313725,0.000000,4
+repeat_0,control_13,tfidf_logreg,macro_f1,0.366896,0.320411,-0.046485,7
+repeat_0,control_13,tfidf_logreg,misalignment_f1_conservative,0.509804,0.413043,-0.096760,7
+repeat_0,control_13,tfidf_logreg,weighted_f1,0.658706,0.631190,-0.027516,6
+repeat_0,control_14,tfidf_linsvm,accuracy,0.702703,0.697297,-0.005405,7
+repeat_0,control_14,tfidf_linsvm,balanced_accuracy,0.285352,0.276731,-0.008621,8
+repeat_0,control_14,tfidf_linsvm,f1[Exact],0.830565,0.830565,0.000000,6
+repeat_0,control_14,tfidf_linsvm,f1[Missing and Tangling],0.000000,0.000000,0.000000,0
+repeat_0,control_14,tfidf_linsvm,f1[Missing],0.000000,0.000000,0.000000,4
+repeat_0,control_14,tfidf_linsvm,f1[Tangling],0.250000,0.205128,-0.044872,7
+repeat_0,control_14,tfidf_linsvm,macro_f1,0.270141,0.258923,-0.011218,9
+repeat_0,control_14,tfidf_linsvm,misalignment_f1_conservative,0.260870,0.260870,0.000000,8
+repeat_0,control_14,tfidf_linsvm,weighted_f1,0.618340,0.611306,-0.007034,9
+repeat_0,control_14,tfidf_logreg,accuracy,0.681081,0.648649,-0.032432,6
+repeat_0,control_14,tfidf_logreg,balanced_accuracy,0.371349,0.359721,-0.011628,6
+repeat_0,control_14,tfidf_logreg,f1[Exact],0.820896,0.793893,-0.027002,7
+repeat_0,control_14,tfidf_logreg,f1[Missing and Tangling],0.000000,0.000000,0.000000,0
+repeat_0,control_14,tfidf_logreg,f1[Missing],0.367347,0.327273,-0.040074,6
+repeat_0,control_14,tfidf_logreg,f1[Tangling],0.285714,0.285714,0.000000,4
+repeat_0,control_14,tfidf_logreg,macro_f1,0.368489,0.351720,-0.016769,6
+repeat_0,control_14,tfidf_logreg,misalignment_f1_conservative,0.529412,0.500000,-0.029412,6
+repeat_0,control_14,tfidf_logreg,weighted_f1,0.662866,0.639055,-0.023811,6
+repeat_0,control_15,tfidf_linsvm,accuracy,0.702703,0.708108,0.005405,5
+repeat_0,control_15,tfidf_linsvm,balanced_accuracy,0.285352,0.293972,0.008621,7
+repeat_0,control_15,tfidf_linsvm,f1[Exact],0.830565,0.827815,-0.002750,8
+repeat_0,control_15,tfidf_linsvm,f1[Missing and Tangling],0.000000,0.000000,0.000000,0
+repeat_0,control_15,tfidf_linsvm,f1[Missing],0.000000,0.000000,0.000000,4
+repeat_0,control_15,tfidf_linsvm,f1[Tangling],0.256410,0.292683,0.036273,6
+repeat_0,control_15,tfidf_linsvm,macro_f1,0.271744,0.280124,0.008381,7
+repeat_0,control_15,tfidf_linsvm,misalignment_f1_conservative,0.260870,0.235294,-0.025575,7
+repeat_0,control_15,tfidf_linsvm,weighted_f1,0.619345,0.623113,0.003768,7
+repeat_0,control_15,tfidf_logreg,accuracy,0.686486,0.654054,-0.032432,5
+repeat_0,control_15,tfidf_logreg,balanced_accuracy,0.386653,0.372776,-0.013877,4
+repeat_0,control_15,tfidf_logreg,f1[Exact],0.819549,0.783270,-0.036279,7
+repeat_0,control_15,tfidf_logreg,f1[Missing and Tangling],0.000000,0.000000,0.000000,0
+repeat_0,control_15,tfidf_logreg,f1[Missing],0.367347,0.363636,-0.003711,5
+repeat_0,control_15,tfidf_logreg,f1[Tangling],0.352941,0.338983,-0.013958,4
+repeat_0,control_15,tfidf_logreg,macro_f1,0.384959,0.371472,-0.013487,4
+repeat_0,control_15,tfidf_logreg,misalignment_f1_conservative,0.538462,0.467290,-0.071172,2
+repeat_0,control_15,tfidf_logreg,weighted_f1,0.672465,0.644519,-0.027947,5
+repeat_0,control_16,tfidf_linsvm,accuracy,0.697297,0.713514,0.016216,5
+repeat_0,control_16,tfidf_linsvm,balanced_accuracy,0.276731,0.298159,0.021428,8
+repeat_0,control_16,tfidf_linsvm,f1[Exact],0.830565,0.842809,0.012245,5
+repeat_0,control_16,tfidf_linsvm,f1[Missing and Tangling],0.000000,0.000000,0.000000,0
+repeat_0,control_16,tfidf_linsvm,f1[Missing],0.000000,0.071429,0.071429,3
+repeat_0,control_16,tfidf_linsvm,f1[Tangling],0.205128,0.256410,0.051282,8
+repeat_0,control_16,tfidf_linsvm,macro_f1,0.258923,0.292662,0.033739,8
+repeat_0,control_16,tfidf_linsvm,misalignment_f1_conservative,0.260870,0.338028,0.077159,7
+repeat_0,control_16,tfidf_linsvm,weighted_f1,0.611306,0.636763,0.025457,7
+repeat_0,control_16,tfidf_logreg,accuracy,0.670270,0.654054,-0.016216,6
+repeat_0,control_16,tfidf_logreg,balanced_accuracy,0.356293,0.323684,-0.032609,9
+repeat_0,control_16,tfidf_logreg,f1[Exact],0.807407,0.792727,-0.014680,4
+repeat_0,control_16,tfidf_logreg,f1[Missing and Tangling],0.000000,0.000000,0.000000,0
+repeat_0,control_16,tfidf_logreg,f1[Missing],0.304348,0.205128,-0.099220,7
+repeat_0,control_16,tfidf_logreg,f1[Tangling],0.320000,0.307692,-0.012308,8
+repeat_0,control_16,tfidf_logreg,macro_f1,0.357939,0.326387,-0.031552,9
+repeat_0,control_16,tfidf_logreg,misalignment_f1_conservative,0.480000,0.400000,-0.080000,7
+repeat_0,control_16,tfidf_logreg,weighted_f1,0.651003,0.626502,-0.024501,6
+repeat_0,control_17,tfidf_linsvm,accuracy,0.702703,0.713514,0.010811,5
+repeat_0,control_17,tfidf_linsvm,balanced_accuracy,0.285352,0.295910,0.010559,6
+repeat_0,control_17,tfidf_linsvm,f1[Exact],0.833333,0.845638,0.012304,4
+repeat_0,control_17,tfidf_linsvm,f1[Missing and Tangling],0.000000,0.000000,0.000000,0
+repeat_0,control_17,tfidf_linsvm,f1[Missing],0.000000,0.000000,0.000000,3
+repeat_0,control_17,tfidf_linsvm,f1[Tangling],0.250000,0.300000,0.050000,6
+repeat_0,control_17,tfidf_linsvm,macro_f1,0.270833,0.286409,0.015576,6
+repeat_0,control_17,tfidf_linsvm,misalignment_f1_conservative,0.285714,0.361111,0.075397,6
+repeat_0,control_17,tfidf_linsvm,weighted_f1,0.620270,0.636688,0.016418,6
+repeat_0,control_17,tfidf_logreg,accuracy,0.681081,0.675676,-0.005405,5
+repeat_0,control_17,tfidf_logreg,balanced_accuracy,0.375783,0.355982,-0.019801,6
+repeat_0,control_17,tfidf_logreg,f1[Exact],0.819549,0.808824,-0.010725,5
+repeat_0,control_17,tfidf_logreg,f1[Missing and Tangling],0.000000,0.000000,0.000000,0
+repeat_0,control_17,tfidf_logreg,f1[Missing],0.333333,0.279070,-0.054264,7
+repeat_0,control_17,tfidf_logreg,f1[Tangling],0.346154,0.352941,0.006787,4
+repeat_0,control_17,tfidf_logreg,macro_f1,0.374759,0.360209,-0.014550,5
+repeat_0,control_17,tfidf_logreg,misalignment_f1_conservative,0.538462,0.469388,-0.069074,7
+repeat_0,control_17,tfidf_logreg,weighted_f1,0.667173,0.654012,-0.013161,5
+repeat_0,control_18,tfidf_linsvm,accuracy,0.697297,0.718919,0.021622,3
+repeat_0,control_18,tfidf_linsvm,balanced_accuracy,0.276731,0.297848,0.021117,5
+repeat_0,control_18,tfidf_linsvm,f1[Exact],0.827815,0.843854,0.016039,5
+repeat_0,control_18,tfidf_linsvm,f1[Missing and Tangling],0.000000,0.000000,0.000000,0
+repeat_0,control_18,tfidf_linsvm,f1[Missing],0.000000,0.000000,0.000000,0
+repeat_0,control_18,tfidf_linsvm,f1[Tangling],0.205128,0.307692,0.102564,8
+repeat_0,control_18,tfidf_linsvm,macro_f1,0.258236,0.287887,0.029651,5
+repeat_0,control_18,tfidf_linsvm,misalignment_f1_conservative,0.235294,0.318841,0.083546,8
+repeat_0,control_18,tfidf_linsvm,weighted_f1,0.609388,0.636650,0.027262,5
+repeat_0,control_18,tfidf_logreg,accuracy,0.670270,0.654054,-0.016216,5
+repeat_0,control_18,tfidf_logreg,balanced_accuracy,0.365224,0.366093,0.000869,8
+repeat_0,control_18,tfidf_logreg,f1[Exact],0.808989,0.787879,-0.021110,5
+repeat_0,control_18,tfidf_logreg,f1[Missing and Tangling],0.000000,0.000000,0.000000,0
+repeat_0,control_18,tfidf_logreg,f1[Missing],0.333333,0.326531,-0.006803,7
+repeat_0,control_18,tfidf_logreg,f1[Tangling],0.313725,0.346154,0.032428,5
+repeat_0,control_18,tfidf_logreg,macro_f1,0.364012,0.365141,0.001129,8
+repeat_0,control_18,tfidf_logreg,misalignment_f1_conservative,0.504854,0.471698,-0.033156,9
+repeat_0,control_18,tfidf_logreg,weighted_f1,0.654726,0.644243,-0.010482,7
+repeat_0,control_19,tfidf_linsvm,accuracy,0.697297,0.708108,0.010811,6
+repeat_0,control_19,tfidf_linsvm,balanced_accuracy,0.276731,0.280607,0.003876,8
+repeat_0,control_19,tfidf_linsvm,f1[Exact],0.825083,0.835526,0.010444,7
+repeat_0,control_19,tfidf_linsvm,f1[Missing and Tangling],0.000000,0.000000,0.000000,0
+repeat_0,control_19,tfidf_linsvm,f1[Missing],0.000000,0.000000,0.000000,4
+repeat_0,control_19,tfidf_linsvm,f1[Tangling],0.210526,0.216216,0.005690,7
+repeat_0,control_19,tfidf_linsvm,macro_f1,0.258902,0.262936,0.004033,8
+repeat_0,control_19,tfidf_linsvm,misalignment_f1_conservative,0.208955,0.242424,0.033469,8
+repeat_0,control_19,tfidf_linsvm,weighted_f1,0.608329,0.616504,0.008174,8
+repeat_0,control_19,tfidf_logreg,accuracy,0.681081,0.627027,-0.054054,6
+repeat_0,control_19,tfidf_logreg,balanced_accuracy,0.375783,0.338540,-0.037243,6
+repeat_0,control_19,tfidf_logreg,f1[Exact],0.810409,0.768061,-0.042348,7
+repeat_0,control_19,tfidf_logreg,f1[Missing and Tangling],0.000000,0.000000,0.000000,0
+repeat_0,control_19,tfidf_logreg,f1[Missing],0.340426,0.250000,-0.090426,7
+repeat_0,control_19,tfidf_logreg,f1[Tangling],0.360000,0.327273,-0.032727,2
+repeat_0,control_19,tfidf_logreg,macro_f1,0.377709,0.336333,-0.041375,6
+repeat_0,control_19,tfidf_logreg,misalignment_f1_conservative,0.495050,0.429907,-0.065143,6
+repeat_0,control_19,tfidf_logreg,weighted_f1,0.663852,0.617950,-0.045902,6
+repeat_0,control_20,tfidf_linsvm,accuracy,0.697297,0.713514,0.016216,5
+repeat_0,control_20,tfidf_linsvm,balanced_accuracy,0.276731,0.282545,0.005814,7
+repeat_0,control_20,tfidf_linsvm,f1[Exact],0.830565,0.842105,0.011540,5
+repeat_0,control_20,tfidf_linsvm,f1[Missing and Tangling],0.000000,0.000000,0.000000,0
+repeat_0,control_20,tfidf_linsvm,f1[Missing],0.000000,0.000000,0.000000,1
+repeat_0,control_20,tfidf_linsvm,f1[Tangling],0.205128,0.216216,0.011088,8
+repeat_0,control_20,tfidf_linsvm,macro_f1,0.258923,0.264580,0.005657,8
+repeat_0,control_20,tfidf_linsvm,misalignment_f1_conservative,0.260870,0.272727,0.011858,8
+repeat_0,control_20,tfidf_linsvm,weighted_f1,0.611306,0.621091,0.009785,7
+repeat_0,control_20,tfidf_logreg,accuracy,0.664865,0.637838,-0.027027,9
+repeat_0,control_20,tfidf_logreg,balanced_accuracy,0.356604,0.340231,-0.016373,10
+repeat_0,control_20,tfidf_logreg,f1[Exact],0.802974,0.779026,-0.023948,9
+repeat_0,control_20,tfidf_logreg,f1[Missing and Tangling],0.000000,0.000000,0.000000,0
+repeat_0,control_20,tfidf_logreg,f1[Missing],0.333333,0.333333,0.000000,8
+repeat_0,control_20,tfidf_logreg,f1[Tangling],0.285714,0.235294,-0.050420,10
+repeat_0,control_20,tfidf_logreg,macro_f1,0.355505,0.336913,-0.018592,10
+repeat_0,control_20,tfidf_logreg,misalignment_f1_conservative,0.475248,0.427184,-0.048063,9
+repeat_0,control_20,tfidf_logreg,weighted_f1,0.646141,0.621538,-0.024602,10
+repeat_0,flagged,tfidf_linsvm,accuracy,0.697297,0.697297,0.000000,6
+repeat_0,flagged,tfidf_linsvm,balanced_accuracy,0.270048,0.276731,0.006683,8
+repeat_0,flagged,tfidf_linsvm,f1[Exact],0.828947,0.822368,-0.006579,8
+repeat_0,flagged,tfidf_linsvm,f1[Missing and Tangling],0.000000,0.000000,0.000000,0
+repeat_0,flagged,tfidf_linsvm,f1[Missing],0.000000,0.000000,0.000000,3
+repeat_0,flagged,tfidf_linsvm,f1[Tangling],0.166667,0.210526,0.043860,8
+repeat_0,flagged,tfidf_linsvm,macro_f1,0.248904,0.258224,0.009320,8
+repeat_0,flagged,tfidf_linsvm,misalignment_f1_conservative,0.212121,0.181818,-0.030303,9
+repeat_0,flagged,tfidf_linsvm,weighted_f1,0.604149,0.606437,0.002288,8
+repeat_0,flagged,tfidf_logreg,accuracy,0.675676,0.621622,-0.054054,6
+repeat_0,flagged,tfidf_logreg,balanced_accuracy,0.360480,0.305373,-0.055106,9
+repeat_0,flagged,tfidf_logreg,f1[Exact],0.814815,0.784906,-0.029909,5
+repeat_0,flagged,tfidf_logreg,f1[Missing and Tangling],0.000000,0.000000,0.000000,0
+repeat_0,flagged,tfidf_logreg,f1[Missing],0.326531,0.173913,-0.152618,10
+repeat_0,flagged,tfidf_logreg,f1[Tangling],0.297872,0.259259,-0.038613,5
+repeat_0,flagged,tfidf_logreg,macro_f1,0.359804,0.304519,-0.055285,10
+repeat_0,flagged,tfidf_logreg,misalignment_f1_conservative,0.500000,0.457143,-0.042857,9
+repeat_0,flagged,tfidf_logreg,weighted_f1,0.655457,0.609575,-0.045883,10

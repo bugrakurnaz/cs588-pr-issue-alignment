@@ -1,0 +1,85 @@
+% Made by src/report.py from the rq2_*.csv files. Needs \usepackage{booktabs}.
+
+\begin{table}[t]
+\centering\small
+\caption{Results by prompt on 194 pairs. Pairs without a usable label count as wrong. Intervals: 95\% paired bootstrap.}
+\label{tab:rq2-results}
+\begin{tabular}{llrlrrr}
+\toprule
+Model & Prompt & Macro-F1 & 95\% CI & Weighted F1 & Accuracy & Coverage \\
+\midrule
+claude-sonnet-5-6 & minimal & 0.430 & [0.366, 0.492] & 0.677 & 0.665 & 1.000 \\
+claude-sonnet-5-6 & rubric & 0.421 & [0.359, 0.483] & 0.654 & 0.639 & 1.000 \\
+claude-sonnet-5-6 & decomposed & 0.399 & [0.337, 0.458] & 0.627 & 0.608 & 1.000 \\
+gpt-6.1-sol & minimal & 0.374 & [0.312, 0.435] & 0.612 & 0.588 & 1.000 \\
+gpt-6.1-sol & rubric & 0.358 & [0.299, 0.418] & 0.568 & 0.531 & 1.000 \\
+gpt-6.1-sol & decomposed & 0.331 & [0.274, 0.388] & 0.532 & 0.490 & 1.000 \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\begin{table}[t]
+\centering\small
+\caption{Differences between prompts within each model. $p$ values are Holm-adjusted over 6 contrasts. Primary test: paired permutation test on macro-F1. The other columns are complementary. H2 covers the contrasts marked with *.}
+\label{tab:rq2-contrasts}
+\begin{tabular}{llrlrrrr}
+\toprule
+Model & Contrast & $\Delta$ macro-F1 & 95\% CI & $p$ macro-F1 & $p$ macro-F1, groups & $\Delta$ accuracy & $p$ McNemar \\
+\midrule
+claude-sonnet-5-6 & rubric vs. minimal* & -0.008 & [-0.051, +0.034] & 1.000 & 1.000 & -0.026 & 0.302 \\
+claude-sonnet-5-6 & decomposed vs. minimal* & -0.031 & [-0.077, +0.015] & 0.596 & 0.583 & -0.057 & 0.096 \\
+claude-sonnet-5-6 & decomposed vs. rubric & -0.022 & [-0.052, +0.005] & 0.549 & 0.550 & -0.031 & 0.157 \\
+gpt-6.1-sol & rubric vs. minimal* & -0.016 & [-0.061, +0.032] & 1.000 & 1.000 & -0.057 & 0.157 \\
+gpt-6.1-sol & decomposed vs. minimal* & -0.043 & [-0.089, +0.005] & 0.392 & 0.418 & -0.098 & 0.005 \\
+gpt-6.1-sol & decomposed vs. rubric & -0.027 & [-0.056, -0.000] & 0.313 & 0.290 & -0.041 & 0.154 \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\begin{table}[t]
+\centering\small
+\caption{Precision, recall and F1 of each class: Exact; Missing; Tangling; Missing and Tangling.}
+\label{tab:rq2-classes}
+\begin{tabular}{llrrrrrrrrrrrr}
+\toprule
+Model & Prompt & P & R & F1 & P & R & F1 & P & R & F1 & P & R & F1 \\
+\midrule
+claude-sonnet-5-6 & minimal & 0.81 & 0.77 & 0.79 & 0.36 & 0.38 & 0.37 & 0.56 & 0.56 & 0.56 & 0.00 & 0.00 & 0.00 \\
+claude-sonnet-5-6 & rubric & 0.78 & 0.73 & 0.75 & 0.38 & 0.46 & 0.41 & 0.58 & 0.47 & 0.52 & 0.00 & 0.00 & 0.00 \\
+claude-sonnet-5-6 & decomposed & 0.76 & 0.70 & 0.73 & 0.31 & 0.42 & 0.36 & 0.56 & 0.47 & 0.51 & 0.00 & 0.00 & 0.00 \\
+gpt-6.1-sol & minimal & 0.77 & 0.69 & 0.73 & 0.33 & 0.31 & 0.32 & 0.43 & 0.47 & 0.45 & 0.00 & 0.00 & 0.00 \\
+gpt-6.1-sol & rubric & 0.76 & 0.59 & 0.66 & 0.28 & 0.42 & 0.34 & 0.42 & 0.44 & 0.43 & 0.00 & 0.00 & 0.00 \\
+gpt-6.1-sol & decomposed & 0.76 & 0.54 & 0.63 & 0.28 & 0.38 & 0.32 & 0.33 & 0.44 & 0.37 & 0.00 & 0.00 & 0.00 \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\begin{table}[t]
+\centering\small
+\caption{Sensitivity to the set of pairs. The common subsets are descriptive.}
+\label{tab:rq2-subsets}
+\begin{tabular}{lrllrr}
+\toprule
+Subset & Pairs & Model & Prompt & Macro-F1 & Accuracy \\
+\midrule
+common\_full\_input & 194 & claude-sonnet-5-6 & minimal & 0.430 & 0.665 \\
+common\_full\_input & 194 & claude-sonnet-5-6 & rubric & 0.421 & 0.639 \\
+common\_full\_input & 194 & claude-sonnet-5-6 & decomposed & 0.399 & 0.608 \\
+common\_full\_input & 194 & gpt-6.1-sol & minimal & 0.374 & 0.588 \\
+common\_full\_input & 194 & gpt-6.1-sol & rubric & 0.358 & 0.531 \\
+common\_full\_input & 194 & gpt-6.1-sol & decomposed & 0.331 & 0.490 \\
+common\_answered & 194 & claude-sonnet-5-6 & minimal & 0.430 & 0.665 \\
+common\_answered & 194 & claude-sonnet-5-6 & rubric & 0.421 & 0.639 \\
+common\_answered & 194 & claude-sonnet-5-6 & decomposed & 0.399 & 0.608 \\
+common\_answered & 194 & gpt-6.1-sol & minimal & 0.374 & 0.588 \\
+common\_answered & 194 & gpt-6.1-sol & rubric & 0.358 & 0.531 \\
+common\_answered & 194 & gpt-6.1-sol & decomposed & 0.331 & 0.490 \\
+without\_later\_text & 185 & claude-sonnet-5-6 & minimal & 0.440 & 0.681 \\
+without\_later\_text & 185 & claude-sonnet-5-6 & rubric & 0.421 & 0.649 \\
+without\_later\_text & 185 & claude-sonnet-5-6 & decomposed & 0.397 & 0.616 \\
+without\_later\_text & 185 & gpt-6.1-sol & minimal & 0.376 & 0.595 \\
+without\_later\_text & 185 & gpt-6.1-sol & rubric & 0.370 & 0.551 \\
+without\_later\_text & 185 & gpt-6.1-sol & decomposed & 0.337 & 0.503 \\
+\bottomrule
+\end{tabular}
+\end{table}

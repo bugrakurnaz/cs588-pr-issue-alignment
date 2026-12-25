@@ -1,0 +1,24 @@
+{
+  "slot": "openai",
+  "member": "Omid",
+  "provider": "openai",
+  "system": "OpenAI GPT",
+  "assigned_model": "gpt-6.1-sol",
+  "assigned_effort": "medium",
+  "returned_model": "gpt-6.1-sol",
+  "api_key_variable": "OPENAI_API_KEY",
+  "delivery": "OMID_RQ1_GPT_PREDICTIONS",
+  "registration": "OMID_RQ1_REGISTRATION.json",
+  "price": {
+    "input": 1.0, "cached_input": 0.05, "cache_write": 1.25, "output": 5.0,
+    "long_context_above": 272000, "long_input_factor": 2, "long_output_factor": 1.5,
+    "source": "https://developers.openai.com/api/docs/pricing.md, section Flex", "checked_on": "2026-12-22"
+  },
+  "execution": {
+    "amendment": "A1 Flex Processing, PROTOCOL_EXECUTION_AMENDMENT.md",
+    "service_tier": "flex",
+    "price_factor_by_returned_tier": {"flex": 1, "default": 2, "priority": 4, "ultrafast": 12},
+    "agreed": {"Omid": "2026-12-23", "Nima": "2026-12-23"},
+    "code_sha256": "52ecfc72b8b3a7600fe28128346da47fba8168d4caadc797b9e4c39eb0bcbc0c"
+  }
+}

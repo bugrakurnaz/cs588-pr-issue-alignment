@@ -1,0 +1,7 @@
+model_version,from_condition,to_condition,pairs,changed,share_changed,wilson_low,wilson_high,only_missing_decision,only_unrelated_decision,both_decisions,wrong_to_correct,correct_to_wrong,changed_but_still_wrong,unchanged_correct,unchanged_wrong
+claude-sonnet-5-6,minimal,rubric,194,21,0.108247,0.071898,0.159810,5,15,1,5,10,6,119,54
+claude-sonnet-5-6,rubric,decomposed,194,10,0.051546,0.028237,0.092271,5,5,0,1,7,2,117,67
+claude-sonnet-5-6,minimal,decomposed,194,27,0.139175,0.097444,0.194919,10,16,1,4,15,8,114,53
+gpt-6.1-sol,minimal,rubric,194,33,0.170103,0.123763,0.229254,17,14,2,8,19,6,95,66
+gpt-6.1-sol,rubric,decomposed,194,18,0.092784,0.059497,0.141884,4,13,1,2,10,6,93,83
+gpt-6.1-sol,minimal,decomposed,194,41,0.211340,0.159781,0.274109,15,23,3,6,25,10,89,64

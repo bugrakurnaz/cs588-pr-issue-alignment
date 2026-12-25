@@ -1,0 +1,42 @@
+{
+  "_status": "Frozen on 22 Dec 2026 before any benchmark prediction existed (reports/DECISION_LOG.md). Do not edit after execution; record changes as deviations.",
+  "classes": ["Exact", "Missing", "Tangling", "Missing and Tangling"],
+  "four_class": {
+    "zero_division": 0,
+    "primary_metric": "macro_f1",
+    "abstain_or_missing": "stays in the denominator: a false negative for its true class, a false positive for no class, and wrong for accuracy; shown in its own confusion-matrix column"
+  },
+  "binary_misalignment": {
+    "positive": ["Missing", "Tangling", "Missing and Tangling"],
+    "conservative": "every uncovered pair is an error: on a misaligned pair it is a false negative; on an Exact pair it is added to the precision denominator like a false positive",
+    "covered_only": "computed on covered pairs only, always shown together with coverage"
+  },
+  "bootstrap": {
+    "resamples": 10000,
+    "ci": "percentile 95%",
+    "primary": {"unit": "pair", "stratified_by": "true label", "seed": 5880},
+    "sensitivity": {"unit": "group_id", "stratified_by": null, "seed": 5882},
+    "paired": "the same resampled indices are used for every system",
+    "absent_class": "its F1 and recall are 0 by zero_division=0, so macro averages always divide by 4; the number of such resamples is reported, with the interval recomputed without them. Stratified resampling cannot lose a class."
+  },
+  "permutation": {
+    "permutations": 10000,
+    "statistic": "absolute difference in four-class macro-F1",
+    "p_value": "(1 + number of permuted statistics >= observed) / (1 + permutations)",
+    "primary": {"unit": "pair", "seed": 5881},
+    "sensitivity": {"unit": "group_id", "seed": 5883}
+  },
+  "comparison_families": {
+    "correction": "Holm, alpha 0.05, applied within each family",
+    "baseline_vs_baseline": [["tfidf_logreg", "majority"], ["tfidf_linsvm", "majority"], ["tfidf_logreg", "tfidf_linsvm"]],
+    "llm_vs_baseline": {
+      "baselines": ["majority", "tfidf_logreg", "tfidf_linsvm"],
+      "baseline_run": "repeat0 of the primary experiment",
+      "metric": "macro_f1",
+      "members": "every delivered LLM configuration (model version x prompt condition) against each of the three baselines, on all 194 pairs",
+      "size": "3 x number of LLM configurations",
+      "rule": "All configurations must be listed in llm_configurations before any of their predictions are scored. None may be dropped afterwards.",
+      "llm_configurations": [{"system": "Anthropic Claude", "model_version": "claude-sonnet-5-6", "condition": "minimal", "run_id": "r1", "prompt_version": "minimal-v1"}, {"system": "Anthropic Claude", "model_version": "claude-sonnet-5-6", "condition": "rubric", "run_id": "r1", "prompt_version": "rubric-v1"}, {"system": "Anthropic Claude", "model_version": "claude-sonnet-5-6", "condition": "decomposed", "run_id": "r1", "prompt_version": "decomposed-v1"}, {"system": "OpenAI GPT", "model_version": "gpt-6.1-sol", "condition": "minimal", "run_id": "r1", "prompt_version": "minimal-v1"}, {"system": "OpenAI GPT", "model_version": "gpt-6.1-sol", "condition": "rubric", "run_id": "r1", "prompt_version": "rubric-v1"}, {"system": "OpenAI GPT", "model_version": "gpt-6.1-sol", "condition": "decomposed", "run_id": "r1", "prompt_version": "decomposed-v1"}]
+    }
+  }
+}

@@ -1,0 +1,12 @@
+experiment,system,cv_runs,predictions,predicted_missing_and_tangling,of_these_correct,cv_runs_with_such_a_prediction,distinct_pairs,true_missing_and_tangling_predictions
+primary,majority,10,1940,0,0,0,0,40
+primary,tfidf_linsvm,10,1940,0,0,0,0,40
+primary,tfidf_logreg,10,1940,0,0,0,0,40
+masked_ids,majority,10,1940,0,0,0,0,40
+masked_ids,tfidf_linsvm,10,1940,0,0,0,0,40
+masked_ids,tfidf_logreg,10,1940,1,0,1,1,40
+filtered_corpus,majority,10,1850,0,0,0,0,40
+filtered_corpus,tfidf_linsvm,10,1850,0,0,0,0,40
+filtered_corpus,tfidf_logreg,10,1850,2,0,2,1,40
+robustness,tfidf_linsvm,210,38850,0,0,0,0,840
+robustness,tfidf_logreg,210,38850,38,0,38,2,840

@@ -1,0 +1,20 @@
+{
+  "locked_utc": "2026-12-23T09:05:07.950+00:00",
+  "protocol_frozen_utc": "2026-12-23T08:20:53.748+00:00",
+  "protocol_lock_sha256": "15c5d4644495b93b3c55368893ce3e0d3061d633b54e7ce925b74cd702429e70",
+  "journals": {
+    "gpt-6.1-sol__minimal__r1": "1fe1adf93313379ccea9c164c0d7a02ce61941eb146944f04f023d80a8ea252b",
+    "gpt-6.1-sol__rubric__r1": "6c13d08fc36463239cb695160cd5140aad9c2e86415f8a39dc8162c58d6b4ada",
+    "gpt-6.1-sol__decomposed__r1": "7a95c60171c292285d8987af51223c80eea29aba09b730afcc80ca13cd229a4c"
+  },
+  "deliverables": {
+    "cost_and_latency.csv": "94ec9989a1562e337840a6acd2b0f553e08571ac881e12767aef429a98c04c9c",
+    "predictions/gpt-6.1-sol__decomposed__r1.csv": "859ac01b4e1d2176bc3e7617c49d09cf37b4b42d04300194802a57fb8f1b000b",
+    "predictions/gpt-6.1-sol__minimal__r1.csv": "4b9d99e893ce69396dc07f80d65bf21700092da242661996fa98192b46e44e67",
+    "predictions/gpt-6.1-sol__rubric__r1.csv": "996bbcb39880019e62553aeb82c06b9657e0967e54c92fc41223818b831fa9b2",
+    "responses/gpt-6.1-sol__decomposed__r1.jsonl": "cb527b2b8752250857fde2476e7662fe1db4bbdcb6f1fc83afe77317b819bada",
+    "responses/gpt-6.1-sol__minimal__r1.jsonl": "fc2737f5c5b7dc2d341cd41aa88cfcac803852c305d1d958cb30404243211fc8",
+    "responses/gpt-6.1-sol__rubric__r1.jsonl": "b1f2208e883eb73188612a382a98f291577cff395262fbb7f5fe436a9ade6444",
+    "validation_report.json": "daeb6382533d92ba885a9dc7856482dee861774a483ca988eec1cbeeff1da809"
+  }
+}

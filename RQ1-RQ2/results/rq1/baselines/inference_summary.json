@@ -1,0 +1,41 @@
+{
+  "conditional_on": "fixed repeat-0 out-of-fold predictions; not retraining uncertainty",
+  "resamples_lacking_a_class": {
+    "pair_stratified": 0,
+    "dependency_group": 176
+  },
+  "resamples": 10000,
+  "permutations": 10000,
+  "comparisons": [
+    {
+      "family": "baseline_vs_baseline",
+      "system_a": "tfidf_logreg",
+      "system_b": "majority",
+      "macro_f1_difference": 0.16535681098721805,
+      "p_pair_level": 0.0006999300069993001,
+      "p_group_level": 0.0018998100189981002,
+      "p_holm_pair_level": 0.0020997900209979003,
+      "p_holm_group_level": 0.005699430056994301
+    },
+    {
+      "family": "baseline_vs_baseline",
+      "system_a": "tfidf_linsvm",
+      "system_b": "majority",
+      "macro_f1_difference": 0.0608137522818647,
+      "p_pair_level": 0.057894210578942104,
+      "p_group_level": 0.05829417058294171,
+      "p_holm_pair_level": 0.057894210578942104,
+      "p_holm_group_level": 0.06939306069393061
+    },
+    {
+      "family": "baseline_vs_baseline",
+      "system_a": "tfidf_logreg",
+      "system_b": "tfidf_linsvm",
+      "macro_f1_difference": 0.10454305870535335,
+      "p_pair_level": 0.013898610138986101,
+      "p_group_level": 0.03469653034696531,
+      "p_holm_pair_level": 0.027797220277972202,
+      "p_holm_group_level": 0.06939306069393061
+    }
+  ]
+}

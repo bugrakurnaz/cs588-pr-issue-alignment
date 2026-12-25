@@ -1,0 +1,39 @@
+{
+  "_note": "SHA-256 of the unredacted files, kept by the authors, and of the released files. DATA_AVAILABILITY.md lists the removed fields.",
+  "locked_archives": {
+    "claude": "3cf302e5583602596eed55b96c40118908ec67ab22524f14a581e072ee45471e",
+    "gpt": "2e9eeef9f0f217a063428f3bd087924b7f9614e765830c99c7ef20abc2c48406"
+  },
+  "runs": {
+    "gpt/minimal": {
+      "delivered_responses_sha256": "fc2737f5c5b7dc2d341cd41aa88cfcac803852c305d1d958cb30404243211fc8",
+      "delivered_predictions_sha256": "4b9d99e893ce69396dc07f80d65bf21700092da242661996fa98192b46e44e67",
+      "released_responses_sha256": "c152e6a9c26eafa876575fc1c73af99f0e962c9a7bdda17ddf6f2dc1156401ba"
+    },
+    "gpt/decomposed": {
+      "delivered_responses_sha256": "cb527b2b8752250857fde2476e7662fe1db4bbdcb6f1fc83afe77317b819bada",
+      "delivered_predictions_sha256": "859ac01b4e1d2176bc3e7617c49d09cf37b4b42d04300194802a57fb8f1b000b",
+      "released_responses_sha256": "269bde54bc4cd1968f88f8365f8712957e5a4dcf914b2fc2bd4281570840f4a6"
+    },
+    "gpt/rubric": {
+      "delivered_responses_sha256": "b1f2208e883eb73188612a382a98f291577cff395262fbb7f5fe436a9ade6444",
+      "delivered_predictions_sha256": "996bbcb39880019e62553aeb82c06b9657e0967e54c92fc41223818b831fa9b2",
+      "released_responses_sha256": "d1633f068c7e6e5ca76e3de29ede586fc2408caaf09b2e921d920c3f75601a2c"
+    },
+    "claude/minimal": {
+      "delivered_responses_sha256": "cce20ec445e4899ee686711db0bd245a57189238b8796b22aec68d403868a37c",
+      "delivered_predictions_sha256": "2c155c7d263f663a5136f4dc90def98833e53c41b577583fc0218494a6645cb6",
+      "released_responses_sha256": "afe60028d66c8896ed299bad90ba8f4d4c2cfb7018deef4608b018173893332a"
+    },
+    "claude/rubric": {
+      "delivered_responses_sha256": "06dfb4c4e83a9ce8ee5a6676f34f65cb9ae763a51f40ceb9eaca9d630a2fd09f",
+      "delivered_predictions_sha256": "eb8b0ed55c9c493732d1fb282ea19e4424de3004a802cb1bca9fbb129d375b6b",
+      "released_responses_sha256": "34f5b9c7e32e34e6820e002b4eb75decdadcf54422560b4fac052f8b381f6412"
+    },
+    "claude/decomposed": {
+      "delivered_responses_sha256": "7e4ad313ac50fb4a0074068b4448c622605fedccbc0daf47f40d87ba26805c05",
+      "delivered_predictions_sha256": "f1aa58416d9971d2abdb1a306754e8f40d858cea7ab192f0d9bfcd44ab87c165",
+      "released_responses_sha256": "57ffae9a804e6c6d4422290f76ae26fd65898ce334d5168c5c8f2cd0f13508bf"
+    }
+  }
+}

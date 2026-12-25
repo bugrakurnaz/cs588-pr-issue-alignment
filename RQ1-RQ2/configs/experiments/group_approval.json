@@ -1,0 +1,13 @@
+{
+  "_help": "One file for both members, byte-identical. The values are proposed. Nobody edits this file: after Omid and Nima have agreed in GROUP_APPROVAL_CHECKLIST.md, both packages are built again with the two dates. See DISTRIBUTED_EXPERIMENT_PROTOCOL_FINAL.md, section 12.",
+  "shared_protocol_sha256": "0716541c2c2992a1d1e940558ff5d5fde5bf1f1a0c08dd28cbafda5b92c705f4",
+  "rq2_analysis_sha256": "1e4b6e9f02ba7adc0eb56ff9ea7ef416e4323a6664491853e992cfa7247e5b34",
+  "choices": {
+    "anthropic": {"model_version": "claude-sonnet-5-6", "effort": "medium", "max_input_tokens": 1000000, "context_window": 1000000},
+    "openai": {"model_version": "gpt-6.1-sol", "effort": "medium", "max_input_tokens": 922000, "context_window": 1050000},
+    "max_output_tokens": 32000,
+    "truncation_max_source_chars": "none",
+    "rq2_primary_test": "macro_f1_permutation"
+  },
+  "approved_by": [{"name": "Omid", "date": "2026-12-23"}, {"name": "Nima", "date": "2026-12-23"}]
+}

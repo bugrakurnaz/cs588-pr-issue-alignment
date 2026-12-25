@@ -1,0 +1,13 @@
+model_version,group,condition,pairs,correct,accuracy
+claude-sonnet-5-6,stable,minimal,165,113,0.684848
+claude-sonnet-5-6,stable,rubric,165,113,0.684848
+claude-sonnet-5-6,stable,decomposed,165,113,0.684848
+claude-sonnet-5-6,changed,minimal,29,16,0.551724
+claude-sonnet-5-6,changed,rubric,29,11,0.379310
+claude-sonnet-5-6,changed,decomposed,29,5,0.172414
+gpt-6.1-sol,stable,minimal,149,87,0.583893
+gpt-6.1-sol,stable,rubric,149,87,0.583893
+gpt-6.1-sol,stable,decomposed,149,87,0.583893
+gpt-6.1-sol,changed,minimal,45,27,0.600000
+gpt-6.1-sol,changed,rubric,45,16,0.355556
+gpt-6.1-sol,changed,decomposed,45,8,0.177778

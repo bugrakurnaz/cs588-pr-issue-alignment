@@ -1,0 +1,4 @@
+system,repeat,n,macro_f1,weighted_f1,accuracy,balanced_accuracy,coverage,misalignment_precision_conservative,misalignment_recall_conservative,misalignment_f1_conservative,misalignment_precision_covered_only,misalignment_recall_covered_only,misalignment_f1_covered_only,f1[Exact],f1[Missing],f1[Tangling],f1[Missing and Tangling],classes_never_predicted
+majority,0,194,0.202454,0.551009,0.680412,0.250000,1.000000,0.000000,0.000000,0.000000,0.000000,0.000000,0.000000,0.809816,0.000000,0.000000,0.000000,Missing; Tangling; Missing and Tangling
+tfidf_logreg,0,194,0.367811,0.646788,0.664948,0.367078,1.000000,0.580000,0.467742,0.517857,0.580000,0.467742,0.517857,0.804348,0.339623,0.327273,0.000000,Missing and Tangling
+tfidf_linsvm,0,194,0.263268,0.596647,0.685567,0.281487,1.000000,0.714286,0.161290,0.263158,0.714286,0.161290,0.263158,0.820513,0.000000,0.232558,0.000000,Missing and Tangling

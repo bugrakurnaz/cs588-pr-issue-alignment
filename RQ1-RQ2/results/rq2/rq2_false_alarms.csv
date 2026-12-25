@@ -1,0 +1,7 @@
+model_version,condition,exact_pairs,false_alarms,false_alarm_rate,called_missing,called_tangling,called_missing_and_tangling
+claude-sonnet-5-6,minimal,132,31,0.234848,14,10,7
+claude-sonnet-5-6,rubric,132,35,0.265152,16,11,8
+claude-sonnet-5-6,decomposed,132,40,0.303030,20,12,8
+gpt-6.1-sol,minimal,132,41,0.310606,14,18,9
+gpt-6.1-sol,rubric,132,54,0.409091,24,18,12
+gpt-6.1-sol,decomposed,132,61,0.462121,22,28,11

@@ -1,0 +1,2 @@
+
+Formatting requirement: return only the JSON object described above. Do not use a Markdown code fence and do not write any text before or after the object. Use double quotes for keys and strings, write true and false without quotes, and copy the label exactly as it is written in the list of labels.

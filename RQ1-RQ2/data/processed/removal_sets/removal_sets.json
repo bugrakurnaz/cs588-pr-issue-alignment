@@ -1,0 +1,858 @@
+{
+  "defined_utc": "2026-12-22T09:24:48.505296+00:00",
+  "protocol_sha256": "c8102474ac59ee8184b883878ff8130ffce549d38574cdb7339c80b88e0bd5f7",
+  "labels_sha256": "89adb1a858bf15afad4b66b5ac2b8b791b75e2638ca51e3622ec38fbdba502aa",
+  "splits_manifest_sha256": "d92fa5dea53cd4fd415170a925884786f208e3e9bcd9e2cc3f078591f38b4a49",
+  "software": {
+    "python": "3.13.18",
+    "numpy": "2.5.5"
+  },
+  "eligible_by_class": {
+    "Exact": 127,
+    "Missing": 19,
+    "Tangling": 26
+  },
+  "skipped_seeds": [],
+  "sets": {
+    "flagged": {
+      "seed": null,
+      "removed": [
+        "tr-pr21772-is21737",
+        "tr-pr9988-is9814",
+        "tr-pr23909-is20734",
+        "tr-pr26138-is18413",
+        "tr-pr30379-is29786",
+        "tr-pr4243-is4272",
+        "tr-pr28881-is29626",
+        "tr-pr31661-is31664",
+        "tr-pr10956-is10819"
+      ],
+      "min_class_count_by_part": {
+        "inner_train": {
+          "Exact": 63,
+          "Missing": 9,
+          "Tangling": 13,
+          "Missing and Tangling": 2
+        },
+        "inner_val": {
+          "Exact": 31,
+          "Missing": 4,
+          "Tangling": 6,
+          "Missing and Tangling": 1
+        },
+        "outer_test": {
+          "Exact": 31,
+          "Missing": 4,
+          "Tangling": 6,
+          "Missing and Tangling": 1
+        },
+        "outer_train": {
+          "Exact": 96,
+          "Missing": 16,
+          "Tangling": 21,
+          "Missing and Tangling": 3
+        }
+      }
+    },
+    "control_01": {
+      "seed": 3588,
+      "removed": [
+        "tr-pr19880-is19876",
+        "tr-pr6098-is6096",
+        "tr-pr8016-is7698",
+        "tr-pr17190-is17128",
+        "tr-pr12454-is12411",
+        "tr-pr10301-is9560",
+        "tr-pr7987-is4918",
+        "tr-pr13491-is11787",
+        "tr-pr5866-is5543"
+      ],
+      "min_class_count_by_part": {
+        "inner_train": {
+          "Exact": 63,
+          "Missing": 10,
+          "Tangling": 13,
+          "Missing and Tangling": 2
+        },
+        "inner_val": {
+          "Exact": 30,
+          "Missing": 4,
+          "Tangling": 5,
+          "Missing and Tangling": 1
+        },
+        "outer_test": {
+          "Exact": 31,
+          "Missing": 4,
+          "Tangling": 6,
+          "Missing and Tangling": 1
+        },
+        "outer_train": {
+          "Exact": 96,
+          "Missing": 16,
+          "Tangling": 21,
+          "Missing and Tangling": 3
+        }
+      }
+    },
+    "control_02": {
+      "seed": 3589,
+      "removed": [
+        "tr-pr6098-is6096",
+        "tr-pr5310-is5293",
+        "tr-pr24324-is23798",
+        "tr-pr18601-is18436",
+        "tr-pr12816-is12815",
+        "tr-pr19725-is19487",
+        "tr-pr4014-is4013",
+        "tr-pr17064-is16059",
+        "tr-pr5792-is5476"
+      ],
+      "min_class_count_by_part": {
+        "inner_train": {
+          "Exact": 63,
+          "Missing": 9,
+          "Tangling": 13,
+          "Missing and Tangling": 2
+        },
+        "inner_val": {
+          "Exact": 30,
+          "Missing": 3,
+          "Tangling": 6,
+          "Missing and Tangling": 1
+        },
+        "outer_test": {
+          "Exact": 30,
+          "Missing": 4,
+          "Tangling": 6,
+          "Missing and Tangling": 1
+        },
+        "outer_train": {
+          "Exact": 96,
+          "Missing": 16,
+          "Tangling": 21,
+          "Missing and Tangling": 3
+        }
+      }
+    },
+    "control_03": {
+      "seed": 3590,
+      "removed": [
+        "tr-pr18072-is17962",
+        "tr-pr28378-is28377",
+        "tr-pr19191-is19079",
+        "tr-pr16176-is15947",
+        "tr-pr11821-is11801",
+        "tr-pr10301-is9560",
+        "tr-pr21965-is21925",
+        "tr-pr10703-is10258",
+        "tr-pr4014-is4013"
+      ],
+      "min_class_count_by_part": {
+        "inner_train": {
+          "Exact": 63,
+          "Missing": 9,
+          "Tangling": 13,
+          "Missing and Tangling": 2
+        },
+        "inner_val": {
+          "Exact": 30,
+          "Missing": 4,
+          "Tangling": 5,
+          "Missing and Tangling": 1
+        },
+        "outer_test": {
+          "Exact": 31,
+          "Missing": 4,
+          "Tangling": 6,
+          "Missing and Tangling": 1
+        },
+        "outer_train": {
+          "Exact": 96,
+          "Missing": 16,
+          "Tangling": 21,
+          "Missing and Tangling": 3
+        }
+      }
+    },
+    "control_04": {
+      "seed": 3591,
+      "removed": [
+        "tr-pr14408-is14388",
+        "tr-pr25102-is25090",
+        "tr-pr24035-is23980",
+        "tr-pr29486-is29475",
+        "tr-pr22564-is22563",
+        "tr-pr12454-is12411",
+        "tr-pr8991-is8968",
+        "tr-pr11994-is11992",
+        "tr-pr17306-is17215"
+      ],
+      "min_class_count_by_part": {
+        "inner_train": {
+          "Exact": 63,
+          "Missing": 9,
+          "Tangling": 13,
+          "Missing and Tangling": 2
+        },
+        "inner_val": {
+          "Exact": 30,
+          "Missing": 4,
+          "Tangling": 5,
+          "Missing and Tangling": 1
+        },
+        "outer_test": {
+          "Exact": 30,
+          "Missing": 3,
+          "Tangling": 6,
+          "Missing and Tangling": 1
+        },
+        "outer_train": {
+          "Exact": 96,
+          "Missing": 16,
+          "Tangling": 21,
+          "Missing and Tangling": 3
+        }
+      }
+    },
+    "control_05": {
+      "seed": 3592,
+      "removed": [
+        "tr-pr3100-is2893",
+        "tr-pr7872-is7829",
+        "tr-pr6648-is3320",
+        "tr-pr11821-is11801",
+        "tr-pr28984-is28977",
+        "tr-pr22564-is22563",
+        "tr-pr17713-is17564",
+        "tr-pr25793-is25769",
+        "tr-pr22032-is22009"
+      ],
+      "min_class_count_by_part": {
+        "inner_train": {
+          "Exact": 63,
+          "Missing": 9,
+          "Tangling": 13,
+          "Missing and Tangling": 2
+        },
+        "inner_val": {
+          "Exact": 30,
+          "Missing": 4,
+          "Tangling": 5,
+          "Missing and Tangling": 1
+        },
+        "outer_test": {
+          "Exact": 31,
+          "Missing": 4,
+          "Tangling": 6,
+          "Missing and Tangling": 1
+        },
+        "outer_train": {
+          "Exact": 96,
+          "Missing": 16,
+          "Tangling": 21,
+          "Missing and Tangling": 3
+        }
+      }
+    },
+    "control_06": {
+      "seed": 3593,
+      "removed": [
+        "tr-pr31082-is31077",
+        "tr-pr5546-is5517",
+        "tr-pr14857-is14840",
+        "tr-pr29486-is29475",
+        "tr-pr16176-is15947",
+        "tr-pr12816-is12815",
+        "tr-pr4720-is4660",
+        "tr-pr9150-is9121",
+        "tr-pr22032-is22009"
+      ],
+      "min_class_count_by_part": {
+        "inner_train": {
+          "Exact": 63,
+          "Missing": 10,
+          "Tangling": 13,
+          "Missing and Tangling": 2
+        },
+        "inner_val": {
+          "Exact": 30,
+          "Missing": 4,
+          "Tangling": 5,
+          "Missing and Tangling": 1
+        },
+        "outer_test": {
+          "Exact": 31,
+          "Missing": 4,
+          "Tangling": 6,
+          "Missing and Tangling": 1
+        },
+        "outer_train": {
+          "Exact": 96,
+          "Missing": 16,
+          "Tangling": 21,
+          "Missing and Tangling": 3
+        }
+      }
+    },
+    "control_07": {
+      "seed": 3594,
+      "removed": [
+        "tr-pr2192-is2109",
+        "tr-pr13888-is13881",
+        "tr-pr29446-is29408",
+        "tr-pr12454-is12411",
+        "tr-pr19725-is19487",
+        "tr-pr28984-is28977",
+        "tr-pr11764-is10459",
+        "tr-pr21965-is21925",
+        "tr-pr22032-is22009"
+      ],
+      "min_class_count_by_part": {
+        "inner_train": {
+          "Exact": 63,
+          "Missing": 9,
+          "Tangling": 13,
+          "Missing and Tangling": 2
+        },
+        "inner_val": {
+          "Exact": 30,
+          "Missing": 4,
+          "Tangling": 5,
+          "Missing and Tangling": 1
+        },
+        "outer_test": {
+          "Exact": 31,
+          "Missing": 4,
+          "Tangling": 5,
+          "Missing and Tangling": 1
+        },
+        "outer_train": {
+          "Exact": 96,
+          "Missing": 16,
+          "Tangling": 21,
+          "Missing and Tangling": 3
+        }
+      }
+    },
+    "control_08": {
+      "seed": 3595,
+      "removed": [
+        "tr-pr27141-is923",
+        "tr-pr19750-is19738",
+        "tr-pr11524-is11518",
+        "tr-pr29478-is27453",
+        "tr-pr25308-is25306",
+        "tr-pr22564-is22563",
+        "tr-pr28710-is27957",
+        "tr-pr19287-is19283",
+        "tr-pr9150-is9121"
+      ],
+      "min_class_count_by_part": {
+        "inner_train": {
+          "Exact": 63,
+          "Missing": 9,
+          "Tangling": 13,
+          "Missing and Tangling": 2
+        },
+        "inner_val": {
+          "Exact": 31,
+          "Missing": 4,
+          "Tangling": 5,
+          "Missing and Tangling": 1
+        },
+        "outer_test": {
+          "Exact": 31,
+          "Missing": 4,
+          "Tangling": 6,
+          "Missing and Tangling": 1
+        },
+        "outer_train": {
+          "Exact": 96,
+          "Missing": 16,
+          "Tangling": 21,
+          "Missing and Tangling": 3
+        }
+      }
+    },
+    "control_09": {
+      "seed": 3596,
+      "removed": [
+        "tr-pr12316-is12062",
+        "tr-pr15482-is15474",
+        "tr-pr27734-is20815",
+        "tr-pr25308-is25306",
+        "tr-pr29486-is29475",
+        "tr-pr7356-is6808",
+        "tr-pr13824-is13663",
+        "tr-pr28710-is27957",
+        "tr-pr3824-is3813"
+      ],
+      "min_class_count_by_part": {
+        "inner_train": {
+          "Exact": 63,
+          "Missing": 9,
+          "Tangling": 13,
+          "Missing and Tangling": 2
+        },
+        "inner_val": {
+          "Exact": 30,
+          "Missing": 3,
+          "Tangling": 5,
+          "Missing and Tangling": 1
+        },
+        "outer_test": {
+          "Exact": 30,
+          "Missing": 4,
+          "Tangling": 6,
+          "Missing and Tangling": 1
+        },
+        "outer_train": {
+          "Exact": 96,
+          "Missing": 16,
+          "Tangling": 21,
+          "Missing and Tangling": 3
+        }
+      }
+    },
+    "control_10": {
+      "seed": 3597,
+      "removed": [
+        "tr-pr23173-is21779",
+        "tr-pr3100-is2893",
+        "tr-pr24785-is24737",
+        "tr-pr26238-is22505",
+        "tr-pr13617-is13581",
+        "tr-pr17190-is17128",
+        "tr-pr13586-is13583",
+        "tr-pr10703-is10258",
+        "tr-pr22032-is22009"
+      ],
+      "min_class_count_by_part": {
+        "inner_train": {
+          "Exact": 63,
+          "Missing": 9,
+          "Tangling": 13,
+          "Missing and Tangling": 2
+        },
+        "inner_val": {
+          "Exact": 30,
+          "Missing": 4,
+          "Tangling": 5,
+          "Missing and Tangling": 1
+        },
+        "outer_test": {
+          "Exact": 30,
+          "Missing": 4,
+          "Tangling": 5,
+          "Missing and Tangling": 1
+        },
+        "outer_train": {
+          "Exact": 96,
+          "Missing": 16,
+          "Tangling": 21,
+          "Missing and Tangling": 3
+        }
+      }
+    },
+    "control_11": {
+      "seed": 3598,
+      "removed": [
+        "tr-pr23869-is23865",
+        "tr-pr12953-is12950",
+        "tr-pr15482-is15474",
+        "tr-pr12816-is12815",
+        "tr-pr12454-is12411",
+        "tr-pr7356-is6808",
+        "tr-pr19477-is19182",
+        "tr-pr5866-is5543",
+        "tr-pr2134-is1960"
+      ],
+      "min_class_count_by_part": {
+        "inner_train": {
+          "Exact": 63,
+          "Missing": 10,
+          "Tangling": 13,
+          "Missing and Tangling": 2
+        },
+        "inner_val": {
+          "Exact": 31,
+          "Missing": 4,
+          "Tangling": 5,
+          "Missing and Tangling": 1
+        },
+        "outer_test": {
+          "Exact": 31,
+          "Missing": 4,
+          "Tangling": 6,
+          "Missing and Tangling": 1
+        },
+        "outer_train": {
+          "Exact": 96,
+          "Missing": 16,
+          "Tangling": 21,
+          "Missing and Tangling": 3
+        }
+      }
+    },
+    "control_12": {
+      "seed": 3599,
+      "removed": [
+        "tr-pr15019-is14449",
+        "tr-pr8016-is7698",
+        "tr-pr8881-is8864",
+        "tr-pr20282-is20247",
+        "tr-pr16176-is15947",
+        "tr-pr27924-is27552",
+        "tr-pr11764-is10459",
+        "tr-pr25793-is25769",
+        "tr-pr8991-is8968"
+      ],
+      "min_class_count_by_part": {
+        "inner_train": {
+          "Exact": 63,
+          "Missing": 9,
+          "Tangling": 13,
+          "Missing and Tangling": 2
+        },
+        "inner_val": {
+          "Exact": 30,
+          "Missing": 3,
+          "Tangling": 5,
+          "Missing and Tangling": 1
+        },
+        "outer_test": {
+          "Exact": 31,
+          "Missing": 4,
+          "Tangling": 5,
+          "Missing and Tangling": 1
+        },
+        "outer_train": {
+          "Exact": 96,
+          "Missing": 16,
+          "Tangling": 21,
+          "Missing and Tangling": 3
+        }
+      }
+    },
+    "control_13": {
+      "seed": 3600,
+      "removed": [
+        "tr-pr28486-is28162",
+        "tr-pr12239-is12238",
+        "tr-pr20305-is19877",
+        "tr-pr17190-is17128",
+        "tr-pr16176-is15947",
+        "tr-pr29486-is29475",
+        "tr-pr5866-is5543",
+        "tr-pr19287-is19283",
+        "tr-pr10703-is10258"
+      ],
+      "min_class_count_by_part": {
+        "inner_train": {
+          "Exact": 63,
+          "Missing": 9,
+          "Tangling": 13,
+          "Missing and Tangling": 2
+        },
+        "inner_val": {
+          "Exact": 30,
+          "Missing": 4,
+          "Tangling": 5,
+          "Missing and Tangling": 1
+        },
+        "outer_test": {
+          "Exact": 31,
+          "Missing": 4,
+          "Tangling": 6,
+          "Missing and Tangling": 1
+        },
+        "outer_train": {
+          "Exact": 96,
+          "Missing": 16,
+          "Tangling": 21,
+          "Missing and Tangling": 3
+        }
+      }
+    },
+    "control_14": {
+      "seed": 3601,
+      "removed": [
+        "tr-pr6648-is3320",
+        "tr-pr27734-is20815",
+        "tr-pr27141-is923",
+        "tr-pr20282-is20247",
+        "tr-pr29478-is27453",
+        "tr-pr13617-is13581",
+        "tr-pr10703-is10258",
+        "tr-pr6735-is6319",
+        "tr-pr7987-is4918"
+      ],
+      "min_class_count_by_part": {
+        "inner_train": {
+          "Exact": 63,
+          "Missing": 9,
+          "Tangling": 13,
+          "Missing and Tangling": 2
+        },
+        "inner_val": {
+          "Exact": 30,
+          "Missing": 4,
+          "Tangling": 6,
+          "Missing and Tangling": 1
+        },
+        "outer_test": {
+          "Exact": 31,
+          "Missing": 4,
+          "Tangling": 6,
+          "Missing and Tangling": 1
+        },
+        "outer_train": {
+          "Exact": 96,
+          "Missing": 16,
+          "Tangling": 21,
+          "Missing and Tangling": 3
+        }
+      }
+    },
+    "control_15": {
+      "seed": 3602,
+      "removed": [
+        "tr-pr12561-is12499",
+        "tr-pr6098-is6096",
+        "tr-pr17162-is17161",
+        "tr-pr17190-is17128",
+        "tr-pr10301-is9560",
+        "tr-pr28984-is28977",
+        "tr-pr29753-is29412",
+        "tr-pr11994-is11992",
+        "tr-pr10703-is10258"
+      ],
+      "min_class_count_by_part": {
+        "inner_train": {
+          "Exact": 63,
+          "Missing": 9,
+          "Tangling": 13,
+          "Missing and Tangling": 2
+        },
+        "inner_val": {
+          "Exact": 30,
+          "Missing": 4,
+          "Tangling": 5,
+          "Missing and Tangling": 1
+        },
+        "outer_test": {
+          "Exact": 31,
+          "Missing": 4,
+          "Tangling": 5,
+          "Missing and Tangling": 1
+        },
+        "outer_train": {
+          "Exact": 96,
+          "Missing": 16,
+          "Tangling": 21,
+          "Missing and Tangling": 3
+        }
+      }
+    },
+    "control_16": {
+      "seed": 3603,
+      "removed": [
+        "tr-pr5479-is5377",
+        "tr-pr5665-is5474",
+        "tr-pr24238-is24104",
+        "tr-pr12816-is12815",
+        "tr-pr20717-is20055",
+        "tr-pr18601-is18436",
+        "tr-pr17306-is17215",
+        "tr-pr5866-is5543",
+        "tr-pr11764-is10459"
+      ],
+      "min_class_count_by_part": {
+        "inner_train": {
+          "Exact": 63,
+          "Missing": 9,
+          "Tangling": 13,
+          "Missing and Tangling": 2
+        },
+        "inner_val": {
+          "Exact": 30,
+          "Missing": 3,
+          "Tangling": 5,
+          "Missing and Tangling": 1
+        },
+        "outer_test": {
+          "Exact": 30,
+          "Missing": 4,
+          "Tangling": 5,
+          "Missing and Tangling": 1
+        },
+        "outer_train": {
+          "Exact": 96,
+          "Missing": 16,
+          "Tangling": 21,
+          "Missing and Tangling": 3
+        }
+      }
+    },
+    "control_17": {
+      "seed": 3604,
+      "removed": [
+        "tr-pr31254-is31251",
+        "tr-pr21276-is21275",
+        "tr-pr27734-is20815",
+        "tr-pr20717-is20055",
+        "tr-pr28984-is28977",
+        "tr-pr29486-is29475",
+        "tr-pr29753-is29412",
+        "tr-pr3824-is3813",
+        "tr-pr21965-is21925"
+      ],
+      "min_class_count_by_part": {
+        "inner_train": {
+          "Exact": 63,
+          "Missing": 9,
+          "Tangling": 13,
+          "Missing and Tangling": 2
+        },
+        "inner_val": {
+          "Exact": 31,
+          "Missing": 4,
+          "Tangling": 5,
+          "Missing and Tangling": 1
+        },
+        "outer_test": {
+          "Exact": 30,
+          "Missing": 4,
+          "Tangling": 6,
+          "Missing and Tangling": 1
+        },
+        "outer_train": {
+          "Exact": 96,
+          "Missing": 16,
+          "Tangling": 21,
+          "Missing and Tangling": 3
+        }
+      }
+    },
+    "control_18": {
+      "seed": 3605,
+      "removed": [
+        "tr-pr7384-is7146",
+        "tr-pr28486-is28162",
+        "tr-pr24238-is24104",
+        "tr-pr22564-is22563",
+        "tr-pr20282-is20247",
+        "tr-pr19725-is19487",
+        "tr-pr11764-is10459",
+        "tr-pr11994-is11992",
+        "tr-pr7987-is4918"
+      ],
+      "min_class_count_by_part": {
+        "inner_train": {
+          "Exact": 63,
+          "Missing": 9,
+          "Tangling": 13,
+          "Missing and Tangling": 2
+        },
+        "inner_val": {
+          "Exact": 30,
+          "Missing": 3,
+          "Tangling": 5,
+          "Missing and Tangling": 1
+        },
+        "outer_test": {
+          "Exact": 30,
+          "Missing": 4,
+          "Tangling": 6,
+          "Missing and Tangling": 1
+        },
+        "outer_train": {
+          "Exact": 96,
+          "Missing": 16,
+          "Tangling": 21,
+          "Missing and Tangling": 3
+        }
+      }
+    },
+    "control_19": {
+      "seed": 3606,
+      "removed": [
+        "tr-pr23156-is20053",
+        "tr-pr5310-is5293",
+        "tr-pr17614-is17583",
+        "tr-pr7356-is6808",
+        "tr-pr20717-is20055",
+        "tr-pr27924-is27552",
+        "tr-pr10703-is10258",
+        "tr-pr11764-is10459",
+        "tr-pr17064-is16059"
+      ],
+      "min_class_count_by_part": {
+        "inner_train": {
+          "Exact": 63,
+          "Missing": 9,
+          "Tangling": 13,
+          "Missing and Tangling": 2
+        },
+        "inner_val": {
+          "Exact": 30,
+          "Missing": 4,
+          "Tangling": 5,
+          "Missing and Tangling": 1
+        },
+        "outer_test": {
+          "Exact": 31,
+          "Missing": 4,
+          "Tangling": 6,
+          "Missing and Tangling": 1
+        },
+        "outer_train": {
+          "Exact": 96,
+          "Missing": 16,
+          "Tangling": 21,
+          "Missing and Tangling": 3
+        }
+      }
+    },
+    "control_20": {
+      "seed": 3607,
+      "removed": [
+        "tr-pr19880-is19876",
+        "tr-pr14765-is14758",
+        "tr-pr15019-is14449",
+        "tr-pr25308-is25306",
+        "tr-pr7356-is6808",
+        "tr-pr12454-is12411",
+        "tr-pr5792-is5476",
+        "tr-pr9150-is9121",
+        "tr-pr13491-is11787"
+      ],
+      "min_class_count_by_part": {
+        "inner_train": {
+          "Exact": 63,
+          "Missing": 9,
+          "Tangling": 13,
+          "Missing and Tangling": 2
+        },
+        "inner_val": {
+          "Exact": 30,
+          "Missing": 3,
+          "Tangling": 5,
+          "Missing and Tangling": 1
+        },
+        "outer_test": {
+          "Exact": 30,
+          "Missing": 3,
+          "Tangling": 5,
+          "Missing and Tangling": 1
+        },
+        "outer_train": {
+          "Exact": 96,
+          "Missing": 16,
+          "Tangling": 21,
+          "Missing and Tangling": 3
+        }
+      }
+    }
+  }
+}

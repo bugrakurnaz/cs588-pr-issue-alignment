@@ -1,0 +1,11 @@
+{
+  "pairs_inputs.jsonl rebuilt from data/original is byte-identical": true,
+  "labels.csv rebuilt from data/original is byte-identical": true,
+  "annotation_notes.csv rebuilt from data/original is byte-identical": true,
+  "metadata.csv rebuilt from data/original is byte-identical": true,
+  "splits: folds drawn again from the seeds are identical": true,
+  "splits: no dependency group crosses a fold and every fold has all four classes": true,
+  "splits_filtered: folds drawn again from the seeds are identical": true,
+  "splits_filtered: no dependency group crosses a fold and every fold has all four classes": true,
+  "the 21 removal sets drawn again from the seeds are identical": true
+}

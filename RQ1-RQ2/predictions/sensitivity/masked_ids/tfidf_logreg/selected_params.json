@@ -1,0 +1,762 @@
+[
+  {
+    "repeat": 0,
+    "outer_fold": 0,
+    "params": {
+      "C": 0.1,
+      "ngram_range": [
+        1,
+        2
+      ],
+      "class_weight": "balanced",
+      "min_df": 2
+    },
+    "inner_macro_f1": 0.34013157894736845,
+    "n_configs_tied_for_best": 1,
+    "warnings": {
+      "FutureWarning: 'C' was deprecated in version 1.10 and will be removed in 1.14. Use alpha instead. Note that setting the new parameter alpha=1/C gives the same results as the o": 121
+    },
+    "seconds": 26.47
+  },
+  {
+    "repeat": 0,
+    "outer_fold": 1,
+    "params": {
+      "C": 0.1,
+      "ngram_range": [
+        1,
+        1
+      ],
+      "class_weight": "balanced",
+      "min_df": 2
+    },
+    "inner_macro_f1": 0.41023602276531634,
+    "n_configs_tied_for_best": 1,
+    "warnings": {
+      "FutureWarning: 'C' was deprecated in version 1.10 and will be removed in 1.14. Use alpha instead. Note that setting the new parameter alpha=1/C gives the same results as the o": 121
+    },
+    "seconds": 23.15
+  },
+  {
+    "repeat": 0,
+    "outer_fold": 2,
+    "params": {
+      "C": 0.1,
+      "ngram_range": [
+        1,
+        2
+      ],
+      "class_weight": "balanced",
+      "min_df": 1
+    },
+    "inner_macro_f1": 0.4067955949503088,
+    "n_configs_tied_for_best": 1,
+    "warnings": {
+      "FutureWarning: 'C' was deprecated in version 1.10 and will be removed in 1.14. Use alpha instead. Note that setting the new parameter alpha=1/C gives the same results as the o": 121
+    },
+    "seconds": 21.34
+  },
+  {
+    "repeat": 0,
+    "outer_fold": 3,
+    "params": {
+      "C": 0.01,
+      "ngram_range": [
+        1,
+        1
+      ],
+      "class_weight": "balanced",
+      "min_df": 2
+    },
+    "inner_macro_f1": 0.36825138280905356,
+    "n_configs_tied_for_best": 1,
+    "warnings": {
+      "FutureWarning: 'C' was deprecated in version 1.10 and will be removed in 1.14. Use alpha instead. Note that setting the new parameter alpha=1/C gives the same results as the o": 121
+    },
+    "seconds": 25.44
+  },
+  {
+    "repeat": 1,
+    "outer_fold": 0,
+    "params": {
+      "C": 0.01,
+      "ngram_range": [
+        1,
+        1
+      ],
+      "class_weight": "balanced",
+      "min_df": 2
+    },
+    "inner_macro_f1": 0.3361915650406504,
+    "n_configs_tied_for_best": 1,
+    "warnings": {
+      "FutureWarning: 'C' was deprecated in version 1.10 and will be removed in 1.14. Use alpha instead. Note that setting the new parameter alpha=1/C gives the same results as the o": 121
+    },
+    "seconds": 25.32
+  },
+  {
+    "repeat": 1,
+    "outer_fold": 1,
+    "params": {
+      "C": 0.1,
+      "ngram_range": [
+        1,
+        2
+      ],
+      "class_weight": "balanced",
+      "min_df": 2
+    },
+    "inner_macro_f1": 0.3232357701137889,
+    "n_configs_tied_for_best": 1,
+    "warnings": {
+      "FutureWarning: 'C' was deprecated in version 1.10 and will be removed in 1.14. Use alpha instead. Note that setting the new parameter alpha=1/C gives the same results as the o": 121
+    },
+    "seconds": 29.16
+  },
+  {
+    "repeat": 1,
+    "outer_fold": 2,
+    "params": {
+      "C": 0.1,
+      "ngram_range": [
+        1,
+        1
+      ],
+      "class_weight": "balanced",
+      "min_df": 1
+    },
+    "inner_macro_f1": 0.42640692640692646,
+    "n_configs_tied_for_best": 1,
+    "warnings": {
+      "FutureWarning: 'C' was deprecated in version 1.10 and will be removed in 1.14. Use alpha instead. Note that setting the new parameter alpha=1/C gives the same results as the o": 121
+    },
+    "seconds": 25.28
+  },
+  {
+    "repeat": 1,
+    "outer_fold": 3,
+    "params": {
+      "C": 0.01,
+      "ngram_range": [
+        1,
+        1
+      ],
+      "class_weight": "balanced",
+      "min_df": 2
+    },
+    "inner_macro_f1": 0.31090452261306534,
+    "n_configs_tied_for_best": 1,
+    "warnings": {
+      "FutureWarning: 'C' was deprecated in version 1.10 and will be removed in 1.14. Use alpha instead. Note that setting the new parameter alpha=1/C gives the same results as the o": 121
+    },
+    "seconds": 16.45
+  },
+  {
+    "repeat": 2,
+    "outer_fold": 0,
+    "params": {
+      "C": 0.01,
+      "ngram_range": [
+        1,
+        1
+      ],
+      "class_weight": "balanced",
+      "min_df": 2
+    },
+    "inner_macro_f1": 0.3481986531986532,
+    "n_configs_tied_for_best": 1,
+    "warnings": {
+      "FutureWarning: 'C' was deprecated in version 1.10 and will be removed in 1.14. Use alpha instead. Note that setting the new parameter alpha=1/C gives the same results as the o": 121
+    },
+    "seconds": 23.82
+  },
+  {
+    "repeat": 2,
+    "outer_fold": 1,
+    "params": {
+      "C": 1,
+      "ngram_range": [
+        1,
+        1
+      ],
+      "class_weight": "balanced",
+      "min_df": 2
+    },
+    "inner_macro_f1": 0.3980952555211974,
+    "n_configs_tied_for_best": 1,
+    "warnings": {
+      "FutureWarning: 'C' was deprecated in version 1.10 and will be removed in 1.14. Use alpha instead. Note that setting the new parameter alpha=1/C gives the same results as the o": 121
+    },
+    "seconds": 27.3
+  },
+  {
+    "repeat": 2,
+    "outer_fold": 2,
+    "params": {
+      "C": 1,
+      "ngram_range": [
+        1,
+        1
+      ],
+      "class_weight": "balanced",
+      "min_df": 2
+    },
+    "inner_macro_f1": 0.3584896045658378,
+    "n_configs_tied_for_best": 1,
+    "warnings": {
+      "FutureWarning: 'C' was deprecated in version 1.10 and will be removed in 1.14. Use alpha instead. Note that setting the new parameter alpha=1/C gives the same results as the o": 121
+    },
+    "seconds": 22.81
+  },
+  {
+    "repeat": 2,
+    "outer_fold": 3,
+    "params": {
+      "C": 0.1,
+      "ngram_range": [
+        1,
+        1
+      ],
+      "class_weight": "balanced",
+      "min_df": 1
+    },
+    "inner_macro_f1": 0.44827274779860016,
+    "n_configs_tied_for_best": 1,
+    "warnings": {
+      "FutureWarning: 'C' was deprecated in version 1.10 and will be removed in 1.14. Use alpha instead. Note that setting the new parameter alpha=1/C gives the same results as the o": 121
+    },
+    "seconds": 21.67
+  },
+  {
+    "repeat": 3,
+    "outer_fold": 0,
+    "params": {
+      "C": 0.1,
+      "ngram_range": [
+        1,
+        2
+      ],
+      "class_weight": "balanced",
+      "min_df": 2
+    },
+    "inner_macro_f1": 0.3196983374708493,
+    "n_configs_tied_for_best": 1,
+    "warnings": {
+      "FutureWarning: 'C' was deprecated in version 1.10 and will be removed in 1.14. Use alpha instead. Note that setting the new parameter alpha=1/C gives the same results as the o": 121
+    },
+    "seconds": 23.2
+  },
+  {
+    "repeat": 3,
+    "outer_fold": 1,
+    "params": {
+      "C": 0.1,
+      "ngram_range": [
+        1,
+        1
+      ],
+      "class_weight": "balanced",
+      "min_df": 1
+    },
+    "inner_macro_f1": 0.39740829346092504,
+    "n_configs_tied_for_best": 1,
+    "warnings": {
+      "FutureWarning: 'C' was deprecated in version 1.10 and will be removed in 1.14. Use alpha instead. Note that setting the new parameter alpha=1/C gives the same results as the o": 121
+    },
+    "seconds": 25.52
+  },
+  {
+    "repeat": 3,
+    "outer_fold": 2,
+    "params": {
+      "C": 0.1,
+      "ngram_range": [
+        1,
+        2
+      ],
+      "class_weight": "balanced",
+      "min_df": 2
+    },
+    "inner_macro_f1": 0.36972214777092827,
+    "n_configs_tied_for_best": 1,
+    "warnings": {
+      "FutureWarning: 'C' was deprecated in version 1.10 and will be removed in 1.14. Use alpha instead. Note that setting the new parameter alpha=1/C gives the same results as the o": 121
+    },
+    "seconds": 27.57
+  },
+  {
+    "repeat": 3,
+    "outer_fold": 3,
+    "params": {
+      "C": 0.1,
+      "ngram_range": [
+        1,
+        1
+      ],
+      "class_weight": "balanced",
+      "min_df": 1
+    },
+    "inner_macro_f1": 0.41776556776556784,
+    "n_configs_tied_for_best": 1,
+    "warnings": {
+      "FutureWarning: 'C' was deprecated in version 1.10 and will be removed in 1.14. Use alpha instead. Note that setting the new parameter alpha=1/C gives the same results as the o": 121
+    },
+    "seconds": 22.14
+  },
+  {
+    "repeat": 4,
+    "outer_fold": 0,
+    "params": {
+      "C": 0.1,
+      "ngram_range": [
+        1,
+        2
+      ],
+      "class_weight": "balanced",
+      "min_df": 2
+    },
+    "inner_macro_f1": 0.4025541795665635,
+    "n_configs_tied_for_best": 1,
+    "warnings": {
+      "FutureWarning: 'C' was deprecated in version 1.10 and will be removed in 1.14. Use alpha instead. Note that setting the new parameter alpha=1/C gives the same results as the o": 121
+    },
+    "seconds": 26.25
+  },
+  {
+    "repeat": 4,
+    "outer_fold": 1,
+    "params": {
+      "C": 0.1,
+      "ngram_range": [
+        1,
+        1
+      ],
+      "class_weight": "balanced",
+      "min_df": 2
+    },
+    "inner_macro_f1": 0.34459180715368837,
+    "n_configs_tied_for_best": 1,
+    "warnings": {
+      "FutureWarning: 'C' was deprecated in version 1.10 and will be removed in 1.14. Use alpha instead. Note that setting the new parameter alpha=1/C gives the same results as the o": 121
+    },
+    "seconds": 27.2
+  },
+  {
+    "repeat": 4,
+    "outer_fold": 2,
+    "params": {
+      "C": 1,
+      "ngram_range": [
+        1,
+        1
+      ],
+      "class_weight": "balanced",
+      "min_df": 2
+    },
+    "inner_macro_f1": 0.42204827136333983,
+    "n_configs_tied_for_best": 1,
+    "warnings": {
+      "FutureWarning: 'C' was deprecated in version 1.10 and will be removed in 1.14. Use alpha instead. Note that setting the new parameter alpha=1/C gives the same results as the o": 121
+    },
+    "seconds": 22.3
+  },
+  {
+    "repeat": 4,
+    "outer_fold": 3,
+    "params": {
+      "C": 0.01,
+      "ngram_range": [
+        1,
+        1
+      ],
+      "class_weight": "balanced",
+      "min_df": 2
+    },
+    "inner_macro_f1": 0.30162800162800163,
+    "n_configs_tied_for_best": 1,
+    "warnings": {
+      "FutureWarning: 'C' was deprecated in version 1.10 and will be removed in 1.14. Use alpha instead. Note that setting the new parameter alpha=1/C gives the same results as the o": 121
+    },
+    "seconds": 26.38
+  },
+  {
+    "repeat": 5,
+    "outer_fold": 0,
+    "params": {
+      "C": 0.1,
+      "ngram_range": [
+        1,
+        1
+      ],
+      "class_weight": "balanced",
+      "min_df": 2
+    },
+    "inner_macro_f1": 0.4024220867208672,
+    "n_configs_tied_for_best": 1,
+    "warnings": {
+      "FutureWarning: 'C' was deprecated in version 1.10 and will be removed in 1.14. Use alpha instead. Note that setting the new parameter alpha=1/C gives the same results as the o": 121
+    },
+    "seconds": 28.45
+  },
+  {
+    "repeat": 5,
+    "outer_fold": 1,
+    "params": {
+      "C": 0.01,
+      "ngram_range": [
+        1,
+        1
+      ],
+      "class_weight": "balanced",
+      "min_df": 1
+    },
+    "inner_macro_f1": 0.3415329768270945,
+    "n_configs_tied_for_best": 1,
+    "warnings": {
+      "FutureWarning: 'C' was deprecated in version 1.10 and will be removed in 1.14. Use alpha instead. Note that setting the new parameter alpha=1/C gives the same results as the o": 121
+    },
+    "seconds": 26.08
+  },
+  {
+    "repeat": 5,
+    "outer_fold": 2,
+    "params": {
+      "C": 0.01,
+      "ngram_range": [
+        1,
+        1
+      ],
+      "class_weight": "balanced",
+      "min_df": 1
+    },
+    "inner_macro_f1": 0.3629227053140097,
+    "n_configs_tied_for_best": 1,
+    "warnings": {
+      "FutureWarning: 'C' was deprecated in version 1.10 and will be removed in 1.14. Use alpha instead. Note that setting the new parameter alpha=1/C gives the same results as the o": 121
+    },
+    "seconds": 24.01
+  },
+  {
+    "repeat": 5,
+    "outer_fold": 3,
+    "params": {
+      "C": 0.1,
+      "ngram_range": [
+        1,
+        2
+      ],
+      "class_weight": "balanced",
+      "min_df": 2
+    },
+    "inner_macro_f1": 0.3915908263560247,
+    "n_configs_tied_for_best": 1,
+    "warnings": {
+      "FutureWarning: 'C' was deprecated in version 1.10 and will be removed in 1.14. Use alpha instead. Note that setting the new parameter alpha=1/C gives the same results as the o": 121
+    },
+    "seconds": 24.46
+  },
+  {
+    "repeat": 6,
+    "outer_fold": 0,
+    "params": {
+      "C": 0.01,
+      "ngram_range": [
+        1,
+        2
+      ],
+      "class_weight": "balanced",
+      "min_df": 1
+    },
+    "inner_macro_f1": 0.3472072072072072,
+    "n_configs_tied_for_best": 1,
+    "warnings": {
+      "FutureWarning: 'C' was deprecated in version 1.10 and will be removed in 1.14. Use alpha instead. Note that setting the new parameter alpha=1/C gives the same results as the o": 121
+    },
+    "seconds": 22.58
+  },
+  {
+    "repeat": 6,
+    "outer_fold": 1,
+    "params": {
+      "C": 0.1,
+      "ngram_range": [
+        1,
+        2
+      ],
+      "class_weight": "balanced",
+      "min_df": 2
+    },
+    "inner_macro_f1": 0.39468864468864473,
+    "n_configs_tied_for_best": 1,
+    "warnings": {
+      "FutureWarning: 'C' was deprecated in version 1.10 and will be removed in 1.14. Use alpha instead. Note that setting the new parameter alpha=1/C gives the same results as the o": 121
+    },
+    "seconds": 28.34
+  },
+  {
+    "repeat": 6,
+    "outer_fold": 2,
+    "params": {
+      "C": 0.01,
+      "ngram_range": [
+        1,
+        1
+      ],
+      "class_weight": "balanced",
+      "min_df": 1
+    },
+    "inner_macro_f1": 0.36924895435533733,
+    "n_configs_tied_for_best": 1,
+    "warnings": {
+      "FutureWarning: 'C' was deprecated in version 1.10 and will be removed in 1.14. Use alpha instead. Note that setting the new parameter alpha=1/C gives the same results as the o": 121
+    },
+    "seconds": 24.43
+  },
+  {
+    "repeat": 6,
+    "outer_fold": 3,
+    "params": {
+      "C": 0.01,
+      "ngram_range": [
+        1,
+        1
+      ],
+      "class_weight": "balanced",
+      "min_df": 2
+    },
+    "inner_macro_f1": 0.43828495287977426,
+    "n_configs_tied_for_best": 1,
+    "warnings": {
+      "FutureWarning: 'C' was deprecated in version 1.10 and will be removed in 1.14. Use alpha instead. Note that setting the new parameter alpha=1/C gives the same results as the o": 121
+    },
+    "seconds": 29.61
+  },
+  {
+    "repeat": 7,
+    "outer_fold": 0,
+    "params": {
+      "C": 0.01,
+      "ngram_range": [
+        1,
+        1
+      ],
+      "class_weight": "balanced",
+      "min_df": 2
+    },
+    "inner_macro_f1": 0.35635616257805164,
+    "n_configs_tied_for_best": 1,
+    "warnings": {
+      "FutureWarning: 'C' was deprecated in version 1.10 and will be removed in 1.14. Use alpha instead. Note that setting the new parameter alpha=1/C gives the same results as the o": 121
+    },
+    "seconds": 29.82
+  },
+  {
+    "repeat": 7,
+    "outer_fold": 1,
+    "params": {
+      "C": 0.01,
+      "ngram_range": [
+        1,
+        2
+      ],
+      "class_weight": "balanced",
+      "min_df": 2
+    },
+    "inner_macro_f1": 0.37813149625332365,
+    "n_configs_tied_for_best": 1,
+    "warnings": {
+      "FutureWarning: 'C' was deprecated in version 1.10 and will be removed in 1.14. Use alpha instead. Note that setting the new parameter alpha=1/C gives the same results as the o": 121
+    },
+    "seconds": 30.14
+  },
+  {
+    "repeat": 7,
+    "outer_fold": 2,
+    "params": {
+      "C": 1,
+      "ngram_range": [
+        1,
+        1
+      ],
+      "class_weight": "balanced",
+      "min_df": 2
+    },
+    "inner_macro_f1": 0.332277928597656,
+    "n_configs_tied_for_best": 1,
+    "warnings": {
+      "FutureWarning: 'C' was deprecated in version 1.10 and will be removed in 1.14. Use alpha instead. Note that setting the new parameter alpha=1/C gives the same results as the o": 121
+    },
+    "seconds": 23.17
+  },
+  {
+    "repeat": 7,
+    "outer_fold": 3,
+    "params": {
+      "C": 0.1,
+      "ngram_range": [
+        1,
+        1
+      ],
+      "class_weight": "balanced",
+      "min_df": 2
+    },
+    "inner_macro_f1": 0.35075295075295077,
+    "n_configs_tied_for_best": 1,
+    "warnings": {
+      "FutureWarning: 'C' was deprecated in version 1.10 and will be removed in 1.14. Use alpha instead. Note that setting the new parameter alpha=1/C gives the same results as the o": 121
+    },
+    "seconds": 21.73
+  },
+  {
+    "repeat": 8,
+    "outer_fold": 0,
+    "params": {
+      "C": 0.1,
+      "ngram_range": [
+        1,
+        1
+      ],
+      "class_weight": "balanced",
+      "min_df": 1
+    },
+    "inner_macro_f1": 0.34499616301696495,
+    "n_configs_tied_for_best": 1,
+    "warnings": {
+      "FutureWarning: 'C' was deprecated in version 1.10 and will be removed in 1.14. Use alpha instead. Note that setting the new parameter alpha=1/C gives the same results as the o": 121
+    },
+    "seconds": 30.07
+  },
+  {
+    "repeat": 8,
+    "outer_fold": 1,
+    "params": {
+      "C": 0.01,
+      "ngram_range": [
+        1,
+        1
+      ],
+      "class_weight": "balanced",
+      "min_df": 2
+    },
+    "inner_macro_f1": 0.3985072738772929,
+    "n_configs_tied_for_best": 1,
+    "warnings": {
+      "FutureWarning: 'C' was deprecated in version 1.10 and will be removed in 1.14. Use alpha instead. Note that setting the new parameter alpha=1/C gives the same results as the o": 121
+    },
+    "seconds": 20.18
+  },
+  {
+    "repeat": 8,
+    "outer_fold": 2,
+    "params": {
+      "C": 0.01,
+      "ngram_range": [
+        1,
+        2
+      ],
+      "class_weight": "balanced",
+      "min_df": 2
+    },
+    "inner_macro_f1": 0.37143102855177157,
+    "n_configs_tied_for_best": 1,
+    "warnings": {
+      "FutureWarning: 'C' was deprecated in version 1.10 and will be removed in 1.14. Use alpha instead. Note that setting the new parameter alpha=1/C gives the same results as the o": 121
+    },
+    "seconds": 25.79
+  },
+  {
+    "repeat": 8,
+    "outer_fold": 3,
+    "params": {
+      "C": 0.1,
+      "ngram_range": [
+        1,
+        2
+      ],
+      "class_weight": "balanced",
+      "min_df": 2
+    },
+    "inner_macro_f1": 0.4297619047619048,
+    "n_configs_tied_for_best": 1,
+    "warnings": {
+      "FutureWarning: 'C' was deprecated in version 1.10 and will be removed in 1.14. Use alpha instead. Note that setting the new parameter alpha=1/C gives the same results as the o": 121
+    },
+    "seconds": 30.41
+  },
+  {
+    "repeat": 9,
+    "outer_fold": 0,
+    "params": {
+      "C": 1,
+      "ngram_range": [
+        1,
+        1
+      ],
+      "class_weight": "balanced",
+      "min_df": 2
+    },
+    "inner_macro_f1": 0.3210201793721973,
+    "n_configs_tied_for_best": 1,
+    "warnings": {
+      "FutureWarning: 'C' was deprecated in version 1.10 and will be removed in 1.14. Use alpha instead. Note that setting the new parameter alpha=1/C gives the same results as the o": 121
+    },
+    "seconds": 30.01
+  },
+  {
+    "repeat": 9,
+    "outer_fold": 1,
+    "params": {
+      "C": 1,
+      "ngram_range": [
+        1,
+        2
+      ],
+      "class_weight": "balanced",
+      "min_df": 2
+    },
+    "inner_macro_f1": 0.39866614749348017,
+    "n_configs_tied_for_best": 1,
+    "warnings": {
+      "FutureWarning: 'C' was deprecated in version 1.10 and will be removed in 1.14. Use alpha instead. Note that setting the new parameter alpha=1/C gives the same results as the o": 121
+    },
+    "seconds": 28.47
+  },
+  {
+    "repeat": 9,
+    "outer_fold": 2,
+    "params": {
+      "C": 0.1,
+      "ngram_range": [
+        1,
+        1
+      ],
+      "class_weight": "balanced",
+      "min_df": 2
+    },
+    "inner_macro_f1": 0.3559100877192982,
+    "n_configs_tied_for_best": 1,
+    "warnings": {
+      "FutureWarning: 'C' was deprecated in version 1.10 and will be removed in 1.14. Use alpha instead. Note that setting the new parameter alpha=1/C gives the same results as the o": 121
+    },
+    "seconds": 26.67
+  },
+  {
+    "repeat": 9,
+    "outer_fold": 3,
+    "params": {
+      "C": 0.01,
+      "ngram_range": [
+        1,
+        1
+      ],
+      "class_weight": "balanced",
+      "min_df": 2
+    },
+    "inner_macro_f1": 0.3693478260869565,
+    "n_configs_tied_for_best": 1,
+    "warnings": {
+      "FutureWarning: 'C' was deprecated in version 1.10 and will be removed in 1.14. Use alpha instead. Note that setting the new parameter alpha=1/C gives the same results as the o": 121
+    },
+    "seconds": 23.07
+  }
+]

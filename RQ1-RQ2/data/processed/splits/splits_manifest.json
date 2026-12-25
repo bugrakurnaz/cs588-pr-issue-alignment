@@ -1,0 +1,23 @@
+{
+  "splitter": "sklearn.model_selection.StratifiedGroupKFold(shuffle=True)",
+  "outer_k": 4,
+  "inner_k": 3,
+  "repeats": 10,
+  "outer_seed": "588 + repeat",
+  "inner_seed": "1588 + repeat",
+  "primary_repeat": 0,
+  "seeds_changed_or_searched": false,
+  "labels_sha256": "89adb1a858bf15afad4b66b5ac2b8b791b75e2638ca51e3622ec38fbdba502aa",
+  "metadata_sha256": "9c26576a3c9794506b4927870ccb7474cfc459e43ef6e05f6d51963295378a06",
+  "files": {
+    "outer_folds.csv": "0e23e4aecdfec23da1b3f589ffa7b3735186233b10decd4fde8e90416370d09c",
+    "inner_folds.csv": "02fe08ee67b78947f58bbb92f5ad6138045cbd628ac3713c50371a06e30e4f93",
+    "fold_class_counts.csv": "6768c1f4ee77e225effa6ad95d378ebed8c1511394cd86eae5d15d1bd9916ebc"
+  },
+  "software": {
+    "python": "3.13.18",
+    "numpy": "2.5.5",
+    "pandas": "3.1.2",
+    "scikit-learn": "1.10.0"
+  }
+}

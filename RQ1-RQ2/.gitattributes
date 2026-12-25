@@ -1,0 +1,6 @@
+# Files are compared by SHA-256, so Git must not change line endings.
+* -text
+*.pdf binary
+*.png binary
+*.gz binary
+*.xlsx binary

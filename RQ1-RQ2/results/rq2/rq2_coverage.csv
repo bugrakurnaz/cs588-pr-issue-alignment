@@ -1,0 +1,7 @@
+model_version,condition,answered,abstained,rejected,no_response,not_sent,missing_row,coverage,abstention_rate,invalid_response_rate,rejected_because_refused,rejected_because_incomplete,retried_pairs
+claude-sonnet-5-6,decomposed,194,0,0,0,0,0,1.000000,0.000000,0.000000,0,0,0
+claude-sonnet-5-6,minimal,194,0,0,0,0,0,1.000000,0.000000,0.000000,0,0,0
+claude-sonnet-5-6,rubric,194,0,0,0,0,0,1.000000,0.000000,0.000000,0,0,0
+gpt-6.1-sol,decomposed,194,0,0,0,0,0,1.000000,0.000000,0.000000,0,0,0
+gpt-6.1-sol,minimal,194,0,0,0,0,0,1.000000,0.000000,0.000000,0,0,0
+gpt-6.1-sol,rubric,194,0,0,0,0,0,1.000000,0.000000,0.000000,0,0,0

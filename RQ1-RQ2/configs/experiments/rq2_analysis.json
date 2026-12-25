@@ -1,0 +1,20 @@
+{
+  "_status": "Prepared on 22 Dec 2026 before any model output existed. The primary test is chosen in group_approval.json. Everything else is fixed here.",
+  "metric": "macro_f1",
+  "contrasts": [
+    {"a": "rubric", "b": "minimal", "h2": true},
+    {"a": "decomposed", "b": "minimal", "h2": true},
+    {"a": "decomposed", "b": "rubric", "h2": false}
+  ],
+  "alpha": 0.05,
+  "family": "Holm over the six contrasts (3 per model). A test type is corrected within its own family of six. This family is separate from the RQ1 family of language models against baselines.",
+  "tests": {
+    "mcnemar": "exact two-sided McNemar test on correct versus incorrect (accuracy). Planned in the manuscript.",
+    "macro_f1_permutation": "paired two-sided permutation test on the macro-F1 difference, by pair. Recommended for H2, because H2 is about macro-F1.",
+    "dependency_aware": "group-level permutation tests on macro-F1 and accuracy. Pairs that share a PR or an issue are swapped together. Sensitivity analysis."
+  },
+  "bootstrap": {"resamples": 10000, "pair_seed": 5880, "group_seed": 5882},
+  "permutation": {"permutations": 10000, "pair_seed": 5881, "group_seed": 5883},
+  "descriptive_subsets": ["common_full_input", "common_answered"],
+  "uncovered": "A pair without a usable answer counts as wrong and is never assigned to a class."
+}

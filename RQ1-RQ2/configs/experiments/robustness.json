@@ -1,0 +1,25 @@
+{
+  "_status": "Fixed on 22 Dec 2026 before any removal set was trained. Exploratory robustness analysis; not evidence of a causal leakage effect.",
+  "purpose": "Compare removing the nine flagged temporal-leakage pairs with removing nine unflagged pairs that have the same labels.",
+  "removal": {
+    "per_class": {"Exact": 3, "Missing": 3, "Tangling": 3},
+    "n_control_sets": 20,
+    "first_seed": 3588,
+    "seed_rule": "3588 + k for k = 0, 1, 2, ...; a draw is skipped only if it repeats an earlier set or its restricted folds are infeasible, and every skipped seed is recorded",
+    "eligible_pairs": "unflagged pairs whose dependency group has one member. All nine flagged pairs are such pairs, so this matches them and never splits a group.",
+    "draw": "numpy.random.default_rng(seed); for Exact, Missing, Tangling in this order: choice(eligible pairs of the class in canonical order, 3, replace=False)"
+  },
+  "splits": "data/splits (the primary Phase 2 assignments), restricted to the 185 remaining pairs, for the flagged set and for every control set. No fold is rebuilt.",
+  "training": {
+    "systems": ["tfidf_logreg", "tfidf_linsvm"],
+    "protocol": "configs/baselines.json, unchanged: same grids, tie-break, selection metric, 10 repeats",
+    "primary_repeat": 0
+  },
+  "analysis": {
+    "metric": "macro_f1 (4 classes, zero_division=0) on the 185 remaining pairs of each set",
+    "main_quantity": "mean over the 10 repeats of (retrained macro-F1 - rescored macro-F1). Both terms use the same 185 pairs and the same folds, so the difference shows the effect of removing the pairs from training.",
+    "also_reported": ["mean retrained macro-F1", "mean rescored macro-F1", "the same three quantities for repeat 0", "per-class F1", "misalignment F1"],
+    "position": "rank of the flagged set among the 20 controls, counted from the lowest value, and z = (flagged - control mean) / control SD. Descriptive only.",
+    "no_significance_claim": true
+  }
+}
