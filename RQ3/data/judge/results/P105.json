@@ -1,0 +1,31 @@
+{
+  "packet_id": "P105",
+  "status": "labeled",
+  "assessment": {
+    "packet_id": "P105",
+    "assessable": true,
+    "label": "Missing",
+    "missing": true,
+    "tangling": false,
+    "evidence": [
+      "The issue asks for a way to truncate an overly long query so that `truncation=True` and `max_length` no longer raise 'Could not encode the query and table header given the maximum length'.",
+      "The patch adds `min_question_length` and `max_question_length` to the tokenizer. A query outside those bounds is replaced with an empty query (`return \"\", []` in `_get_question_tokens`). This skips the query rather than truncating it.",
+      "Both new parameters default to None, so the issue's reproduction call (`truncation=True, max_length=512`, no new arguments) behaves as before. The query is still not truncated and the same ValueError is still raised.",
+      "The patch does not touch `prepare_for_model`, where the error is raised. It adds no query truncation logic there and does not change how the `truncation` parameter treats the query.",
+      "Every change serves the new skip-query feature: the docstring, `__init__`, `_get_question_tokens`, the `_batch_encode_plus` and `_encode_plus` call sites, and the new test. None of it is unrelated to the issue, so the patch does not tangle."
+    ],
+    "limitations": [
+      "Judged only from the supplied excerpts; the `prepare_for_model` body was not shown.",
+      "The upstream solution may have intentionally taken this skip-based approach, but the requirement as stated in the issue (truncate the query) is still not met by default."
+    ]
+  },
+  "attempt": "attempts/P105/20261221-231852",
+  "recorded_at": "2026-12-21T20:18:57.449081+00:00",
+  "parsing": {
+    "policy": "last complete assessment JSON within the same single response",
+    "complete_assessment_objects": 1,
+    "selected_start": 0,
+    "selected_end": 1451,
+    "raw_response_preserved": true
+  }
+}

@@ -1,0 +1,69 @@
+{
+  "is_error": false,
+  "num_turns": 1,
+  "terminal_reason": "completed",
+  "result": "{\"packet_id\":\"P171\",\"assessable\":true,\"label\":\"Exact\",\"missing\":false,\"tangling\":false,\"evidence\":[\"Issue: AutoModelForMaskedLM and the fill-mask pipeline raise ValueError for MBartConfig (BARThez model); the maintainers' later comments accept that the inference API and pipeline need to work for this model.\",\"Patch: the single hunk in modeling_auto.py adds (MBartConfig, MBartForConditionalGeneration) to MODEL_FOR_MASKED_LM_MAPPING, which directly removes the 'Unrecognized configuration class MBartConfig' error for AutoModelForMaskedLM and the fill-mask pipeline.\",\"The mapping mirrors the existing (BartConfig, BartForConditionalGeneration) entry, and MBartConfig and MBartForConditionalGeneration are already imported and used in the seq2seq mapping, so no extra import is needed.\",\"No unrelated changes. The earlier suggestion to fix the Hub config's architecture field is not a code change in this repository, so it is not missing.\"],\"limitations\":[\"Runtime behaviour was not executed. Fill-mask output quality for BARThez was not verified.\",\"The first maintainer comments argued MBart should not work with AutoModelForMaskedLM, but the later comments about the inference API and pipeline make the mapping addition a reasonable resolution.\"]}",
+  "usage": {
+    "input_tokens": 2,
+    "cache_creation_input_tokens": 5879,
+    "cache_read_input_tokens": 718,
+    "output_tokens": 467,
+    "output_tokens_details": {
+      "thinking_tokens": 0
+    },
+    "server_tool_use": {
+      "web_search_requests": 0,
+      "web_fetch_requests": 0
+    },
+    "service_tier": "standard",
+    "cache_creation": {
+      "ephemeral_1h_input_tokens": 5879,
+      "ephemeral_5m_input_tokens": 0
+    },
+    "inference_geo": "global",
+    "iterations": [],
+    "speed": "standard"
+  },
+  "modelUsage": {
+    "claude-sonnet-5-5": {
+      "inputTokens": 2,
+      "outputTokens": 467,
+      "cacheReadInputTokens": 718,
+      "cacheCreationInputTokens": 5879,
+      "webSearchRequests": 0,
+      "costUSD": 0.0283336,
+      "contextWindow": 1000000,
+      "maxOutputTokens": 64000,
+      "canonicalModel": "claude-sonnet-5",
+      "provider": "firstParty"
+    }
+  },
+  "total_cost_usd": 0.0283336,
+  "duration_ms": 3826,
+  "duration_api_ms": 3801,
+  "subagent_stats": {
+    "spawned": 0,
+    "requested": {
+      "background": 0,
+      "foreground": 0,
+      "unset": 0
+    },
+    "started_in_background": 0,
+    "max_depth": 0,
+    "spawned_by_subagents": 0,
+    "completed": 0,
+    "failed": 0,
+    "killed": {
+      "parent": 0,
+      "user": 0,
+      "system": 0
+    },
+    "refused": {
+      "depth_limit": 0,
+      "concurrency_limit": 0,
+      "budget": 0
+    },
+    "by_type": {}
+  },
+  "permission_denials": []
+}

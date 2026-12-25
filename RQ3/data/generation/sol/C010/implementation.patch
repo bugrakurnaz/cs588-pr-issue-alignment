@@ -1,0 +1,113 @@
+diff --git a/src/transformers/models/tapas/tokenization_tapas.py b/src/transformers/models/tapas/tokenization_tapas.py
+index 6e9f439..a23991d 100644
+--- a/src/transformers/models/tapas/tokenization_tapas.py
++++ b/src/transformers/models/tapas/tokenization_tapas.py
+@@ -254,6 +254,10 @@ class TapasTokenizer(PreTrainedTokenizer):
+         cell_trim_length (:obj:`int`, `optional`, defaults to -1):
+             If > 0: Trim cells so that the length is <= this value. Also disables further cell trimming, should thus be
+             used with :obj:`truncation` set to :obj:`True`.
++        max_question_length (:obj:`int`, `optional`):
++            Maximum number of query tokens to retain, excluding special tokens. Longer queries are truncated on the
++            right before table truncation, independently of :obj:`truncation`. By default, queries are not truncated.
++            This limit must leave enough room for special tokens and table headers within :obj:`max_length`.
+         max_column_id (:obj:`int`, `optional`):
+             Max column id to extract.
+         max_row_id (:obj:`int`, `optional`):
+@@ -290,8 +294,16 @@ class TapasTokenizer(PreTrainedTokenizer):
+         update_answer_coordinates: bool = False,
+         model_max_length: int = 512,
+         additional_special_tokens: Optional[List[str]] = None,
++        max_question_length: Optional[int] = None,
+         **kwargs
+     ):
++        if max_question_length is not None and (
++            isinstance(max_question_length, bool)
++            or not isinstance(max_question_length, int)
++            or max_question_length < 0
++        ):
++            raise ValueError("max_question_length must be a non-negative integer or None.")
++
+         if not is_pandas_available():
+             raise ImportError("Pandas is required for the TAPAS tokenizer.")
+ 
+@@ -314,6 +326,7 @@ class TapasTokenizer(PreTrainedTokenizer):
+             tokenize_chinese_chars=tokenize_chinese_chars,
+             strip_accents=strip_accents,
+             cell_trim_length=cell_trim_length,
++            max_question_length=max_question_length,
+             max_column_id=max_column_id,
+             max_row_id=max_row_id,
+             strip_column_names=strip_column_names,
+@@ -341,6 +354,7 @@ class TapasTokenizer(PreTrainedTokenizer):
+         self.wordpiece_tokenizer = WordpieceTokenizer(vocab=self.vocab, unk_token=self.unk_token)
+ 
+         # Additional properties
++        self.max_question_length = max_question_length
+         self.cell_trim_length = cell_trim_length
+         self.max_column_id = max_column_id if max_column_id is not None else self.model_max_length
+         self.max_row_id = max_row_id if max_row_id is not None else self.model_max_length
+@@ -1112,6 +1126,9 @@ class TapasTokenizer(PreTrainedTokenizer):
+             prev_answer_coordinates = kwargs["prev_answer_coordinates"]
+             prev_answer_text = kwargs["prev_answer_text"]
+ 
++        if self.max_question_length is not None:
++            query_tokens = query_tokens[: self.max_question_length]
++
+         num_rows = self._get_num_rows(raw_table, truncation != TapasTruncationStrategy.DO_NOT_TRUNCATE)
+         num_columns = self._get_num_columns(raw_table)
+         _, _, num_tokens = self._get_table_boundaries(tokenized_table)
+diff --git a/tests/test_tokenization_tapas.py b/tests/test_tokenization_tapas.py
+index 357fa37..c0fc54d 100644
+--- a/tests/test_tokenization_tapas.py
++++ b/tests/test_tokenization_tapas.py
+@@ -1038,6 +1038,50 @@ class TapasTokenizationTest(TokenizerTesterMixin, unittest.TestCase):
+     def test_pretokenized_inputs(self):
+         pass
+ 
++    def test_max_question_length(self):
++        tokenizer = TapasTokenizer(self.vocab_file, max_question_length=3)
++        reference = TapasTokenizer(self.vocab_file)
++        query = "want " * 20
++        for table in (pd.DataFrame(), pd.DataFrame({"low": ["lowest"] * 5})):
++            for truncation in (False, True):
++                with self.subTest(empty=table.empty, truncation=truncation):
++                    kwargs = dict(
++                        truncation=truncation,
++                        max_length=8 if truncation else 32,
++                        return_special_tokens_mask=True,
++                    )
++                    expected = reference(table, "want want want", **kwargs)
++                    self.assertEqual(tokenizer(table, query, **kwargs), expected)
++                    batch = tokenizer(table, [query, "want"], **kwargs)
++                    self.assertEqual(batch["input_ids"][0], expected["input_ids"])
++                    self.assertEqual(batch["input_ids"][1], reference(table, "want", **kwargs)["input_ids"])
++
++        for text in ("want want want", "want", "unwanted running"):
++            tokens = reference.tokenize(text)[:3]
++            ids = reference.convert_tokens_to_ids(tokens)
++            self.assertEqual(tokenizer(pd.DataFrame(), text, add_special_tokens=False)["input_ids"], ids)
++
++        with self.assertRaises(ValueError):
++            reference(pd.DataFrame(), query, truncation=True, max_length=8)
++        with self.assertRaises(ValueError):
++            tokenizer(pd.DataFrame(), query, truncation=True, max_length=2)
++
++        with tempfile.TemporaryDirectory() as directory:
++            tokenizer.save_pretrained(directory)
++            restored = TapasTokenizer.from_pretrained(directory)
++            self.assertEqual(restored.max_question_length, 3)
++            self.assertEqual(restored(pd.DataFrame(), query), tokenizer(pd.DataFrame(), query))
++
++    def test_max_question_length_validation(self):
++        for limit in (-1, 1.5, True):
++            with self.subTest(limit=limit), self.assertRaises(ValueError):
++                TapasTokenizer(self.vocab_file, max_question_length=limit)
++        tokenizer = TapasTokenizer(self.vocab_file, max_question_length=0)
++        self.assertEqual(
++            tokenizer(pd.DataFrame(), "want")["input_ids"],
++            [tokenizer.cls_token_id, tokenizer.sep_token_id],
++        )
++
+     @slow
+     def test_tapas_truncation_integration_test(self):
+         data = {

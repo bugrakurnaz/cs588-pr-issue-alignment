@@ -1,0 +1,31 @@
+{
+  "packet_id": "P133",
+  "status": "labeled",
+  "assessment": {
+    "packet_id": "P133",
+    "assessable": true,
+    "label": "Tangling",
+    "missing": false,
+    "tangling": true,
+    "evidence": [
+      "Issue requirement: the script must stop overriding preprocessor_config values (size, mean, std) with script defaults. The patch removes the `image_size` argument (default 224) from DataTrainingArguments in run_image_classification.py.",
+      "The AutoFeatureExtractor.from_pretrained call no longer passes size=data_args.image_size, image_mean=normalize.mean or image_std=normalize.std, so the preprocessor config is no longer overridden.",
+      "Transforms are moved after feature extractor creation and now use feature_extractor.size, image_mean and image_std. This fixes the 30x30 vs 224 mismatch in the issue.",
+      "The requirements.txt change is unrelated to the issue. It downgrades torch from >=1.9.0 to >=1.5.0 and torchvision from >=0.10.0 to >=0.6.0, and adds datasets>=1.8.0.",
+      "The require_version message now points to the image-classification requirements path. This is a minor doc fix unrelated to the issue, and it is only loosely connected to the requirements.txt change."
+    ],
+    "limitations": [
+      "Whether feature_extractor.size works as a tuple or int for every feature extractor was not verified.",
+      "The requirements.txt downgrade could conflict with the script's actual needs. This was not verified."
+    ]
+  },
+  "attempt": "attempts/P133/20261221-232129",
+  "recorded_at": "2026-12-21T20:21:34.223231+00:00",
+  "parsing": {
+    "policy": "last complete assessment JSON within the same single response",
+    "complete_assessment_objects": 1,
+    "selected_start": 0,
+    "selected_end": 1298,
+    "raw_response_preserved": true
+  }
+}

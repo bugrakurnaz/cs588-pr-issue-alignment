@@ -1,0 +1,24 @@
+{
+  "packet_id": "P012",
+  "status": "labeled",
+  "assessment": {
+    "packet_id": "P012",
+    "assessable": true,
+    "label": "Tangling",
+    "missing": false,
+    "tangling": true,
+    "evidence": [
+      "Issue asks for a no_trainer version of image pretraining; maintainer says to add run_mim_no_trainer.py in examples/pytorch/image-pretraining. The patch adds that script with an Accelerate loop, dataset loading, masking, optimizer/scheduler, evaluation and saving, so the core request is addressed.",
+      "README.md hunk documents the new script, and requirements.txt adds accelerate. These are supporting changes tied to the request.",
+      "test_run_mim_no_trainer.py adds offline tests for the new script, which are supporting tests.",
+      "requirements.txt also bumps datasets>=1.8.0 to datasets>=2.0.0. The issue does not request this, and it affects the existing run_mim.py requirements too. It is a minor unrelated change, though arguably tied to the new script's require_version check.",
+      "The script omits checkpoint resumption, Hub push, and tracking. The issue does not require these, and the README states these limits explicitly, so they are not counted as missing."
+    ],
+    "limitations": [
+      "The script was not run; correctness is judged by reading the diff only.",
+      "Whether the datasets version bump is strictly necessary for the new script is ambiguous, and the Tangling label depends on treating it as unrelated."
+    ]
+  },
+  "attempt": "attempts/P012/20261221-222426",
+  "recorded_at": "2026-12-21T19:24:31.341398+00:00"
+}

@@ -1,0 +1,57 @@
+{
+  "status": "PASS",
+  "checks": [
+    {
+      "script": "reproduce.py",
+      "status": "PASS"
+    },
+    {
+      "script": "build_review_materials.py",
+      "status": "PASS"
+    },
+    {
+      "script": "rerun_generation.py",
+      "status": "PASS"
+    },
+    {
+      "script": "rerun_generation.py",
+      "status": "PASS"
+    },
+    {
+      "script": "rerun_judge.py",
+      "status": "PASS"
+    },
+    {
+      "check": "synthetic wrapper counterexamples: launcher/audit errors propagate after finalization; success remains successful",
+      "status": "PASS",
+      "model_calls": 0,
+      "docker_containers_started": 0
+    },
+    {
+      "script": "prepare_workspace.py",
+      "status": "PASS"
+    },
+    {
+      "check": "C026 pinned source tree restored and archived Sol patch applied; changed-file list and Python syntax match",
+      "status": "PASS",
+      "changed_files": 13,
+      "candidate_code_executed": false
+    },
+    {
+      "check": "sol execution-copy staging, pinned source restoration and runtime/gateway imports",
+      "status": "PASS",
+      "model_calls": 0,
+      "docker_containers_started": 0
+    },
+    {
+      "check": "oss execution-copy staging, pinned source restoration and runtime/gateway imports",
+      "status": "PASS",
+      "model_calls": 0,
+      "docker_containers_started": 0
+    }
+  ],
+  "source_restoration_tested": true,
+  "model_calls": 0,
+  "docker_containers_started": 0,
+  "downloads": 0
+}

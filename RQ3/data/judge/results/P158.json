@@ -1,0 +1,29 @@
+{
+  "packet_id": "P158",
+  "status": "labeled",
+  "assessment": {
+    "packet_id": "P158",
+    "assessable": true,
+    "label": "Exact",
+    "missing": false,
+    "tangling": false,
+    "evidence": [
+      "The one-line change in run_glue_no_trainer.py's eval loop uses squeeze(-1) for regression and argmax otherwise, directly fixing the NaN STS-B correlations the issue reports and the maintainer confirmed as a missing regression special case.",
+      "The mnli-mm block is classification-only, so leaving its argmax unchanged is correct.",
+      "The added test file exercises exactly this prediction expression and is a supporting test, not unrelated work."
+    ],
+    "limitations": [
+      "The excerpt omits earlier lines, so the definition of `is_regression` cannot be verified; it is assumed to exist in the script.",
+      "The AST-based test is unusual in design but is supporting for the fix."
+    ]
+  },
+  "attempt": "attempts/P158/20261221-232406",
+  "recorded_at": "2026-12-21T20:24:13.547196+00:00",
+  "parsing": {
+    "policy": "last complete assessment JSON within the same single response",
+    "complete_assessment_objects": 2,
+    "selected_start": 1796,
+    "selected_end": 2558,
+    "raw_response_preserved": true
+  }
+}

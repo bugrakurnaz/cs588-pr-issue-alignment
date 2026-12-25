@@ -1,0 +1,30 @@
+{
+  "packet_id": "P117",
+  "status": "labeled",
+  "assessment": {
+    "packet_id": "P117",
+    "assessable": true,
+    "label": "Exact",
+    "missing": false,
+    "tangling": false,
+    "evidence": [
+      "Issue: ONNX export of Helsinki-NLP/opus-mt-en-zh fails validation with max abs diff 2.81e-05 (above default 1e-5 tolerance).",
+      "configuration_marian.py hunk: adds MarianOnnxConfig.atol_for_validation returning 1e-4, which covers the reported 2.81e-05 difference and lets export pass validation.",
+      "tests/onnx/test_onnx_v2.py hunk: adds test_marian_validation_tolerance checking the new tolerance across Marian supported features and that it exceeds the reported difference; this is a direct supporting test.",
+      "No unrelated changes in the diff."
+    ],
+    "limitations": [
+      "Cannot verify at runtime that the 1e-4 tolerance suffices for all Marian features/models or that the issue's mention of incorrect translations through the custom export is fully resolved; the validation error is the main reported failure.",
+      "Test relies on FeaturesManager supporting 'marian' as in the historical repo state."
+    ]
+  },
+  "attempt": "attempts/P117/20261221-232003",
+  "recorded_at": "2026-12-21T20:20:07.736151+00:00",
+  "parsing": {
+    "policy": "last complete assessment JSON within the same single response",
+    "complete_assessment_objects": 1,
+    "selected_start": 0,
+    "selected_end": 987,
+    "raw_response_preserved": true
+  }
+}

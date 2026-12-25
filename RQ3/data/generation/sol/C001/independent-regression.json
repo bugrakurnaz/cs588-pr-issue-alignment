@@ -1,0 +1,19 @@
+{
+  "policy": "At most three existing test modules matched by changed source basename or changed test path; sorted lexicographically. Original baseline tests are restored before candidate checking. Network unavailable. A pass is not an alignment label.",
+  "selected_modules": [
+    "tests/test_modeling_gpt2.py"
+  ],
+  "apply_check": {
+    "returncode": 0,
+    "output": ""
+  },
+  "baseline": {
+    "returncode": 0,
+    "output": ".....................s.s......ss                                         [100%]\n=============================== warnings summary ===============================\ntests/test_modeling_gpt2.py::GPT2ModelTest::test_gpt2_model_att_mask_past\ntests/test_modeling_gpt2.py::GPT2ModelTest::test_gpt2_model_past\n  /workspace/src/transformers/modeling_gpt2.py:515: FutureWarning: The `past` argument is deprecated and will be removed in a future version, use `past_key_values` instead.\n    warnings.warn(\n\ntests/test_modeling_gpt2.py::GPT2ModelTest::test_lm_head_model_random_beam_search_generate\n  /workspace/src/transformers/generation_utils.py:946: UserWarning: torch.sparse.SparseTensor(indices, values, shape, *, device=) is deprecated.  Please use torch.sparse_coo_tensor(indices, values, shape, dtype=, device=). (Triggered internally at ../torch/csrc/utils/tensor_new.cpp:618.)\n    banned_mask = torch.sparse.LongTensor(banned_mask.t(), indices, scores.size()).to(scores.device).to_dense().bool()\n\ntests/test_modeling_gpt2.py::GPT2ModelTest::test_torchscript\ntests/test_modeling_gpt2.py::GPT2ModelTest::test_torchscript_output_attentions\ntests/test_modeling_gpt2.py::GPT2ModelTest::test_torchscript_output_hidden_state\n  /workspace/src/transformers/modeling_gpt2.py:165: TracerWarning: Converting a tensor to a Python float might cause the trace to be incorrect. We can't record the data flow of Python values, so this value will be treated as a constant in the future. This means that the trace might not generalize to other inputs!\n    w = w / (float(v.size(-1)) ** 0.5)\n\n-- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html\n28 passed, 4 skipped, 6 warnings in 7.17s\n"
+  },
+  "candidate_with_original_tests": {
+    "returncode": 0,
+    "output": ".....................s.s......ss                                         [100%]\n=============================== warnings summary ===============================\ntests/test_modeling_gpt2.py::GPT2ModelTest::test_gpt2_model_att_mask_past\ntests/test_modeling_gpt2.py::GPT2ModelTest::test_gpt2_model_past\n  /workspace/src/transformers/modeling_gpt2.py:515: FutureWarning: The `past` argument is deprecated and will be removed in a future version, use `past_key_values` instead.\n    warnings.warn(\n\ntests/test_modeling_gpt2.py::GPT2ModelTest::test_lm_head_model_random_beam_search_generate\n  /workspace/src/transformers/generation_utils.py:950: UserWarning: torch.sparse.SparseTensor(indices, values, shape, *, device=) is deprecated.  Please use torch.sparse_coo_tensor(indices, values, shape, dtype=, device=). (Triggered internally at ../torch/csrc/utils/tensor_new.cpp:618.)\n    banned_mask = torch.sparse.LongTensor(banned_mask.t(), indices, scores.size()).to(scores.device).to_dense().bool()\n\ntests/test_modeling_gpt2.py::GPT2ModelTest::test_torchscript\ntests/test_modeling_gpt2.py::GPT2ModelTest::test_torchscript_output_attentions\ntests/test_modeling_gpt2.py::GPT2ModelTest::test_torchscript_output_hidden_state\n  /workspace/src/transformers/modeling_gpt2.py:165: TracerWarning: Converting a tensor to a Python float might cause the trace to be incorrect. We can't record the data flow of Python values, so this value will be treated as a constant in the future. This means that the trace might not generalize to other inputs!\n    w = w / (float(v.size(-1)) ** 0.5)\n\n-- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html\n28 passed, 4 skipped, 6 warnings in 7.18s\n"
+  },
+  "status": "checks_recorded"
+}

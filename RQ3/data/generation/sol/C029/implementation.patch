@@ -1,0 +1,251 @@
+diff --git a/docs/source/model_doc/bart.rst b/docs/source/model_doc/bart.rst
+index a988422..773c59f 100644
+--- a/docs/source/model_doc/bart.rst
++++ b/docs/source/model_doc/bart.rst
+@@ -54,3 +54,22 @@ BartConfig
+ .. autoclass:: transformers.BartConfig
+     :members:
+ 
++
++MBartTokenizer
++~~~~~~~~~~~~~~
++
++MBART uses a SentencePiece vocabulary aligned with Fairseq, not the BART BPE
++vocabulary or raw SentencePiece IDs. Its BOS ID is 0. Inputs end with
++``</s> language_code`` rather than beginning with BOS::
++
++    from transformers import MBartTokenizer
++
++    tokenizer = MBartTokenizer("sentence.bpe.model")
++    batch = tokenizer.prepare_translation_batch(
++        ["Hello world"], src_lang="en_XX",
++        tgt_texts=["Salut lume"], tgt_lang="ro_RO", max_length=128,
++    )
++    # batch contains input_ids, attention_mask and decoder_input_ids.
++
++.. autoclass:: transformers.MBartTokenizer
++    :members:
+diff --git a/src/transformers/__init__.py b/src/transformers/__init__.py
+index c6a929c..f5529cb 100755
+--- a/src/transformers/__init__.py
++++ b/src/transformers/__init__.py
+@@ -121,6 +121,7 @@ from .pipelines import (
+ from .tokenization_albert import AlbertTokenizer
+ from .tokenization_auto import TOKENIZER_MAPPING, AutoTokenizer
+ from .tokenization_bart import BartTokenizer
++from .tokenization_mbart import MBartTokenizer
+ from .tokenization_bert import BasicTokenizer, BertTokenizer, BertTokenizerFast, WordpieceTokenizer
+ from .tokenization_bert_japanese import BertJapaneseTokenizer, CharacterTokenizer, MecabTokenizer
+ from .tokenization_camembert import CamembertTokenizer
+diff --git a/src/transformers/tokenization_mbart.py b/src/transformers/tokenization_mbart.py
+new file mode 100644
+index 0000000..b4788b0
+--- /dev/null
++++ b/src/transformers/tokenization_mbart.py
+@@ -0,0 +1,123 @@
++# coding=utf-8
++# Copyright 2020 The HuggingFace Inc. team.
++# Licensed under the Apache License, Version 2.0 (the "License");
++# you may not use this file except in compliance with the License.
++# You may obtain a copy of the License at
++# http://www.apache.org/licenses/LICENSE-2.0
++"""SentencePiece tokenization for multilingual BART."""
++
++from .tokenization_xlm_roberta import XLMRobertaTokenizer
++
++
++FAIRSEQ_LANGUAGE_CODES = [
++    "ar_AR", "cs_CZ", "de_DE", "en_XX", "es_XX", "et_EE", "fi_FI", "fr_XX",
++    "gu_IN", "hi_IN", "it_IT", "ja_XX", "kk_KZ", "ko_KR", "lt_LT", "lv_LV",
++    "my_MM", "ne_NP", "nl_XX", "ro_RO", "ru_RU", "si_LK", "tr_TR", "vi_VN", "zh_CN",
++]
++
++
++class MBartTokenizer(XLMRobertaTokenizer):
++    """MBART tokenizer with Fairseq IDs and ``tokens </s> language_code`` inputs.
++
++    Unlike raw SentencePiece IDs, Fairseq reserves IDs 0, 1, 2 and 3 for
++    ``<s>``, ``<pad>``, ``</s>`` and ``<unk>``. Language codes follow the
++    SentencePiece vocabulary, and ``<mask>`` follows the language codes.
++    Use :meth:`prepare_translation_batch` to encode source and target batches.
++    """
++
++    model_input_names = ["input_ids", "attention_mask"]
++
++    pretrained_vocab_files_map = {
++        "vocab_file": {
++            "facebook/mbart-large-en-ro":
++                "https://s3.amazonaws.com/models.huggingface.co/bert/facebook/mbart-large-en-ro/sentence.bpe.model"
++        }
++    }
++    max_model_input_sizes = {"facebook/mbart-large-en-ro": 1024}
++
++    def __init__(self, vocab_file, src_lang="en_XX", **kwargs):
++        super().__init__(vocab_file, **kwargs)
++        self.lang_code_to_id = {
++            code: len(self.sp_model) + self.fairseq_offset + i
++            for i, code in enumerate(FAIRSEQ_LANGUAGE_CODES)
++        }
++        self.id_to_lang_code = {v: k for k, v in self.lang_code_to_id.items()}
++        self.fairseq_tokens_to_ids.update(self.lang_code_to_id)
++        self.fairseq_tokens_to_ids["<mask>"] = len(self.sp_model) + len(self.lang_code_to_id) + self.fairseq_offset
++        self.fairseq_ids_to_tokens = {v: k for k, v in self.fairseq_tokens_to_ids.items()}
++        self.additional_special_tokens = list(dict.fromkeys(self.additional_special_tokens + FAIRSEQ_LANGUAGE_CODES))
++        self.unique_added_tokens_encoder.update(self.all_special_tokens)
++        self.src_lang = src_lang
++        self.set_src_lang_special_tokens(src_lang)
++        self.max_len_sentences_pair = self.max_len - 2
++        self.init_kwargs["src_lang"] = src_lang
++
++    @property
++    def vocab_size(self):
++        return len(self.sp_model) + len(FAIRSEQ_LANGUAGE_CODES) + self.fairseq_offset + 1
++
++    def set_src_lang_special_tokens(self, src_lang):
++        self.cur_lang_code = self.lang_code_to_id[src_lang]
++        self.prefix_tokens = []
++        self.suffix_tokens = [self.eos_token_id, self.cur_lang_code]
++
++    def set_tgt_lang_special_tokens(self, lang):
++        self.set_src_lang_special_tokens(lang)
++
++    def build_inputs_with_special_tokens(self, token_ids_0, token_ids_1=None):
++        tokens = token_ids_0 + (token_ids_1 if token_ids_1 is not None else [])
++        return self.prefix_tokens + tokens + self.suffix_tokens
++
++    def get_special_tokens_mask(self, token_ids_0, token_ids_1=None, already_has_special_tokens=False):
++        if already_has_special_tokens:
++            if token_ids_1 is not None:
++                raise ValueError("Cannot supply a second sequence with already formatted inputs")
++            return [int(token in self.all_special_ids) for token in token_ids_0]
++        length = len(token_ids_0) + (len(token_ids_1) if token_ids_1 is not None else 0)
++        return [1] * len(self.prefix_tokens) + [0] * length + [1] * len(self.suffix_tokens)
++
++    def create_token_type_ids_from_sequences(self, token_ids_0, token_ids_1=None):
++        return [0] * len(self.build_inputs_with_special_tokens(token_ids_0, token_ids_1))
++
++    def prepare_translation_batch(
++        self, src_texts, src_lang="en_XX", tgt_texts=None, tgt_lang="ro_RO",
++        max_length=None, max_target_length=None, return_tensors="pt", **kwargs
++    ):
++        """Encode translations with language suffixes, padding and truncation.
++
++        Returns ``input_ids`` and ``attention_mask`` for the source, plus
++        ``decoder_input_ids`` when targets are supplied. Source and target
++        batches are padded independently. ``max_target_length`` defaults to
++        ``max_length``. Language state is restored even if encoding fails.
++        """
++        if not src_texts:
++            raise ValueError("src_texts must contain at least one sentence")
++        if tgt_texts is not None and len(src_texts) != len(tgt_texts):
++            raise ValueError("Source and target batches must have the same length")
++        # Validate both languages before changing tokenizer state.
++        self.lang_code_to_id[src_lang]
++        if tgt_texts is not None:
++            self.lang_code_to_id[tgt_lang]
++        previous_lang = self.id_to_lang_code[self.cur_lang_code]
++        options = dict(kwargs)
++        options.update(pad_to_max_length=True, return_tensors=return_tensors, return_token_type_ids=False)
++        try:
++            self.set_src_lang_special_tokens(src_lang)
++            batch = self.batch_encode_plus(src_texts, max_length=max_length, **options)
++            if tgt_texts is not None:
++                self.set_tgt_lang_special_tokens(tgt_lang)
++                target = self.batch_encode_plus(
++                    tgt_texts, max_length=max_target_length if max_target_length is not None else max_length, **options
++                )
++                batch["decoder_input_ids"] = target["input_ids"]
++            return batch
++        finally:
++            self.set_src_lang_special_tokens(previous_lang)
++
++    def prepare_language_pair_batch(
++        self, source_sentences, source_lang, target_sentences=None, target_lang="ro_RO", **kwargs
++    ):
++        """Alias accepting the source/target argument names used for language pairs."""
++        return self.prepare_translation_batch(
++            source_sentences, source_lang, target_sentences, target_lang, **kwargs
++        )
+diff --git a/tests/test_tokenization_mbart.py b/tests/test_tokenization_mbart.py
+new file mode 100644
+index 0000000..59e553b
+--- /dev/null
++++ b/tests/test_tokenization_mbart.py
+@@ -0,0 +1,77 @@
++"""Local regression tests for MBART's Fairseq vocabulary and language suffixes."""
++import os
++import tempfile
++import unittest
++
++from transformers import MBartTokenizer
++from transformers.tokenization_mbart import FAIRSEQ_LANGUAGE_CODES
++
++
++VOCAB = os.path.join(os.path.dirname(__file__), "fixtures/test_sentencepiece.model")
++
++
++class MBartTokenizationTest(unittest.TestCase):
++    def setUp(self):
++        self.tokenizer = MBartTokenizer(VOCAB)
++
++    def test_fairseq_ids(self):
++        t = self.tokenizer
++        self.assertEqual([t.bos_token_id, t.pad_token_id, t.eos_token_id, t.unk_token_id], [0, 1, 2, 3])
++        self.assertEqual(t.encode("This is a test", add_special_tokens=False), [286, 47, 11, 171, 383])
++        start = len(t.sp_model) + 1
++        for i, code in enumerate(FAIRSEQ_LANGUAGE_CODES):
++            self.assertEqual(t.convert_tokens_to_ids(code), start + i)
++            self.assertEqual(t.convert_ids_to_tokens(start + i), code)
++            self.assertEqual(t.tokenize(code), [code])
++        self.assertEqual(t.mask_token_id, start + 25)
++        self.assertEqual(t.vocab_size, start + 26)
++        self.assertEqual(len(t.get_vocab()), t.vocab_size)
++
++    def test_special_tokens(self):
++        t = self.tokenizer
++        suffix = [2, t.lang_code_to_id["en_XX"]]
++        self.assertEqual(t.build_inputs_with_special_tokens([4, 5]), [4, 5] + suffix)
++        self.assertEqual(t.build_inputs_with_special_tokens([4], [5]), [4, 5] + suffix)
++        self.assertEqual(t.get_special_tokens_mask([4], [5]), [0, 0, 1, 1])
++        self.assertEqual(t.get_special_tokens_mask([4, 2, suffix[1]], already_has_special_tokens=True), [0, 1, 1])
++        self.assertEqual(t.create_token_type_ids_from_sequences([4], [5]), [0] * 4)
++        self.assertEqual(t.num_added_tokens(), 2)
++        self.assertEqual(t.num_added_tokens(pair=True), 2)
++
++    def test_translation_batch(self):
++        t = self.tokenizer
++        batch = t.prepare_translation_batch(
++            ["This is a test", "This"], "en_XX", ["a test", "This"], "ro_RO",
++            max_length=6, max_target_length=4, return_tensors="pt"
++        )
++        self.assertEqual(tuple(batch["input_ids"].shape), (2, 6))
++        self.assertEqual(tuple(batch["decoder_input_ids"].shape), (2, 4))
++        for ids, mask in zip(batch["input_ids"].tolist(), batch["attention_mask"].tolist()):
++            length = sum(mask)
++            self.assertEqual(ids[length - 2:length], [2, t.lang_code_to_id["en_XX"]])
++            self.assertEqual(ids[length:], [1] * (6 - length))
++        self.assertEqual(batch["decoder_input_ids"][0, -2:].tolist(), [2, t.lang_code_to_id["ro_RO"]])
++        self.assertNotIn("token_type_ids", batch)
++        self.assertEqual(t.cur_lang_code, t.lang_code_to_id["en_XX"])
++        source = t.prepare_language_pair_batch(["This"], "de_DE", return_tensors=None)
++        self.assertNotIn("decoder_input_ids", source)
++        self.assertEqual(source["input_ids"][0][-1], t.lang_code_to_id["de_DE"])
++
++    def test_state_restored_on_error(self):
++        t = self.tokenizer
++        with self.assertRaises(ValueError):
++            t.prepare_translation_batch(["This is a test"], "de_DE", max_length=2,
++                                        truncation_strategy="do_not_truncate")
++        self.assertEqual(t.cur_lang_code, t.lang_code_to_id["en_XX"])
++        with self.assertRaises(ValueError):
++            t.prepare_translation_batch(["This"], tgt_texts=[])
++        with self.assertRaises(KeyError):
++            t.prepare_translation_batch(["This"], src_lang="invalid")
++
++    def test_save_reload(self):
++        t = MBartTokenizer(VOCAB, src_lang="ro_RO")
++        with tempfile.TemporaryDirectory() as directory:
++            t.save_pretrained(directory)
++            restored = MBartTokenizer.from_pretrained(directory)
++            self.assertEqual(restored.get_vocab(), t.get_vocab())
++            self.assertEqual(restored.encode("This is a test"), t.encode("This is a test"))

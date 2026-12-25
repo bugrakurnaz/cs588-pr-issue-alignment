@@ -1,0 +1,172 @@
+diff --git a/docs/source/main_classes/pipelines.rst b/docs/source/main_classes/pipelines.rst
+index 9e8bfa8..45e821e 100644
+--- a/docs/source/main_classes/pipelines.rst
++++ b/docs/source/main_classes/pipelines.rst
+@@ -59,5 +59,25 @@ TextClassificationPipeline
+ QuestionAnsweringPipeline
+ ==========================================
+ 
++The question-answering pipeline accepts checkpoint names or instantiated models and
++tokenizers (not model or tokenizer classes). For example::
++
++    from transformers import pipeline
++
++    qa = pipeline("question-answering",
++                  model="fmikaelian/camembert-base-squad",
++                  tokenizer="fmikaelian/camembert-base-squad")
++    result = qa(question="Qui est Claude Monet?",
++                context="Claude Monet est un peintre français.")
++    answer, score = result["answer"], result["score"]
++
++For PyTorch FlauBERT, XLM and XLNet checkpoints, automatic loading uses the
++``ForQuestionAnsweringSimple`` architecture, which returns start and end logits.
++The checkpoint must have been fine-tuned with that architecture. Checkpoints
++trained with the beam-search ``ForQuestionAnswering`` head (such as
++``fmikaelian/flaubert-base-uncased-squad``) require custom inference with the
++corresponding model class; loading them as a simple head does not convert the
++trained weights.
++
+ .. autoclass:: transformers.QuestionAnsweringPipeline
+ 
+diff --git a/src/transformers/modeling_auto.py b/src/transformers/modeling_auto.py
+index 297886c..6385075 100644
+--- a/src/transformers/modeling_auto.py
++++ b/src/transformers/modeling_auto.py
+@@ -73,7 +73,7 @@ from .modeling_distilbert import (
+ )
+ from .modeling_flaubert import (
+     FLAUBERT_PRETRAINED_MODEL_ARCHIVE_MAP,
+-    FlaubertForQuestionAnswering,
++    FlaubertForQuestionAnsweringSimple,
+     FlaubertForSequenceClassification,
+     FlaubertModel,
+     FlaubertWithLMHeadModel,
+@@ -92,7 +92,7 @@ from .modeling_t5 import T5_PRETRAINED_MODEL_ARCHIVE_MAP, T5Model, T5WithLMHeadM
+ from .modeling_transfo_xl import TRANSFO_XL_PRETRAINED_MODEL_ARCHIVE_MAP, TransfoXLLMHeadModel, TransfoXLModel
+ from .modeling_xlm import (
+     XLM_PRETRAINED_MODEL_ARCHIVE_MAP,
+-    XLMForQuestionAnswering,
++    XLMForQuestionAnsweringSimple,
+     XLMForSequenceClassification,
+     XLMModel,
+     XLMWithLMHeadModel,
+@@ -106,7 +106,7 @@ from .modeling_xlm_roberta import (
+ )
+ from .modeling_xlnet import (
+     XLNET_PRETRAINED_MODEL_ARCHIVE_MAP,
+-    XLNetForQuestionAnswering,
++    XLNetForQuestionAnsweringSimple,
+     XLNetForSequenceClassification,
+     XLNetForTokenClassification,
+     XLNetLMHeadModel,
+@@ -220,9 +220,9 @@ MODEL_FOR_QUESTION_ANSWERING_MAPPING = OrderedDict(
+         (AlbertConfig, AlbertForQuestionAnswering),
+         (RobertaConfig, RobertaForQuestionAnswering),
+         (BertConfig, BertForQuestionAnswering),
+-        (XLNetConfig, XLNetForQuestionAnswering),
+-        (FlaubertConfig, FlaubertForQuestionAnswering),
+-        (XLMConfig, XLMForQuestionAnswering),
++        (XLNetConfig, XLNetForQuestionAnsweringSimple),
++        (FlaubertConfig, FlaubertForQuestionAnsweringSimple),
++        (XLMConfig, XLMForQuestionAnsweringSimple),
+     ]
+ )
+ 
+@@ -846,9 +846,9 @@ class AutoModelForQuestionAnswering(object):
+                 - isInstance of `distilbert` configuration class: :class:`~transformers.DistilBertModelForQuestionAnswering` (DistilBERT model)
+                 - isInstance of `albert` configuration class: :class:`~transformers.AlbertModelForQuestionAnswering` (ALBERT model)
+                 - isInstance of `bert` configuration class: :class:`~transformers.BertModelForQuestionAnswering` (Bert model)
+-                - isInstance of `xlnet` configuration class: :class:`~transformers.XLNetModelForQuestionAnswering` (XLNet model)
+-                - isInstance of `xlm` configuration class: :class:`~transformers.XLMModelForQuestionAnswering` (XLM model)
+-                - isInstance of `flaubert` configuration class: :class:`~transformers.FlaubertForQuestionAnswering` (XLM model)
++                - isInstance of `xlnet` configuration class: :class:`~transformers.XLNetForQuestionAnsweringSimple` (XLNet model)
++                - isInstance of `xlm` configuration class: :class:`~transformers.XLMForQuestionAnsweringSimple` (XLM model)
++                - isInstance of `flaubert` configuration class: :class:`~transformers.FlaubertForQuestionAnsweringSimple` (FlauBERT model)
+ 
+         Examples::
+ 
+@@ -882,9 +882,9 @@ class AutoModelForQuestionAnswering(object):
+             - contains `distilbert`: :class:`~transformers.DistilBertForQuestionAnswering` (DistilBERT model)
+             - contains `albert`: :class:`~transformers.AlbertForQuestionAnswering` (ALBERT model)
+             - contains `bert`: :class:`~transformers.BertForQuestionAnswering` (Bert model)
+-            - contains `xlnet`: :class:`~transformers.XLNetForQuestionAnswering` (XLNet model)
+-            - contains `xlm`: :class:`~transformers.XLMForQuestionAnswering` (XLM model)
+-            - contains `flaubert`: :class:`~transformers.FlaubertForQuestionAnswering` (XLM model)
++            - contains `xlnet`: :class:`~transformers.XLNetForQuestionAnsweringSimple` (XLNet model)
++            - contains `xlm`: :class:`~transformers.XLMForQuestionAnsweringSimple` (XLM model)
++            - contains `flaubert`: :class:`~transformers.FlaubertForQuestionAnsweringSimple` (FlauBERT model)
+ 
+         The model is set in evaluation mode by default using `model.eval()` (Dropout modules are deactivated)
+         To train the model, you should first set it back in training mode with `model.train()`
+diff --git a/tests/test_modeling_auto.py b/tests/test_modeling_auto.py
+index b39c9de..535c532 100644
+--- a/tests/test_modeling_auto.py
++++ b/tests/test_modeling_auto.py
+@@ -15,6 +15,7 @@
+ 
+ 
+ import logging
++import tempfile
+ import unittest
+ 
+ from transformers import is_torch_available
+@@ -37,6 +38,12 @@ if is_torch_available():
+         BertForSequenceClassification,
+         AutoModelForQuestionAnswering,
+         BertForQuestionAnswering,
++        FlaubertConfig,
++        FlaubertForQuestionAnsweringSimple,
++        XLMConfig,
++        XLMForQuestionAnsweringSimple,
++        XLNetConfig,
++        XLNetForQuestionAnsweringSimple,
+     )
+     from transformers.modeling_bert import BERT_PRETRAINED_MODEL_ARCHIVE_MAP
+     from transformers.modeling_auto import (
+@@ -136,6 +143,46 @@ class AutoModelTest(unittest.TestCase):
+         self.assertEqual(model.num_parameters(), 14830)
+         self.assertEqual(model.num_parameters(only_trainable=True), 14830)
+ 
++    def test_question_answering_simple_heads(self):
++        import torch
++
++        configs_and_models = (
++            (
++                FlaubertConfig(vocab_size=32, emb_dim=16, n_layers=1, n_heads=2),
++                FlaubertForQuestionAnsweringSimple,
++            ),
++            (
++                XLMConfig(vocab_size=32, emb_dim=16, n_layers=1, n_heads=2),
++                XLMForQuestionAnsweringSimple,
++            ),
++            (
++                XLNetConfig(vocab_size=32, d_model=16, n_layer=1, n_head=2, d_inner=32),
++                XLNetForQuestionAnsweringSimple,
++            ),
++        )
++        input_ids = torch.tensor([[3, 4, 5, 6]])
++        for config, model_class in configs_and_models:
++            with self.subTest(model=model_class.__name__):
++                model = AutoModelForQuestionAnswering.from_config(config)
++                self.assertIsInstance(model, model_class)
++                model.eval()
++                with torch.no_grad():
++                    start, end = model(input_ids)
++                self.assertEqual(start.shape, input_ids.shape)
++                self.assertEqual(end.shape, input_ids.shape)
++                with tempfile.TemporaryDirectory() as directory:
++                    model.save_pretrained(directory)
++                    loaded, info = AutoModelForQuestionAnswering.from_pretrained(
++                        directory, output_loading_info=True
++                    )
++                    self.assertIsInstance(loaded, model_class)
++                    self.assertEqual(info["missing_keys"], [])
++                    self.assertEqual(info["unexpected_keys"], [])
++                    with torch.no_grad():
++                        loaded_start, loaded_end = loaded(input_ids)
++                    self.assertTrue(torch.equal(start, loaded_start))
++                    self.assertTrue(torch.equal(end, loaded_end))
++
+     def test_parents_and_children_in_mappings(self):
+         # Test that the children are placed before the parents in the mappings, as the `instanceof` will be triggered
+         # by the parents and will return the wrong configuration type when using auto models

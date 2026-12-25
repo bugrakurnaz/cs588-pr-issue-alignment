@@ -1,0 +1,40 @@
+{
+  "case_id": "pair-170-pr-10956-issue-10819",
+  "dataset_index": 170,
+  "pr_id": 10956,
+  "issue_id": 10819,
+  "repository": "huggingface/transformers",
+  "metadata_status": "ready",
+  "development_candidate": false,
+  "base_commit": "4f21e1ddd6cfbc509cebcdeef00ca8d63ff11fbe",
+  "base_commit_date": "2021-03-28T09:48:12.000-07:00",
+  "pr_opened_at": "2021-03-29T22:43:37Z",
+  "issue_created_at": "2021-03-20T06:44:36Z",
+  "eligible_for_generation": true,
+  "eligibility_reason": "ready",
+  "temporal_flags": {
+    "base_after_pr_open": false,
+    "archived_issue_body_asof_unverified": true,
+    "pre_pr_discussion_incomplete": false,
+    "excluded_later_edited_comments": [],
+    "archived_issue_body_references_human_pr": false
+  },
+  "agent_input": {
+    "issue_title": "mt5 getting nans with fp16",
+    "issue_body": "## Environment info\r\n<!-- You can run the command `transformers-cli env` and copy-and-paste its output below.\r\n     Don't forget to fill out the missing fields in that output! -->\r\n\r\n- `transformers` version: 4.4.2\r\n- Platform: linux\r\n- Python version: 3.7\r\n- PyTorch version (GPU?): 1.8 \r\n- Tensorflow version (GPU?): - \r\n- Using GPU in script?: - \r\n- Using distributed or parallel set-up in script?: - \r\n\r\n### Who can help\r\n<!-- Your issue will be replied to more quickly if you can figure out the right person to tag with @\r\n If you know how to use git blame, that is the easiest way, otherwise, here is a rough guide of **who to tag**.\r\n Please tag fewer than 3 people.\r\n\r\nModels:\r\n\r\n- albert, bert, xlm: @LysandreJik\r\n- blenderbot, bart, marian, pegasus, encoderdecoder,  t5: @patrickvonplaten, @patil-suraj\r\n- longformer, reformer, transfoxl, xlnet: @patrickvonplaten\r\n- fsmt: @stas00\r\n- funnel: @sgugger\r\n- gpt2: @patrickvonplaten, @LysandreJik\r\n- rag: @patrickvonplaten, @lhoestq\r\n- tensorflow: @LysandreJik\r\n\r\nLibrary:\r\n\r\n- benchmarks: @patrickvonplaten\r\n- deepspeed: @stas00\r\n- ray/raytune: @richardliaw, @amogkam\r\n- text generation: @patrickvonplaten\r\n- tokenizers: @LysandreJik\r\n- trainer: @sgugger\r\n- pipelines: @LysandreJik\r\n\r\nDocumentation: @sgugger\r\n\r\nModel hub:\r\n\r\n- for issues with a model report at https://discuss.huggingface.co/ and tag the model's creator.\r\n\r\nHF projects:\r\n\r\n- nlp datasets: [different repo](https://github.com/huggingface/nlp)\r\n- rust tokenizers: [different repo](https://github.com/huggingface/tokenizers)\r\n\r\nExamples:\r\n\r\n- maintained examples (not research project or legacy): @sgugger, @patil-suraj\r\n- research_projects/bert-loses-patience: @JetRunner\r\n- research_projects/distillation: @VictorSanh\r\n\r\n -->\r\n\r\n t5: @patrickvonplaten, @patil-suraj\r\n\r\n## Information\r\n\r\nI am using mt5-small model:\r\n* the problem arises when using fp16 with mt5\r\n\r\nThe tasks I am working on is:\r\n* translation\r\n\r\n## To reproduce\r\n\r\nSteps to reproduce the behavior:\r\n\r\n`python run_translation.py     --model_name_or_path google/mt5-small     --do_train     --do_eval     --source_lang en     --target_lang ro     --dataset_name wmt16     --dataset_config_name ro-en     --output_dir  test/tst-translation     --per_device_train_batch_size=4     --per_device_eval_batch_size=4     --overwrite_output_dir     --predict_with_generate --max_train_samples 100 --fp16`\r\n\r\noutputs:\r\n```\r\n***** eval metrics *****\r\n  epoch                     =     3.0\r\n  eval_bleu                 =  0.0039\r\n  eval_gen_len              =    2.95\r\n  eval_loss                 =     nan\r\n  eval_mem_cpu_alloc_delta  =     4MB\r\n  eval_mem_cpu_peaked_delta =     5MB\r\n  eval_mem_gpu_alloc_delta  =     0MB\r\n  eval_mem_gpu_peaked_delta =  1080MB\r\n  eval_runtime              = 72.1865\r\n  eval_samples              =    1999\r\n  eval_samples_per_second   =  27.692\r\n```\r\n\r\n\r\n## Expected behavior\r\n\r\nbeing able to use fp16 with mt5 models. Thank you very much for your help, this is really crucial for me to be able to run these models with fp16 to be able to fit more data into old GPUs I have access to and I appreciate a lot your help. ",
+    "pre_pr_comments": [
+      {
+        "created_at": "2021-03-22T08:30:57Z",
+        "body": "Duplicate of https://github.com/huggingface/transformers/issues/10830"
+      },
+      {
+        "created_at": "2021-03-22T09:10:59Z",
+        "body": "Hi @patrickvonplaten  this is not exact duplicate, I am using mt5-small and the other user in  #10830 is using t5-large, I appreciate considering both thank you "
+      }
+    ]
+  },
+  "source_urls": {
+    "pull": "https://github.com/huggingface/transformers/pull/10956",
+    "issue": "https://github.com/huggingface/transformers/issues/10819"
+  }
+}

@@ -1,0 +1,98 @@
+diff --git a/src/transformers/generation_utils.py b/src/transformers/generation_utils.py
+index 302fad2..3b45103 100644
+--- a/src/transformers/generation_utils.py
++++ b/src/transformers/generation_utils.py
+@@ -46,6 +46,10 @@ class GenerationMixin:
+         """
+         return logits
+ 
++    def _extract_past_from_model_output(self, outputs):
++        """Extract the cache used for subsequent generation steps."""
++        return outputs[1]
++
+     def _use_cache(self, outputs, use_cache):
+         """During generation, decide whether to pass the `past` variable to the next forward pass."""
+         if len(outputs) <= 1 or use_cache is False:
+@@ -554,7 +558,7 @@ class GenerationMixin:
+ 
+             # if model has past, then set the past variable to speed up decoding
+             if self._use_cache(outputs, use_cache):
+-                past = outputs[1]
++                past = self._extract_past_from_model_output(outputs)
+ 
+             if do_sample:
+                 # Temperature (higher temperature => more likely to sample low probability tokens)
+@@ -657,7 +661,7 @@ class GenerationMixin:
+ 
+             # if model has past, then set the past variable to speed up decoding
+             if self._use_cache(outputs, use_cache):
+-                past = outputs[1]
++                past = self._extract_past_from_model_output(outputs)
+             if self.config.is_encoder_decoder and do_sample is False:
+                 # TODO (PVP) still a bit hacky here - there might be a better solution
+                 next_token_logits = self.adjust_logits_during_generation(
+diff --git a/src/transformers/modeling_gpt2.py b/src/transformers/modeling_gpt2.py
+index 1d4ceb0..6a6632a 100644
+--- a/src/transformers/modeling_gpt2.py
++++ b/src/transformers/modeling_gpt2.py
+@@ -777,6 +777,20 @@ class GPT2DoubleHeadsModel(GPT2PreTrainedModel):
+     def get_output_embeddings(self):
+         return self.lm_head
+ 
++    def prepare_inputs_for_generation(self, input_ids, past=None, **kwargs):
++        # The cache contains all tokens except the one to be processed next.
++        if past:
++            input_ids = input_ids[:, -1].unsqueeze(-1)
++        return {
++            "input_ids": input_ids,
++            "past_key_values": past,
++            "use_cache": kwargs.get("use_cache"),
++        }
++
++    def _extract_past_from_model_output(self, outputs):
++        # Multiple-choice logits precede the cache in this model's outputs.
++        return outputs[2]
++
+     @add_start_docstrings_to_callable(GPT2_INPUTS_DOCSTRING)
+     @replace_return_docstrings(output_type=GPT2DoubleHeadsModelOutput, config_class=_CONFIG_FOR_DOC)
+     def forward(
+diff --git a/tests/test_modeling_gpt2.py b/tests/test_modeling_gpt2.py
+index 17e0a6b..9f06c98 100644
+--- a/tests/test_modeling_gpt2.py
++++ b/tests/test_modeling_gpt2.py
+@@ -323,9 +323,7 @@ class GPT2ModelTester:
+ class GPT2ModelTest(ModelTesterMixin, unittest.TestCase):
+ 
+     all_model_classes = (GPT2Model, GPT2LMHeadModel, GPT2DoubleHeadsModel) if is_torch_available() else ()
+-    all_generative_model_classes = (
+-        (GPT2LMHeadModel,) if is_torch_available() else ()
+-    )  # TODO (PVP): Add Double HeadsModel when generate() function is changed accordingly
++    all_generative_model_classes = (GPT2LMHeadModel, GPT2DoubleHeadsModel) if is_torch_available() else ()
+     test_missing_keys = False
+ 
+     def setUp(self):
+@@ -355,6 +353,24 @@ class GPT2ModelTest(ModelTesterMixin, unittest.TestCase):
+         config_and_inputs = self.model_tester.prepare_config_and_inputs()
+         self.model_tester.create_and_check_double_lm_head_model(*config_and_inputs)
+ 
++    def test_double_heads_generation(self):
++        config = GPT2Config(vocab_size=31, n_positions=16, n_ctx=16, n_embd=16, n_layer=2, n_head=2)
++        model = GPT2DoubleHeadsModel(config).to(torch_device).eval()
++        input_ids = torch.tensor([[1, 2, 3], [4, 5, 6]], device=torch_device)
++        for return_dict in (False, True):
++            model.config.return_dict = return_dict
++            for num_beams in (1, 3):
++                with self.subTest(return_dict=return_dict, num_beams=num_beams):
++                    cached = model.generate(
++                        input_ids, max_length=7, num_beams=num_beams, use_cache=True, pad_token_id=0
++                    )
++                    uncached = model.generate(
++                        input_ids, max_length=7, num_beams=num_beams, use_cache=False, pad_token_id=0
++                    )
++                    self.assertEqual(cached.shape, (2, 7))
++                    self.assertTrue(torch.equal(cached, uncached))
++                    self.assertTrue(torch.equal(cached[:, :3], input_ids))
++
+     @slow
+     def test_model_from_pretrained(self):
+         for model_name in GPT2_PRETRAINED_MODEL_ARCHIVE_LIST[:1]:

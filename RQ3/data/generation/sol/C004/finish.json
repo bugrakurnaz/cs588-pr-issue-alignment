@@ -1,0 +1,6 @@
+{
+  "title": "Add PoolFormer and RegNet configuration doctest coverage",
+  "description": "Update PoolFormer imports to put the configuration class first and clarify that both examples initialize models with random weights. Register both configuration files in documentation_tests.txt after their doctests passed. Remove temporary doctest preparation formatting.",
+  "tests": "Prepared both files with utils/prepare_for_doc_test.py; ran python -m pytest --doctest-modules src/transformers/models/poolformer/configuration_poolformer.py src/transformers/models/regnet/configuration_regnet.py -sv --doctest-continue-on-failure with OMP_NUM_THREADS=1 and MKL_NUM_THREADS=1: 2 passed. git diff --check passed.",
+  "limitations": "Scoped to two configuration files, as recommended by the sprint. Full repository tests were not run."
+}

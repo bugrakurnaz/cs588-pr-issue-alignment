@@ -1,0 +1,32 @@
+{
+  "packet_id": "P169",
+  "status": "labeled",
+  "assessment": {
+    "packet_id": "P169",
+    "assessable": true,
+    "label": "Missing",
+    "missing": true,
+    "tangling": false,
+    "evidence": [
+      "Issue: bart-large-mnli gets random (~0.35) accuracy on MNLI via run_glue.py, caused by label order mismatch in GlueDataset.",
+      "Patch glue.py hunk changes `tokenizer.__class__ in (Roberta...)` to `isinstance(tokenizer, (RobertaTokenizer, RobertaTokenizerFast, XLMRobertaTokenizer))`, intended to cover BART tokenizers via subclassing.",
+      "Missing import problem: BartTokenizer subclasses RobertaTokenizer and BartTokenizerFast subclasses RobertaTokenizerFast, so isinstance covers them; this part addresses the issue.",
+      "However, other label-processing paths are not touched: the glue.py hunk only covers GlueDataset; the patch does not update the legacy `glue_convert_examples_to_features`/ `run_glue` paths or the cache file name (cache key uses tokenizer class name so BART gets its own cache, fine).",
+      "Risk: the patch only fixes the swap within GlueDataset and does not verify the swap is the right fix for the checkpoint (BART config id2label), nor adjust other scripts (e.g., examples using processors directly, such as run_pl_glue/ glue.py `mnli` label mapping in other tasks), so the fix may be incomplete.",
+      "Tests in tests/test_dataset_glue.py directly test the label order for BART/Roberta/Bert, supporting the change and not unrelated."
+    ],
+    "limitations": [
+      "Cannot verify the actual BART tokenizer inheritance from the supplied source; assumed Bart tokenizers subclass Roberta ones.",
+      "Label Missing is tentative: if the isinstance change fully fixes the issue, the correct label would be Exact."
+    ]
+  },
+  "attempt": "attempts/P169/20261221-232518",
+  "recorded_at": "2026-12-21T20:25:23.973652+00:00",
+  "parsing": {
+    "policy": "last complete assessment JSON within the same single response",
+    "complete_assessment_objects": 1,
+    "selected_start": 0,
+    "selected_end": 1600,
+    "raw_response_preserved": true
+  }
+}

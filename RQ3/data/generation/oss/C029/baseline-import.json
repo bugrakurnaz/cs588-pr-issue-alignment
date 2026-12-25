@@ -1,0 +1,4 @@
+{
+  "returncode": 1,
+  "output": "Traceback (most recent call last):\n  File \"<string>\", line 1, in <module>\n  File \"/workspace/src/transformers/__init__.py\", line 23, in <module>\n    from .benchmark_utils import (\n  File \"/workspace/src/transformers/benchmark_utils.py\", line 14, in <module>\n    from .file_utils import is_tf_available, is_torch_available\n  File \"/workspace/src/transformers/file_utils.py\", line 22, in <module>\n    import boto3\nModuleNotFoundError: No module named 'boto3'\n"
+}

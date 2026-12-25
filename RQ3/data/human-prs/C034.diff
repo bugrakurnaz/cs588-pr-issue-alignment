@@ -1,0 +1,12 @@
+diff --git a/src/transformers/utils/hub.py b/src/transformers/utils/hub.py
+index 582b6cbb4beb..9ca0084616ae 100644
+--- a/src/transformers/utils/hub.py
++++ b/src/transformers/utils/hub.py
+@@ -1115,6 +1115,7 @@ def move_cache(cache_dir=None, new_cache_dir=None, token=None):
+             "message and we will do our best to help."
+         )
+ 
++if cache_version < 1:
+     try:
+         os.makedirs(TRANSFORMERS_CACHE, exist_ok=True)
+         with open(cache_version_file, "w") as f:

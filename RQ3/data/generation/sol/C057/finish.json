@@ -1,0 +1,6 @@
+{
+  "title": "Convert Wav2Vec2 SpecAugment mask generation to PyTorch",
+  "description": "Replace NumPy operations in _compute_mask_indices with PyTorch sampling and vectorized span expansion. Return boolean tensors on the requested device and generate time/feature masks directly on the hidden-state device. Preserve padding exclusion and equal mask counts across examples, with handling for zero masks and empty inputs. Add device, reproducibility, padding, edge-case, and training regression tests.",
+  "tests": "python -m pytest -q tests/test_modeling_wav2vec2.py -k Wav2Vec2UtilsTest --disable-warnings: 6 passed. python -m pytest -q tests/test_modeling_wav2vec2.py -m 'not slow' --disable-warnings: 73 passed, 13 skipped. git diff --check: passed. An initial training test exposed an accidentally removed NumPy import used by LayerDrop; restored it and reran successfully.",
+  "limitations": "CPU-only environment: CUDA correctness and GPU speed were not measured. Slow pretrained-model tests were not run. Per-example loops and padding-length scalar synchronization remain; span expansion is vectorized."
+}

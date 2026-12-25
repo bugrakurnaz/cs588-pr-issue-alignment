@@ -1,0 +1,6 @@
+{
+  "title": "Preserve dataset label names in token-classification model configs",
+  "description": "Separate dataset-to-model label conversion from the saved label2id/id2label mappings. Preserve compatible pretrained label ordering for preprocessing and metrics, and safely fall back to dataset labels when names differ. Add six offline regression cases covering integer ClassLabel IDs, string labels, pretrained permutations, mismatches, and configuration save/reload.",
+  "tests": "python -m pytest -q tests/test_run_ner_label_mapping.py: 6 passed. git diff --check: passed.",
+  "limitations": "Full training and remote dataset reproduction were not run; network access and pretrained weights are unavailable. Tests emitted existing invalid-escape deprecation warnings."
+}

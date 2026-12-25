@@ -1,0 +1,75 @@
+diff --git a/src/transformers/data/datasets/glue.py b/src/transformers/data/datasets/glue.py
+index 1775b93..ec7820d 100644
+--- a/src/transformers/data/datasets/glue.py
++++ b/src/transformers/data/datasets/glue.py
+@@ -88,12 +88,10 @@ class GlueDataset(Dataset):
+             ),
+         )
+         label_list = self.processor.get_labels()
+-        if args.task_name in ["mnli", "mnli-mm"] and tokenizer.__class__ in (
+-            RobertaTokenizer,
+-            RobertaTokenizerFast,
+-            XLMRobertaTokenizer,
++        if args.task_name in ["mnli", "mnli-mm"] and isinstance(
++            tokenizer, (RobertaTokenizer, RobertaTokenizerFast, XLMRobertaTokenizer)
+         ):
+-            # HACK(label indices are swapped in RoBERTa pretrained model)
++            # HACK(label indices are swapped in RoBERTa and BART pretrained models)
+             label_list[1], label_list[2] = label_list[2], label_list[1]
+         self.label_list = label_list
+ 
+diff --git a/tests/test_dataset_glue.py b/tests/test_dataset_glue.py
+new file mode 100644
+index 0000000..6b67e5a
+--- /dev/null
++++ b/tests/test_dataset_glue.py
+@@ -0,0 +1,49 @@
++import json
++from unittest.mock import patch
++
++import pytest
++
++from transformers import BartTokenizer, BartTokenizerFast, BertTokenizer, RobertaTokenizer, RobertaTokenizerFast
++from transformers.data.datasets.glue import GlueDataset, GlueDataTrainingArguments
++from transformers.data.processors.glue import glue_processors
++from transformers.data.processors.utils import InputExample
++
++
++@pytest.fixture(params=[BartTokenizer, BartTokenizerFast, RobertaTokenizer, RobertaTokenizerFast, BertTokenizer])
++def tokenizer(request, tmp_path):
++    vocab_file = tmp_path / "vocab.json"
++    vocab = ["<s>", "<pad>", "</s>", "<unk>", "<mask>", "a", "b"]
++    vocab_file.write_text(json.dumps({token: i for i, token in enumerate(vocab)}))
++    merges_file = tmp_path / "merges.txt"
++    merges_file.write_text("#version: 0.2\n")
++    if request.param is BertTokenizer:
++        vocab_file = tmp_path / "vocab.txt"
++        vocab_file.write_text("[PAD]\n[UNK]\n[CLS]\n[SEP]\n[MASK]\na\nb\n")
++        return request.param(str(vocab_file))
++    return request.param(str(vocab_file), str(merges_file))
++
++
++@pytest.mark.parametrize("task", ["mnli", "mnli-mm"])
++@pytest.mark.parametrize("mode", ["train", "dev", "test"])
++def test_mnli_label_order(tokenizer, tmp_path, task, mode):
++    labels = ["contradiction", "entailment", "neutral"]
++    examples = [InputExample(str(i), "a", "b", label) for i, label in enumerate(labels)]
++    args = GlueDataTrainingArguments(task_name=task, data_dir=str(tmp_path), max_seq_length=16)
++    with patch.object(glue_processors[task], "get_{}_examples".format(mode), return_value=examples):
++        dataset = GlueDataset(args, tokenizer, mode=mode)
++    expected = labels if isinstance(tokenizer, BertTokenizer) else ["contradiction", "neutral", "entailment"]
++    assert dataset.get_labels() == expected
++    assert [feature.label for feature in dataset] == [expected.index(label) for label in labels]
++    cached = GlueDataset(args, tokenizer, mode=mode)
++    assert cached.get_labels() == expected
++    assert [feature.label for feature in cached] == [feature.label for feature in dataset]
++
++
++def test_non_mnli_label_order(tokenizer, tmp_path):
++    args = GlueDataTrainingArguments(task_name="rte", data_dir=str(tmp_path), max_seq_length=16)
++    labels = glue_processors["rte"]().get_labels()
++    examples = [InputExample(str(i), "a", "b", label) for i, label in enumerate(labels)]
++    with patch.object(glue_processors["rte"], "get_train_examples", return_value=examples):
++        dataset = GlueDataset(args, tokenizer)
++    assert dataset.get_labels() == labels
++    assert [feature.label for feature in dataset] == list(range(len(labels)))

@@ -1,0 +1,29 @@
+{
+  "denominator_per_condition": 60,
+  "counts": {
+    "human": {
+      "Exact": 26,
+      "Tangling": 20,
+      "Missing": 10,
+      "Tangling + Missing": 4,
+      "No generated patch": 0
+    },
+    "gpt-6.1-sol": {
+      "Exact": 42,
+      "Tangling": 10,
+      "Missing": 6,
+      "Tangling + Missing": 2,
+      "No generated patch": 0
+    },
+    "gpt-oss-20b-original": {
+      "Exact": 4,
+      "Tangling": 2,
+      "Missing": 4,
+      "Tangling + Missing": 20,
+      "No generated patch": 30
+    }
+  },
+  "nonempty_assessments": 150,
+  "sol_agreement_with_primary_human_labels": 40,
+  "scope": "Exploratory common automated rater; distinct from primary human review. No patch is a generation outcome, not an alignment label."
+}

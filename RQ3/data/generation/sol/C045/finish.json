@@ -1,0 +1,6 @@
+{
+  "title": "Preserve image aspect ratio in CLIP preprocessing",
+  "description": "CLIP now resizes the shorter edge before center cropping, preserving aspect ratio. Added an opt-in aspect-preserving mode to the shared resize helper while retaining square resizing by default for other models. Updated documentation and added local regression tests for portrait, landscape, square, rounding, explicit sizes, and resize/crop/normalization output.",
+  "tests": "python -m pytest -q tests/test_feature_extraction_vit.py tests/test_feature_extraction_deit.py tests/test_image_utils.py tests/test_feature_extraction_clip.py: 44 passed. git diff --check: passed.",
+  "limitations": "No remote weights or reference CLIP package were used; regression expectations use local PIL fixtures. Existing tensor-construction performance warning remains."
+}

@@ -1,0 +1,6 @@
+{
+  "title": "Fix use_cache parameter formatting in generation docs",
+  "description": "Removed the extra colon after use_cache in the PyTorch and TensorFlow generate docstrings so it follows the documented parameter format and can render as its own entry. Checked Flax; no matching typo was present.",
+  "tests": "Passed git diff --check. Parsed both edited modules with Python AST and verified the generate docstrings contain the corrected parameter entry and no malformed use_cache entry. Verified Flax has no matching malformed entry.",
+  "limitations": "Documentation rendering and the runtime test suite were not run; this is a two-line docstring-only change."
+}

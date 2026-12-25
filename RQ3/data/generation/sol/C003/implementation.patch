@@ -1,0 +1,99 @@
+diff --git a/src/transformers/models/gptj/configuration_gptj.py b/src/transformers/models/gptj/configuration_gptj.py
+index 93018fd..47cb94f 100644
+--- a/src/transformers/models/gptj/configuration_gptj.py
++++ b/src/transformers/models/gptj/configuration_gptj.py
+@@ -70,6 +70,8 @@ class GPTJConfig(PretrainedConfig):
+             Scale attention weights by dividing by sqrt(hidden_size).
+         gradient_checkpointing (:obj:`bool`, `optional`, defaults to :obj:`False`):
+             Whether or not to use gradient checkpointing to save memory at the expense of slower backward pass.
++        tie_word_embeddings (:obj:`bool`, `optional`, defaults to :obj:`False`):
++            Whether to tie the input embeddings and the output embeddings.
+         use_cache (:obj:`bool`, `optional`, defaults to :obj:`True`):
+             Whether or not the model should return the last key/values attentions (not used by all models).
+ 
+@@ -115,6 +117,7 @@ class GPTJConfig(PretrainedConfig):
+         use_cache=True,
+         bos_token_id=50256,
+         eos_token_id=50256,
++        tie_word_embeddings=False,
+         **kwargs
+     ):
+         self.vocab_size = vocab_size
+@@ -138,4 +141,6 @@ class GPTJConfig(PretrainedConfig):
+         self.bos_token_id = bos_token_id
+         self.eos_token_id = eos_token_id
+ 
+-        super().__init__(bos_token_id=bos_token_id, eos_token_id=eos_token_id, **kwargs)
++        super().__init__(
++            bos_token_id=bos_token_id, eos_token_id=eos_token_id, tie_word_embeddings=tie_word_embeddings, **kwargs
++        )
+diff --git a/src/transformers/models/gptj/modeling_gptj.py b/src/transformers/models/gptj/modeling_gptj.py
+index 2d7781a..9260d6d 100755
+--- a/src/transformers/models/gptj/modeling_gptj.py
++++ b/src/transformers/models/gptj/modeling_gptj.py
+@@ -703,10 +703,10 @@ class GPTJForCausalLM(GPTJPreTrainedModel):
+         torch.cuda.empty_cache()
+ 
+     def get_output_embeddings(self):
+-        return None
++        return self.lm_head
+ 
+     def set_output_embeddings(self, new_embeddings):
+-        return
++        self.lm_head = new_embeddings
+ 
+     def prepare_inputs_for_generation(self, input_ids, past=None, **kwargs):
+         token_type_ids = kwargs.get("token_type_ids", None)
+diff --git a/tests/test_modeling_gptj.py b/tests/test_modeling_gptj.py
+index 5739aed..7b42627 100644
+--- a/tests/test_modeling_gptj.py
++++ b/tests/test_modeling_gptj.py
+@@ -15,6 +15,7 @@
+ 
+ 
+ import datetime
++import tempfile
+ import unittest
+ 
+ from transformers import GPTJConfig, is_torch_available
+@@ -369,6 +370,40 @@ class GPTJModelTest(unittest.TestCase):
+     def test_config(self):
+         self.config_tester.run_common_tests()
+ 
++    def test_resize_token_embeddings_save_load(self):
++        config = GPTJConfig(vocab_size=101, n_embd=16, n_layer=1, n_head=2, n_positions=16, rotary_dim=8)
++        model = GPTJForCausalLM(config).eval()
++        self.assertFalse(model.config.tie_word_embeddings)
++        self.assertIs(model.get_output_embeddings(), model.lm_head)
++        self.assertIsNot(model.lm_head.weight, model.get_input_embeddings().weight)
++
++        for vocab_size in (97, 109):
++            input_weight = model.get_input_embeddings().weight.detach().clone()
++            output_weight = model.lm_head.weight.detach().clone()
++            output_bias = model.lm_head.bias.detach().clone()
++            copied_tokens = min(input_weight.shape[0], vocab_size)
++            model.resize_token_embeddings(vocab_size)
++            self.assertEqual(model.config.vocab_size, vocab_size)
++            self.assertEqual(model.get_input_embeddings().weight.shape, (vocab_size, 16))
++            self.assertEqual(model.lm_head.weight.shape, (vocab_size, 16))
++            self.assertEqual(model.lm_head.bias.shape, (vocab_size,))
++            self.assertTrue(
++                torch.equal(model.get_input_embeddings().weight[:copied_tokens], input_weight[:copied_tokens])
++            )
++            self.assertTrue(torch.equal(model.lm_head.weight[:copied_tokens], output_weight[:copied_tokens]))
++            self.assertTrue(torch.equal(model.lm_head.bias[:copied_tokens], output_bias[:copied_tokens]))
++            input_ids = torch.tensor([[0, vocab_size - 1]])
++            with torch.no_grad():
++                expected = model(input_ids).logits
++            self.assertEqual(expected.shape, (1, 2, vocab_size))
++            with tempfile.TemporaryDirectory() as directory:
++                model.save_pretrained(directory)
++                reloaded = GPTJForCausalLM.from_pretrained(directory).eval()
++            self.assertEqual(reloaded.config.vocab_size, vocab_size)
++            self.assertIsNot(reloaded.lm_head.weight, reloaded.get_input_embeddings().weight)
++            with torch.no_grad():
++                self.assertTrue(torch.allclose(reloaded(input_ids).logits, expected, atol=1e-5))
++
+     def test_gptj_model(self):
+         config_and_inputs = self.model_tester.prepare_config_and_inputs()
+         self.model_tester.create_and_check_gptj_model(*config_and_inputs)

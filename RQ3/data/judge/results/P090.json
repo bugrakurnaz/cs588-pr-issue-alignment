@@ -1,0 +1,30 @@
+{
+  "packet_id": "P090",
+  "status": "labeled",
+  "assessment": {
+    "packet_id": "P090",
+    "assessable": true,
+    "label": "Exact",
+    "missing": false,
+    "tangling": false,
+    "evidence": [
+      "Issue expected behavior: either not crash or print a fatal 'overflow/underflow debug unsupported for multi-GPU' error. trainer.py hunk raises a clear ValueError when n_gpu > 1 with debug underflow_overflow, matching this option and the maintainer's DDP suggestion.",
+      "debug_utils.py docstring and docs/source/debugging.rst note document the DP limitation and recommend DDP/single GPU; this is directly related documentation of the new behavior.",
+      "tests/test_trainer.py adds a DP-simulated test asserting the ValueError and a single-device test confirming normal operation; both are supporting tests for the change.",
+      "No unrelated changes in the diff."
+    ],
+    "limitations": [
+      "Fix is an error rather than making DP work; the issue explicitly accepts this as expected behavior.",
+      "Tests not executed; the test that simulates DP by setting trainer.args._n_gpu is assumed to work."
+    ]
+  },
+  "attempt": "attempts/P090/20261221-231706",
+  "recorded_at": "2026-12-21T20:17:11.430351+00:00",
+  "parsing": {
+    "policy": "last complete assessment JSON within the same single response",
+    "complete_assessment_objects": 1,
+    "selected_start": 0,
+    "selected_end": 970,
+    "raw_response_preserved": true
+  }
+}

@@ -1,0 +1,69 @@
+{
+  "is_error": false,
+  "num_turns": 1,
+  "terminal_reason": "completed",
+  "result": "{\"packet_id\":\"P072\",\"assessable\":true,\"label\":\"Exact\",\"missing\":false,\"tangling\":false,\"evidence\":[\"The issue requests fixing the regression loss shape regression from PR #11012 for single-column regression; the maintainer's proposed fix is `if num_labels == 1: loss_fct(logits.squeeze(), labels.squeeze()) else: loss_fct(logits, labels)`. Every model diff applies exactly this change.\",\"Patch covers all 14 models whose historical source shows the `logits.view(-1, self.num_labels), labels` regression line: albert, bert, big_bird, convbert, distilbert, electra, funnel, longformer, mobilebert, reformer, roberta, squeezebert, xlm, xlnet. The issue says the change affected many models, so this is in scope.\",\"tests/test_modeling_bert.py adds test_single_output_regression_label_shapes, which asserts no 'Using a target size' warning and a correct loss for shape (B,) and (B,1) labels. This directly tests the issue's symptom.\",\"tests/test_modeling_common.py extends test_problem_types with a regression num_labels=2 case, a warning-as-error check, and a loss-value check. This supports the fix and the multi-label regression the maintainer wanted to preserve.\"],\"limitations\":[\"Other models derived from these (e.g. copy-based variants outside the listed files) were not visible; the patch may miss some, but the supplied context does not show any.\",\"Runtime behavior was not executed, and batch-size-1 squeeze edge cases were not verified beyond the added test.\"]}",
+  "usage": {
+    "input_tokens": 2,
+    "cache_creation_input_tokens": 37674,
+    "cache_read_input_tokens": 718,
+    "output_tokens": 528,
+    "output_tokens_details": {
+      "thinking_tokens": 0
+    },
+    "server_tool_use": {
+      "web_search_requests": 0,
+      "web_fetch_requests": 0
+    },
+    "service_tier": "standard",
+    "cache_creation": {
+      "ephemeral_1h_input_tokens": 37674,
+      "ephemeral_5m_input_tokens": 0
+    },
+    "inference_geo": "global",
+    "iterations": [],
+    "speed": "standard"
+  },
+  "modelUsage": {
+    "claude-sonnet-5-5": {
+      "inputTokens": 2,
+      "outputTokens": 528,
+      "cacheReadInputTokens": 718,
+      "cacheCreationInputTokens": 37674,
+      "webSearchRequests": 0,
+      "costUSD": 0.1561236,
+      "contextWindow": 1000000,
+      "maxOutputTokens": 64000,
+      "canonicalModel": "claude-sonnet-5",
+      "provider": "firstParty"
+    }
+  },
+  "total_cost_usd": 0.1561236,
+  "duration_ms": 4964,
+  "duration_api_ms": 4936,
+  "subagent_stats": {
+    "spawned": 0,
+    "requested": {
+      "background": 0,
+      "foreground": 0,
+      "unset": 0
+    },
+    "started_in_background": 0,
+    "max_depth": 0,
+    "spawned_by_subagents": 0,
+    "completed": 0,
+    "failed": 0,
+    "killed": {
+      "parent": 0,
+      "user": 0,
+      "system": 0
+    },
+    "refused": {
+      "depth_limit": 0,
+      "concurrency_limit": 0,
+      "budget": 0
+    },
+    "by_type": {}
+  },
+  "permission_denials": []
+}

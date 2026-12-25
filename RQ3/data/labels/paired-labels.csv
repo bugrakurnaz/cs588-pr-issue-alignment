@@ -1,0 +1,61 @@
+﻿case_id,title,original_pr_id,issue_id,human_pr_final_label,generated_pr_final_label,original_workbook_final_label_cell,corrected_reversed_workbook_ids,generated_label_basis
+C001,num_beams error in GPT2DoubleHead model,6735,6319,Tangling,Exact,J163,False,Original paired agreement
+C002,BERT model breaks during FP16 Apex training on the latest update (2.5.0) - due to gelu function,2955,2940,Exact,Exact,J42,False,Original paired agreement
+C003,gpt-j input shape after finetuning,13617,13581,Missing,Exact,J166,False,Original paired agreement
+C004,🔥[Community Event] Doc Tests Sprint - Configuration files🔥,19725,19487,Missing,Exact,J142,False,Original paired agreement
+C005,AutoModelForMaskedLM not working when using MBartForConditionalGeneration architecture.,9673,9653,Exact,Exact,J29,False,Original paired agreement
+C006,Is there a no_trainer version for image pertaining,23156,20053,Exact,Missing,J26,False,Owner adjudication
+C007,"BART summarization, tokenizer not working",11524,11518,Exact,Exact,J12,False,Original paired agreement
+C008,Unintentional(?) interface change on loss function in models didn't work well for single-column regression,11785,11780,Exact,Exact,J114,False,Original paired agreement
+C009,Can't pickle tokenizers ...,5558,5482,Tangling,Exact,J160,False,Original paired agreement
+C010,Tapas tokenizer,12803,12790,Exact,Exact,J91,False,Original paired agreement
+C011,Error when overriding generation config: GenerationConfig() got multiple values for keyword argument 'num_beams',24238,24104,Exact,Exact,J104,False,Original paired agreement
+C012,-1e9 constants in T5 implementation,17306,17215,Tangling,Exact,J56,False,Original paired agreement
+C013,Deberta Tokenizer convert_ids_to_tokens() is not giving expected results,10703,10258,Tangling,Missing,J75,False,Owner adjudication
+C014,AttributeError: 'NoneType' object has no attribute 'from_pretrained',8881,8864,Exact,Exact,J102,False,Original paired agreement
+C015,Small Typo in Docs GenerationMixin for use_cache parameter,19191,19079,Exact,Exact,J83,False,Original paired agreement
+C016,Pipeline Loading Models and Tokenizers,3100,2893,Exact,Tangling + Missing,J15,False,Owner adjudication
+C017,latest TPU VM dies on import of TrainingArguments?,14636,13721,Exact,Exact,J53,False,Original paired agreement
+C018,Inconsistent output of code example in Proprocessing Chapter in Docu,17162,17161,Exact,Exact,J127,False,Original paired agreement
+C019,Mask2Former slowdown starting from version 4.32.0,29544,27650,Exact,Exact,J49,False,Original paired agreement
+C020,python -m transformers.onnx --model=Helsinki-NLP/opus-mt-en-zh onnx/,19287,19283,Tangling,Missing,J93,False,Owner adjudication
+C021,`max_steps` would not override `num_train_epochs` when training with IterableDataset,12561,12499,Exact,Exact,J118,False,Original paired agreement
+C022,`facebook/bart-large-mnli` - random accuracy on MNLI,5141,5139,Exact,Exact,J46,False,Original paired agreement
+C023,Attention masks are ignored when using model.generate() in batch setting for GPT-2,7947,7745,Exact,Tangling,J38,False,Original paired agreement
+C024,fixing VisibleDeprecationWarning,17190,17128,Missing,Exact,J175,False,Original paired agreement
+C025,Improve PreTrainedModel.from_pretrained return type,24035,23980,Exact,Missing,J177,False,Owner adjudication
+C026,Training using accelerate and deepspeed with ZeRO results in model weights mismatch,20043,19959,Exact,Tangling,J137,False,Owner adjudication
+C027,[Community Event] Docstring Sprint,26782,26638,Missing,Exact,J141,False,Original paired agreement
+C028,Multi input of owlv2 cause RuntimeError: Boolean value of Tensor with more than one value is ambiguous,31082,31077,Exact,Exact,J69,False,Original paired agreement
+C029,Tokenizers: setting bos_token_id = 0 and adding language_pair_codes,3776,3564,Exact,Exact,J113,False,Original paired agreement
+C030,Add missing type hints,17064,16059,Tangling,Exact,J25,False,Owner adjudication
+C031,[docs] XLnet reference link bug in description of past_index Parameter of TrainingArguments,11846,11831,Exact,Exact,J101,False,Original paired agreement
+C032,AttributeError when using custom IterableDataset with set_epoch method,12562,12479,Exact,Exact,J87,False,Original paired agreement
+C033,OpenAIGPTTokenizer does not work with spacy 3.x installed,15019,14449,Exact,Exact,J154,False,Original paired agreement
+C034,Newly created cache directories does not include the version.txt file,19750,19738,Exact,Exact,J126,False,Original paired agreement
+C035,"""test"" prefix for rewrite_logs() function of WandbCallback",13888,13881,Exact,Exact,J5,False,Original paired agreement
+C036,version.parse(string) throws an error while comparing versions,25670,25669,Tangling + Missing,Exact,J180,False,Original paired agreement
+C037,Inconsistent behaviors of generate() between versions before and after 4.41.* on mistralai/Mistral-7B-Instruct-v0.2,31254,31251,Exact,Exact,J134,False,Original paired agreement
+C038,"DataCollatorForWholeWordMask does not handle numpy inputs when return_tensors=""tf""",22032,22009,Tangling,Exact,J95,False,Original paired agreement
+C039,ValueError: Unrecognized configuration class <class>,25932,25537,Exact,Exact,J96,False,Original paired agreement
+C040,"Pytorch not detected in official ""editable"" nightly",29000,28999,Exact,Exact,J80,False,Original paired agreement
+C041,Loading sharded model in `tf` from pytorch checkpoints,18419,17537,Exact,Exact,J45,False,Owner adjudication
+C042,[JAX/FLAX]: Language modeling example throws RESOURCE_EXHAUSTED error for large datasets,18069,15411,Exact,Exact,J8,False,Original paired agreement
+C043,"TFBertTokenizer - support for ""never_split""",24324,23798,Exact,Exact,J27,False,Owner adjudication
+C044,Trainer hyperparameter_search only returns the best trial config,22040,22037,Exact,Exact,J92,False,Owner adjudication
+C045,CLIPFeatureExtractor should resize images with kept aspect ratio,11994,11992,Tangling,Exact,J13,False,Original paired agreement
+C046,Whisper Inference in BF16 precision.,29486,29475,Missing,Tangling,J189,True,Owner adjudication
+C047,"Whisper model adds ""!"" char in the beginning of each predicted audio transcription",21198,21179,Exact,Exact,J123,False,Original paired agreement
+C048,Image classification script overrides preprocessing configuration with script defaults,13824,13663,Tangling,Exact,J36,False,Original paired agreement
+C049,Update no_trainer scripts to include gradient accumulation,18601,18436,Missing,Tangling + Missing,J173,False,Owner adjudication
+C050,Invalid hyperlink error 404 in Transformer Doc for RayTune,24422,24135,Exact,Exact,J147,False,Original paired agreement
+C051,trainer.create_model_card should be run by process 0 only in distributed training,14857,14840,Exact,Exact,J140,False,Original paired agreement
+C052,UnboundLocalError when running run_glue.py,17656,17649,Exact,Exact,J51,False,Original paired agreement
+C053,DebugUnderflowOverflow crashes with Multi-GPU training,12816,12815,Missing,Exact,J81,False,Original paired agreement
+C054,token-classification example looses ner_tags labels in trained model,15482,15474,Exact,Exact,J7,False,Original paired agreement
+C055,mt5 getting nans with fp16,10956,10819,Missing,Exact,J172,False,Original paired agreement
+C056,Resuming training from a checkpoint on Windows does not resume at the correct global_step,6847,6720,Exact,Missing,J28,False,Owner adjudication
+C057,[Wav2Vec2] Improve SpecAugment function by converting numpy based function to pytorch based function,11764,10459,Tangling,Missing,J50,False,Original paired agreement
+C058,Uploading/Sharing large models to HuggingFace,8324,7398,Exact,Missing,J133,False,Original paired agreement
+C059,"LLava not working with accelerate dispatch: ""Expected all tensors to be on the same device""",28051,27917,Exact,Exact,J84,False,Original paired agreement
+C060,NaN Person/Spearman corr. when fine-tuning BERT with example code and commands,11569,11555,Exact,Exact,J6,False,Original paired agreement

@@ -1,0 +1,24 @@
+diff --git a/src/transformers/models/llava/modeling_llava.py b/src/transformers/models/llava/modeling_llava.py
+index 3a7dbc198e37..453ab760b7ec 100644
+--- a/src/transformers/models/llava/modeling_llava.py
++++ b/src/transformers/models/llava/modeling_llava.py
+@@ -130,6 +130,7 @@ class LlavaPreTrainedModel(PreTrainedModel):
+     base_model_prefix = "model"
+     supports_gradient_checkpointing = True
+     _no_split_modules = ["LlavaVisionAttention"]
++    _skip_keys_device_placement = "past_key_values"
+     _supports_flash_attn_2 = True
+ 
+     def _init_weights(self, module):
+diff --git a/src/transformers/models/vipllava/modeling_vipllava.py b/src/transformers/models/vipllava/modeling_vipllava.py
+index 0b1dc3fa86b3..f9b1d5f3c93a 100644
+--- a/src/transformers/models/vipllava/modeling_vipllava.py
++++ b/src/transformers/models/vipllava/modeling_vipllava.py
+@@ -137,6 +137,7 @@ class VipLlavaPreTrainedModel(PreTrainedModel):
+     base_model_prefix = "model"
+     supports_gradient_checkpointing = True
+     _no_split_modules = ["VipLlavaVisionAttention"]
++    _skip_keys_device_placement = "past_key_values"
+     _supports_flash_attn_2 = True
+ 
+     def _init_weights(self, module):

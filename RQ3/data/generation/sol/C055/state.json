@@ -1,0 +1,45 @@
+{
+  "container": null,
+  "volume": null,
+  "dependency_volume": "cs588-v2-deps-156e07071a6321b2",
+  "image": "sha256:0954eb3d9712909cca07991adaec51b54879366f0a174e19f8d8e3d343b94390",
+  "writable": true,
+  "case_id": "pair-170-pr-10956-issue-10819",
+  "source": "${ORIGINAL_PROJECT_ROOT}/agent-environment/cache/campaign-v2-snapshots/4f21e1ddd6cfbc509cebcdeef00ca8d63ff11fbe",
+  "snapshot": {
+    "base_sha": "4f21e1ddd6cfbc509cebcdeef00ca8d63ff11fbe",
+    "archive_url": "https://codeload.github.com/huggingface/transformers/tar.gz/4f21e1ddd6cfbc509cebcdeef00ca8d63ff11fbe",
+    "archive_sha256": "e26c0cb2f2e40ad75dd580cde845f48d0ed58ff6652bcde3592e8898d9316c50",
+    "starting_commit": "1b666df8a33e4893d8896ed49ca7ab95d5cc5bd7",
+    "starting_tree": "92e44c8d0db3f74f2b368a3465a7a0b5153d06ec",
+    "file_count": 1135,
+    "uncompressed_bytes": 22072083,
+    "original_git_history_included": false,
+    "remotes": []
+  },
+  "profile": {
+    "key": "156e07071a6321b2",
+    "image_id": "sha256:0954eb3d9712909cca07991adaec51b54879366f0a174e19f8d8e3d343b94390",
+    "volume": "cs588-v2-deps-156e07071a6321b2",
+    "tokenizers": "0.10.3",
+    "packages": [
+      "tokenizers==0.10.3",
+      "huggingface-hub==0.10.1",
+      "accelerate==0.15.0",
+      "datasets==2.6.1",
+      "fsspec==2022.11.0",
+      "responses==0.18.0",
+      "dill==0.3.5.1",
+      "multiprocess==0.70.13"
+    ],
+    "tokenizer_constraint_undeclared": false,
+    "installation_log": "Collecting tokenizers==0.10.3\n  Downloading tokenizers-0.10.3-cp38-cp38-manylinux_2_5_x86_64.manylinux1_x86_64.manylinux_2_12_x86_64.manylinux2010_x86_64.whl.metadata (5.8 kB)\nCollecting huggingface-hub==0.10.1\n  Downloading huggingface_hub-0.10.1-py3-none-any.whl.metadata (6.1 kB)\nCollecting accelerate==0.15.0\n  Downloading accelerate-0.15.0-py3-none-any.whl.metadata (15 kB)\nCollecting datasets==2.6.1\n  Downloading datasets-2.6.1-py3-none-any.whl.metadata (19 kB)\nCollecting fsspec==2022.11.0\n  Downloading fsspec-2022.11.0-py3-none-any.whl.metadata (5.6 kB)\nCollecting responses==0.18.0\n  Downloading responses-0.18.0-py3-none-any.whl.metadata (29 kB)\nCollecting dill==0.3.5.1\n  Downloading dill-0.3.5.1-py2.py3-none-any.whl.metadata (9.7 kB)\nCollecting multiprocess==0.70.13\n  Downloading multiprocess-0.70.13-py38-none-any.whl.metadata (6.7 kB)\nDownloading tokenizers-0.10.3-cp38-cp38-manylinux_2_5_x86_64.manylinux1_x86_64.manylinux_2_12_x86_64.manylinux2010_x86_64.whl (3.3 MB)\n   ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 3.3/3.3 MB 103.3 kB/s eta 0:00:00\nDownloading huggingface_hub-0.10.1-py3-none-any.whl (163 kB)\nDownloading accelerate-0.15.0-py3-none-any.whl (191 kB)\nDownloading datasets-2.6.1-py3-none-any.whl (441 kB)\nDownloading fsspec-2022.11.0-py3-none-any.whl (139 kB)\nDownloading responses-0.18.0-py3-none-any.whl (38 kB)\nDownloading dill-0.3.5.1-py2.py3-none-any.whl (95 kB)\nDownloading multiprocess-0.70.13-py38-none-any.whl (131 kB)\nInstalling collected packages: tokenizers, responses, multiprocess, huggingface-hub, fsspec, dill, datasets, accelerate\nSuccessfully installed accelerate-0.15.0 datasets-2.6.1 dill-0.3.5.1 fsspec-2022.11.0 huggingface-hub-0.10.1 multiprocess-0.70.13 responses-0.18.0 tokenizers-0.10.3\nWARNING: Running pip as the 'root' user can result in broken permissions and conflicting behaviour with the system package manager, possibly rendering your system unusable.It is recommended to use a virtual environment instead: https://pip.pypa.io/warnings/venv. Use the --root-user-action option if you know what you are doing and want to suppress this warning.\n\n[notice] A new release of pip is available: 24.3.1 -> 25.0.1\n[notice] To update, run: pip install --upgrade pip\n",
+    "selection_policy": "Highest compatible pinned tokenizer candidate; release-family Hub, Accelerate and Datasets compatibility stack when its Hub satisfies source constraints; no Transformers distribution installed."
+  },
+  "commands": 7,
+  "started_at": 1795859075.0354009,
+  "status": "submitted",
+  "requested_model": "gpt-6.1-sol",
+  "ended_at": 1795859146.3593888,
+  "cleaned_up_at": 1795859152.626218
+}

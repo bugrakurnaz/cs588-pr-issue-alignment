@@ -1,0 +1,1969 @@
+{
+  "status": "Audit only; no sample selected. Reverse-ID joins are provisional pending source verification.",
+  "source_sha256": {
+    "Transformer_Labels.xlsx": "754ad4e89b834e97aa255a1f56f535aadfe8c25289b7b54dcb0b2ac11c53d880",
+    "pr-issue-content.json": "e6da06988e8f85929a354584bf2b6896359b0beef44827a35efed54fd649a134"
+  },
+  "total": 194,
+  "original_labels": {
+    "Exact": 132,
+    "Tangling": 32,
+    "Missing": 26,
+    "Missing and Tangling": 4
+  },
+  "eligible_labels": {
+    "Exact": 128,
+    "Tangling": 30,
+    "Missing": 24,
+    "Missing and Tangling": 4
+  },
+  "annotator_disagreements": 31,
+  "merge_status": {
+    "Merged": 163,
+    "Unmerged": 31
+  },
+  "unique_prs": 192,
+  "unique_issues": 191,
+  "records": [
+    {
+      "case_id": "pair-000-pr-7018-issue-6589",
+      "pr_id": 7018,
+      "issue_id": 6589,
+      "workbook_ids_reversed": false,
+      "final_label": "Exact",
+      "merge_status": "Merged",
+      "eligible": true,
+      "eligibility_reason": "ready"
+    },
+    {
+      "case_id": "pair-001-pr-12953-issue-12950",
+      "pr_id": 12953,
+      "issue_id": 12950,
+      "workbook_ids_reversed": false,
+      "final_label": "Exact",
+      "merge_status": "Merged",
+      "eligible": true,
+      "eligibility_reason": "ready"
+    },
+    {
+      "case_id": "pair-002-pr-9532-issue-9527",
+      "pr_id": 9532,
+      "issue_id": 9527,
+      "workbook_ids_reversed": false,
+      "final_label": "Exact",
+      "merge_status": "Merged",
+      "eligible": true,
+      "eligibility_reason": "ready"
+    },
+    {
+      "case_id": "pair-003-pr-13888-issue-13881",
+      "pr_id": 13888,
+      "issue_id": 13881,
+      "workbook_ids_reversed": false,
+      "final_label": "Exact",
+      "merge_status": "Merged",
+      "eligible": true,
+      "eligibility_reason": "ready"
+    },
+    {
+      "case_id": "pair-004-pr-11569-issue-11555",
+      "pr_id": 11569,
+      "issue_id": 11555,
+      "workbook_ids_reversed": false,
+      "final_label": "Exact",
+      "merge_status": "Merged",
+      "eligible": true,
+      "eligibility_reason": "ready"
+    },
+    {
+      "case_id": "pair-005-pr-15482-issue-15474",
+      "pr_id": 15482,
+      "issue_id": 15474,
+      "workbook_ids_reversed": false,
+      "final_label": "Exact",
+      "merge_status": "Merged",
+      "eligible": true,
+      "eligibility_reason": "ready"
+    },
+    {
+      "case_id": "pair-006-pr-18069-issue-15411",
+      "pr_id": 18069,
+      "issue_id": 15411,
+      "workbook_ids_reversed": false,
+      "final_label": "Exact",
+      "merge_status": "Merged",
+      "eligible": true,
+      "eligibility_reason": "ready"
+    },
+    {
+      "case_id": "pair-007-pr-23409-issue-23390",
+      "pr_id": 23409,
+      "issue_id": 23390,
+      "workbook_ids_reversed": false,
+      "final_label": "Exact",
+      "merge_status": "Merged",
+      "eligible": true,
+      "eligibility_reason": "ready"
+    },
+    {
+      "case_id": "pair-008-pr-5792-issue-5476",
+      "pr_id": 5792,
+      "issue_id": 5476,
+      "workbook_ids_reversed": false,
+      "final_label": "Tangling",
+      "merge_status": "Merged",
+      "eligible": true,
+      "eligibility_reason": "ready"
+    },
+    {
+      "case_id": "pair-009-pr-2192-issue-2109",
+      "pr_id": 2192,
+      "issue_id": 2109,
+      "workbook_ids_reversed": false,
+      "final_label": "Exact",
+      "merge_status": "Merged",
+      "eligible": true,
+      "eligibility_reason": "ready"
+    },
+    {
+      "case_id": "pair-010-pr-11524-issue-11518",
+      "pr_id": 11524,
+      "issue_id": 11518,
+      "workbook_ids_reversed": false,
+      "final_label": "Exact",
+      "merge_status": "Merged",
+      "eligible": true,
+      "eligibility_reason": "ready"
+    },
+    {
+      "case_id": "pair-011-pr-11994-issue-11992",
+      "pr_id": 11994,
+      "issue_id": 11992,
+      "workbook_ids_reversed": false,
+      "final_label": "Tangling",
+      "merge_status": "Merged",
+      "eligible": true,
+      "eligibility_reason": "ready"
+    },
+    {
+      "case_id": "pair-012-pr-17324-issue-17305",
+      "pr_id": 17324,
+      "issue_id": 17305,
+      "workbook_ids_reversed": false,
+      "final_label": "Exact",
+      "merge_status": "Merged",
+      "eligible": true,
+      "eligibility_reason": "ready"
+    },
+    {
+      "case_id": "pair-013-pr-3100-issue-2893",
+      "pr_id": 3100,
+      "issue_id": 2893,
+      "workbook_ids_reversed": false,
+      "final_label": "Exact",
+      "merge_status": "Merged",
+      "eligible": true,
+      "eligibility_reason": "ready"
+    },
+    {
+      "case_id": "pair-014-pr-5558-issue-5490",
+      "pr_id": 5558,
+      "issue_id": 5490,
+      "workbook_ids_reversed": false,
+      "final_label": "Tangling",
+      "merge_status": "Merged",
+      "eligible": true,
+      "eligibility_reason": "ready"
+    },
+    {
+      "case_id": "pair-015-pr-12514-issue-12505",
+      "pr_id": 12514,
+      "issue_id": 12505,
+      "workbook_ids_reversed": false,
+      "final_label": "Exact",
+      "merge_status": "Merged",
+      "eligible": true,
+      "eligibility_reason": "ready"
+    },
+    {
+      "case_id": "pair-016-pr-24785-issue-24737",
+      "pr_id": 24785,
+      "issue_id": 24737,
+      "workbook_ids_reversed": false,
+      "final_label": "Exact",
+      "merge_status": "Merged",
+      "eligible": true,
+      "eligibility_reason": "ready"
+    },
+    {
+      "case_id": "pair-017-pr-19464-issue-19296",
+      "pr_id": 19464,
+      "issue_id": 19296,
+      "workbook_ids_reversed": false,
+      "final_label": "Exact",
+      "merge_status": "Merged",
+      "eligible": true,
+      "eligibility_reason": "ready"
+    },
+    {
+      "case_id": "pair-018-pr-6098-issue-6096",
+      "pr_id": 6098,
+      "issue_id": 6096,
+      "workbook_ids_reversed": false,
+      "final_label": "Exact",
+      "merge_status": "Merged",
+      "eligible": true,
+      "eligibility_reason": "ready"
+    },
+    {
+      "case_id": "pair-019-pr-26771-issue-26638",
+      "pr_id": 26771,
+      "issue_id": 26638,
+      "workbook_ids_reversed": false,
+      "final_label": "Missing",
+      "merge_status": "Merged",
+      "eligible": true,
+      "eligibility_reason": "ready"
+    },
+    {
+      "case_id": "pair-020-pr-9150-issue-9121",
+      "pr_id": 9150,
+      "issue_id": 9121,
+      "workbook_ids_reversed": false,
+      "final_label": "Tangling",
+      "merge_status": "Merged",
+      "eligible": true,
+      "eligibility_reason": "ready"
+    },
+    {
+      "case_id": "pair-021-pr-9978-issue-9955",
+      "pr_id": 9978,
+      "issue_id": 9955,
+      "workbook_ids_reversed": false,
+      "final_label": "Exact",
+      "merge_status": "Merged",
+      "eligible": true,
+      "eligibility_reason": "ready"
+    },
+    {
+      "case_id": "pair-022-pr-23999-issue-21821",
+      "pr_id": 23999,
+      "issue_id": 21821,
+      "workbook_ids_reversed": false,
+      "final_label": "Exact",
+      "merge_status": "Merged",
+      "eligible": true,
+      "eligibility_reason": "ready"
+    },
+    {
+      "case_id": "pair-023-pr-17064-issue-16059",
+      "pr_id": 17064,
+      "issue_id": 16059,
+      "workbook_ids_reversed": false,
+      "final_label": "Tangling",
+      "merge_status": "Merged",
+      "eligible": true,
+      "eligibility_reason": "ready"
+    },
+    {
+      "case_id": "pair-024-pr-23156-issue-20053",
+      "pr_id": 23156,
+      "issue_id": 20053,
+      "workbook_ids_reversed": false,
+      "final_label": "Exact",
+      "merge_status": "Merged",
+      "eligible": true,
+      "eligibility_reason": "ready"
+    },
+    {
+      "case_id": "pair-025-pr-24324-issue-23798",
+      "pr_id": 24324,
+      "issue_id": 23798,
+      "workbook_ids_reversed": false,
+      "final_label": "Exact",
+      "merge_status": "Merged",
+      "eligible": true,
+      "eligibility_reason": "ready"
+    },
+    {
+      "case_id": "pair-026-pr-6847-issue-6720",
+      "pr_id": 6847,
+      "issue_id": 6720,
+      "workbook_ids_reversed": false,
+      "final_label": "Exact",
+      "merge_status": "Merged",
+      "eligible": true,
+      "eligibility_reason": "ready"
+    },
+    {
+      "case_id": "pair-027-pr-9673-issue-9653",
+      "pr_id": 9673,
+      "issue_id": 9653,
+      "workbook_ids_reversed": false,
+      "final_label": "Exact",
+      "merge_status": "Merged",
+      "eligible": true,
+      "eligibility_reason": "ready"
+    },
+    {
+      "case_id": "pair-028-pr-14408-issue-14388",
+      "pr_id": 14408,
+      "issue_id": 14388,
+      "workbook_ids_reversed": false,
+      "final_label": "Exact",
+      "merge_status": "Merged",
+      "eligible": true,
+      "eligibility_reason": "ready"
+    },
+    {
+      "case_id": "pair-029-pr-17614-issue-17583",
+      "pr_id": 17614,
+      "issue_id": 17583,
+      "workbook_ids_reversed": false,
+      "final_label": "Exact",
+      "merge_status": "Merged",
+      "eligible": true,
+      "eligibility_reason": "ready"
+    },
+    {
+      "case_id": "pair-030-pr-29446-issue-29408",
+      "pr_id": 29446,
+      "issue_id": 29408,
+      "workbook_ids_reversed": false,
+      "final_label": "Exact",
+      "merge_status": "Merged",
+      "eligible": true,
+      "eligibility_reason": "ready"
+    },
+    {
+      "case_id": "pair-031-pr-7872-issue-7829",
+      "pr_id": 7872,
+      "issue_id": 7829,
+      "workbook_ids_reversed": false,
+      "final_label": "Exact",
+      "merge_status": "Merged",
+      "eligible": true,
+      "eligibility_reason": "ready"
+    },
+    {
+      "case_id": "pair-032-pr-21772-issue-21737",
+      "pr_id": 21772,
+      "issue_id": 21737,
+      "workbook_ids_reversed": false,
+      "final_label": "Missing",
+      "merge_status": "Merged",
+      "eligible": false,
+      "eligibility_reason": "archived issue body references the human PR; pre-PR text not reconstructed"
+    },
+    {
+      "case_id": "pair-033-pr-9988-issue-9814",
+      "pr_id": 9988,
+      "issue_id": 9814,
+      "workbook_ids_reversed": false,
+      "final_label": "Exact",
+      "merge_status": "Merged",
+      "eligible": false,
+      "eligibility_reason": "archived issue body references the human PR; pre-PR text not reconstructed"
+    },
+    {
+      "case_id": "pair-034-pr-13824-issue-13663",
+      "pr_id": 13824,
+      "issue_id": 13663,
+      "workbook_ids_reversed": false,
+      "final_label": "Tangling",
+      "merge_status": "Merged",
+      "eligible": true,
+      "eligibility_reason": "ready"
+    },
+    {
+      "case_id": "pair-035-pr-20282-issue-20247",
+      "pr_id": 20282,
+      "issue_id": 20247,
+      "workbook_ids_reversed": false,
+      "final_label": "Missing",
+      "merge_status": "Merged",
+      "eligible": true,
+      "eligibility_reason": "ready"
+    },
+    {
+      "case_id": "pair-036-pr-7947-issue-7745",
+      "pr_id": 7947,
+      "issue_id": 7745,
+      "workbook_ids_reversed": false,
+      "final_label": "Exact",
+      "merge_status": "Merged",
+      "eligible": true,
+      "eligibility_reason": "ready"
+    },
+    {
+      "case_id": "pair-037-pr-20305-issue-19877",
+      "pr_id": 20305,
+      "issue_id": 19877,
+      "workbook_ids_reversed": false,
+      "final_label": "Exact",
+      "merge_status": "Merged",
+      "eligible": true,
+      "eligibility_reason": "ready"
+    },
+    {
+      "case_id": "pair-038-pr-598-issue-566",
+      "pr_id": 598,
+      "issue_id": 566,
+      "workbook_ids_reversed": false,
+      "final_label": "Exact",
+      "merge_status": "Merged",
+      "eligible": true,
+      "eligibility_reason": "ready"
+    },
+    {
+      "case_id": "pair-039-pr-8016-issue-7698",
+      "pr_id": 8016,
+      "issue_id": 7698,
+      "workbook_ids_reversed": false,
+      "final_label": "Exact",
+      "merge_status": "Merged",
+      "eligible": true,
+      "eligibility_reason": "ready"
+    },
+    {
+      "case_id": "pair-040-pr-2955-issue-2940",
+      "pr_id": 2955,
+      "issue_id": 2940,
+      "workbook_ids_reversed": false,
+      "final_label": "Exact",
+      "merge_status": "Merged",
+      "eligible": true,
+      "eligibility_reason": "ready"
+    },
+    {
+      "case_id": "pair-041-pr-26789-issue-26078",
+      "pr_id": 26789,
+      "issue_id": 26078,
+      "workbook_ids_reversed": false,
+      "final_label": "Exact",
+      "merge_status": "Merged",
+      "eligible": true,
+      "eligibility_reason": "ready"
+    },
+    {
+      "case_id": "pair-042-pr-4773-issue-4764",
+      "pr_id": 4773,
+      "issue_id": 4764,
+      "workbook_ids_reversed": false,
+      "final_label": "Exact",
+      "merge_status": "Merged",
+      "eligible": true,
+      "eligibility_reason": "ready"
+    },
+    {
+      "case_id": "pair-043-pr-18419-issue-17537",
+      "pr_id": 18419,
+      "issue_id": 17537,
+      "workbook_ids_reversed": false,
+      "final_label": "Exact",
+      "merge_status": "Merged",
+      "eligible": true,
+      "eligibility_reason": "ready"
+    },
+    {
+      "case_id": "pair-044-pr-5141-issue-5139",
+      "pr_id": 5141,
+      "issue_id": 5139,
+      "workbook_ids_reversed": false,
+      "final_label": "Exact",
+      "merge_status": "Merged",
+      "eligible": true,
+      "eligibility_reason": "ready"
+    },
+    {
+      "case_id": "pair-045-pr-21965-issue-21925",
+      "pr_id": 21965,
+      "issue_id": 21925,
+      "workbook_ids_reversed": false,
+      "final_label": "Tangling",
+      "merge_status": "Merged",
+      "eligible": true,
+      "eligibility_reason": "ready"
+    },
+    {
+      "case_id": "pair-046-pr-16176-issue-15947",
+      "pr_id": 16176,
+      "issue_id": 15947,
+      "workbook_ids_reversed": false,
+      "final_label": "Missing",
+      "merge_status": "Merged",
+      "eligible": true,
+      "eligibility_reason": "ready"
+    },
+    {
+      "case_id": "pair-047-pr-29544-issue-27650",
+      "pr_id": 29544,
+      "issue_id": 27650,
+      "workbook_ids_reversed": false,
+      "final_label": "Exact",
+      "merge_status": "Merged",
+      "eligible": true,
+      "eligibility_reason": "ready"
+    },
+    {
+      "case_id": "pair-048-pr-11764-issue-10459",
+      "pr_id": 11764,
+      "issue_id": 10459,
+      "workbook_ids_reversed": false,
+      "final_label": "Tangling",
+      "merge_status": "Merged",
+      "eligible": true,
+      "eligibility_reason": "ready"
+    },
+    {
+      "case_id": "pair-049-pr-17656-issue-17649",
+      "pr_id": 17656,
+      "issue_id": 17649,
+      "workbook_ids_reversed": false,
+      "final_label": "Exact",
+      "merge_status": "Merged",
+      "eligible": true,
+      "eligibility_reason": "ready"
+    },
+    {
+      "case_id": "pair-050-pr-11596-issue-8323",
+      "pr_id": 11596,
+      "issue_id": 8323,
+      "workbook_ids_reversed": false,
+      "final_label": "Exact",
+      "merge_status": "Merged",
+      "eligible": true,
+      "eligibility_reason": "ready"
+    },
+    {
+      "case_id": "pair-051-pr-14636-issue-13721",
+      "pr_id": 14636,
+      "issue_id": 13721,
+      "workbook_ids_reversed": false,
+      "final_label": "Exact",
+      "merge_status": "Merged",
+      "eligible": true,
+      "eligibility_reason": "ready"
+    },
+    {
+      "case_id": "pair-052-pr-25102-issue-25090",
+      "pr_id": 25102,
+      "issue_id": 25090,
+      "workbook_ids_reversed": false,
+      "final_label": "Exact",
+      "merge_status": "Merged",
+      "eligible": true,
+      "eligibility_reason": "ready"
+    },
+    {
+      "case_id": "pair-053-pr-5665-issue-5474",
+      "pr_id": 5665,
+      "issue_id": 5474,
+      "workbook_ids_reversed": false,
+      "final_label": "Exact",
+      "merge_status": "Merged",
+      "eligible": true,
+      "eligibility_reason": "ready"
+    },
+    {
+      "case_id": "pair-054-pr-17306-issue-17215",
+      "pr_id": 17306,
+      "issue_id": 17215,
+      "workbook_ids_reversed": false,
+      "final_label": "Tangling",
+      "merge_status": "Merged",
+      "eligible": true,
+      "eligibility_reason": "ready"
+    },
+    {
+      "case_id": "pair-055-pr-18585-issue-18199",
+      "pr_id": 18585,
+      "issue_id": 18199,
+      "workbook_ids_reversed": false,
+      "final_label": "Exact",
+      "merge_status": "Merged",
+      "eligible": true,
+      "eligibility_reason": "ready"
+    },
+    {
+      "case_id": "pair-056-pr-26091-issue-26018",
+      "pr_id": 26091,
+      "issue_id": 26018,
+      "workbook_ids_reversed": false,
+      "final_label": "Exact",
+      "merge_status": "Merged",
+      "eligible": true,
+      "eligibility_reason": "ready"
+    },
+    {
+      "case_id": "pair-057-pr-12514-issue-12495",
+      "pr_id": 12514,
+      "issue_id": 12495,
+      "workbook_ids_reversed": false,
+      "final_label": "Tangling",
+      "merge_status": "Merged",
+      "eligible": true,
+      "eligibility_reason": "ready"
+    },
+    {
+      "case_id": "pair-058-pr-18051-issue-18003",
+      "pr_id": 18051,
+      "issue_id": 18003,
+      "workbook_ids_reversed": false,
+      "final_label": "Exact",
+      "merge_status": "Merged",
+      "eligible": true,
+      "eligibility_reason": "ready"
+    },
+    {
+      "case_id": "pair-059-pr-26685-issue-26638",
+      "pr_id": 26685,
+      "issue_id": 26638,
+      "workbook_ids_reversed": false,
+      "final_label": "Missing",
+      "merge_status": "Merged",
+      "eligible": true,
+      "eligibility_reason": "ready"
+    },
+    {
+      "case_id": "pair-060-pr-18851-issue-18839",
+      "pr_id": 18851,
+      "issue_id": 18839,
+      "workbook_ids_reversed": false,
+      "final_label": "Exact",
+      "merge_status": "Merged",
+      "eligible": true,
+      "eligibility_reason": "ready"
+    },
+    {
+      "case_id": "pair-061-pr-27141-issue-923",
+      "pr_id": 27141,
+      "issue_id": 923,
+      "workbook_ids_reversed": false,
+      "final_label": "Exact",
+      "merge_status": "Merged",
+      "eligible": false,
+      "eligibility_reason": "linked request is another pull request, not an issue"
+    },
+    {
+      "case_id": "pair-062-pr-10920-issue-10897",
+      "pr_id": 10920,
+      "issue_id": 10897,
+      "workbook_ids_reversed": false,
+      "final_label": "Exact",
+      "merge_status": "Merged",
+      "eligible": true,
+      "eligibility_reason": "ready"
+    },
+    {
+      "case_id": "pair-063-pr-12449-issue-12448",
+      "pr_id": 12449,
+      "issue_id": 12448,
+      "workbook_ids_reversed": false,
+      "final_label": "Exact",
+      "merge_status": "Merged",
+      "eligible": true,
+      "eligibility_reason": "ready"
+    },
+    {
+      "case_id": "pair-064-pr-28149-issue-28148",
+      "pr_id": 28149,
+      "issue_id": 28148,
+      "workbook_ids_reversed": false,
+      "final_label": "Exact",
+      "merge_status": "Merged",
+      "eligible": true,
+      "eligibility_reason": "ready"
+    },
+    {
+      "case_id": "pair-065-pr-9584-issue-9580",
+      "pr_id": 9584,
+      "issue_id": 9580,
+      "workbook_ids_reversed": false,
+      "final_label": "Exact",
+      "merge_status": "Merged",
+      "eligible": true,
+      "eligibility_reason": "ready"
+    },
+    {
+      "case_id": "pair-066-pr-9299-issue-9298",
+      "pr_id": 9299,
+      "issue_id": 9298,
+      "workbook_ids_reversed": false,
+      "final_label": "Exact",
+      "merge_status": "Merged",
+      "eligible": true,
+      "eligibility_reason": "ready"
+    },
+    {
+      "case_id": "pair-067-pr-31082-issue-31077",
+      "pr_id": 31082,
+      "issue_id": 31077,
+      "workbook_ids_reversed": false,
+      "final_label": "Exact",
+      "merge_status": "Merged",
+      "eligible": true,
+      "eligibility_reason": "ready"
+    },
+    {
+      "case_id": "pair-068-pr-6929-issue-5075",
+      "pr_id": 6929,
+      "issue_id": 5075,
+      "workbook_ids_reversed": false,
+      "final_label": "Exact",
+      "merge_status": "Merged",
+      "eligible": true,
+      "eligibility_reason": "ready"
+    },
+    {
+      "case_id": "pair-069-pr-15941-issue-15269",
+      "pr_id": 15941,
+      "issue_id": 15269,
+      "workbook_ids_reversed": false,
+      "final_label": "Exact",
+      "merge_status": "Merged",
+      "eligible": true,
+      "eligibility_reason": "ready"
+    },
+    {
+      "case_id": "pair-070-pr-2134-issue-1960",
+      "pr_id": 2134,
+      "issue_id": 1960,
+      "workbook_ids_reversed": false,
+      "final_label": "Tangling",
+      "merge_status": "Merged",
+      "eligible": true,
+      "eligibility_reason": "ready"
+    },
+    {
+      "case_id": "pair-071-pr-13491-issue-11787",
+      "pr_id": 13491,
+      "issue_id": 11787,
+      "workbook_ids_reversed": false,
+      "final_label": "Tangling",
+      "merge_status": "Merged",
+      "eligible": true,
+      "eligibility_reason": "ready"
+    },
+    {
+      "case_id": "pair-072-pr-19880-issue-19876",
+      "pr_id": 19880,
+      "issue_id": 19876,
+      "workbook_ids_reversed": false,
+      "final_label": "Exact",
+      "merge_status": "Merged",
+      "eligible": true,
+      "eligibility_reason": "ready"
+    },
+    {
+      "case_id": "pair-073-pr-10703-issue-10258",
+      "pr_id": 10703,
+      "issue_id": 10258,
+      "workbook_ids_reversed": false,
+      "final_label": "Tangling",
+      "merge_status": "Merged",
+      "eligible": true,
+      "eligibility_reason": "ready"
+    },
+    {
+      "case_id": "pair-074-pr-19538-issue-19537",
+      "pr_id": 19538,
+      "issue_id": 19537,
+      "workbook_ids_reversed": false,
+      "final_label": "Exact",
+      "merge_status": "Merged",
+      "eligible": true,
+      "eligibility_reason": "ready"
+    },
+    {
+      "case_id": "pair-075-pr-22857-issue-22855",
+      "pr_id": 22857,
+      "issue_id": 22855,
+      "workbook_ids_reversed": false,
+      "final_label": "Exact",
+      "merge_status": "Merged",
+      "eligible": true,
+      "eligibility_reason": "ready"
+    },
+    {
+      "case_id": "pair-076-pr-19477-issue-19182",
+      "pr_id": 19477,
+      "issue_id": 19182,
+      "workbook_ids_reversed": false,
+      "final_label": "Tangling",
+      "merge_status": "Merged",
+      "eligible": true,
+      "eligibility_reason": "ready"
+    },
+    {
+      "case_id": "pair-077-pr-24635-issue-24634",
+      "pr_id": 24635,
+      "issue_id": 24634,
+      "workbook_ids_reversed": false,
+      "final_label": "Exact",
+      "merge_status": "Merged",
+      "eligible": true,
+      "eligibility_reason": "ready"
+    },
+    {
+      "case_id": "pair-078-pr-29000-issue-28999",
+      "pr_id": 29000,
+      "issue_id": 28999,
+      "workbook_ids_reversed": false,
+      "final_label": "Exact",
+      "merge_status": "Merged",
+      "eligible": true,
+      "eligibility_reason": "ready"
+    },
+    {
+      "case_id": "pair-079-pr-12816-issue-12815",
+      "pr_id": 12816,
+      "issue_id": 12815,
+      "workbook_ids_reversed": false,
+      "final_label": "Missing",
+      "merge_status": "Merged",
+      "eligible": true,
+      "eligibility_reason": "ready"
+    },
+    {
+      "case_id": "pair-080-pr-5479-issue-5377",
+      "pr_id": 5479,
+      "issue_id": 5377,
+      "workbook_ids_reversed": false,
+      "final_label": "Exact",
+      "merge_status": "Merged",
+      "eligible": true,
+      "eligibility_reason": "ready"
+    },
+    {
+      "case_id": "pair-081-pr-19191-issue-19079",
+      "pr_id": 19191,
+      "issue_id": 19079,
+      "workbook_ids_reversed": false,
+      "final_label": "Exact",
+      "merge_status": "Merged",
+      "eligible": true,
+      "eligibility_reason": "ready"
+    },
+    {
+      "case_id": "pair-082-pr-28051-issue-27917",
+      "pr_id": 28051,
+      "issue_id": 27917,
+      "workbook_ids_reversed": false,
+      "final_label": "Exact",
+      "merge_status": "Merged",
+      "eligible": true,
+      "eligibility_reason": "ready"
+    },
+    {
+      "case_id": "pair-083-pr-7987-issue-4918",
+      "pr_id": 7987,
+      "issue_id": 4918,
+      "workbook_ids_reversed": false,
+      "final_label": "Tangling",
+      "merge_status": "Merged",
+      "eligible": true,
+      "eligibility_reason": "ready"
+    },
+    {
+      "case_id": "pair-084-pr-18119-issue-15505",
+      "pr_id": 18119,
+      "issue_id": 15505,
+      "workbook_ids_reversed": false,
+      "final_label": "Exact",
+      "merge_status": "Merged",
+      "eligible": true,
+      "eligibility_reason": "ready"
+    },
+    {
+      "case_id": "pair-085-pr-12562-issue-12479",
+      "pr_id": 12562,
+      "issue_id": 12479,
+      "workbook_ids_reversed": false,
+      "final_label": "Exact",
+      "merge_status": "Merged",
+      "eligible": true,
+      "eligibility_reason": "ready"
+    },
+    {
+      "case_id": "pair-086-pr-7305-issue-7304",
+      "pr_id": 7305,
+      "issue_id": 7304,
+      "workbook_ids_reversed": false,
+      "final_label": "Exact",
+      "merge_status": "Merged",
+      "eligible": true,
+      "eligibility_reason": "ready"
+    },
+    {
+      "case_id": "pair-087-pr-29845-issue-27783",
+      "pr_id": 29845,
+      "issue_id": 27783,
+      "workbook_ids_reversed": false,
+      "final_label": "Exact",
+      "merge_status": "Merged",
+      "eligible": true,
+      "eligibility_reason": "ready"
+    },
+    {
+      "case_id": "pair-088-pr-12316-issue-12062",
+      "pr_id": 12316,
+      "issue_id": 12062,
+      "workbook_ids_reversed": false,
+      "final_label": "Exact",
+      "merge_status": "Merged",
+      "eligible": true,
+      "eligibility_reason": "ready"
+    },
+    {
+      "case_id": "pair-089-pr-12803-issue-12790",
+      "pr_id": 12803,
+      "issue_id": 12790,
+      "workbook_ids_reversed": false,
+      "final_label": "Exact",
+      "merge_status": "Merged",
+      "eligible": true,
+      "eligibility_reason": "ready"
+    },
+    {
+      "case_id": "pair-090-pr-22040-issue-22037",
+      "pr_id": 22040,
+      "issue_id": 22037,
+      "workbook_ids_reversed": false,
+      "final_label": "Exact",
+      "merge_status": "Merged",
+      "eligible": true,
+      "eligibility_reason": "ready"
+    },
+    {
+      "case_id": "pair-091-pr-19287-issue-19283",
+      "pr_id": 19287,
+      "issue_id": 19283,
+      "workbook_ids_reversed": false,
+      "final_label": "Tangling",
+      "merge_status": "Merged",
+      "eligible": true,
+      "eligibility_reason": "ready"
+    },
+    {
+      "case_id": "pair-092-pr-27797-issue-27676",
+      "pr_id": 27797,
+      "issue_id": 27676,
+      "workbook_ids_reversed": false,
+      "final_label": "Exact",
+      "merge_status": "Merged",
+      "eligible": true,
+      "eligibility_reason": "ready"
+    },
+    {
+      "case_id": "pair-093-pr-22032-issue-22009",
+      "pr_id": 22032,
+      "issue_id": 22009,
+      "workbook_ids_reversed": false,
+      "final_label": "Tangling",
+      "merge_status": "Merged",
+      "eligible": true,
+      "eligibility_reason": "ready"
+    },
+    {
+      "case_id": "pair-094-pr-25932-issue-25537",
+      "pr_id": 25932,
+      "issue_id": 25537,
+      "workbook_ids_reversed": false,
+      "final_label": "Exact",
+      "merge_status": "Merged",
+      "eligible": true,
+      "eligibility_reason": "ready"
+    },
+    {
+      "case_id": "pair-095-pr-21008-issue-20884",
+      "pr_id": 21008,
+      "issue_id": 20884,
+      "workbook_ids_reversed": false,
+      "final_label": "Exact",
+      "merge_status": "Merged",
+      "eligible": true,
+      "eligibility_reason": "ready"
+    },
+    {
+      "case_id": "pair-096-pr-9017-issue-9016",
+      "pr_id": 9017,
+      "issue_id": 9016,
+      "workbook_ids_reversed": false,
+      "final_label": "Exact",
+      "merge_status": "Merged",
+      "eligible": true,
+      "eligibility_reason": "ready"
+    },
+    {
+      "case_id": "pair-097-pr-10750-issue-10749",
+      "pr_id": 10750,
+      "issue_id": 10749,
+      "workbook_ids_reversed": false,
+      "final_label": "Exact",
+      "merge_status": "Merged",
+      "eligible": true,
+      "eligibility_reason": "ready"
+    },
+    {
+      "case_id": "pair-098-pr-23909-issue-20734",
+      "pr_id": 23909,
+      "issue_id": 20734,
+      "workbook_ids_reversed": false,
+      "final_label": "Tangling",
+      "merge_status": "Merged",
+      "eligible": true,
+      "eligibility_reason": "ready"
+    },
+    {
+      "case_id": "pair-099-pr-11846-issue-11831",
+      "pr_id": 11846,
+      "issue_id": 11831,
+      "workbook_ids_reversed": false,
+      "final_label": "Exact",
+      "merge_status": "Merged",
+      "eligible": true,
+      "eligibility_reason": "ready"
+    },
+    {
+      "case_id": "pair-100-pr-8881-issue-8864",
+      "pr_id": 8881,
+      "issue_id": 8864,
+      "workbook_ids_reversed": false,
+      "final_label": "Exact",
+      "merge_status": "Merged",
+      "eligible": true,
+      "eligibility_reason": "ready"
+    },
+    {
+      "case_id": "pair-101-pr-4720-issue-4660",
+      "pr_id": 4720,
+      "issue_id": 4660,
+      "workbook_ids_reversed": false,
+      "final_label": "Tangling",
+      "merge_status": "Merged",
+      "eligible": true,
+      "eligibility_reason": "ready"
+    },
+    {
+      "case_id": "pair-102-pr-24238-issue-24104",
+      "pr_id": 24238,
+      "issue_id": 24104,
+      "workbook_ids_reversed": false,
+      "final_label": "Exact",
+      "merge_status": "Merged",
+      "eligible": true,
+      "eligibility_reason": "ready"
+    },
+    {
+      "case_id": "pair-103-pr-14910-issue-14908",
+      "pr_id": 14910,
+      "issue_id": 14908,
+      "workbook_ids_reversed": false,
+      "final_label": "Exact",
+      "merge_status": "Merged",
+      "eligible": true,
+      "eligibility_reason": "ready"
+    },
+    {
+      "case_id": "pair-104-pr-29753-issue-29412",
+      "pr_id": 29753,
+      "issue_id": 29412,
+      "workbook_ids_reversed": false,
+      "final_label": "Tangling",
+      "merge_status": "Merged",
+      "eligible": true,
+      "eligibility_reason": "ready"
+    },
+    {
+      "case_id": "pair-105-pr-13796-issue-13728",
+      "pr_id": 13796,
+      "issue_id": 13728,
+      "workbook_ids_reversed": false,
+      "final_label": "Exact",
+      "merge_status": "Merged",
+      "eligible": true,
+      "eligibility_reason": "ready"
+    },
+    {
+      "case_id": "pair-106-pr-19376-issue-19368",
+      "pr_id": 19376,
+      "issue_id": 19368,
+      "workbook_ids_reversed": false,
+      "final_label": "Exact",
+      "merge_status": "Merged",
+      "eligible": true,
+      "eligibility_reason": "ready"
+    },
+    {
+      "case_id": "pair-107-pr-28537-issue-28488",
+      "pr_id": 28537,
+      "issue_id": 28488,
+      "workbook_ids_reversed": false,
+      "final_label": "Exact",
+      "merge_status": "Merged",
+      "eligible": true,
+      "eligibility_reason": "ready"
+    },
+    {
+      "case_id": "pair-108-pr-21276-issue-21275",
+      "pr_id": 21276,
+      "issue_id": 21275,
+      "workbook_ids_reversed": false,
+      "final_label": "Exact",
+      "merge_status": "Merged",
+      "eligible": true,
+      "eligibility_reason": "ready"
+    },
+    {
+      "case_id": "pair-109-pr-15394-issue-15338",
+      "pr_id": 15394,
+      "issue_id": 15338,
+      "workbook_ids_reversed": false,
+      "final_label": "Exact",
+      "merge_status": "Merged",
+      "eligible": true,
+      "eligibility_reason": "ready"
+    },
+    {
+      "case_id": "pair-110-pr-26138-issue-18413",
+      "pr_id": 26138,
+      "issue_id": 18413,
+      "workbook_ids_reversed": false,
+      "final_label": "Missing",
+      "merge_status": "Merged",
+      "eligible": true,
+      "eligibility_reason": "ready"
+    },
+    {
+      "case_id": "pair-111-pr-3776-issue-3564",
+      "pr_id": 3776,
+      "issue_id": 3564,
+      "workbook_ids_reversed": false,
+      "final_label": "Exact",
+      "merge_status": "Merged",
+      "eligible": true,
+      "eligibility_reason": "ready"
+    },
+    {
+      "case_id": "pair-112-pr-11785-issue-11780",
+      "pr_id": 11785,
+      "issue_id": 11780,
+      "workbook_ids_reversed": false,
+      "final_label": "Exact",
+      "merge_status": "Merged",
+      "eligible": true,
+      "eligibility_reason": "ready"
+    },
+    {
+      "case_id": "pair-113-pr-30379-issue-29786",
+      "pr_id": 30379,
+      "issue_id": 29786,
+      "workbook_ids_reversed": false,
+      "final_label": "Exact",
+      "merge_status": "Merged",
+      "eligible": false,
+      "eligibility_reason": "archived issue body references the human PR; pre-PR text not reconstructed"
+    },
+    {
+      "case_id": "pair-114-pr-6648-issue-3320",
+      "pr_id": 6648,
+      "issue_id": 3320,
+      "workbook_ids_reversed": false,
+      "final_label": "Exact",
+      "merge_status": "Merged",
+      "eligible": true,
+      "eligibility_reason": "ready"
+    },
+    {
+      "case_id": "pair-115-pr-17212-issue-17191",
+      "pr_id": 17212,
+      "issue_id": 17191,
+      "workbook_ids_reversed": false,
+      "final_label": "Exact",
+      "merge_status": "Merged",
+      "eligible": true,
+      "eligibility_reason": "ready"
+    },
+    {
+      "case_id": "pair-116-pr-12561-issue-12499",
+      "pr_id": 12561,
+      "issue_id": 12499,
+      "workbook_ids_reversed": false,
+      "final_label": "Exact",
+      "merge_status": "Merged",
+      "eligible": true,
+      "eligibility_reason": "ready"
+    },
+    {
+      "case_id": "pair-117-pr-31575-issue-31553",
+      "pr_id": 31575,
+      "issue_id": 31553,
+      "workbook_ids_reversed": false,
+      "final_label": "Exact",
+      "merge_status": "Merged",
+      "eligible": true,
+      "eligibility_reason": "ready"
+    },
+    {
+      "case_id": "pair-118-pr-23869-issue-23865",
+      "pr_id": 23869,
+      "issue_id": 23865,
+      "workbook_ids_reversed": false,
+      "final_label": "Exact",
+      "merge_status": "Merged",
+      "eligible": true,
+      "eligibility_reason": "ready"
+    },
+    {
+      "case_id": "pair-119-pr-28486-issue-28162",
+      "pr_id": 28486,
+      "issue_id": 28162,
+      "workbook_ids_reversed": false,
+      "final_label": "Exact",
+      "merge_status": "Merged",
+      "eligible": true,
+      "eligibility_reason": "ready"
+    },
+    {
+      "case_id": "pair-120-pr-30768-issue-30765",
+      "pr_id": 30768,
+      "issue_id": 30765,
+      "workbook_ids_reversed": false,
+      "final_label": "Exact",
+      "merge_status": "Merged",
+      "eligible": true,
+      "eligibility_reason": "ready"
+    },
+    {
+      "case_id": "pair-121-pr-21198-issue-21179",
+      "pr_id": 21198,
+      "issue_id": 21179,
+      "workbook_ids_reversed": false,
+      "final_label": "Exact",
+      "merge_status": "Merged",
+      "eligible": true,
+      "eligibility_reason": "ready"
+    },
+    {
+      "case_id": "pair-122-pr-28031-issue-28023",
+      "pr_id": 28031,
+      "issue_id": 28023,
+      "workbook_ids_reversed": false,
+      "final_label": "Exact",
+      "merge_status": "Merged",
+      "eligible": true,
+      "eligibility_reason": "ready"
+    },
+    {
+      "case_id": "pair-123-pr-5546-issue-5517",
+      "pr_id": 5546,
+      "issue_id": 5517,
+      "workbook_ids_reversed": false,
+      "final_label": "Exact",
+      "merge_status": "Merged",
+      "eligible": true,
+      "eligibility_reason": "ready"
+    },
+    {
+      "case_id": "pair-124-pr-19750-issue-19738",
+      "pr_id": 19750,
+      "issue_id": 19738,
+      "workbook_ids_reversed": false,
+      "final_label": "Exact",
+      "merge_status": "Merged",
+      "eligible": true,
+      "eligibility_reason": "ready"
+    },
+    {
+      "case_id": "pair-125-pr-17162-issue-17161",
+      "pr_id": 17162,
+      "issue_id": 17161,
+      "workbook_ids_reversed": false,
+      "final_label": "Exact",
+      "merge_status": "Merged",
+      "eligible": true,
+      "eligibility_reason": "ready"
+    },
+    {
+      "case_id": "pair-126-pr-7384-issue-7146",
+      "pr_id": 7384,
+      "issue_id": 7146,
+      "workbook_ids_reversed": false,
+      "final_label": "Exact",
+      "merge_status": "Merged",
+      "eligible": true,
+      "eligibility_reason": "ready"
+    },
+    {
+      "case_id": "pair-127-pr-27012-issue-26898",
+      "pr_id": 27012,
+      "issue_id": 26898,
+      "workbook_ids_reversed": false,
+      "final_label": "Exact",
+      "merge_status": "Merged",
+      "eligible": true,
+      "eligibility_reason": "ready"
+    },
+    {
+      "case_id": "pair-128-pr-10357-issue-10294",
+      "pr_id": 10357,
+      "issue_id": 10294,
+      "workbook_ids_reversed": false,
+      "final_label": "Exact",
+      "merge_status": "Merged",
+      "eligible": true,
+      "eligibility_reason": "ready"
+    },
+    {
+      "case_id": "pair-129-pr-26134-issue-23848",
+      "pr_id": 26134,
+      "issue_id": 23848,
+      "workbook_ids_reversed": false,
+      "final_label": "Missing",
+      "merge_status": "Merged",
+      "eligible": true,
+      "eligibility_reason": "ready"
+    },
+    {
+      "case_id": "pair-130-pr-23173-issue-21779",
+      "pr_id": 23173,
+      "issue_id": 21779,
+      "workbook_ids_reversed": false,
+      "final_label": "Exact",
+      "merge_status": "Merged",
+      "eligible": true,
+      "eligibility_reason": "ready"
+    },
+    {
+      "case_id": "pair-131-pr-8324-issue-7398",
+      "pr_id": 8324,
+      "issue_id": 7398,
+      "workbook_ids_reversed": false,
+      "final_label": "Exact",
+      "merge_status": "Merged",
+      "eligible": true,
+      "eligibility_reason": "ready"
+    },
+    {
+      "case_id": "pair-132-pr-31254-issue-31251",
+      "pr_id": 31254,
+      "issue_id": 31251,
+      "workbook_ids_reversed": false,
+      "final_label": "Exact",
+      "merge_status": "Merged",
+      "eligible": true,
+      "eligibility_reason": "ready"
+    },
+    {
+      "case_id": "pair-133-pr-22518-issue-15666",
+      "pr_id": 22518,
+      "issue_id": 15666,
+      "workbook_ids_reversed": false,
+      "final_label": "Exact",
+      "merge_status": "Merged",
+      "eligible": true,
+      "eligibility_reason": "ready"
+    },
+    {
+      "case_id": "pair-134-pr-12239-issue-12238",
+      "pr_id": 12239,
+      "issue_id": 12238,
+      "workbook_ids_reversed": false,
+      "final_label": "Exact",
+      "merge_status": "Merged",
+      "eligible": true,
+      "eligibility_reason": "ready"
+    },
+    {
+      "case_id": "pair-135-pr-20043-issue-19959",
+      "pr_id": 20043,
+      "issue_id": 19959,
+      "workbook_ids_reversed": false,
+      "final_label": "Exact",
+      "merge_status": "Merged",
+      "eligible": true,
+      "eligibility_reason": "ready"
+    },
+    {
+      "case_id": "pair-136-pr-17849-issue-17848",
+      "pr_id": 17849,
+      "issue_id": 17848,
+      "workbook_ids_reversed": false,
+      "final_label": "Exact",
+      "merge_status": "Merged",
+      "eligible": true,
+      "eligibility_reason": "ready"
+    },
+    {
+      "case_id": "pair-137-pr-27104-issue-26986",
+      "pr_id": 27104,
+      "issue_id": 26986,
+      "workbook_ids_reversed": false,
+      "final_label": "Exact",
+      "merge_status": "Merged",
+      "eligible": true,
+      "eligibility_reason": "ready"
+    },
+    {
+      "case_id": "pair-138-pr-14857-issue-14840",
+      "pr_id": 14857,
+      "issue_id": 14840,
+      "workbook_ids_reversed": false,
+      "final_label": "Exact",
+      "merge_status": "Merged",
+      "eligible": true,
+      "eligibility_reason": "ready"
+    },
+    {
+      "case_id": "pair-139-pr-26782-issue-26638",
+      "pr_id": 26782,
+      "issue_id": 26638,
+      "workbook_ids_reversed": false,
+      "final_label": "Missing",
+      "merge_status": "Merged",
+      "eligible": true,
+      "eligibility_reason": "ready"
+    },
+    {
+      "case_id": "pair-140-pr-19725-issue-19487",
+      "pr_id": 19725,
+      "issue_id": 19487,
+      "workbook_ids_reversed": false,
+      "final_label": "Missing",
+      "merge_status": "Merged",
+      "eligible": true,
+      "eligibility_reason": "ready"
+    },
+    {
+      "case_id": "pair-141-pr-17053-issue-16976",
+      "pr_id": 17053,
+      "issue_id": 16976,
+      "workbook_ids_reversed": false,
+      "final_label": "Exact",
+      "merge_status": "Merged",
+      "eligible": true,
+      "eligibility_reason": "ready"
+    },
+    {
+      "case_id": "pair-142-pr-4243-issue-4272",
+      "pr_id": 4243,
+      "issue_id": 4272,
+      "workbook_ids_reversed": false,
+      "final_label": "Exact",
+      "merge_status": "Merged",
+      "eligible": false,
+      "eligibility_reason": "linked issue postdates human PR opening"
+    },
+    {
+      "case_id": "pair-143-pr-5866-issue-5543",
+      "pr_id": 5866,
+      "issue_id": 5543,
+      "workbook_ids_reversed": false,
+      "final_label": "Tangling",
+      "merge_status": "Merged",
+      "eligible": true,
+      "eligibility_reason": "ready"
+    },
+    {
+      "case_id": "pair-144-pr-28378-issue-28377",
+      "pr_id": 28378,
+      "issue_id": 28377,
+      "workbook_ids_reversed": false,
+      "final_label": "Exact",
+      "merge_status": "Merged",
+      "eligible": true,
+      "eligibility_reason": "ready"
+    },
+    {
+      "case_id": "pair-145-pr-24422-issue-24135",
+      "pr_id": 24422,
+      "issue_id": 24135,
+      "workbook_ids_reversed": false,
+      "final_label": "Exact",
+      "merge_status": "Merged",
+      "eligible": true,
+      "eligibility_reason": "ready"
+    },
+    {
+      "case_id": "pair-146-pr-28881-issue-29626",
+      "pr_id": 28881,
+      "issue_id": 29626,
+      "workbook_ids_reversed": false,
+      "final_label": "Tangling",
+      "merge_status": "Merged",
+      "eligible": false,
+      "eligibility_reason": "linked issue postdates human PR opening"
+    },
+    {
+      "case_id": "pair-147-pr-13586-issue-13583",
+      "pr_id": 13586,
+      "issue_id": 13583,
+      "workbook_ids_reversed": false,
+      "final_label": "Tangling",
+      "merge_status": "Merged",
+      "eligible": true,
+      "eligibility_reason": "ready"
+    },
+    {
+      "case_id": "pair-148-pr-4292-issue-4274",
+      "pr_id": 4292,
+      "issue_id": 4274,
+      "workbook_ids_reversed": false,
+      "final_label": "Exact",
+      "merge_status": "Merged",
+      "eligible": true,
+      "eligibility_reason": "ready"
+    },
+    {
+      "case_id": "pair-149-pr-4014-issue-4013",
+      "pr_id": 4014,
+      "issue_id": 4013,
+      "workbook_ids_reversed": false,
+      "final_label": "Tangling",
+      "merge_status": "Merged",
+      "eligible": true,
+      "eligibility_reason": "ready"
+    },
+    {
+      "case_id": "pair-150-pr-31661-issue-31664",
+      "pr_id": 31661,
+      "issue_id": 31664,
+      "workbook_ids_reversed": false,
+      "final_label": "Tangling",
+      "merge_status": "Merged",
+      "eligible": false,
+      "eligibility_reason": "linked issue postdates human PR opening; archived issue body references the human PR; pre-PR text not reconstructed"
+    },
+    {
+      "case_id": "pair-151-pr-3824-issue-3813",
+      "pr_id": 3824,
+      "issue_id": 3813,
+      "workbook_ids_reversed": false,
+      "final_label": "Tangling",
+      "merge_status": "Merged",
+      "eligible": true,
+      "eligibility_reason": "ready"
+    },
+    {
+      "case_id": "pair-152-pr-15019-issue-14449",
+      "pr_id": 15019,
+      "issue_id": 14449,
+      "workbook_ids_reversed": false,
+      "final_label": "Exact",
+      "merge_status": "Merged",
+      "eligible": true,
+      "eligibility_reason": "ready"
+    },
+    {
+      "case_id": "pair-153-pr-10551-issue-10437",
+      "pr_id": 10551,
+      "issue_id": 10437,
+      "workbook_ids_reversed": false,
+      "final_label": "Exact",
+      "merge_status": "Merged",
+      "eligible": true,
+      "eligibility_reason": "ready"
+    },
+    {
+      "case_id": "pair-154-pr-18072-issue-17962",
+      "pr_id": 18072,
+      "issue_id": 17962,
+      "workbook_ids_reversed": false,
+      "final_label": "Exact",
+      "merge_status": "Merged",
+      "eligible": true,
+      "eligibility_reason": "ready"
+    },
+    {
+      "case_id": "pair-155-pr-23910-issue-23848",
+      "pr_id": 23910,
+      "issue_id": 23848,
+      "workbook_ids_reversed": false,
+      "final_label": "Exact",
+      "merge_status": "Merged",
+      "eligible": true,
+      "eligibility_reason": "ready"
+    },
+    {
+      "case_id": "pair-156-pr-22031-issue-21971",
+      "pr_id": 22031,
+      "issue_id": 21971,
+      "workbook_ids_reversed": false,
+      "final_label": "Exact",
+      "merge_status": "Merged",
+      "eligible": true,
+      "eligibility_reason": "ready"
+    },
+    {
+      "case_id": "pair-157-pr-17713-issue-17564",
+      "pr_id": 17713,
+      "issue_id": 17564,
+      "workbook_ids_reversed": false,
+      "final_label": "Tangling",
+      "merge_status": "Merged",
+      "eligible": true,
+      "eligibility_reason": "ready"
+    },
+    {
+      "case_id": "pair-158-pr-5558-issue-5482",
+      "pr_id": 5558,
+      "issue_id": 5482,
+      "workbook_ids_reversed": false,
+      "final_label": "Tangling",
+      "merge_status": "Merged",
+      "eligible": true,
+      "eligibility_reason": "ready"
+    },
+    {
+      "case_id": "pair-159-pr-20984-issue-17265",
+      "pr_id": 20984,
+      "issue_id": 17265,
+      "workbook_ids_reversed": false,
+      "final_label": "Exact",
+      "merge_status": "Merged",
+      "eligible": true,
+      "eligibility_reason": "ready"
+    },
+    {
+      "case_id": "pair-160-pr-25793-issue-25769",
+      "pr_id": 25793,
+      "issue_id": 25769,
+      "workbook_ids_reversed": false,
+      "final_label": "Tangling",
+      "merge_status": "Merged",
+      "eligible": true,
+      "eligibility_reason": "ready"
+    },
+    {
+      "case_id": "pair-161-pr-6735-issue-6319",
+      "pr_id": 6735,
+      "issue_id": 6319,
+      "workbook_ids_reversed": false,
+      "final_label": "Tangling",
+      "merge_status": "Merged",
+      "eligible": true,
+      "eligibility_reason": "ready"
+    },
+    {
+      "case_id": "pair-162-pr-9516-issue-9438",
+      "pr_id": 9516,
+      "issue_id": 9438,
+      "workbook_ids_reversed": false,
+      "final_label": "Exact",
+      "merge_status": "Merged",
+      "eligible": true,
+      "eligibility_reason": "ready"
+    },
+    {
+      "case_id": "pair-163-pr-28710-issue-27957",
+      "pr_id": 28710,
+      "issue_id": 27957,
+      "workbook_ids_reversed": false,
+      "final_label": "Tangling",
+      "merge_status": "Unmerged",
+      "eligible": true,
+      "eligibility_reason": "ready"
+    },
+    {
+      "case_id": "pair-164-pr-13617-issue-13581",
+      "pr_id": 13617,
+      "issue_id": 13581,
+      "workbook_ids_reversed": false,
+      "final_label": "Missing",
+      "merge_status": "Unmerged",
+      "eligible": true,
+      "eligibility_reason": "ready"
+    },
+    {
+      "case_id": "pair-165-pr-28984-issue-28977",
+      "pr_id": 28984,
+      "issue_id": 28977,
+      "workbook_ids_reversed": false,
+      "final_label": "Missing",
+      "merge_status": "Unmerged",
+      "eligible": true,
+      "eligibility_reason": "ready"
+    },
+    {
+      "case_id": "pair-166-pr-7356-issue-6808",
+      "pr_id": 7356,
+      "issue_id": 6808,
+      "workbook_ids_reversed": false,
+      "final_label": "Missing",
+      "merge_status": "Unmerged",
+      "eligible": true,
+      "eligibility_reason": "ready"
+    },
+    {
+      "case_id": "pair-167-pr-22564-issue-22563",
+      "pr_id": 22564,
+      "issue_id": 22563,
+      "workbook_ids_reversed": false,
+      "final_label": "Missing",
+      "merge_status": "Unmerged",
+      "eligible": true,
+      "eligibility_reason": "ready"
+    },
+    {
+      "case_id": "pair-168-pr-5310-issue-5293",
+      "pr_id": 5310,
+      "issue_id": 5293,
+      "workbook_ids_reversed": false,
+      "final_label": "Exact",
+      "merge_status": "Unmerged",
+      "eligible": true,
+      "eligibility_reason": "ready"
+    },
+    {
+      "case_id": "pair-169-pr-27734-issue-20815",
+      "pr_id": 27734,
+      "issue_id": 20815,
+      "workbook_ids_reversed": false,
+      "final_label": "Exact",
+      "merge_status": "Unmerged",
+      "eligible": true,
+      "eligibility_reason": "ready"
+    },
+    {
+      "case_id": "pair-170-pr-10956-issue-10819",
+      "pr_id": 10956,
+      "issue_id": 10819,
+      "workbook_ids_reversed": false,
+      "final_label": "Missing",
+      "merge_status": "Unmerged",
+      "eligible": true,
+      "eligibility_reason": "ready"
+    },
+    {
+      "case_id": "pair-171-pr-18601-issue-18436",
+      "pr_id": 18601,
+      "issue_id": 18436,
+      "workbook_ids_reversed": false,
+      "final_label": "Missing",
+      "merge_status": "Unmerged",
+      "eligible": true,
+      "eligibility_reason": "ready"
+    },
+    {
+      "case_id": "pair-172-pr-20717-issue-20055",
+      "pr_id": 20717,
+      "issue_id": 20055,
+      "workbook_ids_reversed": true,
+      "final_label": "Missing",
+      "merge_status": "Unmerged",
+      "eligible": true,
+      "eligibility_reason": "ready"
+    },
+    {
+      "case_id": "pair-173-pr-17190-issue-17128",
+      "pr_id": 17190,
+      "issue_id": 17128,
+      "workbook_ids_reversed": false,
+      "final_label": "Missing",
+      "merge_status": "Unmerged",
+      "eligible": true,
+      "eligibility_reason": "ready"
+    },
+    {
+      "case_id": "pair-174-pr-14765-issue-14758",
+      "pr_id": 14765,
+      "issue_id": 14758,
+      "workbook_ids_reversed": false,
+      "final_label": "Exact",
+      "merge_status": "Unmerged",
+      "eligible": true,
+      "eligibility_reason": "ready"
+    },
+    {
+      "case_id": "pair-175-pr-24035-issue-23980",
+      "pr_id": 24035,
+      "issue_id": 23980,
+      "workbook_ids_reversed": false,
+      "final_label": "Exact",
+      "merge_status": "Unmerged",
+      "eligible": true,
+      "eligibility_reason": "ready"
+    },
+    {
+      "case_id": "pair-176-pr-28084-issue-28082",
+      "pr_id": 28084,
+      "issue_id": 28082,
+      "workbook_ids_reversed": false,
+      "final_label": "Exact",
+      "merge_status": "Unmerged",
+      "eligible": true,
+      "eligibility_reason": "ready"
+    },
+    {
+      "case_id": "pair-177-pr-28231-issue-28224",
+      "pr_id": 28231,
+      "issue_id": 28224,
+      "workbook_ids_reversed": false,
+      "final_label": "Exact",
+      "merge_status": "Unmerged",
+      "eligible": true,
+      "eligibility_reason": "ready"
+    },
+    {
+      "case_id": "pair-178-pr-25670-issue-25669",
+      "pr_id": 25670,
+      "issue_id": 25669,
+      "workbook_ids_reversed": false,
+      "final_label": "Missing and Tangling",
+      "merge_status": "Unmerged",
+      "eligible": true,
+      "eligibility_reason": "ready"
+    },
+    {
+      "case_id": "pair-179-pr-11821-issue-11801",
+      "pr_id": 11821,
+      "issue_id": 11801,
+      "workbook_ids_reversed": false,
+      "final_label": "Missing",
+      "merge_status": "Unmerged",
+      "eligible": true,
+      "eligibility_reason": "ready"
+    },
+    {
+      "case_id": "pair-180-pr-27924-issue-27552",
+      "pr_id": 27924,
+      "issue_id": 27552,
+      "workbook_ids_reversed": false,
+      "final_label": "Missing",
+      "merge_status": "Unmerged",
+      "eligible": true,
+      "eligibility_reason": "ready"
+    },
+    {
+      "case_id": "pair-181-pr-26238-issue-22505",
+      "pr_id": 26238,
+      "issue_id": 22505,
+      "workbook_ids_reversed": false,
+      "final_label": "Missing",
+      "merge_status": "Unmerged",
+      "eligible": true,
+      "eligibility_reason": "ready"
+    },
+    {
+      "case_id": "pair-182-pr-12454-issue-12411",
+      "pr_id": 12454,
+      "issue_id": 12411,
+      "workbook_ids_reversed": false,
+      "final_label": "Missing",
+      "merge_status": "Unmerged",
+      "eligible": true,
+      "eligibility_reason": "ready"
+    },
+    {
+      "case_id": "pair-183-pr-25308-issue-25306",
+      "pr_id": 25308,
+      "issue_id": 25306,
+      "workbook_ids_reversed": false,
+      "final_label": "Missing",
+      "merge_status": "Unmerged",
+      "eligible": true,
+      "eligibility_reason": "ready"
+    },
+    {
+      "case_id": "pair-184-pr-18924-issue-18819",
+      "pr_id": 18924,
+      "issue_id": 18819,
+      "workbook_ids_reversed": false,
+      "final_label": "Missing and Tangling",
+      "merge_status": "Unmerged",
+      "eligible": true,
+      "eligibility_reason": "ready"
+    },
+    {
+      "case_id": "pair-185-pr-20707-issue-20703",
+      "pr_id": 20707,
+      "issue_id": 20703,
+      "workbook_ids_reversed": false,
+      "final_label": "Exact",
+      "merge_status": "Unmerged",
+      "eligible": true,
+      "eligibility_reason": "ready"
+    },
+    {
+      "case_id": "pair-186-pr-29478-issue-27453",
+      "pr_id": 29478,
+      "issue_id": 27453,
+      "workbook_ids_reversed": false,
+      "final_label": "Missing",
+      "merge_status": "Unmerged",
+      "eligible": false,
+      "eligibility_reason": "original PR base cannot be reconstructed from current zero-commit PR history"
+    },
+    {
+      "case_id": "pair-187-pr-29486-issue-29475",
+      "pr_id": 29486,
+      "issue_id": 29475,
+      "workbook_ids_reversed": true,
+      "final_label": "Missing",
+      "merge_status": "Unmerged",
+      "eligible": true,
+      "eligibility_reason": "ready"
+    },
+    {
+      "case_id": "pair-188-pr-10301-issue-9560",
+      "pr_id": 10301,
+      "issue_id": 9560,
+      "workbook_ids_reversed": false,
+      "final_label": "Missing",
+      "merge_status": "Unmerged",
+      "eligible": true,
+      "eligibility_reason": "ready"
+    },
+    {
+      "case_id": "pair-189-pr-22232-issue-22222",
+      "pr_id": 22232,
+      "issue_id": 22222,
+      "workbook_ids_reversed": true,
+      "final_label": "Missing and Tangling",
+      "merge_status": "Unmerged",
+      "eligible": true,
+      "eligibility_reason": "ready"
+    },
+    {
+      "case_id": "pair-190-pr-30726-issue-30407",
+      "pr_id": 30726,
+      "issue_id": 30407,
+      "workbook_ids_reversed": false,
+      "final_label": "Exact",
+      "merge_status": "Unmerged",
+      "eligible": true,
+      "eligibility_reason": "ready"
+    },
+    {
+      "case_id": "pair-191-pr-8991-issue-8968",
+      "pr_id": 8991,
+      "issue_id": 8968,
+      "workbook_ids_reversed": false,
+      "final_label": "Tangling",
+      "merge_status": "Unmerged",
+      "eligible": true,
+      "eligibility_reason": "ready"
+    },
+    {
+      "case_id": "pair-192-pr-15009-issue-14603",
+      "pr_id": 15009,
+      "issue_id": 14603,
+      "workbook_ids_reversed": false,
+      "final_label": "Exact",
+      "merge_status": "Unmerged",
+      "eligible": true,
+      "eligibility_reason": "ready"
+    },
+    {
+      "case_id": "pair-193-pr-5740-issue-5693",
+      "pr_id": 5740,
+      "issue_id": 5693,
+      "workbook_ids_reversed": false,
+      "final_label": "Missing and Tangling",
+      "merge_status": "Unmerged",
+      "eligible": true,
+      "eligibility_reason": "ready"
+    }
+  ]
+}

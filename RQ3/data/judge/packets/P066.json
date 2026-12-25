@@ -1,0 +1,122 @@
+{
+  "packet_id": "P066",
+  "issue": {
+    "issue_title": "[Community Event] Docstring Sprint",
+    "issue_body": "**Docstring** is important to understand what inputs a function/method expect and the output format it returns ! \r\n\r\nThis issue is part of the **HACKTOBERFEST** event 🔥 . It is a call for contributions with the goal being to help `transformers` having the required and correct docstring, so users can  use it more smoothly.\r\n\r\nAdding/Fixing a docstring is a simple (possibly first) contribution to Transformers and most importantly a very important contribution to the Transformers community ❤️  .\r\n\r\nIf you're interested in making a (maybe first!) contribution, please read through the **Guide to contributing** below. Before starting work on it, please reply in this thread which file you'd like to take :)\r\n\r\n[An example of such PR](https://github.com/huggingface/transformers/pull/26636).\r\n\r\n### Guide to contributing:\r\n1. Ensure you've read our contributing [guidelines](https://github.com/huggingface/transformers/blob/master/CONTRIBUTING.md) 📜 \r\n2. Be sure you installed the development dependencies with `pip install -e \".[dev]\"`, as described in the contributor guidelines above, to ensure that the code quality tools in `make fixup` can run.\r\n3. Look at the file `utils/check_docstrings.py`:\r\n    - find the line `OBJECTS_TO_IGNORE =` \r\n    - choose a name in the list `OBJECTS_TO_IGNORE ` (**make sure it is not taken yet by someone in the comments of this issue**)\r\n    - **Claim the entry in this thread (confirm no one is working on it)** 🎯 \r\n    - Let's select **one single** entry for a PR, or at most the entries from the same model architecture (its config/tokenizer/model/processor objects)\r\n4. Remove the selected item (in step 3.) from `OBJECTS_TO_IGNORE`\r\n    - commit the changes\r\n5. run `python3 utils/check_docstrings.py --fix_and_overwrite`\r\n    - You might see something like:\r\n        - <img width=\"451\" alt=\"Screenshot 2023-10-06 174057\" src=\"https://github.com/huggingface/transformers/assets/2521628/750f241b-05e9-4970-8a20-f58a6d1192db\">\r\n    - commit the changes\r\n6. fill information where `<fill_type>` or `<fill_docstring>` appear:\r\n    - you can usually find the content to fill from other files (by searching the codebase)\r\n    - compared to step 5.), the output now looks like:\r\n        - <img width=\"305\" alt=\"Screenshot 2023-10-06 182359\" src=\"https://github.com/huggingface/transformers/assets/2521628/fa6c895e-ed56-468b-834c-490eefa0f954\">\r\n\r\n    - commit the changes\r\n7. run `utils/check_docstrings.py`\r\n    - make sure nothing change. Otherwise further work is required.\r\n8. run `make fixup`\r\n9. Open the PR \r\n    - with the title having format `[docstring] ... (entry name you work on) ...`\r\n    - wait CI to be green\r\n        - then tag me @ydshieh\r\n    - otherwise, try to fix the failing tests if possible 🙏 . If necessary, ping me for helping on this.\r\n\r\n**Looking forward to your contributions 🔥 ❤️ 🚀 !**",
+    "pre_pr_comments": [
+      {
+        "created_at": "2023-10-06T17:31:55Z",
+        "body": "Hi @ydshieh !, I would like to work on this issue. Can you please assign me? From the list of OBJECTS_TO_IGNORE, I would like to work on \"AlbertModel\""
+      },
+      {
+        "created_at": "2023-10-06T17:47:19Z",
+        "body": "Hi! I would like to work on 'BertGenerationConfig'."
+      },
+      {
+        "created_at": "2023-10-06T18:43:11Z",
+        "body": "Hi @ydshieh !,\r\nI would like to work on 'BartConfig'."
+      },
+      {
+        "created_at": "2023-10-06T18:43:56Z",
+        "body": "Hi @ydshieh, i would like to work on this issue, could assign me  'BertModel'."
+      },
+      {
+        "created_at": "2023-10-06T20:46:22Z",
+        "body": "I'll take DonutImageProcessor!"
+      },
+      {
+        "created_at": "2023-10-06T20:52:25Z",
+        "body": "Hi @ydshieh I can take care of `GPT2Config`, `GPT2Tokenize` , `GPT2TokenizerFast`,  `WhisperTokenizerFast` and  `WhisperTokenizer`. "
+      },
+      {
+        "created_at": "2023-10-06T21:06:08Z",
+        "body": "ZeroShotObjectDetectionPipeline"
+      },
+      {
+        "created_at": "2023-10-06T22:31:49Z",
+        "body": "is this issue is open or closed?\r\n"
+      },
+      {
+        "created_at": "2023-10-07T04:34:46Z",
+        "body": "i would like to work on `DPRConfig`."
+      },
+      {
+        "created_at": "2023-10-07T06:48:14Z",
+        "body": "I will be working on `SwinModel`."
+      },
+      {
+        "created_at": "2023-10-07T08:47:52Z",
+        "body": "i would like to work on `BartTokenizerFast`, `BarthezTokenizerFast`, `BertTokenizerFast`, `AlbertTokenizerFast`, `BigBirdTokenizerFast`, `BlenderbotSmallTokenizerFast`, `BlenderbotTokenizerFast`"
+      },
+      {
+        "created_at": "2023-10-07T10:50:03Z",
+        "body": "I will be working on `LlamaConfig`."
+      },
+      {
+        "created_at": "2023-10-07T16:44:38Z",
+        "body": "I'll work on `UniSpeechConfig`, `UniSpeechForCTC`, `UniSpeechSatConfig`, `UniSpeechSatForCTC`.\r\n\r\nEdit: Also working on `Wav2Vec2ForCTC`."
+      },
+      {
+        "created_at": "2023-10-07T16:57:13Z",
+        "body": "Hi @ydshieh, I'd like to work on `FlaxGPTNeoForCausalLM`, `FlaxGPTNeoModel`, `GPTNeoXConfig`,  and `GPTNeoXTokenizerFast`."
+      },
+      {
+        "created_at": "2023-10-08T03:07:23Z",
+        "body": "Interested in working on `AzureOpenAiAgent` and `Blip2VisionConfig` .  Just those for now maybe more further down the line."
+      },
+      {
+        "created_at": "2023-10-08T04:32:08Z",
+        "body": "I would like to work on `CodeLlamaTokenizer` and `CodeLlamaTokenizerFast`\r\n\r\n**Update Oct 13:** Also working on `RwkvConfig`"
+      },
+      {
+        "created_at": "2023-10-08T05:13:48Z",
+        "body": "I am trying to install dependencies using `python3 -m pip install -e \".[dev]\"` command in a separate conda environment on macbook m1 air but I am getting different errors different times. For example:\r\n\r\n> ERROR: Could not find a version that satisfies the requirement tensorflow-text<2.15; extra == \"dev\" (from transformers[dev]) (from versions: none)\r\n> ERROR: No matching distribution found for tensorflow-text<2.15; extra == \"dev\"\r\n\r\n\r\n> ERROR: Could not find a version that satisfies the requirement decord==0.6.0; extra == \"dev\" (from transformers[dev]) (from versions: none)\r\n> ERROR: No matching distribution found for decord==0.6.0; extra == \"dev\"\r\n\r\n\r\n@ydshieh Could you please help me here."
+      },
+      {
+        "created_at": "2023-10-08T05:46:14Z",
+        "body": "> I am trying to install dependencies using `python3 -m pip install -e \".[dev]\"` command in a separate conda environment on macbook m1 air but I am getting different errors different times. For example:...\r\n\r\nI am facing a similar problem i have referenced it here #26656 "
+      },
+      {
+        "created_at": "2023-10-08T06:01:11Z",
+        "body": "> I am trying to install dependencies using `python3 -m pip install -e \".[dev]\"` command in a separate conda environment on macbook m1 air but I am getting different errors different times. For example:...\r\n\r\nI am also facing a similar problem, also Mac with m1 chip. Referenced at #26666 "
+      },
+      {
+        "created_at": "2023-10-08T10:24:03Z",
+        "body": "Hi folks, there's actually no need to run `python3 -m pip install -e \".[dev]\"` cause this will attempt to install [all the dependencies](https://github.com/huggingface/transformers/blob/897a826d830e8b1e03eb482b165b5d88a7a08d5f/setup.py#L381-L389) on your environment, including Flax, PyTorch, TensorFlow, etc.\r\n\r\nUsually for your PR you won't need all of those, so I recommend to run `python3 -m pip install -e \".[dev-torch]\"` in case you're working on a PR that involves PyTorch model for instance."
+      },
+      {
+        "created_at": "2023-10-08T11:19:17Z",
+        "body": "I made a PR for `LlamaTokenizer` and `LlamaTokenizerFast`."
+      },
+      {
+        "created_at": "2023-10-08T18:50:40Z",
+        "body": "I'll take \r\n- `CLIPImageProcessor`\r\n- `CLIPSegTextConfig`, `CLIPSegVisionConfig`, `CLIPTextConfig`\r\n- and the rest of vanilla CLIP: `CLIPTokenizer`, `CLIPTokenizerFast`, `CLIPVisionConfig`"
+      },
+      {
+        "created_at": "2023-10-09T07:36:08Z",
+        "body": "Hi @ydshieh, raised PR for `SwinModel` #26679"
+      },
+      {
+        "created_at": "2023-10-09T10:55:41Z",
+        "body": "I'll be working on these\r\n- `Speech2Text2Config`\r\n- `Speech2Text2Tokenizer`\r\n- `Speech2TextConfig`\r\n- `Speech2TextTokenizer`"
+      },
+      {
+        "created_at": "2023-10-10T05:57:55Z",
+        "body": "[DOCSTRING]: `SamConfig`,     `SamPromptEncoderConfig`,"
+      },
+      {
+        "created_at": "2023-10-11T13:39:31Z",
+        "body": "I'll work on `BertGenerationTokenizer`"
+      },
+      {
+        "created_at": "2023-10-12T20:51:47Z",
+        "body": "CanineConfig"
+      }
+    ]
+  },
+  "patch": "diff --git a/src/transformers/models/rwkv/configuration_rwkv.py b/src/transformers/models/rwkv/configuration_rwkv.py\nindex 89b2f5f..6e82a59 100644\n--- a/src/transformers/models/rwkv/configuration_rwkv.py\n+++ b/src/transformers/models/rwkv/configuration_rwkv.py\n@@ -61,7 +61,7 @@ class RwkvConfig(PretrainedConfig):\n             Dimensionality of the attention hidden states. Will default to `hidden_size` if unset.\n         intermediate_size (`int`, *optional*):\n             Dimensionality of the inner feed-forward layers. Will default to 4 times `hidden_size` if unset.\n-        layer_norm_eps (`float`, *optional*, defaults to 1e-5):\n+        layer_norm_epsilon (`float`, *optional*, defaults to 1e-05):\n             The epsilon to use in the layer normalization layers.\n         bos_token_id (`int`, *optional*, defaults to 0):\n             The id of the beginning of sentence token in the vocabulary. Defaults to 0 as RWKV uses the same tokenizer\n@@ -69,7 +69,7 @@ class RwkvConfig(PretrainedConfig):\n         eos_token_id (`int`, *optional*, defaults to 0):\n             The id of the end of sentence token in the vocabulary. Defaults to 0 as RWKV uses the same tokenizer as\n             GPTNeoX.\n-        rescale_every (`int`, *optional*, default to 6):\n+        rescale_every (`int`, *optional*, defaults to 6):\n             At inference, the hidden states (and weights of the correponding output layers) are divided by 2 every\n             `rescale_every` layer. If set to 0 or a negative number, no rescale is done.\n         tie_word_embeddings (`bool`, *optional*, defaults to `False`):\ndiff --git a/utils/check_docstrings.py b/utils/check_docstrings.py\nindex 650b519..473c5b0 100644\n--- a/utils/check_docstrings.py\n+++ b/utils/check_docstrings.py\n@@ -487,7 +487,6 @@ OBJECTS_TO_IGNORE = [\n     \"RobertaPreLayerNormConfig\",\n     \"RobertaPreLayerNormModel\",\n     \"RobertaTokenizerFast\",\n-    \"RwkvConfig\",\n     \"SEWConfig\",\n     \"SEWDConfig\",\n     \"SEWDForCTC\",\n",
+  "historical_source": {
+    "src/transformers/models/rwkv/configuration_rwkv.py": "# coding=utf-8\n# Copyright 2023 The OpenAI Team Authors and HuggingFace Inc. team.\n# Copyright (c) 2018, NVIDIA CORPORATION.  All rights reserved.\n#\n# Licensed under the Apache License, Version 2.0 (the \"License\");\n# you may not use this file except in compliance with the License.\n# You may obtain a copy of the License at\n#\n#     http://www.apache.org/licenses/LICENSE-2.0\n#\n# Unless required by applicable law or agreed to in writing, software\n# distributed under the License is distributed on an \"AS IS\" BASIS,\n# WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.\n# See the License for the specific language governing permissions and\n# limitations under the License.\n\"\"\" RWKV configuration\"\"\"\n\nfrom ...configuration_utils import PretrainedConfig\nfrom ...utils import logging\n\n\nlogger = logging.get_logger(__name__)\n\nRWKV_PRETRAINED_CONFIG_ARCHIVE_MAP = {\n    \"RWKV/rwkv-4-169m-pile\": \"https://huggingface.co/RWKV/rwkv-4-169m-pile/resolve/main/config.json\",\n    \"RWKV/rwkv-4-430m-pile\": \"https://huggingface.co/RWKV/rwkv-4-430m-pile/resolve/main/config.json\",\n    \"RWKV/rwkv-4-1b5-pile\": \"https://huggingface.co/RWKV/rwkv-4-1b5-pile/resolve/main/config.json\",\n    \"RWKV/rwkv-4-3b-pile\": \"https://huggingface.co/RWKV/rwkv-4-3b-pile/resolve/main/config.json\",\n    \"RWKV/rwkv-4-7b-pile\": \"https://huggingface.co/RWKV/rwkv-4-7b-pile/resolve/main/config.json\",\n    \"RWKV/rwkv-4-14b-pile\": \"https://huggingface.co/RWKV/rwkv-4-14b-pile/resolve/main/config.json\",\n    \"RWKV/rwkv-raven-1b5\": \"https://huggingface.co/RWKV/rwkv-raven-1b5/resolve/main/config.json\",\n    \"RWKV/rwkv-raven-3b\": \"https://huggingface.co/RWKV/rwkv-raven-3b/resolve/main/config.json\",\n    \"RWKV/rwkv-raven-7b\": \"https://huggingface.co/RWKV/rwkv-raven-7b/resolve/main/config.json\",\n    \"RWKV/rwkv-raven-14b\": \"https://huggingface.co/RWKV/rwkv-raven-14b/resolve/main/config.json\",\n}\n\n\nclass RwkvConfig(PretrainedConfig):\n    \"\"\"\n    This is the configuration class to store the configuration of a [`RwkvModel`]. It is used to instantiate a RWKV\n    model according to the specified arguments, defining the model architecture. Instantiating a configuration with the\n    defaults will yield a similar configuration to that of the RWVK-4\n    [RWKV/rwkv-4-169m-pile](https://huggingface.co/RWKV/rwkv-4-169m-pile) architecture.\n\n    Configuration objects inherit from [`PretrainedConfig`] and can be used to control the model outputs. Read the\n    documentation from [`PretrainedConfig`] for more information.\n\n\n    Args:\n        vocab_size (`int`, *optional*, defaults to 50277):\n            Vocabulary size of the RWKV model. Defines the number of different tokens that can be represented by the\n            `inputs_ids` passed when calling [`RwkvModel`].\n        context_length (`int`, *optional*, defaults to 1024):\n            The maximum sequence length that this model can be be used with in a single forward (using it in RNN mode\n            lets use any sequence length).\n        hidden_size (`int`, *optional*, defaults to 4096):\n            Dimensionality of the embeddings and hidden states.\n        num_hidden_layers (`int`, *optional*, defaults to 32):\n            Number of hidden layers in the model.\n        attention_hidden_size (`int`, *optional*):\n            Dimensionality of the attention hidden states. Will default to `hidden_size` if unset.\n        intermediate_size (`int`, *optional*):\n            Dimensionality of the inner feed-forward layers. Will default to 4 times `hidden_size` if unset.\n        layer_norm_eps (`float`, *optional*, defaults to 1e-5):\n            The epsilon to use in the layer normalization layers.\n        bos_token_id (`int`, *optional*, defaults to 0):\n            The id of the beginning of sentence token in the vocabulary. Defaults to 0 as RWKV uses the same tokenizer\n            as GPTNeoX.\n        eos_token_id (`int`, *optional*, defaults to 0):\n            The id of the end of sentence token in the vocabulary. Defaults to 0 as RWKV uses the same tokenizer as\n            GPTNeoX.\n        rescale_every (`int`, *optional*, default to 6):\n            At inference, the hidden states (and weights of the correponding output layers) are divided by 2 every\n            `rescale_every` layer. If set to 0 or a negative number, no rescale is done.\n        tie_word_embeddings (`bool`, *optional*, defaults to `False`):\n            Whether or not to tie the word embeddings with the input token embeddings.\n        use_cache (`bool`, *optional*, defaults to `True`):\n            Whether or not the model should return the last state.\n\n\n    Example:\n\n    ```python\n    >>> from transformers import RwkvConfig, RwkvModel\n\n    >>> # Initializing a Rwkv configuration\n    >>> configuration = RwkvConfig()\n\n    >>> # Initializing a model (with random weights) from the configuration\n    >>> model = RwkvModel(configuration)\n\n    >>> # Accessing the model configuration\n    >>> configuration = model.config\n    ```\"\"\"\n\n    model_type = \"rwkv\"\n    attribute_map = {\"max_position_embeddings\": \"context_length\"}\n\n    def __init__(\n        self,\n        vocab_size=50277,\n        context_length=1024,\n        hidden_size=4096,\n        num_hidden_layers=32,\n        attention_hidden_size=None,\n        intermediate_size=None,\n        layer_norm_epsilon=1e-5,\n        bos_token_id=0,\n        eos_token_id=0,\n        rescale_every=6,\n        tie_word_embeddings=False,\n        use_cache=True,\n        **kwargs,\n    ):\n        self.vocab_size = vocab_size\n        self.context_length = context_length\n        self.hidden_size = hidden_size\n        self.num_hidden_layers = num_hidden_layers\n        self.attention_hidden_size = attention_hidden_size if attention_hidden_size is not None else hidden_size\n        self.intermediate_size = intermediate_size if intermediate_size is not None else 4 * hidden_size\n        self.layer_norm_epsilon = layer_norm_epsilon\n        self.rescale_every = rescale_every\n        self.use_cache = use_cache\n\n        self.bos_token_id = bos_token_id\n        self.eos_token_id = eos_token_id\n\n        super().__init__(\n            tie_word_embeddings=tie_word_embeddings, bos_token_id=bos_token_id, eos_token_id=eos_token_id, **kwargs\n        )\n",
+    "utils/check_docstrings.py": "\n[Historical source excerpt: lines 447-533 of 1271; other lines omitted]\n    \"PerceiverTokenizer\",\n    \"PersimmonConfig\",\n    \"Pipeline\",\n    \"Pix2StructConfig\",\n    \"Pix2StructTextConfig\",\n    \"PLBartTokenizer\",\n    \"Pop2PianoConfig\",\n    \"PreTrainedTokenizer\",\n    \"PreTrainedTokenizerBase\",\n    \"PreTrainedTokenizerFast\",\n    \"PrefixConstrainedLogitsProcessor\",\n    \"ProphetNetConfig\",\n    \"QDQBertConfig\",\n    \"QDQBertModel\",\n    \"QuestionAnsweringPipeline\",\n    \"RagConfig\",\n    \"RagModel\",\n    \"RagRetriever\",\n    \"RagSequenceForGeneration\",\n    \"RagTokenForGeneration\",\n    \"RealmConfig\",\n    \"RealmForOpenQA\",\n    \"RealmScorer\",\n    \"RealmTokenizerFast\",\n    \"ReformerConfig\",\n    \"ReformerTokenizerFast\",\n    \"RegNetConfig\",\n    \"RemBertConfig\",\n    \"RemBertModel\",\n    \"RemBertTokenizer\",\n    \"RemBertTokenizerFast\",\n    \"RepetitionPenaltyLogitsProcessor\",\n    \"RetriBertConfig\",\n    \"RetriBertTokenizerFast\",\n    \"RoCBertConfig\",\n    \"RoCBertModel\",\n    \"RoCBertTokenizer\",\n    \"RoFormerConfig\",\n    \"RobertaConfig\",\n    \"RobertaModel\",\n    \"RobertaPreLayerNormConfig\",\n    \"RobertaPreLayerNormModel\",\n    \"RobertaTokenizerFast\",\n    \"RwkvConfig\",\n    \"SEWConfig\",\n    \"SEWDConfig\",\n    \"SEWDForCTC\",\n    \"SEWForCTC\",\n    \"SamConfig\",\n    \"SamPromptEncoderConfig\",\n    \"Seq2SeqTrainingArguments\",\n    \"SpecialTokensMixin\",\n    \"Speech2Text2Config\",\n    \"Speech2Text2Tokenizer\",\n    \"Speech2TextConfig\",\n    \"Speech2TextTokenizer\",\n    \"SpeechEncoderDecoderModel\",\n    \"SpeechT5Config\",\n    \"SpeechT5Model\",\n    \"SplinterConfig\",\n    \"SplinterTokenizerFast\",\n    \"SqueezeBertTokenizerFast\",\n    \"SummarizationPipeline\",\n    \"Swin2SRImageProcessor\",\n    \"SwinModel\",\n    \"Swinv2Model\",\n    \"SwitchTransformersConfig\",\n    \"T5Config\",\n    \"T5Tokenizer\",\n    \"T5TokenizerFast\",\n    \"TableQuestionAnsweringPipeline\",\n    \"TableTransformerConfig\",\n    \"TapasConfig\",\n    \"TapasModel\",\n    \"TapasTokenizer\",\n    \"Text2TextGenerationPipeline\",\n    \"TextClassificationPipeline\",\n    \"TextGenerationPipeline\",\n    \"TFAlbertForMaskedLM\",\n    \"TFAlbertForMultipleChoice\",\n    \"TFAlbertForPreTraining\",\n    \"TFAlbertForQuestionAnswering\",\n    \"TFAlbertForSequenceClassification\",\n    \"TFAlbertForTokenClassification\",\n    \"TFAlbertModel\",\n    \"TFBartForConditionalGeneration\",\n    \"TFBartForSequenceClassification\",\n"
+  }
+}

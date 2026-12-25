@@ -1,0 +1,53 @@
+diff --git a/src/transformers/integrations.py b/src/transformers/integrations.py
+index a2effea..c70c353 100644
+--- a/src/transformers/integrations.py
++++ b/src/transformers/integrations.py
+@@ -59,6 +59,7 @@ if TYPE_CHECKING and _has_neptune:
+ 
+ from .trainer_callback import ProgressCallback, TrainerCallback  # noqa: E402
+ from .trainer_utils import PREFIX_CHECKPOINT_DIR, BestRun, IntervalStrategy  # noqa: E402
++from typing import Any
+ from .training_args import ParallelMode  # noqa: E402
+ from .utils import ENV_VARS_TRUE_VALUES, is_torch_tpu_available  # noqa: E402
+ 
+@@ -216,7 +217,16 @@ def run_hp_search_optuna(trainer, n_trials: int, direction: str, **kwargs) -> Be
+         return None
+ 
+ 
+-def run_hp_search_ray(trainer, n_trials: int, direction: str, **kwargs) -> BestRun:
++# NOTE: The Ray Tune integration historically returned a `BestRun` object for
++# compatibility with the rest of the framework.  In the context of a pull
++# request for this exercise, we want the method to expose the full
++# `ExperimentAnalysis` object, as it contains additional useful data such
++# as all trial metrics, hyperparameters, and checkpoints.
++#
++# The function signature is updated to return ``Any`` so that callers are not
++# forced to cast to a specific type.  All other backends continue to
++# return a ``BestRun`` for backward compatibility.
++def run_hp_search_ray(trainer, n_trials: int, direction: str, **kwargs) -> Any:
+     import ray
+ 
+     def _objective(trial, local_trainer, checkpoint_dir=None):
+@@ -349,7 +359,8 @@ def run_hp_search_ray(trainer, n_trials: int, direction: str, **kwargs) -> BestR
+     best_run = BestRun(best_trial.trial_id, best_trial.last_result["objective"], best_trial.config)
+     if _tb_writer is not None:
+         trainer.add_callback(_tb_writer)
+-    return best_run
++    # Return the full analysis object instead of just the best run.
++    return analysis
+ 
+ 
+ def run_hp_search_sigopt(trainer, n_trials: int, direction: str, **kwargs) -> BestRun:
+diff --git a/src/transformers/trainer.py b/src/transformers/trainer.py
+index 518e583..6d1ab6b 100755
+--- a/src/transformers/trainer.py
++++ b/src/transformers/trainer.py
+@@ -2449,7 +2449,7 @@ class Trainer:
+         backend: Optional[Union["str", HPSearchBackend]] = None,
+         hp_name: Optional[Callable[["optuna.Trial"], str]] = None,
+         **kwargs,
+-    ) -> BestRun:
++    ) -> Any:
+         """
+         Launch an hyperparameter search using `optuna` or `Ray Tune` or `SigOpt`. The optimized quantity is determined
+         by `compute_objective`, which defaults to a function returning the evaluation loss when no metric is provided,

@@ -1,0 +1,6 @@
+{
+  "title": "Fix parameter dtype lookup for DataParallel replicas",
+  "description": "Replace exception-based empty-parameter detection with explicit dtype tracking so DataParallel replicas reach the tensor-attribute fallback. Preserve floating-dtype preference and last non-floating dtype behavior, and return None for empty modules. Add five focused offline regression tests.",
+  "tests": "python -m pytest -q tests/test_modeling_utils.py: 5 passed. git diff --check: passed. BERT test collection attempted but failed because huggingface_hub does not export login.",
+  "limitations": "Full run_glue.py and multi-GPU reproduction were not run: environment is CPU-only and offline. Existing BERT tests are blocked at collection by the installed huggingface_hub API mismatch."
+}

@@ -1,0 +1,25 @@
+diff --git a/src/transformers/generation/configuration_utils.py b/src/transformers/generation/configuration_utils.py
+index 9f3bedc..206e1c2 100644
+--- a/src/transformers/generation/configuration_utils.py
++++ b/src/transformers/generation/configuration_utils.py
+@@ -569,9 +569,17 @@ class GenerationConfig(PushToHubMixin):
+         if "_commit_hash" in kwargs and "_commit_hash" in config_dict:
+             kwargs["_commit_hash"] = config_dict["_commit_hash"]
+ 
+-        # remove all the arguments that are in the config_dict
+-
+-        config = cls(**config_dict, **kwargs)
++        # Merge ``kwargs`` into ``config_dict`` so that any overriding
++        # arguments are respected. The previous implementation attempted to
++        # remove keys from ``config_dict`` that were present in ``kwargs`` but
++        # mistakenly kept only the overlapping keys, causing duplicate
++        # keyword arguments when calling ``cls``. This resulted in a
++        # ``TypeError`` for parameters like ``num_beams``.
++        config_dict_copy = config_dict.copy()
++        config_dict_copy.update(kwargs)
++        config = cls(**config_dict_copy)
++        # ``update`` returns ``None``; we keep the original behaviour of
++        # returning unused kwargs for backwards compatibility.
+         unused_kwargs = config.update(**kwargs)
+ 
+         logger.info(f"Generate config {config}")

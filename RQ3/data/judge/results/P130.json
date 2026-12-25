@@ -1,0 +1,30 @@
+{
+  "packet_id": "P130",
+  "status": "labeled",
+  "assessment": {
+    "packet_id": "P130",
+    "assessable": true,
+    "label": "Tangling",
+    "missing": false,
+    "tangling": true,
+    "evidence": [
+      "The issue reports that the PyTorch and TensorFlow outputs in 'Build tensors' omit the third sentence and show no padding or truncation effects. The patch replaces both outputs with 3-row, 15-column tensors that match the earlier padding/truncation output in the historical source (e.g. the 101, 1252, 1184... rows and the attention masks).",
+      "The patch fixes the undefined variable `batch` to `batch_sentences` in the PyTorch example. This is the same code example the issue quotes and is a necessary fix for it to run.",
+      "The TensorFlow output shapes change from (2, 9) to (3, 15), and the values are updated to match, so both frameworks are covered as the issue requested.",
+      "The patch adds a new paragraph: 'The examples below pad the sequences to the length of the longest sequence in the batch. No truncation is applied because all sequences are shorter than the maximum length...'. The issue did not ask for this explanatory text, so it is an addition beyond the output corrections. It does address the issue's complaint that truncation and padding are not visible in the output, so it is only loosely related."
+    ],
+    "limitations": [
+      "The tensor values were not run. They were compared only against the list outputs earlier in the same file.",
+      "Whether the added explanatory paragraph counts as unrelated or as a supporting clarification is a judgment call."
+    ]
+  },
+  "attempt": "attempts/P130/20261221-232115",
+  "recorded_at": "2026-12-21T20:21:20.107878+00:00",
+  "parsing": {
+    "policy": "last complete assessment JSON within the same single response",
+    "complete_assessment_objects": 1,
+    "selected_start": 0,
+    "selected_end": 1458,
+    "raw_response_preserved": true
+  }
+}

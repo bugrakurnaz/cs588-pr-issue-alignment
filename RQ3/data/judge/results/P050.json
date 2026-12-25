@@ -1,0 +1,21 @@
+{
+  "packet_id": "P050",
+  "status": "labeled",
+  "assessment": {
+    "packet_id": "P050",
+    "assessable": true,
+    "label": "Tangling + Missing",
+    "missing": true,
+    "tangling": true,
+    "evidence": [
+      "The issue concerns a size mismatch of transformer.wte.weight (50257 vs 50400) after fine-tuning GPT-J, caused by run_clm.py resizing embeddings to the tokenizer size. It needs a fix in GPT-J config/model handling or in run_clm.py's resize logic, or a workaround.",
+      "The patch only adds a new sitecustomize.py that stubs torchvision, tensorboard, tensorboardX and black modules. It does not touch GPT-J modeling, config, run_clm.py or embedding resizing, so the requested work is left unaddressed.",
+      "The stubbing of optional dependencies in sys.modules has nothing to do with the issue. It is an unrelated environment and test-collection workaround that could also mask real import errors."
+    ],
+    "limitations": [
+      "No historical source files were supplied, but the patch is clearly unrelated to the issue regardless."
+    ]
+  },
+  "attempt": "attempts/P050/20261221-222820",
+  "recorded_at": "2026-12-21T19:28:23.930951+00:00"
+}

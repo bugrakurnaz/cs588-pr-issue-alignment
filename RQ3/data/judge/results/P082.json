@@ -1,0 +1,32 @@
+{
+  "packet_id": "P082",
+  "status": "labeled",
+  "assessment": {
+    "packet_id": "P082",
+    "assessable": true,
+    "label": "Tangling + Missing",
+    "missing": true,
+    "tangling": true,
+    "evidence": [
+      "Issue: mt5-small with --fp16 yields NaN eval_loss; expected fp16 to work. The patch only changes T5DenseGatedGeluDense.forward in modeling_t5.py (the gated-gelu FF path used by mt5), upcasting to fp32 when output dtype is float16.",
+      "Missing: the patch does not address other fp16 overflow sources in T5/mt5 (the T5LayerFF residual add, attention, or the T5Block hidden-state clamping), so the NaN loss in the reported training/eval run is not shown to be resolved. The test only covers a synthetic feed-forward overflow with exaggerated weights, not an mt5 run.",
+      "Missing/risk: the forward uses torch.cuda.amp.autocast(enabled=False) and F.linear with wo.weight.float(), which is a fragile approach (relies on F being imported, and the weight is cast per call). These are implementation details, not scope issues.",
+      "Tangling: the new MT5Fp16Test in tests/test_modeling_mt5.py is a supporting test and is related. But the test file imports change (copy, torch, MT5Config) and the test is placed without the @require_sentencepiece decorators; that is minor.",
+      "Tangling: the fp32 upcast of the entire FF path (gelu, product, dropout, wo projection) goes beyond the narrow overflow fix and changes the numerical behavior and memory/performance for all fp16 gated-gelu models, which is a broader change than the issue requested."
+    ],
+    "limitations": [
+      "Cannot verify at runtime whether the patch actually eliminates NaNs in the reported script.",
+      "Only an excerpt of modeling_t5.py is visible, so interactions with T5Block clamping cannot be fully assessed.",
+      "The Tangling judgement is moderate-confidence; the upcast may be considered a necessary part of the fix."
+    ]
+  },
+  "attempt": "attempts/P082/20261221-231600",
+  "recorded_at": "2026-12-21T20:16:07.018447+00:00",
+  "parsing": {
+    "policy": "last complete assessment JSON within the same single response",
+    "complete_assessment_objects": 1,
+    "selected_start": 0,
+    "selected_end": 1766,
+    "raw_response_preserved": true
+  }
+}

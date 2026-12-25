@@ -1,0 +1,33 @@
+{
+  "case_id": "pair-051-pr-14636-issue-13721",
+  "requested_model": "gpt-6.1-sol",
+  "status": "submitted",
+  "container_commands": 6,
+  "nonempty_patch": true,
+  "changed_files": [
+    "src/transformers/trainer_utils.py",
+    "tests/test_trainer_utils.py"
+  ],
+  "syntax_passed": true,
+  "diff_check_passed": true,
+  "independent_regression": {
+    "policy": "At most three existing test modules matched by changed source basename or changed test path; sorted lexicographically. Original baseline tests are restored before candidate checking. Network unavailable. A pass is not an alignment label.",
+    "selected_modules": [
+      "tests/test_trainer_utils.py"
+    ],
+    "apply_check": {
+      "returncode": 0,
+      "output": ""
+    },
+    "baseline": {
+      "returncode": 0,
+      "output": ".............                                                            [100%]\n=============================== warnings summary ===============================\ntests/test_trainer_utils.py::TrainerUtilsTest::test_distributed_tensor_gatherer\ntests/test_trainer_utils.py::TrainerUtilsTest::test_distributed_tensor_gatherer_different_shapes\n  /workspace/src/transformers/trainer_pt_utils.py:386: FutureWarning: DistributedTensorGatherer is deprecated and will be removed in v5 of Transformers.\n    warnings.warn(\n\ntests/test_trainer_utils.py::TrainerUtilsTest::test_sequential_distributed_sampler\n  /workspace/src/transformers/trainer_pt_utils.py:266: FutureWarning: SequentialDistributedSampler is deprecated and will be removed in v5 of Transformers.\n    warnings.warn(\n\n-- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html\n13 passed, 3 warnings in 0.11s\n"
+    },
+    "candidate_with_original_tests": {
+      "returncode": 0,
+      "output": ".............                                                            [100%]\n=============================== warnings summary ===============================\ntests/test_trainer_utils.py::TrainerUtilsTest::test_distributed_tensor_gatherer\ntests/test_trainer_utils.py::TrainerUtilsTest::test_distributed_tensor_gatherer_different_shapes\n  /workspace/src/transformers/trainer_pt_utils.py:386: FutureWarning: DistributedTensorGatherer is deprecated and will be removed in v5 of Transformers.\n    warnings.warn(\n\ntests/test_trainer_utils.py::TrainerUtilsTest::test_sequential_distributed_sampler\n  /workspace/src/transformers/trainer_pt_utils.py:266: FutureWarning: SequentialDistributedSampler is deprecated and will be removed in v5 of Transformers.\n    warnings.warn(\n\n-- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html\n13 passed, 3 warnings in 0.11s\n"
+    },
+    "status": "checks_recorded"
+  },
+  "formal_alignment_label": null
+}

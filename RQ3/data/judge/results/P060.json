@@ -1,0 +1,23 @@
+{
+  "packet_id": "P060",
+  "status": "labeled",
+  "assessment": {
+    "packet_id": "P060",
+    "assessable": true,
+    "label": "Tangling",
+    "missing": false,
+    "tangling": true,
+    "evidence": [
+      "Issue root cause: WhisperTimeStampLogitsProcessor is always added in _forward; fix per discussion is to send return_timestamps to _forward and add the processor only when requested. Patch does this: forward_params[\"return_timestamps\"] = return_timestamps, new _forward signature, and logits_processor=[...] if return_timestamps else None.",
+      "Patch also changes `if self.model.config.model_type == \"whisper\"` to `if return_timestamps and ...`, so forced_decoder_ids is no longer set to None when timestamps are off. This restores the default language/task prompt and directly addresses the '!' symptom, so it is necessary for the fix.",
+      "A new test file tests/pipelines/test_pipelines_whisper_timestamp_control.py is added. It verifies the processor is opt-in, explicit decoder prompts are preserved, and a call can disable constructor timestamps. These are mostly supporting tests for the fix.",
+      "Tangling is weakly present: test_explicit_decoder_prompt_is_preserved and the new standalone test file with mocks go beyond what the issue asks, though they remain closely tied to the same behavior. No requested work is left unaddressed."
+    ],
+    "limitations": [
+      "The upstream fix and the actual runtime behavior were not verified.",
+      "The tangling judgment is borderline, because the added tests are all about the changed behavior."
+    ]
+  },
+  "attempt": "attempts/P060/20261221-222918",
+  "recorded_at": "2026-12-21T19:29:23.331669+00:00"
+}

@@ -1,0 +1,30 @@
+{
+  "packet_id": "P176",
+  "status": "labeled",
+  "assessment": {
+    "packet_id": "P176",
+    "assessable": true,
+    "label": "Exact",
+    "missing": false,
+    "tangling": false,
+    "evidence": [
+      "Issue asks to fix the regression loss shape regression (logits.view(-1, num_labels) vs labels causing a broadcasting warning); the maintainer proposes `if num_labels == 1: loss_fct(logits.squeeze(), labels.squeeze()) else: loss_fct(logits, labels)`. Every model hunk applies exactly this.",
+      "Patch covers all 14 affected models whose historical source shows the buggy line: albert, bert, big_bird, convbert, distilbert, electra, funnel, longformer, mobilebert, reformer, roberta, squeezebert, xlm, xlnet. The issue notes that many models were affected by #11012.",
+      "tests/test_modeling_common.py hunk adds a warnings.catch_warnings check in test_problem_types asserting no warning is emitted. This directly guards against the issue's symptom and is a supporting test, not unrelated.",
+      "No unrelated changes in the diff."
+    ],
+    "limitations": [
+      "Other models with the same pattern that are not shown in the supplied context (e.g. models copied from Bert) may exist, so full coverage cannot be verified.",
+      "The patch was not run, so runtime behaviour is unverified."
+    ]
+  },
+  "attempt": "attempts/P176/20261221-232558",
+  "recorded_at": "2026-12-21T20:26:02.827551+00:00",
+  "parsing": {
+    "policy": "last complete assessment JSON within the same single response",
+    "complete_assessment_objects": 1,
+    "selected_start": 0,
+    "selected_end": 1155,
+    "raw_response_preserved": true
+  }
+}

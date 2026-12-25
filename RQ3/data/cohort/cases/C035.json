@@ -1,0 +1,31 @@
+{
+  "case_id": "pair-003-pr-13888-issue-13881",
+  "dataset_index": 3,
+  "pr_id": 13888,
+  "issue_id": 13881,
+  "repository": "huggingface/transformers",
+  "metadata_status": "ready",
+  "development_candidate": false,
+  "base_commit": "0ddadbf0a82c3d9f3df864e1302e3f04e25c2967",
+  "base_commit_date": "2021-10-05T16:08:58.000+02:00",
+  "pr_opened_at": "2021-10-05T19:45:34Z",
+  "issue_created_at": "2021-10-05T16:14:54Z",
+  "eligible_for_generation": true,
+  "eligibility_reason": "ready",
+  "temporal_flags": {
+    "base_after_pr_open": false,
+    "archived_issue_body_asof_unverified": true,
+    "pre_pr_discussion_incomplete": false,
+    "excluded_later_edited_comments": [],
+    "archived_issue_body_references_human_pr": false
+  },
+  "agent_input": {
+    "issue_title": "\"test\" prefix for rewrite_logs() function of WandbCallback",
+    "issue_body": "# 🚀 Feature request\r\n\r\nI would like it if the function `rewrite_logs()` of WandbCallback() would be compatible with the trainers `.predict()` function. \r\n\r\n## Motivation\r\n\r\nCurrently the `rewrite_logs()` function looks like this: \r\n\r\n```python\r\ndef rewrite_logs(d):\r\n    new_d = {}\r\n    eval_prefix = \"eval_\"\r\n    eval_prefix_len = len(eval_prefix)\r\n    for k, v in d.items():\r\n        if k.startswith(eval_prefix):\r\n            new_d[\"eval/\" + k[eval_prefix_len:]] = v\r\n        else:\r\n            new_d[\"train/\" + k] = v\r\n    return new_d\r\n\r\n```\r\n\r\nbut `.predict()` has an argument which is called `metric_key_prefix: str = \"test\"` and sets the prefix to `test`, \r\nThis leads to the kind of ugly metric name `train/test_f1` in wandb. Better would be `test/f1` \r\n \r\n\r\n## Your contribution\r\nThis should do the trick? \r\n\r\n```python\r\ndef rewrite_logs(d):\r\n    new_d = {}\r\n    eval_prefix = \"eval_\"\r\n    eval_prefix_len = len(eval_prefix)\r\n    test_prefix = \"test_\"\r\n    test_prefix_len = len(test_prefix)\r\n    for k, v in d.items():\r\n        if k.startswith(eval_prefix):\r\n            new_d[\"eval/\" + k[eval_prefix_len:]] = v\r\n        elif k.startswith(test_prefix):\r\n            new_d[\"test/\" + k[test_prefix_len:]] = v\r\n        else:\r\n            new_d[\"train/\" + k] = v\r\n    return new_d\r\n\r\n```\r\n",
+    "pre_pr_comments": []
+  },
+  "source_urls": {
+    "pull": "https://github.com/huggingface/transformers/pull/13888",
+    "issue": "https://github.com/huggingface/transformers/issues/13881"
+  }
+}

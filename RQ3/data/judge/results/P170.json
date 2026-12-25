@@ -1,0 +1,29 @@
+{
+  "packet_id": "P170",
+  "status": "labeled",
+  "assessment": {
+    "packet_id": "P170",
+    "assessable": true,
+    "label": "Exact",
+    "missing": false,
+    "tangling": false,
+    "evidence": [
+      "Issue discussion concludes the example should resize embeddings after the tokenizer adds tokens (maintainer: 'the embedding should be resized in the example'); suggested fix is model.resize_token_embeddings(len(tokenizer)).",
+      "Patch adds exactly `model.resize_token_embeddings(len(tokenizer))` in examples/pytorch/summarization/run_summarization.py right after model loading, before the decoder_start_token_id check.",
+      "No other files or unrelated changes in the diff."
+    ],
+    "limitations": [
+      "The issue mentions only run_summarization; other example scripts with similar patterns are not required by the issue text.",
+      "Runtime behavior not verified."
+    ]
+  },
+  "attempt": "attempts/P170/20261221-232526",
+  "recorded_at": "2026-12-21T20:25:29.940611+00:00",
+  "parsing": {
+    "policy": "last complete assessment JSON within the same single response",
+    "complete_assessment_objects": 1,
+    "selected_start": 0,
+    "selected_end": 743,
+    "raw_response_preserved": true
+  }
+}

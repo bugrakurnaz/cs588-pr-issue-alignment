@@ -1,0 +1,24 @@
+{
+  "pr": "10703",
+  "case": "pair-073-pr-10703-issue-10258",
+  "actual_diff_base": "01068abdb9aae6e5a74f7f34a49581b89b861f91",
+  "ai_generation_base": "7772ddb473a079e10f4635bb00703c8011754120",
+  "compare_url": "https://api.github.com/repos/huggingface/transformers/compare/01068abdb9aae6e5a74f7f34a49581b89b861f91...27b997c152ec62d8ef7673525f91701d4aa2a625",
+  "files": [
+    {
+      "path": "src/transformers/models/deberta/tokenization_deberta.py",
+      "url": "https://raw.githubusercontent.com/huggingface/transformers/01068abdb9aae6e5a74f7f34a49581b89b861f91/src/transformers/models/deberta/tokenization_deberta.py",
+      "git_blob_sha1": "ef90b52a3ef700b0ab1df73ebc106fb345c84f21",
+      "diff_old_blob_prefix": "ef90b52a3ef7",
+      "sha256": "272cd0760efd63dad6b06847e34102cc46fc25ce463ff4a202f3b93fe3980f12"
+    },
+    {
+      "path": "tests/test_tokenization_deberta.py",
+      "url": "https://raw.githubusercontent.com/huggingface/transformers/01068abdb9aae6e5a74f7f34a49581b89b861f91/tests/test_tokenization_deberta.py",
+      "git_blob_sha1": "adcd06ca9357aa9173061f29b44b1f82261e2b53",
+      "diff_old_blob_prefix": "adcd06ca9357",
+      "sha256": "9842dcfa638f9b18af3180910d2f0a8032ab6bbcfc7634b984869467664f8ce9"
+    }
+  ],
+  "note": "Authentic human net diff context; no patch changed or fuzzy application allowed"
+}

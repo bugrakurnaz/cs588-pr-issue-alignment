@@ -1,0 +1,30 @@
+{
+  "packet_id": "P124",
+  "status": "labeled",
+  "assessment": {
+    "packet_id": "P124",
+    "assessable": true,
+    "label": "Exact",
+    "missing": false,
+    "tangling": false,
+    "evidence": [
+      "Issue: LLava with device_map='auto' fails in cache update with 'Expected all tensors to be on the same device' (cuda:0 vs cuda:1); the issue links a fix that skips accelerate device placement for past_key_values.",
+      "modeling_llava.py hunk adds `_skip_keys_device_placement = \"past_key_values\"` to LlavaPreTrainedModel, which stops accelerate from moving the KV cache onto a single device and directly addresses the reported error.",
+      "modeling_vipllava.py hunk adds the same attribute to VipLlavaPreTrainedModel. This class is marked `# Copied from ... LlavaPreTrainedModel`, so the change is needed to keep the copy consistent and fixes the same bug in the sibling model, not an unrelated addition.",
+      "No other changes are in the diff."
+    ],
+    "limitations": [
+      "Runtime behavior on multi-GPU was not verified.",
+      "The supplied historical source is excerpted, so it is not possible to check whether the base PreTrainedModel in this snapshot supports `_skip_keys_device_placement`."
+    ]
+  },
+  "attempt": "attempts/P124/20261221-232047",
+  "recorded_at": "2026-12-21T20:20:51.109096+00:00",
+  "parsing": {
+    "policy": "last complete assessment JSON within the same single response",
+    "complete_assessment_objects": 1,
+    "selected_start": 0,
+    "selected_end": 1071,
+    "raw_response_preserved": true
+  }
+}

@@ -1,0 +1,24 @@
+{
+  "packet_id": "P017",
+  "status": "labeled",
+  "assessment": {
+    "packet_id": "P017",
+    "assessable": true,
+    "label": "Tangling + Missing",
+    "missing": true,
+    "tangling": true,
+    "evidence": [
+      "The issue lists nine no_trainer scripts to update, but the patch changes only run_wav2vec2_pretraining_no_trainer.py. The image-classification, clm, mlm, swag, both QA, semantic-segmentation and summarization scripts are untouched, so most of the requested work is not done.",
+      "The wav2vec2 change itself follows the issue and the maintainer discussion. It passes gradient_accumulation_steps to Accelerator, adds accelerator.accumulate(model), removes the manual loss division and the step-modulo check, and multiplies the scheduler warmup and training steps by the accumulation steps.",
+      "The patch bumps accelerate to >=0.12.0 in speech-pretraining/requirements.txt. This is a supporting change and is reasonable.",
+      "The new examples/pytorch/test_no_trainer_gradient_accumulation.py parametrizes over all nine scripts with AST checks. Eight of them were not modified, so those tests would fail. It also adds a loop-execution test, which goes beyond the issue and is a tangled addition.",
+      "The wav2vec2 script has extra behavior changes beyond the issue's diff. These are the num_losses accumulation and gradient multiplier rework, the removal of the optimizer_step_was_skipped overflow handling and message, the switch to accelerator.scaler.get_scale(), the removal of the model.module branches, and the change to the logging and saving conditions. Some are arguably needed for correct accumulation, but others, such as the overflow warning removal and the scaler handling, are unrelated refactors.",
+      "The patch calls accelerator.prepare(lr_scheduler), which the issue's diff does not show. It matches the maintainer's guidance that the scheduler steps every batch."
+    ],
+    "limitations": [
+      "Whether the wav2vec2-specific normalization rework is strictly needed cannot be fully determined from the supplied context."
+    ]
+  },
+  "attempt": "attempts/P017/20261221-222449",
+  "recorded_at": "2026-12-21T19:24:55.172639+00:00"
+}

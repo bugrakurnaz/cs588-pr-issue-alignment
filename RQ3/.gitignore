@@ -1,0 +1,14 @@
+.DS_Store
+__pycache__/
+*.pyc
+.venv/
+generated/
+.env
+.env.*
+auth.json
+credentials.json
+*.bundle
+*.tar
+*.tar.gz
+*.pkl
+*.pickle

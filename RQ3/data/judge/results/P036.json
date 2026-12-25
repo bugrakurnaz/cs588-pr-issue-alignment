@@ -1,0 +1,23 @@
+{
+  "packet_id": "P036",
+  "status": "labeled",
+  "assessment": {
+    "packet_id": "P036",
+    "assessable": true,
+    "label": "Exact",
+    "missing": false,
+    "tangling": false,
+    "evidence": [
+      "Issue: torch not detected in the editable PyTorch nightly env, where importlib.metadata.version('torch') raises PackageNotFoundError; expected detection in this dev env.",
+      "import_utils.py hunk: on PackageNotFoundError for pkg_name == 'torch', falls back to importing torch and reading __version__, accepting only 'dev' builds. This directly fixes the reported detection failure for nightly editable installs.",
+      "The 'dev' restriction keeps the original guard against a local 'torch' directory being mistaken for the library; this is a reasonable design choice consistent with the existing comment, not scope creep.",
+      "tests/utils/test_import_utils.py: new tests cover the new fallback (dev versions, release version, missing __version__, import failure) and confirm other packages and the metadata path are unchanged. These are supporting tests for the fix, not unrelated changes."
+    ],
+    "limitations": [
+      "Cannot verify runtime behavior in an actual editable nightly environment.",
+      "Other places that check the torch version, e.g. via metadata directly, are not visible in the excerpt."
+    ]
+  },
+  "attempt": "attempts/P036/20261221-222640",
+  "recorded_at": "2026-12-21T19:26:44.257067+00:00"
+}

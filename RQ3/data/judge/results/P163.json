@@ -1,0 +1,31 @@
+{
+  "packet_id": "P163",
+  "status": "labeled",
+  "assessment": {
+    "packet_id": "P163",
+    "assessable": true,
+    "label": "Exact",
+    "missing": false,
+    "tangling": false,
+    "evidence": [
+      "Issue: num_beams>1 in GPT2DoubleHeadsModel.generate fails in _reorder_cache because past is taken as outputs[1], which is mc_logits in this model, not the cache.",
+      "modeling_gpt2.py hunk: GPT2DoubleHeadsModel overrides _extract_past_from_model_output to return outputs[2] (the cache after mc_logits), which fixes the root cause.",
+      "generation_utils.py hunks: adds a hook _extract_past_from_model_output (default outputs[1]) and uses it in both _generate_no_beam_search and _generate_beam_search, so the non-beam path is also consistent and default behavior is unchanged.",
+      "modeling_gpt2.py: adds prepare_inputs_for_generation to the double-heads model so only the last token is fed when past is present; this is required for cached generation to work.",
+      "tests/test_modeling_gpt2.py: adds GPT2DoubleHeadsModel to all_generative_model_classes (resolving the TODO) and adds test_double_heads_generation covering num_beams 1 and 3 with and without return_dict; all of this is directly related to the issue."
+    ],
+    "limitations": [
+      "Runtime correctness not executed; e.g., the return_dict=True output path (outputs[2] on a ModelOutput) was not verified.",
+      "Only the supplied excerpts were reviewed; no other callers of past extraction were inspected."
+    ]
+  },
+  "attempt": "attempts/P163/20261221-232447",
+  "recorded_at": "2026-12-21T20:24:52.005901+00:00",
+  "parsing": {
+    "policy": "last complete assessment JSON within the same single response",
+    "complete_assessment_objects": 1,
+    "selected_start": 0,
+    "selected_end": 1338,
+    "raw_response_preserved": true
+  }
+}

@@ -1,0 +1,25 @@
+{
+  "case_id": "pair-024-pr-23156-issue-20053",
+  "requested_model": "gpt-6.1-sol",
+  "status": "submitted",
+  "container_commands": 12,
+  "nonempty_patch": true,
+  "changed_files": [
+    "examples/pytorch/image-pretraining/README.md",
+    "examples/pytorch/image-pretraining/requirements.txt",
+    "examples/pytorch/image-pretraining/run_mim_no_trainer.py",
+    "examples/pytorch/image-pretraining/test_run_mim_no_trainer.py"
+  ],
+  "syntax_passed": true,
+  "diff_check_passed": true,
+  "independent_regression": {
+    "policy": "At most three existing test modules matched by changed source basename or changed test path; sorted lexicographically. Original baseline tests are restored before candidate checking. Network unavailable. A pass is not an alignment label.",
+    "selected_modules": [],
+    "apply_check": {
+      "returncode": 0,
+      "output": ""
+    },
+    "status": "no_matching_existing_tests"
+  },
+  "formal_alignment_label": null
+}

@@ -1,0 +1,12 @@
+[
+  {
+    "type": "turn.completed",
+    "usage": {
+      "input_tokens": 208488,
+      "cached_input_tokens": 188672,
+      "cache_write_input_tokens": 0,
+      "output_tokens": 2555,
+      "reasoning_output_tokens": 186
+    }
+  }
+]

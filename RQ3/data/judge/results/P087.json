@@ -1,0 +1,32 @@
+{
+  "packet_id": "P087",
+  "status": "labeled",
+  "assessment": {
+    "packet_id": "P087",
+    "assessable": true,
+    "label": "Exact",
+    "missing": false,
+    "tangling": false,
+    "evidence": [
+      "Issue asks for hyperparameter_search to expose the ray ExperimentAnalysis object rather than only best run info; maintainer said backend-specific object is acceptable.",
+      "integrations.py hunk: run_hp_search_ray now passes `analysis` into BestRun as a fourth field, directly exposing ExperimentAnalysis.",
+      "trainer_utils.py hunk: BestRun gains optional `run_summary: Optional[Any] = None`, backward compatible with other backends and existing 3-field construction; docstring documents it.",
+      "trainer.py hunk: docstring Returns updated to mention run_summary for Ray backend; no behavior change needed since the BestRun is returned as-is.",
+      "The 'an hyperparameter' -> 'a hyperparameter' docstring grammar fix is trivial and in the same edited docstring, not a meaningful unrelated change.",
+      "Other backends (optuna, sigopt, wandb) left with None; the discussion explicitly allowed backend-specific objects and the issue's concrete request centered on ray."
+    ],
+    "limitations": [
+      "No tests were added or visible; runtime behavior with ray not verified.",
+      "Whether upstream expected other backends to populate run_summary is unknown, though discussion suggests it is optional."
+    ]
+  },
+  "attempt": "attempts/P087/20261221-231643",
+  "recorded_at": "2026-12-21T20:16:47.828581+00:00",
+  "parsing": {
+    "policy": "last complete assessment JSON within the same single response",
+    "complete_assessment_objects": 1,
+    "selected_start": 0,
+    "selected_end": 1264,
+    "raw_response_preserved": true
+  }
+}

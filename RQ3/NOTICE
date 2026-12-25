@@ -1,0 +1,9 @@
+# Attribution and reuse
+
+The original PR–issue corpus is the FORGE 2025 replication package by Işık, Çağlar and Tüzün, DOI [10.6084/m9.figshare.27896433.v1](https://doi.org/10.6084/m9.figshare.27896433.v1). Publisher attribution/license metadata is retained in `data/labels/dataset-source-metadata.json`, which declares CC BY 4.0. Published labels remain the original annotators' judgments, separate from this project's generated-patch labels.
+
+Human PR diffs and historical code context originate from the Hugging Face Transformers repository. Preserve upstream copyright and license notices. The available upstream license is included under `licenses/transformers/`. Source records retain public URLs, pinned commits and checksums. Newly fetched full source trees remain ignored local reconstruction inputs.
+
+The project's scripts and generated/annotated research artifacts are provided for replicating the study. No additional blanket license or rights in third-party code, models or proprietary runtimes are granted by this export. Agree on a project-code license before public redistribution if required. Model weights, Codex/Claude binaries, account credentials and Docker runtime binaries are not distributed; obtain them under their applicable terms.
+
+The portable analysis code adapts the verified sampling, paired-statistics and vote-joining methods from the original project scripts. The archived execution source remains separate and includes original comments/instructions relevant to the experiment. No author conversations or paper-editing notes are included.

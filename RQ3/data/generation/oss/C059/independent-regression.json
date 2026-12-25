@@ -1,0 +1,9 @@
+{
+  "policy": "At most three existing test modules matched by changed source basename or changed test path; sorted lexicographically. Original baseline tests are restored before candidate checking. Network unavailable. A pass is not an alignment label.",
+  "selected_modules": [],
+  "apply_check": {
+    "returncode": 0,
+    "output": "<stdin>:39: new blank line at EOF.\n+\nwarning: 1 line adds whitespace errors.\n"
+  },
+  "status": "no_matching_existing_tests"
+}

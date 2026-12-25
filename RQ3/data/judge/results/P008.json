@@ -1,0 +1,22 @@
+{
+  "packet_id": "P008",
+  "status": "labeled",
+  "assessment": {
+    "packet_id": "P008",
+    "assessable": true,
+    "label": "Exact",
+    "missing": false,
+    "tangling": false,
+    "evidence": [
+      "Issue: AttributeError at `eval_dataset.num_examples` in evaluation_loop because isinstance(eval_dataset, IterableDatasetShard) wrongly returns True for a custom IterableDataset that has set_epoch (protocol-style structural check).",
+      "Patch in src/transformers/trainer.py changes the elif to `isinstance(eval_dataset, IterableDatasetShard) and hasattr(eval_dataset, \"num_examples\")`, so the custom dataset falls through to `num_samples = observed_num_examples`, which is the expected behavior (evaluation succeeds).",
+      "The change is a single-line condition plus an explanatory comment in the exact location identified in the issue; no unrelated modifications."
+    ],
+    "limitations": [
+      "No tests were added; the issue does not explicitly request them.",
+      "Runtime behavior was not executed; the assessment is based on reading the diff and the supplied source excerpt."
+    ]
+  },
+  "attempt": "attempts/P008/20261221-222349",
+  "recorded_at": "2026-12-21T19:23:55.014158+00:00"
+}

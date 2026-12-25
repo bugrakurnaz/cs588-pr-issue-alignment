@@ -1,0 +1,109 @@
+diff --git a/src/transformers/pipelines/automatic_speech_recognition.py b/src/transformers/pipelines/automatic_speech_recognition.py
+index cd759db..a55e7bd 100644
+--- a/src/transformers/pipelines/automatic_speech_recognition.py
++++ b/src/transformers/pipelines/automatic_speech_recognition.py
+@@ -400,8 +400,9 @@ class AutomaticSpeechRecognitionPipeline(ChunkPipeline):
+         if decoder_kwargs is not None:
+             postprocess_params["decoder_kwargs"] = decoder_kwargs
+         if return_timestamps is not None:
++            forward_params["return_timestamps"] = return_timestamps
+             postprocess_params["return_timestamps"] = return_timestamps
+-            if self.model.config.model_type == "whisper":
++            if return_timestamps and self.model.config.model_type == "whisper":
+                 # Whisper is highly specific, if we want timestamps, we need to
+                 # force whisper to output timestamp tokens, which means we need
+                 # to set this variable to prevent `no_timestamp_token` to be
+@@ -513,7 +514,7 @@ class AutomaticSpeechRecognitionPipeline(ChunkPipeline):
+                 processed["stride"] = stride
+             yield {"is_last": True, **processed, **extra}
+ 
+-    def _forward(self, model_inputs, generate_kwargs=None):
++    def _forward(self, model_inputs, generate_kwargs=None, return_timestamps=False):
+         if generate_kwargs is None:
+             generate_kwargs = {}
+ 
+@@ -547,7 +548,7 @@ class AutomaticSpeechRecognitionPipeline(ChunkPipeline):
+             stride = model_inputs.pop("stride", None)
+             tokens = self.model.generate(
+                 input_features=model_inputs.pop("input_features"),
+-                logits_processor=[WhisperTimeStampLogitsProcessor()],
++                logits_processor=[WhisperTimeStampLogitsProcessor()] if return_timestamps else None,
+                 **generate_kwargs,
+             )
+             out = {"tokens": tokens}
+diff --git a/tests/pipelines/test_pipelines_whisper_timestamp_control.py b/tests/pipelines/test_pipelines_whisper_timestamp_control.py
+new file mode 100644
+index 0000000..d03cd25
+--- /dev/null
++++ b/tests/pipelines/test_pipelines_whisper_timestamp_control.py
+@@ -0,0 +1,70 @@
++# Copyright 2023 The HuggingFace Team. All rights reserved.
++#
++# Licensed under the Apache License, Version 2.0 (the "License");
++# you may not use this file except in compliance with the License.
++# You may obtain a copy of the License at
++#
++#     http://www.apache.org/licenses/LICENSE-2.0
++#
++# Unless required by applicable law or agreed to in writing, software
++# distributed under the License is distributed on an "AS IS" BASIS,
++# WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
++# See the License for the specific language governing permissions and
++# limitations under the License.
++
++import unittest
++from types import SimpleNamespace
++from unittest.mock import Mock
++
++from transformers import AutomaticSpeechRecognitionPipeline
++from transformers.generation.logits_process import WhisperTimeStampLogitsProcessor
++from transformers.testing_utils import require_torch
++
++
++@require_torch
++class WhisperTimestampControlTests(unittest.TestCase):
++    def setUp(self):
++        # Exercise parameter routing and generation without remote model weights.
++        self.pipe = object.__new__(AutomaticSpeechRecognitionPipeline)
++        self.pipe.type = "seq2seq_whisper"
++        self.pipe.model = Mock(config=SimpleNamespace(model_type="whisper", forced_decoder_ids=[[1, 42]]))
++
++    def test_timestamp_processor_is_opt_in(self):
++        for requested in (None, False, True):
++            with self.subTest(return_timestamps=requested):
++                _, forward, postprocess = self.pipe._sanitize_parameters(return_timestamps=requested)
++                features = object()
++                stride = (16000, 1000, 1000)
++                output = self.pipe._forward(
++                    {"input_features": features, "is_last": True, "stride": stride}, **forward
++                )
++                kwargs = self.pipe.model.generate.call_args.kwargs
++                self.assertIs(kwargs["input_features"], features)
++                self.assertIs(output["tokens"], self.pipe.model.generate.return_value)
++                self.assertEqual(output["stride"], stride)
++                self.assertTrue(output["is_last"])
++                if requested:
++                    self.assertEqual(len(kwargs["logits_processor"]), 1)
++                    self.assertIsInstance(kwargs["logits_processor"][0], WhisperTimeStampLogitsProcessor)
++                    self.assertIsNone(kwargs["forced_decoder_ids"])
++                else:
++                    self.assertIsNone(kwargs["logits_processor"])
++                    self.assertNotIn("forced_decoder_ids", kwargs)
++                self.assertEqual(self.pipe.model.config.forced_decoder_ids, [[1, 42]])
++                self.assertEqual(postprocess.get("return_timestamps"), requested)
++
++    def test_explicit_decoder_prompt_is_preserved(self):
++        prompt = [[1, 43], [2, 44]]
++        for requested in (False, True):
++            with self.subTest(return_timestamps=requested):
++                _, forward, _ = self.pipe._sanitize_parameters(
++                    return_timestamps=requested, generate_kwargs={"forced_decoder_ids": prompt}
++                )
++                self.pipe._forward({"input_features": object(), "is_last": True}, **forward)
++                self.assertEqual(self.pipe.model.generate.call_args.kwargs["forced_decoder_ids"], prompt)
++
++    def test_call_can_disable_constructor_timestamps(self):
++        _, defaults, _ = self.pipe._sanitize_parameters(return_timestamps=True)
++        _, overrides, _ = self.pipe._sanitize_parameters(return_timestamps=False)
++        self.pipe._forward({"input_features": object(), "is_last": True}, **dict(defaults, **overrides))
++        self.assertIsNone(self.pipe.model.generate.call_args.kwargs["logits_processor"])

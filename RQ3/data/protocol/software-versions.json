@@ -1,0 +1,11 @@
+{
+  "oss": {
+    "ollama_version": {
+      "version": "0.40.22"
+    },
+    "codex_version": "codex-cli 0.179.0-alpha.5.1",
+    "codex_binary_sha256": "226621cc5defa64283db7e38f9dca4ce3a83fc0502101b30a6f17a95eef19991"
+  },
+  "sol_cli_binary_digest": null,
+  "qualification": "The recorded OSS software identity does not independently establish the earlier Sol binary identity."
+}

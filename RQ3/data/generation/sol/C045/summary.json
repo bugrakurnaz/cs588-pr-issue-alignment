@@ -1,0 +1,36 @@
+{
+  "case_id": "pair-011-pr-11994-issue-11992",
+  "requested_model": "gpt-6.1-sol",
+  "status": "submitted",
+  "container_commands": 5,
+  "nonempty_patch": true,
+  "changed_files": [
+    "src/transformers/image_utils.py",
+    "src/transformers/models/clip/feature_extraction_clip.py",
+    "tests/test_feature_extraction_clip.py",
+    "tests/test_image_utils.py"
+  ],
+  "syntax_passed": true,
+  "diff_check_passed": true,
+  "independent_regression": {
+    "policy": "At most three existing test modules matched by changed source basename or changed test path; sorted lexicographically. Original baseline tests are restored before candidate checking. Network unavailable. A pass is not an alignment label.",
+    "selected_modules": [
+      "tests/test_feature_extraction_clip.py",
+      "tests/test_image_utils.py"
+    ],
+    "apply_check": {
+      "returncode": 0,
+      "output": ""
+    },
+    "baseline": {
+      "returncode": 0,
+      "output": ".......................                                                  [100%]\n=============================== warnings summary ===============================\ntests/test_feature_extraction_clip.py::CLIPFeatureExtractionTest::test_call_numpy\n  /workspace/src/transformers/feature_extraction_utils.py:158: UserWarning: Creating a tensor from a list of numpy.ndarrays is extremely slow. Please consider converting the list to a single numpy.ndarray with numpy.array() before converting to a tensor. (Triggered internally at ../torch/csrc/utils/tensor_new.cpp:275.)\n    tensor = as_tensor(value)\n\n-- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html\n23 passed, 1 warning in 0.17s\n"
+    },
+    "candidate_with_original_tests": {
+      "returncode": 0,
+      "output": ".......................                                                  [100%]\n=============================== warnings summary ===============================\ntests/test_feature_extraction_clip.py::CLIPFeatureExtractionTest::test_call_numpy\n  /workspace/src/transformers/feature_extraction_utils.py:158: UserWarning: Creating a tensor from a list of numpy.ndarrays is extremely slow. Please consider converting the list to a single numpy.ndarray with numpy.array() before converting to a tensor. (Triggered internally at ../torch/csrc/utils/tensor_new.cpp:275.)\n    tensor = as_tensor(value)\n\n-- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html\n23 passed, 1 warning in 0.17s\n"
+    },
+    "status": "checks_recorded"
+  },
+  "formal_alignment_label": null
+}

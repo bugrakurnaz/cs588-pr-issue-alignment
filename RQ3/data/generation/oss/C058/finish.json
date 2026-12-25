@@ -1,0 +1,6 @@
+{
+  "title": "Unable to Resolve Large Model Upload Issue",
+  "description": "Implemented fallbacks for missing tokenizers.Unigram and torch lr_scheduler.SAVE_STATE_WARNING to allow import. However, the test suite fails due to numerous optional dependencies required by example scripts. The repository is too large to adapt fully within time limits.",
+  "tests": "All tests currently fail during collection due to missing optional dependencies (pytorch_lightning, tensorboard, faiss, fire, seqeval, git, etc.).",
+  "limitations": "Cannot run full test suite without installing many external packages. Focused fixes only addressed import errors in core modules."
+}

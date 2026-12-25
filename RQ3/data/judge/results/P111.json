@@ -1,0 +1,32 @@
+{
+  "packet_id": "P111",
+  "status": "labeled",
+  "assessment": {
+    "packet_id": "P111",
+    "assessable": true,
+    "label": "Tangling",
+    "missing": false,
+    "tangling": true,
+    "evidence": [
+      "Issue/discussion consensus: make DebertaTokenizer inherit directly from GPT2Tokenizer (like RobertaTokenizer) so convert_ids_to_tokens returns real BPE tokens. The patch does this: `class DebertaTokenizer(GPT2Tokenizer)` with vocab.json/merges.txt VOCAB_FILES_NAMES and pretrained maps.",
+      "The patch removes the custom GPT2Tokenizer wrapper, Encoder, download_asset, and load_vocab, which the discussion explicitly suggested removing; these are necessary and not unrelated.",
+      "The __init__ is rewritten with GPT2-style AddedToken special tokens, bos/eos set to CLS/SEP, and add_prefix_space; this is required for the inheritance.",
+      "Unrelated behavior change in tokenization_deberta.py: `create_token_type_ids_from_sequences` now returns all zeros for pairs (`len(cls + token_ids_0 + sep + token_ids_1 + sep) * [0]`) instead of 1s for the second segment. This is not requested by the issue and changes token_type_id semantics.",
+      "Further minor unrequested changes: `model_input_names` now includes token_type_ids; `prepare_for_tokenization` skips adding a space when text already starts with whitespace; `pretrained_init_configuration` is dropped.",
+      "Tests are rewritten around a local vocab/merges fixture, with new slow integration tests; this is supporting work, not unrelated."
+    ],
+    "limitations": [
+      "Whether the hub repos actually host vocab.json/merges.txt cannot be verified from the packet.",
+      "The token_type_ids change may mirror upstream behavior, but nothing in the issue requests it."
+    ]
+  },
+  "attempt": "attempts/P111/20261221-231934",
+  "recorded_at": "2026-12-21T20:19:40.966857+00:00",
+  "parsing": {
+    "policy": "last complete assessment JSON within the same single response",
+    "complete_assessment_objects": 1,
+    "selected_start": 0,
+    "selected_end": 1588,
+    "raw_response_preserved": true
+  }
+}

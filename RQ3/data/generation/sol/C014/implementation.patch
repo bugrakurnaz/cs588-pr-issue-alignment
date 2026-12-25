@@ -1,0 +1,66 @@
+diff --git a/src/transformers/models/auto/tokenization_auto.py b/src/transformers/models/auto/tokenization_auto.py
+index db70c75..4e7ade4 100644
+--- a/src/transformers/models/auto/tokenization_auto.py
++++ b/src/transformers/models/auto/tokenization_auto.py
+@@ -368,8 +368,13 @@ class AutoTokenizer:
+             tokenizer_class_py, tokenizer_class_fast = TOKENIZER_MAPPING[type(config)]
+             if tokenizer_class_fast and (use_fast or tokenizer_class_py is None):
+                 return tokenizer_class_fast.from_pretrained(pretrained_model_name_or_path, *inputs, **kwargs)
+-            else:
++            elif tokenizer_class_py is not None:
+                 return tokenizer_class_py.from_pretrained(pretrained_model_name_or_path, *inputs, **kwargs)
++            else:
++                raise ValueError(
++                    "This tokenizer cannot be instantiated. Please make sure you have `sentencepiece` installed "
++                    "in order to use this tokenizer."
++                )
+ 
+         raise ValueError(
+             "Unrecognized configuration class {} to build an AutoTokenizer.\n"
+diff --git a/tests/test_tokenization_auto.py b/tests/test_tokenization_auto.py
+index 4fb7ece..1fdcde2 100644
+--- a/tests/test_tokenization_auto.py
++++ b/tests/test_tokenization_auto.py
+@@ -15,6 +15,7 @@
+ 
+ 
+ import unittest
++from unittest.mock import Mock, patch
+ 
+ from transformers import (
+     BERT_PRETRAINED_CONFIG_ARCHIVE_MAP,
+@@ -29,6 +30,7 @@ from transformers import (
+ )
+ from transformers.models.auto.configuration_auto import AutoConfig
+ from transformers.models.auto.tokenization_auto import TOKENIZER_MAPPING
++from transformers.models.marian.configuration_marian import MarianConfig
+ from transformers.models.roberta.configuration_roberta import RobertaConfig
+ from transformers.testing_utils import (
+     DUMMY_DIFF_TOKENIZER_IDENTIFIER,
+@@ -40,6 +42,26 @@ from transformers.testing_utils import (
+ 
+ 
+ class AutoTokenizerTest(unittest.TestCase):
++    def test_tokenizer_missing_sentencepiece(self):
++        # Simulate the mapping when SentencePiece is unavailable, without downloads.
++        with patch.dict(TOKENIZER_MAPPING, {MarianConfig: (None, None)}):
++            for use_fast in (True, False):
++                with self.subTest(use_fast=use_fast):
++                    with self.assertRaisesRegex(ValueError, "sentencepiece.*installed"):
++                        AutoTokenizer.from_pretrained("unused", config=MarianConfig(), use_fast=use_fast)
++
++    def test_tokenizer_available_implementation_fallback(self):
++        for use_fast in (True, False):
++            for slow_available, fast_available in ((True, False), (False, True), (True, True)):
++                with self.subTest(use_fast=use_fast, slow=slow_available, fast=fast_available):
++                    slow_tokenizer = Mock() if slow_available else None
++                    fast_tokenizer = Mock() if fast_available else None
++                    expected = fast_tokenizer if fast_available and (use_fast or not slow_available) else slow_tokenizer
++                    with patch.dict(TOKENIZER_MAPPING, {MarianConfig: (slow_tokenizer, fast_tokenizer)}):
++                        tokenizer = AutoTokenizer.from_pretrained("unused", config=MarianConfig(), use_fast=use_fast)
++                    self.assertIs(tokenizer, expected.from_pretrained.return_value)
++                    expected.from_pretrained.assert_called_once_with("unused")
++
+     @slow
+     def test_tokenizer_from_pretrained(self):
+         for model_name in (x for x in BERT_PRETRAINED_CONFIG_ARCHIVE_MAP.keys() if "japanese" not in x):

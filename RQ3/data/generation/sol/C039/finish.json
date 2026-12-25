@@ -1,0 +1,6 @@
+{
+  "title": "Add TensorFlow DeBERTa-v2 multiple-choice support",
+  "description": "Implement TFDebertaV2ForMultipleChoice with DeBERTa pooling, configurable dropout, choice logits and classification loss. Support choice-shaped token inputs and embeddings, tuple/dictionary outputs, and dynamic choice counts. Register the model with TFAutoModelForMultipleChoice, expose public and optional-dependency exports, and document the class. Add regression coverage for auto construction, loss/output shapes, embeddings, graph execution, and local save/reload.",
+  "tests": "Passed: git diff --check; Python compileall for implementation and test; utils/check_dummies.py; utils/check_inits.py; python -m pytest tests/models/deberta_v2/test_modeling_deberta_v2.py -k test_config -q (1 passed). Attempted TensorFlow multiple-choice test (1 skipped because TensorFlow is unavailable).",
+  "limitations": "TensorFlow is not installed, so new runtime behavior and local TensorFlow save/reload tests could not be executed. Remote pretrained checkpoint loading was not tested; network and model weights are unavailable."
+}

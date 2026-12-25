@@ -1,0 +1,33 @@
+{
+  "container": null,
+  "volume": null,
+  "dependency_volume": null,
+  "image": "sha256:0954eb3d9712909cca07991adaec51b54879366f0a174e19f8d8e3d343b94390",
+  "writable": true,
+  "case_id": "pair-131-pr-8324-issue-7398",
+  "source": "${ORIGINAL_PROJECT_ROOT}/agent-environment/cache/campaign-v2-snapshots/638c0b7c5085b162b656d4b8289c6c32a9949a51",
+  "snapshot": {
+    "base_sha": "638c0b7c5085b162b656d4b8289c6c32a9949a51",
+    "archive_url": "https://codeload.github.com/huggingface/transformers/tar.gz/638c0b7c5085b162b656d4b8289c6c32a9949a51",
+    "archive_sha256": "f6b77809d5d01089557a32d8725ae47c9d91ca6bf33d186c3d4745219ffa87c6",
+    "starting_commit": "76dc88b6fba76ead0758657ac24c90c2d9f0bc4c",
+    "starting_tree": "c5bdbc43a177aa5f157e4005aa89ce4850dd60b9",
+    "file_count": 1465,
+    "uncompressed_bytes": 17142096,
+    "original_git_history_included": false,
+    "remotes": []
+  },
+  "profile": {
+    "image_id": "sha256:0954eb3d9712909cca07991adaec51b54879366f0a174e19f8d8e3d343b94390",
+    "tokenizers": "0.8.1rc2 (base image)",
+    "overlay_available": false,
+    "required": "tokenizers==0.9.2",
+    "limitation": "No compatible wheel in the bounded prepared version set; runtime checks may be unavailable."
+  },
+  "commands": 11,
+  "started_at": 1797666328.108427,
+  "status": "submitted",
+  "requested_model": "gpt-oss:20b",
+  "ended_at": 1797666373.82056,
+  "cleaned_up_at": 1797666377.672704
+}

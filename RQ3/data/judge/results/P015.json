@@ -1,0 +1,21 @@
+{
+  "packet_id": "P015",
+  "status": "labeled",
+  "assessment": {
+    "packet_id": "P015",
+    "assessable": true,
+    "label": "Tangling + Missing",
+    "missing": true,
+    "tangling": true,
+    "evidence": [
+      "The issue requires fixing the examples (e.g. run_clm_no_trainer.py) so that the embedding resize to tokenizer length does not shrink the OPT embeddings (50272 -> 50265) and break load_state_dict. The maintainer says 'we can fix the example instead'.",
+      "The patch only adds a new file jax/__init__.py, a dummy jax module stub. It modifies no example scripts and does not change the embedding resize logic.",
+      "The dummy jax module is unrelated to the embedding/tokenizer size mismatch and is not requested anywhere in the issue or discussion."
+    ],
+    "limitations": [
+      "No historical source files were supplied, but the patch clearly doesn't touch any relevant code."
+    ]
+  },
+  "attempt": "attempts/P015/20261221-222442",
+  "recorded_at": "2026-12-21T19:24:46.286480+00:00"
+}

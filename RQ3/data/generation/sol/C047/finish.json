@@ -1,0 +1,6 @@
+{
+  "title": "Apply Whisper timestamp processing only when requested",
+  "description": "Route return_timestamps to the ASR forward pass and only enable WhisperTimeStampLogitsProcessor when timestamps are requested. Preserve forced decoder prompts when return_timestamps=False. Add offline regression tests for default, enabled, disabled, explicit prompts, and per-call timestamp overrides.",
+  "tests": "Focused pytest suite: 3 passed. Against original source: 2 failed, 1 passed, confirming regression coverage. git diff --check passed.",
+  "limitations": "Existing ASR test module could not collect because installed huggingface_hub lacks set_access_token. Real pretrained audio transcription was not tested; network and model weights are unavailable."
+}

@@ -1,0 +1,48 @@
+{
+  "case_id": "pair-026-pr-6847-issue-6720",
+  "dataset_index": 26,
+  "pr_id": 6847,
+  "issue_id": 6720,
+  "repository": "huggingface/transformers",
+  "metadata_status": "ready",
+  "development_candidate": false,
+  "base_commit": "d2f9cb838ec1ed7f62ddfb850dccd223e19441ad",
+  "base_commit_date": "2020-08-31T10:52:47.000-04:00",
+  "pr_opened_at": "2020-08-31T14:59:45Z",
+  "issue_created_at": "2020-08-25T15:46:38Z",
+  "eligible_for_generation": true,
+  "eligibility_reason": "ready",
+  "temporal_flags": {
+    "base_after_pr_open": false,
+    "archived_issue_body_asof_unverified": true,
+    "pre_pr_discussion_incomplete": false,
+    "excluded_later_edited_comments": [],
+    "archived_issue_body_references_human_pr": false
+  },
+  "agent_input": {
+    "issue_title": "Resuming training from a checkpoint on Windows does not resume at the correct global_step",
+    "issue_body": "### Who can help\r\nTrainer: @sgugger\r\n\r\n\r\n## Information\r\n\r\nI've noticed that resuming training from a checkpoint on Windows fails to start at the right global step (though learning rate, loss, etc continue from where the training left off). The same doesn't happen under macOS.\r\n\r\n## Solution?\r\n\r\nI think the issue is in Trainer.train, specifically this line:\r\n`self.global_step = int(model_path.split(\"-\")[-1].split(\"/\")[0])`\r\n\r\nAnd it seems to work as expected by swapping `\"/\"` with `os.sep`\r\n\r\n",
+    "pre_pr_comments": [
+      {
+        "created_at": "2020-08-25T17:30:16Z",
+        "body": "Seems wrong indeed. Would you mind fixing with a PR?"
+      },
+      {
+        "created_at": "2020-08-25T17:49:39Z",
+        "body": "I'm embarrassed to say I'm not super familiar with git or open source collaboration in general, so even though it seems super trivial, I'm worried I'll mess something up. "
+      },
+      {
+        "created_at": "2020-08-25T18:48:04Z",
+        "body": "I can fix this but it'll be next week as I'm off tonight and tying a few other loose ends."
+      },
+      {
+        "created_at": "2020-08-25T18:52:48Z",
+        "body": "Thank you! I'm in no personal rush – I got my aborted training to resume. I just wanted someone on the project to know about the problem/solution I found. "
+      }
+    ]
+  },
+  "source_urls": {
+    "pull": "https://github.com/huggingface/transformers/pull/6847",
+    "issue": "https://github.com/huggingface/transformers/issues/6720"
+  }
+}

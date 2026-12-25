@@ -1,0 +1,4 @@
+{
+  "returncode": 2,
+  "output": "boto3/__init__.py:16: new blank line at EOF.\nbotocore/config.py:9: new blank line at EOF.\nbotocore/exceptions.py:7: new blank line at EOF.\n"
+}

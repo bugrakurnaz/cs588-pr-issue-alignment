@@ -1,0 +1,31 @@
+{
+  "case_id": "pair-187-pr-29486-issue-29475",
+  "dataset_index": 187,
+  "pr_id": 29486,
+  "issue_id": 29475,
+  "repository": "huggingface/transformers",
+  "metadata_status": "ready",
+  "development_candidate": false,
+  "base_commit": "0ad770c3733f9478a8d9d0bc18cc6143877b47a2",
+  "base_commit_date": "2024-02-29T11:25:16.000+01:00",
+  "pr_opened_at": "2024-03-06T15:07:54Z",
+  "issue_created_at": "2024-03-06T05:25:38Z",
+  "eligible_for_generation": true,
+  "eligibility_reason": "ready",
+  "temporal_flags": {
+    "base_after_pr_open": false,
+    "archived_issue_body_asof_unverified": true,
+    "pre_pr_discussion_incomplete": false,
+    "excluded_later_edited_comments": [],
+    "archived_issue_body_references_human_pr": false
+  },
+  "agent_input": {
+    "issue_title": "Whisper Inference in BF16 precision.",
+    "issue_body": "### System Info\n\nA google colab instance.\n\n### Who can help?\n\n@sanchit-gandhi \n\n### Information\n\n- [X] The official example scripts\n- [ ] My own modified scripts\n\n### Tasks\n\n- [X] An officially supported task in the `examples` folder (such as GLUE/SQuAD, ...)\n- [ ] My own task or dataset (give details below)\n\n### Reproduction\n\nMy sample code:\r\n```py\r\nimport torch\r\nfrom transformers import pipeline\r\n\r\ndevice = \"cpu\"\r\n\r\npipe = pipeline(\r\n  \"automatic-speech-recognition\",\r\n  model = \"openai/whisper-base\",\r\n  device=device,\r\n  torch_dtype = torch.bfloat16,\r\n)\r\n\r\nsample = \"/content/sample.mp3\"\r\n\r\nprediction = pipe(sample)[\"text\"]\r\nprint(prediction)\r\n```\n\n### Expected behavior\n\nI used the sample pipeline code from the huggingface whisper samples and in the dtype argument for the pipeline i wanted the inference to run in BF16 precision. Below is the error i encountered. \r\n\r\n>RuntimeError: Input type (torch.FloatTensor) and weight type (CPUBFloat16Type) should be the same or input should be a MKLDNN tensor and weight is a dense tensor",
+    "pre_pr_comments": []
+  },
+  "source_urls": {
+    "pull": "https://github.com/huggingface/transformers/pull/29486",
+    "issue": "https://github.com/huggingface/transformers/issues/29475"
+  }
+}

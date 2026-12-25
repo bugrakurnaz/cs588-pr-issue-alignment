@@ -1,0 +1,12 @@
+diff --git a/src/transformers/models/auto/modeling_auto.py b/src/transformers/models/auto/modeling_auto.py
+index 77422bc3cbc9..e33b5e6ed31f 100644
+--- a/src/transformers/models/auto/modeling_auto.py
++++ b/src/transformers/models/auto/modeling_auto.py
+@@ -411,6 +411,7 @@
+         (DistilBertConfig, DistilBertForMaskedLM),
+         (AlbertConfig, AlbertForMaskedLM),
+         (BartConfig, BartForConditionalGeneration),
++        (MBartConfig, MBartForConditionalGeneration),
+         (CamembertConfig, CamembertForMaskedLM),
+         (XLMRobertaConfig, XLMRobertaForMaskedLM),
+         (LongformerConfig, LongformerForMaskedLM),

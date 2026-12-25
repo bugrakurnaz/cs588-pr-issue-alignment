@@ -1,0 +1,60 @@
+{
+  "case_id": "pair-131-pr-8324-issue-7398",
+  "dataset_index": 131,
+  "pr_id": 8324,
+  "issue_id": 7398,
+  "repository": "huggingface/transformers",
+  "metadata_status": "ready",
+  "development_candidate": false,
+  "base_commit": "638c0b7c5085b162b656d4b8289c6c32a9949a51",
+  "base_commit_date": "2020-11-05T03:03:19.000-05:00",
+  "pr_opened_at": "2020-11-05T13:10:18Z",
+  "issue_created_at": "2020-09-25T17:20:08Z",
+  "eligible_for_generation": true,
+  "eligibility_reason": "ready",
+  "temporal_flags": {
+    "base_after_pr_open": false,
+    "archived_issue_body_asof_unverified": true,
+    "pre_pr_discussion_incomplete": false,
+    "excluded_later_edited_comments": [],
+    "archived_issue_body_references_human_pr": false
+  },
+  "agent_input": {
+    "issue_title": "Uploading/Sharing large models to HuggingFace",
+    "issue_body": "Hi,\r\n\r\nI am trying to upload a `t5-3b` based model to HuggingFace. The folder to upload has 11G.\r\nWhen I am uploading, it will gives `'Connection aborted.', BrokenPipeError(32, 'Broken pipe')`.\r\nDoes it because the model is too large and there is a limitation? How could I deal with that?\r\nThank you for your help!",
+    "pre_pr_comments": [
+      {
+        "created_at": "2020-09-25T20:43:20Z",
+        "body": "There is no limit to the file sizes on the model hub, however, for uploads that large and if your connection is even slightly unstable, it can indeed fail.\r\n\r\nIf you have another host (S3 bucket or whatever) you can upload the file to, I can handle `cp`ing it to your namespace on huggingface.co"
+      },
+      {
+        "created_at": "2020-09-25T22:41:05Z",
+        "body": "Actually It will abort at the very beginning of uploading process for the large file every time. All my other smaller models could be uploaded smoothly. so I feel it might not be my network issue.\r\nMy `pytorch_model.bin` is about 11G. I tried to use `truncate` to truncate the file size and noticed that I will keep aborting until I `truncate` the file to 5G"
+      },
+      {
+        "created_at": "2020-09-25T22:59:19Z",
+        "body": "Btw, we have a public google cloud storage host. Does it work for you if i am still not able to upload the model?"
+      },
+      {
+        "created_at": "2020-09-28T11:24:45Z",
+        "body": "I can indeed reproduce. For now, can you upload to a GCS or S3 bucket, post the url here, and I'll cp the file? \r\n\r\nWill take a note to investigate/fix this in the future."
+      },
+      {
+        "created_at": "2020-09-29T01:49:57Z",
+        "body": "```\r\ngs://ron-random/castorini/monot5-3b-med-msmarco/\r\ngs://ron-random/castorini/monot5-3b-msmarco/\r\n```\r\nCould you help us cp these two models to our organization `castorini`\r\n\r\nThank you very much for your help!"
+      },
+      {
+        "created_at": "2020-09-29T08:30:52Z",
+        "body": "Here you go: https://huggingface.co/castorini"
+      },
+      {
+        "created_at": "2020-09-29T08:39:49Z",
+        "body": "Will close this for now but we are tracking the \"large file upload\" issue internally"
+      }
+    ]
+  },
+  "source_urls": {
+    "pull": "https://github.com/huggingface/transformers/pull/8324",
+    "issue": "https://github.com/huggingface/transformers/issues/7398"
+  }
+}

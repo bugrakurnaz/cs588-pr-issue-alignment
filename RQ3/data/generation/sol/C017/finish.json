@@ -1,0 +1,6 @@
+{
+  "title": "Defer TensorFlow import in trainer utilities",
+  "description": "Move TensorFlow import into set_seed so importing TrainingArguments does not eagerly load TensorFlow alongside torch_xla, avoiding the reported TPU framework import conflict. Add a fresh-interpreter regression test that rejects TensorFlow imports even when TensorFlow availability is enabled.",
+  "tests": "python -m pytest -q tests/test_trainer_utils.py: 14 passed (3 deprecation warnings). Regression test confirmed failing against original source. Python/NumPy/PyTorch seed reproducibility check passed. git diff --check passed.",
+  "limitations": "No TPU hardware or TensorFlow runtime validation was available; the native TPU crash could not be reproduced directly. Explicitly seeding TensorFlow still imports it as intended."
+}

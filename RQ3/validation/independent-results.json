@@ -1,0 +1,106 @@
+{
+  "status": "PASS",
+  "primary_distributions": {
+    "human_pr_final_label": {
+      "Tangling": 10,
+      "Exact": 41,
+      "Missing": 8,
+      "Tangling + Missing": 1
+    },
+    "generated_pr_final_label": {
+      "Exact": 48,
+      "Missing": 7,
+      "Tangling + Missing": 2,
+      "Tangling": 3
+    }
+  },
+  "paired_tests": {
+    "exact": {
+      "table": [
+        [
+          5,
+          14
+        ],
+        [
+          7,
+          34
+        ]
+      ],
+      "difference_percentage_points": 11.666666666666666,
+      "p": 0.18924713134765625,
+      "p_fraction": "24805/131072",
+      "holm_p": 0.3784942626953125
+    },
+    "any_tangling": {
+      "table": [
+        [
+          44,
+          5
+        ],
+        [
+          11,
+          0
+        ]
+      ],
+      "difference_percentage_points": -10.0,
+      "p": 0.210113525390625,
+      "p_fraction": "6885/32768",
+      "holm_p": 0.3784942626953125
+    }
+  },
+  "bootstrap_CIs": {
+    "False": {
+      "exact": [
+        -3.3333333333333335,
+        26.666666666666668
+      ],
+      "any_tangling": [
+        -23.333333333333332,
+        3.3333333333333335
+      ]
+    },
+    "True": {
+      "exact": [
+        1.6666666666666667,
+        21.666666666666668
+      ],
+      "any_tangling": [
+        -16.666666666666664,
+        -3.3333333333333335
+      ]
+    }
+  },
+  "automated_counts": {
+    "human": {
+      "Exact": 26,
+      "Tangling + Missing": 4,
+      "Tangling": 20,
+      "Missing": 10
+    },
+    "gpt-6.1-sol": {
+      "Exact": 42,
+      "Tangling": 10,
+      "Tangling + Missing": 2,
+      "Missing": 6
+    },
+    "gpt-oss-20b-original": {
+      "No generated patch": 30,
+      "Exact": 4,
+      "Tangling + Missing": 20,
+      "Tangling": 2,
+      "Missing": 4
+    }
+  },
+  "sol_automated_primary_agreement": 40,
+  "generation": {
+    "sol": {
+      "nonempty": 60,
+      "interrupted": 0
+    },
+    "oss": {
+      "nonempty": 30,
+      "interrupted": 2
+    }
+  },
+  "provenance_entries_verified": 2893
+}

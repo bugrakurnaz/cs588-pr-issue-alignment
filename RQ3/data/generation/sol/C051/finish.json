@@ -1,0 +1,6 @@
+{
+  "title": "Restrict Trainer model card creation to world process zero",
+  "description": "Add an early world-process-zero guard to Trainer.create_model_card to prevent distributed workers from racing to write README.md. Add local regression tests covering main-process creation and non-main-process no-op behavior, including preservation of an existing README.",
+  "tests": "python -m pytest tests/test_trainer_model_card.py -q: 2 passed. git diff --check: passed. Initial collection of tests/test_trainer.py failed because installed huggingface_hub does not export login.",
+  "limitations": "No multi-GPU execution was performed; process roles are mocked in focused CPU tests. The broader Trainer test module is blocked by the existing huggingface_hub dependency incompatibility."
+}

@@ -1,0 +1,24 @@
+{
+  "pr": "31254",
+  "case": "pair-132-pr-31254-issue-31251",
+  "actual_diff_base": "940fde8dafaecb8f17b588c5078291f1c1a420c8",
+  "ai_generation_base": "d521ba579741330d5ccb55e5dd1e35ab4017dc36",
+  "compare_url": "https://api.github.com/repos/huggingface/transformers/compare/940fde8dafaecb8f17b588c5078291f1c1a420c8...14fd38cc353e8ffacc060e87a6a86816e0314e86",
+  "files": [
+    {
+      "path": "src/transformers/generation/utils.py",
+      "url": "https://raw.githubusercontent.com/huggingface/transformers/940fde8dafaecb8f17b588c5078291f1c1a420c8/src/transformers/generation/utils.py",
+      "git_blob_sha1": "967980c714fe097a3ea59e87a83a15ac2684343d",
+      "diff_old_blob_prefix": "967980c714fe",
+      "sha256": "27e6c11ebde2be9cbc9c596874e0256fb1402f243ec42cff6dccdd219f8a7da8"
+    },
+    {
+      "path": "tests/generation/test_framework_agnostic.py",
+      "url": "https://raw.githubusercontent.com/huggingface/transformers/940fde8dafaecb8f17b588c5078291f1c1a420c8/tests/generation/test_framework_agnostic.py",
+      "git_blob_sha1": "f4f13dd8d555ea751d1c9683433118572ca4762d",
+      "diff_old_blob_prefix": "f4f13dd8d555",
+      "sha256": "62c4b5a6198d2405c5cfdb8da9c5ba69547a37fc6edb023e052611d4bd513adb"
+    }
+  ],
+  "note": "Authentic human net diff context; no patch changed or fuzzy application allowed"
+}

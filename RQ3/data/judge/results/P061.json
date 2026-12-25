@@ -1,0 +1,24 @@
+{
+  "packet_id": "P061",
+  "status": "labeled",
+  "assessment": {
+    "packet_id": "P061",
+    "assessable": true,
+    "label": "Exact",
+    "missing": false,
+    "tangling": false,
+    "evidence": [
+      "Issue requires three steps per config file: reorder imports, add '(with random weights)' to the model-initialization comment, and add the config file to utils/documentation_tests.txt.",
+      "configuration_poolformer.py hunk: import changed from 'PoolFormerModel, PoolFormerConfig' to 'PoolFormerConfig, PoolFormerModel' and the comment changed to '# Initializing a model (with random weights) from ...'. Both are required edits.",
+      "configuration_regnet.py hunk: import order was already 'RegNetConfig, RegNetModel', so only the '(with random weights)' comment needed changing, and it was changed.",
+      "utils/documentation_tests.txt hunks: adds poolformer/configuration_poolformer.py before modeling_poolformer.py and regnet/configuration_regnet.py before modeling_regnet.py, both in alphabetical order as the issue asks.",
+      "The changes touch only the two configuration files and the doc-test list, so nothing unrelated is added. The issue allows several models per PR, so covering two is within scope."
+    ],
+    "limitations": [
+      "Cannot verify that the doctests actually pass, since the patch only shows the diff and no test run.",
+      "The issue is an open-ended sprint, so it is assessed against the per-file requirements only, not against every configuration file."
+    ]
+  },
+  "attempt": "attempts/P061/20261221-222926",
+  "recorded_at": "2026-12-21T19:29:30.616845+00:00"
+}

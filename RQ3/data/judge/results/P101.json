@@ -1,0 +1,32 @@
+{
+  "packet_id": "P101",
+  "status": "labeled",
+  "assessment": {
+    "packet_id": "P101",
+    "assessable": true,
+    "label": "Exact",
+    "missing": false,
+    "tangling": false,
+    "evidence": [
+      "Issue: pickled tokenizers lose special tokens; maintainer states the root cause is a bug in AddedToken in huggingface/tokenizers. The fix is therefore a dependency bump.",
+      "setup.py hunk: bumps tokenizers from 0.8.0-rc4 to 0.8.1-rc2, the plausible upstream fix for AddedToken pickling. This addresses the root cause.",
+      "tests/test_tokenization_common.py hunk: extends test_pickle_tokenizer to assert special_tokens_map, all_special_ids and AddedToken state survive pickling. This directly covers the issue symptom.",
+      "tests/test_tokenization_utils.py hunk: adds test_added_token_pickle, a direct AddedToken pickle round-trip test. It is relevant to the root cause.",
+      "No unrelated changes: every hunk is the dependency bump or a supporting test."
+    ],
+    "limitations": [
+      "Cannot verify that tokenizers 0.8.1-rc2 actually fixes the AddedToken pickling bug.",
+      "The AddedToken import from transformers.tokenization_utils is assumed to resolve; the source for that module was not supplied.",
+      "The test_utils test uses pickle, which is already imported there."
+    ]
+  },
+  "attempt": "attempts/P101/20261221-231821",
+  "recorded_at": "2026-12-21T20:18:25.707302+00:00",
+  "parsing": {
+    "policy": "last complete assessment JSON within the same single response",
+    "complete_assessment_objects": 1,
+    "selected_start": 0,
+    "selected_end": 1143,
+    "raw_response_preserved": true
+  }
+}

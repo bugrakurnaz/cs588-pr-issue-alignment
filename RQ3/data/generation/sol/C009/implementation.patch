@@ -1,0 +1,74 @@
+diff --git a/setup.py b/setup.py
+index eb8e6b2..a265ed4 100644
+--- a/setup.py
++++ b/setup.py
+@@ -114,7 +114,7 @@ setup(
+     packages=find_packages("src"),
+     install_requires=[
+         "numpy",
+-        "tokenizers == 0.8.0-rc4",
++        "tokenizers == 0.8.1-rc2",
+         # dataclasses for Python versions that don't have it
+         "dataclasses;python_version<'3.7'",
+         # utilities from PyPA to e.g. compare versions
+diff --git a/tests/test_tokenization_common.py b/tests/test_tokenization_common.py
+index d23de55..65fbc2a 100644
+--- a/tests/test_tokenization_common.py
++++ b/tests/test_tokenization_common.py
+@@ -24,6 +24,7 @@ from typing import TYPE_CHECKING, Dict, List, Tuple, Union
+ 
+ from transformers import PreTrainedTokenizer, PreTrainedTokenizerBase, PreTrainedTokenizerFast
+ from transformers.testing_utils import require_tf, require_torch, slow
++from transformers.tokenization_utils import AddedToken
+ 
+ 
+ if TYPE_CHECKING:
+@@ -232,6 +233,14 @@ class TokenizerTesterMixin:
+                 subwords_loaded = tokenizer_new.tokenize(text)
+ 
+                 self.assertListEqual(subwords, subwords_loaded)
++                self.assertEqual(tokenizer.special_tokens_map, tokenizer_new.special_tokens_map)
++                # Special tokens are deduplicated via a set, so their order can change.
++                self.assertCountEqual(tokenizer.all_special_ids, tokenizer_new.all_special_ids)
++                for name, token in tokenizer.special_tokens_map_extended.items():
++                    restored = tokenizer_new.special_tokens_map_extended[name]
++                    if isinstance(token, AddedToken):
++                        self.assertIsInstance(restored, AddedToken)
++                        self.assertEqual(token.__getstate__(), restored.__getstate__())
+ 
+     def test_added_tokens_do_lower_case(self):
+         # TODO(thom) activate fast tokenizer tests once Rust tokenizers accepts white spaces in added tokens
+diff --git a/tests/test_tokenization_utils.py b/tests/test_tokenization_utils.py
+index 2aa3f31..336b1ce 100644
+--- a/tests/test_tokenization_utils.py
++++ b/tests/test_tokenization_utils.py
+@@ -19,9 +19,29 @@ from typing import Callable, Optional
+ from transformers import BatchEncoding, BertTokenizer, BertTokenizerFast, PreTrainedTokenizer, TensorType
+ from transformers.testing_utils import require_tf, require_torch, slow
+ from transformers.tokenization_gpt2 import GPT2Tokenizer
++from transformers.tokenization_utils import AddedToken
+ 
+ 
+ class TokenizerUtilsTest(unittest.TestCase):
++    def test_added_token_pickle(self):
++        for protocol in range(2, pickle.HIGHEST_PROTOCOL + 1):
++            for single_word, lstrip, rstrip, normalized in [
++                (False, False, False, True),
++                (True, True, True, False),
++            ]:
++                with self.subTest(protocol=protocol, single_word=single_word):
++                    token = AddedToken(
++                        "<special>",
++                        single_word=single_word,
++                        lstrip=lstrip,
++                        rstrip=rstrip,
++                        normalized=normalized,
++                    )
++                    restored = pickle.loads(pickle.dumps(token, protocol=protocol))
++                    self.assertIsInstance(restored, AddedToken)
++                    self.assertEqual(str(token), str(restored))
++                    self.assertEqual(token.__getstate__(), restored.__getstate__())
++
+     def check_tokenizer_from_pretrained(self, tokenizer_class):
+         s3_models = list(tokenizer_class.max_model_input_sizes.keys())
+         for model_name in s3_models[:1]:

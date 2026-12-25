@@ -1,0 +1,114 @@
+{
+  "issue_title": "[Community Event] Docstring Sprint",
+  "issue_body": "**Docstring** is important to understand what inputs a function/method expect and the output format it returns ! \r\n\r\nThis issue is part of the **HACKTOBERFEST** event 🔥 . It is a call for contributions with the goal being to help `transformers` having the required and correct docstring, so users can  use it more smoothly.\r\n\r\nAdding/Fixing a docstring is a simple (possibly first) contribution to Transformers and most importantly a very important contribution to the Transformers community ❤️  .\r\n\r\nIf you're interested in making a (maybe first!) contribution, please read through the **Guide to contributing** below. Before starting work on it, please reply in this thread which file you'd like to take :)\r\n\r\n[An example of such PR](https://github.com/huggingface/transformers/pull/26636).\r\n\r\n### Guide to contributing:\r\n1. Ensure you've read our contributing [guidelines](https://github.com/huggingface/transformers/blob/master/CONTRIBUTING.md) 📜 \r\n2. Be sure you installed the development dependencies with `pip install -e \".[dev]\"`, as described in the contributor guidelines above, to ensure that the code quality tools in `make fixup` can run.\r\n3. Look at the file `utils/check_docstrings.py`:\r\n    - find the line `OBJECTS_TO_IGNORE =` \r\n    - choose a name in the list `OBJECTS_TO_IGNORE ` (**make sure it is not taken yet by someone in the comments of this issue**)\r\n    - **Claim the entry in this thread (confirm no one is working on it)** 🎯 \r\n    - Let's select **one single** entry for a PR, or at most the entries from the same model architecture (its config/tokenizer/model/processor objects)\r\n4. Remove the selected item (in step 3.) from `OBJECTS_TO_IGNORE`\r\n    - commit the changes\r\n5. run `python3 utils/check_docstrings.py --fix_and_overwrite`\r\n    - You might see something like:\r\n        - <img width=\"451\" alt=\"Screenshot 2023-10-06 174057\" src=\"https://github.com/huggingface/transformers/assets/2521628/750f241b-05e9-4970-8a20-f58a6d1192db\">\r\n    - commit the changes\r\n6. fill information where `<fill_type>` or `<fill_docstring>` appear:\r\n    - you can usually find the content to fill from other files (by searching the codebase)\r\n    - compared to step 5.), the output now looks like:\r\n        - <img width=\"305\" alt=\"Screenshot 2023-10-06 182359\" src=\"https://github.com/huggingface/transformers/assets/2521628/fa6c895e-ed56-468b-834c-490eefa0f954\">\r\n\r\n    - commit the changes\r\n7. run `utils/check_docstrings.py`\r\n    - make sure nothing change. Otherwise further work is required.\r\n8. run `make fixup`\r\n9. Open the PR \r\n    - with the title having format `[docstring] ... (entry name you work on) ...`\r\n    - wait CI to be green\r\n        - then tag me @ydshieh\r\n    - otherwise, try to fix the failing tests if possible 🙏 . If necessary, ping me for helping on this.\r\n\r\n**Looking forward to your contributions 🔥 ❤️ 🚀 !**",
+  "pre_pr_comments": [
+    {
+      "created_at": "2023-10-06T17:31:55Z",
+      "body": "Hi @ydshieh !, I would like to work on this issue. Can you please assign me? From the list of OBJECTS_TO_IGNORE, I would like to work on \"AlbertModel\""
+    },
+    {
+      "created_at": "2023-10-06T17:47:19Z",
+      "body": "Hi! I would like to work on 'BertGenerationConfig'."
+    },
+    {
+      "created_at": "2023-10-06T18:43:11Z",
+      "body": "Hi @ydshieh !,\r\nI would like to work on 'BartConfig'."
+    },
+    {
+      "created_at": "2023-10-06T18:43:56Z",
+      "body": "Hi @ydshieh, i would like to work on this issue, could assign me  'BertModel'."
+    },
+    {
+      "created_at": "2023-10-06T20:46:22Z",
+      "body": "I'll take DonutImageProcessor!"
+    },
+    {
+      "created_at": "2023-10-06T20:52:25Z",
+      "body": "Hi @ydshieh I can take care of `GPT2Config`, `GPT2Tokenize` , `GPT2TokenizerFast`,  `WhisperTokenizerFast` and  `WhisperTokenizer`. "
+    },
+    {
+      "created_at": "2023-10-06T21:06:08Z",
+      "body": "ZeroShotObjectDetectionPipeline"
+    },
+    {
+      "created_at": "2023-10-06T22:31:49Z",
+      "body": "is this issue is open or closed?\r\n"
+    },
+    {
+      "created_at": "2023-10-07T04:34:46Z",
+      "body": "i would like to work on `DPRConfig`."
+    },
+    {
+      "created_at": "2023-10-07T06:48:14Z",
+      "body": "I will be working on `SwinModel`."
+    },
+    {
+      "created_at": "2023-10-07T08:47:52Z",
+      "body": "i would like to work on `BartTokenizerFast`, `BarthezTokenizerFast`, `BertTokenizerFast`, `AlbertTokenizerFast`, `BigBirdTokenizerFast`, `BlenderbotSmallTokenizerFast`, `BlenderbotTokenizerFast`"
+    },
+    {
+      "created_at": "2023-10-07T10:50:03Z",
+      "body": "I will be working on `LlamaConfig`."
+    },
+    {
+      "created_at": "2023-10-07T16:44:38Z",
+      "body": "I'll work on `UniSpeechConfig`, `UniSpeechForCTC`, `UniSpeechSatConfig`, `UniSpeechSatForCTC`.\r\n\r\nEdit: Also working on `Wav2Vec2ForCTC`."
+    },
+    {
+      "created_at": "2023-10-07T16:57:13Z",
+      "body": "Hi @ydshieh, I'd like to work on `FlaxGPTNeoForCausalLM`, `FlaxGPTNeoModel`, `GPTNeoXConfig`,  and `GPTNeoXTokenizerFast`."
+    },
+    {
+      "created_at": "2023-10-08T03:07:23Z",
+      "body": "Interested in working on `AzureOpenAiAgent` and `Blip2VisionConfig` .  Just those for now maybe more further down the line."
+    },
+    {
+      "created_at": "2023-10-08T04:32:08Z",
+      "body": "I would like to work on `CodeLlamaTokenizer` and `CodeLlamaTokenizerFast`\r\n\r\n**Update Oct 13:** Also working on `RwkvConfig`"
+    },
+    {
+      "created_at": "2023-10-08T05:13:48Z",
+      "body": "I am trying to install dependencies using `python3 -m pip install -e \".[dev]\"` command in a separate conda environment on macbook m1 air but I am getting different errors different times. For example:\r\n\r\n> ERROR: Could not find a version that satisfies the requirement tensorflow-text<2.15; extra == \"dev\" (from transformers[dev]) (from versions: none)\r\n> ERROR: No matching distribution found for tensorflow-text<2.15; extra == \"dev\"\r\n\r\n\r\n> ERROR: Could not find a version that satisfies the requirement decord==0.6.0; extra == \"dev\" (from transformers[dev]) (from versions: none)\r\n> ERROR: No matching distribution found for decord==0.6.0; extra == \"dev\"\r\n\r\n\r\n@ydshieh Could you please help me here."
+    },
+    {
+      "created_at": "2023-10-08T05:46:14Z",
+      "body": "> I am trying to install dependencies using `python3 -m pip install -e \".[dev]\"` command in a separate conda environment on macbook m1 air but I am getting different errors different times. For example:...\r\n\r\nI am facing a similar problem i have referenced it here #26656 "
+    },
+    {
+      "created_at": "2023-10-08T06:01:11Z",
+      "body": "> I am trying to install dependencies using `python3 -m pip install -e \".[dev]\"` command in a separate conda environment on macbook m1 air but I am getting different errors different times. For example:...\r\n\r\nI am also facing a similar problem, also Mac with m1 chip. Referenced at #26666 "
+    },
+    {
+      "created_at": "2023-10-08T10:24:03Z",
+      "body": "Hi folks, there's actually no need to run `python3 -m pip install -e \".[dev]\"` cause this will attempt to install [all the dependencies](https://github.com/huggingface/transformers/blob/897a826d830e8b1e03eb482b165b5d88a7a08d5f/setup.py#L381-L389) on your environment, including Flax, PyTorch, TensorFlow, etc.\r\n\r\nUsually for your PR you won't need all of those, so I recommend to run `python3 -m pip install -e \".[dev-torch]\"` in case you're working on a PR that involves PyTorch model for instance."
+    },
+    {
+      "created_at": "2023-10-08T11:19:17Z",
+      "body": "I made a PR for `LlamaTokenizer` and `LlamaTokenizerFast`."
+    },
+    {
+      "created_at": "2023-10-08T18:50:40Z",
+      "body": "I'll take \r\n- `CLIPImageProcessor`\r\n- `CLIPSegTextConfig`, `CLIPSegVisionConfig`, `CLIPTextConfig`\r\n- and the rest of vanilla CLIP: `CLIPTokenizer`, `CLIPTokenizerFast`, `CLIPVisionConfig`"
+    },
+    {
+      "created_at": "2023-10-09T07:36:08Z",
+      "body": "Hi @ydshieh, raised PR for `SwinModel` #26679"
+    },
+    {
+      "created_at": "2023-10-09T10:55:41Z",
+      "body": "I'll be working on these\r\n- `Speech2Text2Config`\r\n- `Speech2Text2Tokenizer`\r\n- `Speech2TextConfig`\r\n- `Speech2TextTokenizer`"
+    },
+    {
+      "created_at": "2023-10-10T05:57:55Z",
+      "body": "[DOCSTRING]: `SamConfig`,     `SamPromptEncoderConfig`,"
+    },
+    {
+      "created_at": "2023-10-11T13:39:31Z",
+      "body": "I'll work on `BertGenerationTokenizer`"
+    },
+    {
+      "created_at": "2023-10-12T20:51:47Z",
+      "body": "CanineConfig"
+    }
+  ]
+}

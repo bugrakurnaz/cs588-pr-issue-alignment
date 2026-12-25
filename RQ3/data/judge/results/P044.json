@@ -1,0 +1,23 @@
+{
+  "packet_id": "P044",
+  "status": "labeled",
+  "assessment": {
+    "packet_id": "P044",
+    "assessable": true,
+    "label": "Exact",
+    "missing": false,
+    "tangling": false,
+    "evidence": [
+      "Issue error: AttributeError 'NoneType' has no attribute 'from_pretrained', which maintainers attribute to missing sentencepiece leaving tokenizer_class_py as None in TOKENIZER_MAPPING.",
+      "tokenization_auto.py hunk: the else branch now only calls tokenizer_class_py.from_pretrained when it is not None; otherwise raises a ValueError telling the user to install sentencepiece. This directly replaces the confusing AttributeError.",
+      "Tests: test_tokenizer_missing_sentencepiece patches the mapping with (None, None) and asserts the new ValueError; test_tokenizer_available_implementation_fallback verifies existing fast/slow selection is preserved. Both are supporting tests for the changed branch, not unrelated.",
+      "The user's literal code AutoTokenizer(...) misuse was addressed in discussion as incorrect usage, so no code change is needed for it."
+    ],
+    "limitations": [
+      "Tests were not run; the fix relies on the diff and the excerpted source.",
+      "The fast-only fallback for use_fast=False was already existing behavior (tokenizer_class_fast with py None); the test covers it without altering it."
+    ]
+  },
+  "attempt": "attempts/P044/20261221-222736",
+  "recorded_at": "2026-12-21T19:27:40.328833+00:00"
+}

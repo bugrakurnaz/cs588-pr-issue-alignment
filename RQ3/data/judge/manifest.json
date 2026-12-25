@@ -1,0 +1,1819 @@
+{
+  "created_at": "2026-12-21T19:21:48.858610+00:00",
+  "seed": 20261221,
+  "model": "claude-sonnet-5-5",
+  "effort": "medium",
+  "source_context_policy": "full files <=240 lines; otherwise all old hunks +/-40 lines; complete issue and diff",
+  "prompt_sha256": "8daf330b4fbecb9cc30067a1435ada3a8e601dcf9559847b53105d52cdbff089",
+  "harness_sha256": {
+    "campaign.py": "3689b37010b42fb53ee751b01ff09b85465f9b75552586d288da362de72bae92",
+    "pilot.py": "5af9f3987495fdb3d6c4f7a355f4a753254f1df73e77c83470078d566e73ba6d",
+    "response_parser.py": "ae8e2d56db9f0f7c0da3a100e596d4370d8868da19882b2f2b5554ef68544f16"
+  },
+  "records": [
+    {
+      "case_OPERATOR_ONLY": "pair-158-pr-5558-issue-5482",
+      "condition_OPERATOR_ONLY": "gpt-oss-20b-original",
+      "source_path_OPERATOR_ONLY": "agent-environment/oss-codex-60-v1/results/pair-158-pr-5558-issue-5482/implementation.patch",
+      "source_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "base_sha": "1bbc28bee719120f3b6f73dbe7dfe6f67e2e9fa7",
+      "generation_outcome": "no_generated_patch",
+      "packet_id": "P001"
+    },
+    {
+      "case_OPERATOR_ONLY": "pair-175-pr-24035-issue-23980",
+      "condition_OPERATOR_ONLY": "human",
+      "source_path_OPERATOR_ONLY": "agent-environment/claude-labeling-pilot/campaign-60x3-v1/human-diffs/24035.diff",
+      "source_sha256": "220793d547c4d03c713d181dd00f437b95ca42a8eba1e4d79b2dc71f0cb02dda",
+      "base_sha": "539e2281cd97c35ef4122757f26c88f44115fa94",
+      "generation_outcome": "nonempty_patch",
+      "packet_id": "P002",
+      "packet_sha256": "9ab9ffd67abe13e6f10f7b61f0641e8412fe487da310e8121520bd2389e71b6e"
+    },
+    {
+      "case_OPERATOR_ONLY": "pair-054-pr-17306-issue-17215",
+      "condition_OPERATOR_ONLY": "human",
+      "source_path_OPERATOR_ONLY": "agent-environment/claude-labeling-pilot/campaign-60x3-v1/human-diffs/17306.diff",
+      "source_sha256": "c35e83c4b35f67ba09622de8a4c1a59b72879cb24b46558ce9dfce2219fe82a2",
+      "base_sha": "6589e510fa4e6c442059de2fab84752535de9b23",
+      "generation_outcome": "nonempty_patch",
+      "packet_id": "P003",
+      "packet_sha256": "0d32e785df9851ccd4cfba949c816b5c9dca27fdfc2662d96d59f80c3ab16c25"
+    },
+    {
+      "case_OPERATOR_ONLY": "pair-044-pr-5141-issue-5139",
+      "condition_OPERATOR_ONLY": "gpt-oss-20b-original",
+      "source_path_OPERATOR_ONLY": "agent-environment/oss-codex-60-v1/results/pair-044-pr-5141-issue-5139/implementation.patch",
+      "source_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "base_sha": "e33929ef1e98a71ba7fc411f39cbb5451396ef02",
+      "generation_outcome": "no_generated_patch",
+      "packet_id": "P004"
+    },
+    {
+      "case_OPERATOR_ONLY": "pair-003-pr-13888-issue-13881",
+      "condition_OPERATOR_ONLY": "gpt-oss-20b-original",
+      "source_path_OPERATOR_ONLY": "agent-environment/oss-codex-60-v1/results/pair-003-pr-13888-issue-13881/implementation.patch",
+      "source_sha256": "c251b7f934f7509ce133316a5fd23b0d02021eb22065503ce80ca244deba750f",
+      "base_sha": "0ddadbf0a82c3d9f3df864e1302e3f04e25c2967",
+      "generation_outcome": "nonempty_patch",
+      "packet_id": "P005",
+      "packet_sha256": "9921165e8d9f220a19006aa6648bd38267f946d429364a2db26cf10ab385f4f9"
+    },
+    {
+      "case_OPERATOR_ONLY": "pair-082-pr-28051-issue-27917",
+      "condition_OPERATOR_ONLY": "gpt-6.1-sol",
+      "source_path_OPERATOR_ONLY": "agent-environment/frontier-60-v2/results/pair-082-pr-28051-issue-27917/implementation.patch",
+      "source_sha256": "0b96b3456a584b4c2f90f6aa461e8deb1e39408255e200a4d0cd4543bdab2527",
+      "base_sha": "3060899be51fe1a96b12de97376f2e2b8315bc4c",
+      "generation_outcome": "nonempty_patch",
+      "packet_id": "P006",
+      "packet_sha256": "03a20f45f1c8a86137be483ffe8e5001deaf45d09df7b974b857148ce397a1bb"
+    },
+    {
+      "case_OPERATOR_ONLY": "pair-036-pr-7947-issue-7745",
+      "condition_OPERATOR_ONLY": "gpt-oss-20b-original",
+      "source_path_OPERATOR_ONLY": "agent-environment/oss-codex-60-v1/results/pair-036-pr-7947-issue-7745/implementation.patch",
+      "source_sha256": "e6277a04c282f9f1a51aafbdd6120b11f53ce150a1a19a7f61a001a4e5a541a2",
+      "base_sha": "9b6610f7f6312bd7f8a88fbe55ff8a03550b721b",
+      "generation_outcome": "nonempty_patch",
+      "packet_id": "P007",
+      "packet_sha256": "0e809a362d5bea5aa02c0a4cc1c81590f650f9956129a640dee1ef9a9ab8ee29"
+    },
+    {
+      "case_OPERATOR_ONLY": "pair-085-pr-12562-issue-12479",
+      "condition_OPERATOR_ONLY": "human",
+      "source_path_OPERATOR_ONLY": "agent-environment/claude-labeling-pilot/campaign-60x3-v1/human-diffs/12562.diff",
+      "source_sha256": "3d0b3233d2c1d0616c7189a6557eb714ba00643d2d3df061a62a9d0b29c9a7a1",
+      "base_sha": "ebc69afc30687006d85d3380b7a5f02fd6a979b9",
+      "generation_outcome": "nonempty_patch",
+      "packet_id": "P008",
+      "packet_sha256": "9b23137f7a20dec37656a2ec0bbe5017086cb1ebcaf42ba2d7f0fd0b4cee0701"
+    },
+    {
+      "case_OPERATOR_ONLY": "pair-023-pr-17064-issue-16059",
+      "condition_OPERATOR_ONLY": "human",
+      "source_path_OPERATOR_ONLY": "agent-environment/claude-labeling-pilot/campaign-60x3-v1/human-diffs/17064.diff",
+      "source_sha256": "24ebe766721afbd574f3f94577881cff5fdcb1d1e13c28dd3e8bc5a78a07ef40",
+      "base_sha": "39f8eafc1b6f00769240f714e2df5b2c5f111c32",
+      "generation_outcome": "nonempty_patch",
+      "packet_id": "P009",
+      "packet_sha256": "8b3c145148c550a2a1fdae576e7dfbdbcec158595e9ad0a847a3a89b15b5ca36"
+    },
+    {
+      "case_OPERATOR_ONLY": "pair-178-pr-25670-issue-25669",
+      "condition_OPERATOR_ONLY": "gpt-oss-20b-original",
+      "source_path_OPERATOR_ONLY": "agent-environment/oss-codex-60-v1/results/pair-178-pr-25670-issue-25669/implementation.patch",
+      "source_sha256": "876e3292ce45e69da4b48b719f62144f2a32a77ce369ea8acd31b2936842e34f",
+      "base_sha": "977b2f05d5697f33e51111e4834a127a9a76349f",
+      "generation_outcome": "nonempty_patch",
+      "packet_id": "P010",
+      "packet_sha256": "b85fe6264c0a212addad5429e57d53a34368c6703db9bf58069b5cf7d8e2cd03"
+    },
+    {
+      "case_OPERATOR_ONLY": "pair-040-pr-2955-issue-2940",
+      "condition_OPERATOR_ONLY": "gpt-6.1-sol",
+      "source_path_OPERATOR_ONLY": "agent-environment/frontier-60-v2/results/pair-040-pr-2955-issue-2940/implementation.patch",
+      "source_sha256": "349af7eeab0b7cc8604cc20110b7e98b0298b09afd50575aee74929abc631fd5",
+      "base_sha": "3e98f27e4a9bb0ac3d0fe24b94d30da42cdae8a7",
+      "generation_outcome": "nonempty_patch",
+      "packet_id": "P011",
+      "packet_sha256": "036c332ca88a7d772242b821432ca318987a8e61f9efef62c408584f2ff04bf6"
+    },
+    {
+      "case_OPERATOR_ONLY": "pair-024-pr-23156-issue-20053",
+      "condition_OPERATOR_ONLY": "gpt-6.1-sol",
+      "source_path_OPERATOR_ONLY": "agent-environment/frontier-60-v2/results/pair-024-pr-23156-issue-20053/implementation.patch",
+      "source_sha256": "83a6fe362eeac0c0fdb202b7692de885a2adffc38efe41a5b23c40831da0e918",
+      "base_sha": "01734dba842c29408c96caa5c345c9e415c7569b",
+      "generation_outcome": "nonempty_patch",
+      "packet_id": "P012",
+      "packet_sha256": "a43fec0f27a04c1d591e698c2a10cdc70f357b0bf9d948245641815d5ca0cbc1"
+    },
+    {
+      "case_OPERATOR_ONLY": "pair-025-pr-24324-issue-23798",
+      "condition_OPERATOR_ONLY": "gpt-oss-20b-original",
+      "source_path_OPERATOR_ONLY": "agent-environment/oss-codex-60-v1/results/pair-025-pr-24324-issue-23798/implementation.patch",
+      "source_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "base_sha": "913899502519f3fbb7a15f52be229ff210050dc3",
+      "generation_outcome": "no_generated_patch",
+      "packet_id": "P013"
+    },
+    {
+      "case_OPERATOR_ONLY": "pair-116-pr-12561-issue-12499",
+      "condition_OPERATOR_ONLY": "human",
+      "source_path_OPERATOR_ONLY": "agent-environment/claude-labeling-pilot/campaign-60x3-v1/human-diffs/12561.diff",
+      "source_sha256": "057e3fcde3d82f1da885d9f3ea14b5cdf652b7c836c4b1956928395a7c3bee23",
+      "base_sha": "1d6623c6a25f9c1be3af36ffdcc3b0e0d3848999",
+      "generation_outcome": "nonempty_patch",
+      "packet_id": "P014",
+      "packet_sha256": "be4bdbcf1821dc90930cd2df25b2004c94d94b6ec302e83df9ea4e3ac453d2c7"
+    },
+    {
+      "case_OPERATOR_ONLY": "pair-135-pr-20043-issue-19959",
+      "condition_OPERATOR_ONLY": "gpt-oss-20b-original",
+      "source_path_OPERATOR_ONLY": "agent-environment/oss-codex-60-v1/results/pair-135-pr-20043-issue-19959/implementation.patch",
+      "source_sha256": "4fbe03064b0041fe4193d86adff46e319f64d798892e6bb9940eb937d2ab2f0b",
+      "base_sha": "6f257bb3c241eabf7eb970240a92fdbf6ff2de49",
+      "generation_outcome": "nonempty_patch",
+      "packet_id": "P015",
+      "packet_sha256": "9f6876a1da6d3f1cae85ba15d29cf16208be5583049c8dd638ddfed35e53cacc"
+    },
+    {
+      "case_OPERATOR_ONLY": "pair-040-pr-2955-issue-2940",
+      "condition_OPERATOR_ONLY": "gpt-oss-20b-original",
+      "source_path_OPERATOR_ONLY": "agent-environment/oss-codex-60-v1/results/pair-040-pr-2955-issue-2940/implementation.patch",
+      "source_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "base_sha": "3e98f27e4a9bb0ac3d0fe24b94d30da42cdae8a7",
+      "generation_outcome": "no_generated_patch",
+      "packet_id": "P016"
+    },
+    {
+      "case_OPERATOR_ONLY": "pair-171-pr-18601-issue-18436",
+      "condition_OPERATOR_ONLY": "gpt-6.1-sol",
+      "source_path_OPERATOR_ONLY": "agent-environment/frontier-60-v2/results/pair-171-pr-18601-issue-18436/implementation.patch",
+      "source_sha256": "97dace5153376c206165a436cfe81a6984f4f87be9eef3219ab9f659a3dbb5c9",
+      "base_sha": "46d09410eba7892a47d15eb8a7b29b5b7b598a19",
+      "generation_outcome": "nonempty_patch",
+      "packet_id": "P017",
+      "packet_sha256": "4563ea808659a2f754ed485cb83cb4a55d424254015f0fc1b546250e8bc91be6"
+    },
+    {
+      "case_OPERATOR_ONLY": "pair-091-pr-19287-issue-19283",
+      "condition_OPERATOR_ONLY": "gpt-oss-20b-original",
+      "source_path_OPERATOR_ONLY": "agent-environment/oss-codex-60-v1/results/pair-091-pr-19287-issue-19283/implementation.patch",
+      "source_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "base_sha": "5cd16f01db3b5499d4665e8624801ed30ba87bdd",
+      "generation_outcome": "no_generated_patch",
+      "packet_id": "P018"
+    },
+    {
+      "case_OPERATOR_ONLY": "pair-003-pr-13888-issue-13881",
+      "condition_OPERATOR_ONLY": "gpt-6.1-sol",
+      "source_path_OPERATOR_ONLY": "agent-environment/frontier-60-v2/results/pair-003-pr-13888-issue-13881/implementation.patch",
+      "source_sha256": "5706f1841926f636aa1b8ec42fd570187619486a736c951f43dc73bcf5f51fe3",
+      "base_sha": "0ddadbf0a82c3d9f3df864e1302e3f04e25c2967",
+      "generation_outcome": "nonempty_patch",
+      "packet_id": "P019",
+      "packet_sha256": "6063c57738d5dedafcaf02eae1dd89a1586f86b90105b6f88cdee96c9a15760a"
+    },
+    {
+      "case_OPERATOR_ONLY": "pair-093-pr-22032-issue-22009",
+      "condition_OPERATOR_ONLY": "gpt-oss-20b-original",
+      "source_path_OPERATOR_ONLY": "agent-environment/oss-codex-60-v1/results/pair-093-pr-22032-issue-22009/implementation.patch",
+      "source_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "base_sha": "a5392ee7470f34bb48417ca2af97b9189f0eda70",
+      "generation_outcome": "no_generated_patch",
+      "packet_id": "P020"
+    },
+    {
+      "case_OPERATOR_ONLY": "pair-036-pr-7947-issue-7745",
+      "condition_OPERATOR_ONLY": "gpt-6.1-sol",
+      "source_path_OPERATOR_ONLY": "agent-environment/frontier-60-v2/results/pair-036-pr-7947-issue-7745/implementation.patch",
+      "source_sha256": "7505d0d6ab18c3c9c611de4ce353f0bbf47a2c941620708f18178ae37aee5067",
+      "base_sha": "9b6610f7f6312bd7f8a88fbe55ff8a03550b721b",
+      "generation_outcome": "nonempty_patch",
+      "packet_id": "P021",
+      "packet_sha256": "7ab9e3b50d5d4c1796ccda45ec73258b720d562d6da5bfa303834edf7419982f"
+    },
+    {
+      "case_OPERATOR_ONLY": "pair-006-pr-18069-issue-15411",
+      "condition_OPERATOR_ONLY": "gpt-oss-20b-original",
+      "source_path_OPERATOR_ONLY": "agent-environment/oss-codex-60-v1/results/pair-006-pr-18069-issue-15411/implementation.patch",
+      "source_sha256": "d873887e55addca09c22f5034b6d6f8ea3c243cc660cc03771201b74f3b96862",
+      "base_sha": "de46cde14bd229f0841c709407ad2ec1d9c77b52",
+      "generation_outcome": "nonempty_patch",
+      "packet_id": "P022",
+      "packet_sha256": "aedadb61e02bec437e1903052740fbe700db0c33c64991f32dc3eb977071e757"
+    },
+    {
+      "case_OPERATOR_ONLY": "pair-089-pr-12803-issue-12790",
+      "condition_OPERATOR_ONLY": "gpt-6.1-sol",
+      "source_path_OPERATOR_ONLY": "agent-environment/frontier-60-v2/results/pair-089-pr-12803-issue-12790/implementation.patch",
+      "source_sha256": "b071f252068a4cf32146b109b79236f12de2dca58d21ada8957945ff69a4f5bd",
+      "base_sha": "0118ef89eeffc58d8e3d6e26ca955e643f89ec2f",
+      "generation_outcome": "nonempty_patch",
+      "packet_id": "P023",
+      "packet_sha256": "b50d619150a5dc274c3dae152788a0ee292b16289d449a9730dab227af83cd9e"
+    },
+    {
+      "case_OPERATOR_ONLY": "pair-152-pr-15019-issue-14449",
+      "condition_OPERATOR_ONLY": "human",
+      "source_path_OPERATOR_ONLY": "agent-environment/claude-labeling-pilot/campaign-60x3-v1/human-diffs/15019.diff",
+      "source_sha256": "7a6303b439c37d62d9033f9b534574db9670cd16b8c2bdbed8e12ef7ec179f52",
+      "base_sha": "ac224bb0797c1ee6522d814139f3eb0a8947267b",
+      "generation_outcome": "nonempty_patch",
+      "packet_id": "P024",
+      "packet_sha256": "c998848609d80c2f3a02d09211b649f3760b9707dc18644928199becb114c15c"
+    },
+    {
+      "case_OPERATOR_ONLY": "pair-173-pr-17190-issue-17128",
+      "condition_OPERATOR_ONLY": "gpt-oss-20b-original",
+      "source_path_OPERATOR_ONLY": "agent-environment/oss-codex-60-v1/results/pair-173-pr-17190-issue-17128/implementation.patch",
+      "source_sha256": "579a22f859abde93c92379784e06f6b4590e0ccbb12a2e96472630a9bb190535",
+      "base_sha": "7b95825d7dddb5896397c806119d1819325c25ff",
+      "generation_outcome": "nonempty_patch",
+      "packet_id": "P025",
+      "packet_sha256": "d5173b6d76cea002e54ae89362ebb2aea0d3c0cf8b103c95401529a47a5a6b30"
+    },
+    {
+      "case_OPERATOR_ONLY": "pair-116-pr-12561-issue-12499",
+      "condition_OPERATOR_ONLY": "gpt-oss-20b-original",
+      "source_path_OPERATOR_ONLY": "agent-environment/oss-codex-60-v1/results/pair-116-pr-12561-issue-12499/implementation.patch",
+      "source_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "base_sha": "1d6623c6a25f9c1be3af36ffdcc3b0e0d3848999",
+      "generation_outcome": "no_generated_patch",
+      "packet_id": "P026"
+    },
+    {
+      "case_OPERATOR_ONLY": "pair-094-pr-25932-issue-25537",
+      "condition_OPERATOR_ONLY": "human",
+      "source_path_OPERATOR_ONLY": "agent-environment/claude-labeling-pilot/campaign-60x3-v1/human-diffs/25932.diff",
+      "source_sha256": "c3399e42a96bc6a8617f208584cf1ef63fb3e4c43d2da23c760e6f28f758e109",
+      "base_sha": "aea761499f4b1193f2706f471442da6f9df65d65",
+      "generation_outcome": "nonempty_patch",
+      "packet_id": "P027",
+      "packet_sha256": "9585aadfcfe15a6f8ad61b54c5c793a3beff169d0cdc2ebedfdb1cf05740d9d4"
+    },
+    {
+      "case_OPERATOR_ONLY": "pair-051-pr-14636-issue-13721",
+      "condition_OPERATOR_ONLY": "gpt-oss-20b-original",
+      "source_path_OPERATOR_ONLY": "agent-environment/oss-codex-60-v1/results/pair-051-pr-14636-issue-13721/implementation.patch",
+      "source_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "base_sha": "df085d8ea8b823b85ecfe2e1968b5741983f98f3",
+      "generation_outcome": "no_generated_patch",
+      "packet_id": "P028"
+    },
+    {
+      "case_OPERATOR_ONLY": "pair-135-pr-20043-issue-19959",
+      "condition_OPERATOR_ONLY": "gpt-6.1-sol",
+      "source_path_OPERATOR_ONLY": "agent-environment/frontier-60-v2/results/pair-135-pr-20043-issue-19959/implementation.patch",
+      "source_sha256": "39d82b64117aa854952921b3f7a5b78a3dea03d86dfbccb26ea1b6e83758df39",
+      "base_sha": "6f257bb3c241eabf7eb970240a92fdbf6ff2de49",
+      "generation_outcome": "nonempty_patch",
+      "packet_id": "P029",
+      "packet_sha256": "5839d443c42459b5595b7d721e7cd08db77ee0ac9e6819745c64bfd584f3048e"
+    },
+    {
+      "case_OPERATOR_ONLY": "pair-054-pr-17306-issue-17215",
+      "condition_OPERATOR_ONLY": "gpt-oss-20b-original",
+      "source_path_OPERATOR_ONLY": "agent-environment/oss-codex-60-v1/results/pair-054-pr-17306-issue-17215/implementation.patch",
+      "source_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "base_sha": "6589e510fa4e6c442059de2fab84752535de9b23",
+      "generation_outcome": "no_generated_patch",
+      "packet_id": "P030"
+    },
+    {
+      "case_OPERATOR_ONLY": "pair-026-pr-6847-issue-6720",
+      "condition_OPERATOR_ONLY": "gpt-6.1-sol",
+      "source_path_OPERATOR_ONLY": "agent-environment/frontier-60-v2/results/pair-026-pr-6847-issue-6720/implementation.patch",
+      "source_sha256": "e8a1cd0cc446b540b126c18af93abed3639c124e5f129497348a50a0958fb72e",
+      "base_sha": "d2f9cb838ec1ed7f62ddfb850dccd223e19441ad",
+      "generation_outcome": "nonempty_patch",
+      "packet_id": "P031",
+      "packet_sha256": "83f4b61e2fae95e1afb1d4e64835a3cb8283d3f63195487f26e40a470ddac56c"
+    },
+    {
+      "case_OPERATOR_ONLY": "pair-131-pr-8324-issue-7398",
+      "condition_OPERATOR_ONLY": "human",
+      "source_path_OPERATOR_ONLY": "agent-environment/claude-labeling-pilot/campaign-60x3-v1/human-diffs/8324.diff",
+      "source_sha256": "c604a7b6eb92ad752db49578e353bffc5066506ab996757c35ca2041cd2ac954",
+      "base_sha": "638c0b7c5085b162b656d4b8289c6c32a9949a51",
+      "generation_outcome": "nonempty_patch",
+      "packet_id": "P032",
+      "packet_sha256": "74048605ed060484865c957aeb2cc0444409694970bd9857896e0e69edcd102b"
+    },
+    {
+      "case_OPERATOR_ONLY": "pair-100-pr-8881-issue-8864",
+      "condition_OPERATOR_ONLY": "gpt-oss-20b-original",
+      "source_path_OPERATOR_ONLY": "agent-environment/oss-codex-60-v1/results/pair-100-pr-8881-issue-8864/implementation.patch",
+      "source_sha256": "af01bc8f4a29d6a9a4069a3d17557013523a564ad862d45a73b34bed90665a7d",
+      "base_sha": "c0df963ee134a0872f45622a568072424d3ac96b",
+      "generation_outcome": "nonempty_patch",
+      "packet_id": "P033",
+      "packet_sha256": "6c59890209a3dbe1767a6daac192638f241d46cd49399a74cd3b0ddbd6165cb2"
+    },
+    {
+      "case_OPERATOR_ONLY": "pair-171-pr-18601-issue-18436",
+      "condition_OPERATOR_ONLY": "human",
+      "source_path_OPERATOR_ONLY": "agent-environment/claude-labeling-pilot/campaign-60x3-v1/human-diffs/18601.diff",
+      "source_sha256": "f2cbb39ba37ab79e67386d43babb1deb60ac0f2c1956df585bf2df791d0aedcd",
+      "base_sha": "46d09410eba7892a47d15eb8a7b29b5b7b598a19",
+      "generation_outcome": "nonempty_patch",
+      "packet_id": "P034",
+      "packet_sha256": "262be4db5eb2411f85c3b8cd7f30cbc056aca2f523f9139b5975a814153f1296"
+    },
+    {
+      "case_OPERATOR_ONLY": "pair-094-pr-25932-issue-25537",
+      "condition_OPERATOR_ONLY": "gpt-oss-20b-original",
+      "source_path_OPERATOR_ONLY": "agent-environment/oss-codex-60-v1/results/pair-094-pr-25932-issue-25537/implementation.patch",
+      "source_sha256": "e751f5411429c3f8970e32c2761adf78c3cd9ad493bf000ba3b1233f276e1f90",
+      "base_sha": "aea761499f4b1193f2706f471442da6f9df65d65",
+      "generation_outcome": "nonempty_patch",
+      "packet_id": "P035",
+      "packet_sha256": "69ee958566e6b1a5153b51c6959a7fde7dcc1e15862d5b344bc2de6d0ab9a3a9"
+    },
+    {
+      "case_OPERATOR_ONLY": "pair-078-pr-29000-issue-28999",
+      "condition_OPERATOR_ONLY": "gpt-6.1-sol",
+      "source_path_OPERATOR_ONLY": "agent-environment/frontier-60-v2/results/pair-078-pr-29000-issue-28999/implementation.patch",
+      "source_sha256": "3e745204ef9b18794d7cbf50ce20b00c33edcaa4799a86cbc870ad9836e7d3a0",
+      "base_sha": "3de6a6b4936229e3b4467dd7de1c24f2fae64528",
+      "generation_outcome": "nonempty_patch",
+      "packet_id": "P036",
+      "packet_sha256": "8a445908832c0357d7f4a89781e12311619ce018859fdf8025bbd1e1afc5b4cd"
+    },
+    {
+      "case_OPERATOR_ONLY": "pair-091-pr-19287-issue-19283",
+      "condition_OPERATOR_ONLY": "human",
+      "source_path_OPERATOR_ONLY": "agent-environment/claude-labeling-pilot/campaign-60x3-v1/human-diffs/19287.diff",
+      "source_sha256": "26dedfc0f71500b18a9f37bd65aaec6c95abc534ce2caf63bcf29d4fc041b7ba",
+      "base_sha": "5cd16f01db3b5499d4665e8624801ed30ba87bdd",
+      "generation_outcome": "nonempty_patch",
+      "packet_id": "P037",
+      "packet_sha256": "45096bfc8edad6d36ce2aa02e122ffc02202b943bf50a9eb54b29f5f56f3599a"
+    },
+    {
+      "case_OPERATOR_ONLY": "pair-116-pr-12561-issue-12499",
+      "condition_OPERATOR_ONLY": "gpt-6.1-sol",
+      "source_path_OPERATOR_ONLY": "agent-environment/frontier-60-v2/results/pair-116-pr-12561-issue-12499/implementation.patch",
+      "source_sha256": "e638e45e76cf13f0d5b6c63aec4769068645ee054f73476418a6e6a022d923ad",
+      "base_sha": "1d6623c6a25f9c1be3af36ffdcc3b0e0d3848999",
+      "generation_outcome": "nonempty_patch",
+      "packet_id": "P038",
+      "packet_sha256": "7975f42a6cb7ebee7d96cb83d3cb5c14991f14df14f32c0094ef36b6442910c0"
+    },
+    {
+      "case_OPERATOR_ONLY": "pair-090-pr-22040-issue-22037",
+      "condition_OPERATOR_ONLY": "gpt-oss-20b-original",
+      "source_path_OPERATOR_ONLY": "agent-environment/oss-codex-60-v1/results/pair-090-pr-22040-issue-22037/implementation.patch",
+      "source_sha256": "0363bd8e63d770420ac9dfcfd5d12bcd6c9790293d234e29d35622d085c50db5",
+      "base_sha": "bcc8d30affba29c594320fc80e4a4422fb850175",
+      "generation_outcome": "nonempty_patch",
+      "packet_id": "P039",
+      "packet_sha256": "ffd001e11f6ffbc124e224c4dbea43fdc9bd4d7d1c6f848b2c1ff1c254f94b13"
+    },
+    {
+      "case_OPERATOR_ONLY": "pair-152-pr-15019-issue-14449",
+      "condition_OPERATOR_ONLY": "gpt-6.1-sol",
+      "source_path_OPERATOR_ONLY": "agent-environment/frontier-60-v2/results/pair-152-pr-15019-issue-14449/implementation.patch",
+      "source_sha256": "6e66fa976546e7519f57aa6331c375fee3c6983adb40b59bc479c87b84600a58",
+      "base_sha": "ac224bb0797c1ee6522d814139f3eb0a8947267b",
+      "generation_outcome": "nonempty_patch",
+      "packet_id": "P040",
+      "packet_sha256": "f2a0b906cf7d88543182d11ea4a013e2cf434133e2802b99148f9043576fe119"
+    },
+    {
+      "case_OPERATOR_ONLY": "pair-111-pr-3776-issue-3564",
+      "condition_OPERATOR_ONLY": "gpt-oss-20b-original",
+      "source_path_OPERATOR_ONLY": "agent-environment/oss-codex-60-v1/results/pair-111-pr-3776-issue-3564/implementation.patch",
+      "source_sha256": "591bc060747ec51efbdcf9079faaa85f6aa86307db68c54440898698d6948d67",
+      "base_sha": "eaabaaf750613e00fdece7245ef04ca3d1a775a9",
+      "generation_outcome": "nonempty_patch",
+      "packet_id": "P041",
+      "packet_sha256": "e4fda5f095231b46a73a6cf2ef3518db3ef540e43c01ca844d621128a8f60f67"
+    },
+    {
+      "case_OPERATOR_ONLY": "pair-047-pr-29544-issue-27650",
+      "condition_OPERATOR_ONLY": "human",
+      "source_path_OPERATOR_ONLY": "agent-environment/claude-labeling-pilot/campaign-60x3-v1/human-diffs/29544.diff",
+      "source_sha256": "230c840316b6e283d7e85313a35e9f5329db422b8c342dce62de4b548149a2c0",
+      "base_sha": "0290ec19c901adc0f1230ebdccad11c40af026f5",
+      "generation_outcome": "nonempty_patch",
+      "packet_id": "P042",
+      "packet_sha256": "10238dd831071759e1a13df1663ab0a6f72d44dab6babfdbf0757c7d1f691cae"
+    },
+    {
+      "case_OPERATOR_ONLY": "pair-173-pr-17190-issue-17128",
+      "condition_OPERATOR_ONLY": "gpt-6.1-sol",
+      "source_path_OPERATOR_ONLY": "agent-environment/frontier-60-v2/results/pair-173-pr-17190-issue-17128/implementation.patch",
+      "source_sha256": "80924e79914abf46308d30bd8af00c08765532bc3118358c14f9552d201e9052",
+      "base_sha": "7b95825d7dddb5896397c806119d1819325c25ff",
+      "generation_outcome": "nonempty_patch",
+      "packet_id": "P043",
+      "packet_sha256": "84cd519cc0c42feea5eefe42c88dd9f49850d7820b3a688ab4887f5c423b2bc0"
+    },
+    {
+      "case_OPERATOR_ONLY": "pair-100-pr-8881-issue-8864",
+      "condition_OPERATOR_ONLY": "gpt-6.1-sol",
+      "source_path_OPERATOR_ONLY": "agent-environment/frontier-60-v2/results/pair-100-pr-8881-issue-8864/implementation.patch",
+      "source_sha256": "48599a4fcb6e6d72e19e78968f9b0f0d9c47ed5d592ff89cef8cdfdd2bd89512",
+      "base_sha": "c0df963ee134a0872f45622a568072424d3ac96b",
+      "generation_outcome": "nonempty_patch",
+      "packet_id": "P044",
+      "packet_sha256": "0c001e37be356b63fca2f96b5eea1e5a8eeae930025666492b83d68ee99cdf01"
+    },
+    {
+      "case_OPERATOR_ONLY": "pair-043-pr-18419-issue-17537",
+      "condition_OPERATOR_ONLY": "gpt-6.1-sol",
+      "source_path_OPERATOR_ONLY": "agent-environment/frontier-60-v2/results/pair-043-pr-18419-issue-17537/implementation.patch",
+      "source_sha256": "2980484bddb4e9c81f968971b5b14d74151b406fc4bca28501531187d63c1cf0",
+      "base_sha": "f0982682bd6fd0b438dda79ec45f3a8fac83a985",
+      "generation_outcome": "nonempty_patch",
+      "packet_id": "P045",
+      "packet_sha256": "04ace9a1cf4c1ddad998c0263e755904c2b8e8956da16ad49bfcabbd4862ff5b"
+    },
+    {
+      "case_OPERATOR_ONLY": "pair-139-pr-26782-issue-26638",
+      "condition_OPERATOR_ONLY": "gpt-6.1-sol",
+      "source_path_OPERATOR_ONLY": "agent-environment/frontier-60-v2/results/pair-139-pr-26782-issue-26638/implementation.patch",
+      "source_sha256": "7900a24ac30189c68d74f8529108aced80ee94676b117ad55a79cfd4959a1a75",
+      "base_sha": "897a826d830e8b1e03eb482b165b5d88a7a08d5f",
+      "generation_outcome": "nonempty_patch",
+      "packet_id": "P046",
+      "packet_sha256": "d569adb4fe0799a568546896b7ff3d6f97384cf77cad7340089b915389a355c7"
+    },
+    {
+      "case_OPERATOR_ONLY": "pair-081-pr-19191-issue-19079",
+      "condition_OPERATOR_ONLY": "human",
+      "source_path_OPERATOR_ONLY": "agent-environment/claude-labeling-pilot/campaign-60x3-v1/human-diffs/19191.diff",
+      "source_sha256": "67ee1e8ae4998d1157d7ab224b25d54563eec8b3dbb2ff86700527cb96610bbf",
+      "base_sha": "fa4eeb4fd342cdbad50d1eeacdd7d7d7bc23b080",
+      "generation_outcome": "nonempty_patch",
+      "packet_id": "P047",
+      "packet_sha256": "2319bf94d7f8f3b8a451353a62a2f5ed7df37c195d9984f87f8e177c6c294fea"
+    },
+    {
+      "case_OPERATOR_ONLY": "pair-078-pr-29000-issue-28999",
+      "condition_OPERATOR_ONLY": "gpt-oss-20b-original",
+      "source_path_OPERATOR_ONLY": "agent-environment/oss-codex-60-v1/results/pair-078-pr-29000-issue-28999/implementation.patch",
+      "source_sha256": "69a69c88b91468c28a025da7dc89440e838f30780922275bfb152b6dd7ee4d57",
+      "base_sha": "3de6a6b4936229e3b4467dd7de1c24f2fae64528",
+      "generation_outcome": "nonempty_patch",
+      "packet_id": "P048",
+      "packet_sha256": "6fc89e01b2759b5b848392f2ab4ac76dde38c0563849cfdeed19e5324c64ece3"
+    },
+    {
+      "case_OPERATOR_ONLY": "pair-024-pr-23156-issue-20053",
+      "condition_OPERATOR_ONLY": "human",
+      "source_path_OPERATOR_ONLY": "agent-environment/claude-labeling-pilot/campaign-60x3-v1/human-diffs/23156.diff",
+      "source_sha256": "2d689dc937af5af0bc858d331ac0583b3b435c10f943f0d0b94ef1f8d364e5e5",
+      "base_sha": "01734dba842c29408c96caa5c345c9e415c7569b",
+      "generation_outcome": "nonempty_patch",
+      "packet_id": "P049",
+      "packet_sha256": "896e91479a100dd8cbc908cf55e25b2b7ec4ef3ec21cc16d305f8c73610ea854"
+    },
+    {
+      "case_OPERATOR_ONLY": "pair-164-pr-13617-issue-13581",
+      "condition_OPERATOR_ONLY": "gpt-oss-20b-original",
+      "source_path_OPERATOR_ONLY": "agent-environment/oss-codex-60-v1/results/pair-164-pr-13617-issue-13581/implementation.patch",
+      "source_sha256": "66555f3ad07090310295af5f7e930f43f1bbbb523c206f38550407e2b0cd2ec9",
+      "base_sha": "e02ed0ee7e1b500010452b569087f4e6ddd1f800",
+      "generation_outcome": "nonempty_patch",
+      "packet_id": "P050",
+      "packet_sha256": "89d10177b0af1ae2b86d36474ad55e000c47ec8f7fdaab615345f333451ecd4a"
+    },
+    {
+      "case_OPERATOR_ONLY": "pair-004-pr-11569-issue-11555",
+      "condition_OPERATOR_ONLY": "gpt-oss-20b-original",
+      "source_path_OPERATOR_ONLY": "agent-environment/oss-codex-60-v1/results/pair-004-pr-11569-issue-11555/implementation.patch",
+      "source_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "base_sha": "f3cf8ae7b3b432cd875d34096c9ab69e43a10809",
+      "generation_outcome": "no_generated_patch",
+      "packet_id": "P051"
+    },
+    {
+      "case_OPERATOR_ONLY": "pair-004-pr-11569-issue-11555",
+      "condition_OPERATOR_ONLY": "human",
+      "source_path_OPERATOR_ONLY": "agent-environment/claude-labeling-pilot/campaign-60x3-v1/human-diffs/11569.diff",
+      "source_sha256": "be3e64f733d734aa862fd83c18435fec12b8a3afbfc654a23c6037669322f06e",
+      "base_sha": "f3cf8ae7b3b432cd875d34096c9ab69e43a10809",
+      "generation_outcome": "nonempty_patch",
+      "packet_id": "P052",
+      "packet_sha256": "5ef118bb516f1ecd10f2c9394b910ed9d4c59fea713679e072de21d2274739fd"
+    },
+    {
+      "case_OPERATOR_ONLY": "pair-093-pr-22032-issue-22009",
+      "condition_OPERATOR_ONLY": "gpt-6.1-sol",
+      "source_path_OPERATOR_ONLY": "agent-environment/frontier-60-v2/results/pair-093-pr-22032-issue-22009/implementation.patch",
+      "source_sha256": "9141fd1cc07f7beeaf6de79254aa27baeb2dfd78879931b5a51ae2fbe254d05b",
+      "base_sha": "a5392ee7470f34bb48417ca2af97b9189f0eda70",
+      "generation_outcome": "nonempty_patch",
+      "packet_id": "P053",
+      "packet_sha256": "58cab95f4792749f1a553f70fabc2591c1e6a67bffd93e03a066b7bf459e98d7"
+    },
+    {
+      "case_OPERATOR_ONLY": "pair-006-pr-18069-issue-15411",
+      "condition_OPERATOR_ONLY": "gpt-6.1-sol",
+      "source_path_OPERATOR_ONLY": "agent-environment/frontier-60-v2/results/pair-006-pr-18069-issue-15411/implementation.patch",
+      "source_sha256": "85094e8a26b937098998e36d8c260078c640c40a33ae825dfbb06fa7e45d10d2",
+      "base_sha": "de46cde14bd229f0841c709407ad2ec1d9c77b52",
+      "generation_outcome": "nonempty_patch",
+      "packet_id": "P054",
+      "packet_sha256": "fcbca0d2b65b0d220a68013d3393f86c567c344117ee3682ad21a5f35555f9c3"
+    },
+    {
+      "case_OPERATOR_ONLY": "pair-099-pr-11846-issue-11831",
+      "condition_OPERATOR_ONLY": "human",
+      "source_path_OPERATOR_ONLY": "agent-environment/claude-labeling-pilot/campaign-60x3-v1/human-diffs/11846.diff",
+      "source_sha256": "ac604667ef99c7d71a0cc3e8f4aab8b5487527b9fb12a38268ebe9cbd184a82f",
+      "base_sha": "f58060415761e24a31506bde929edea36b890dd4",
+      "generation_outcome": "nonempty_patch",
+      "packet_id": "P055",
+      "packet_sha256": "897684f7333e7b1207acd9983cb9969dc90a71d7a59a9a956c9012cccdb39f72"
+    },
+    {
+      "case_OPERATOR_ONLY": "pair-112-pr-11785-issue-11780",
+      "condition_OPERATOR_ONLY": "gpt-oss-20b-original",
+      "source_path_OPERATOR_ONLY": "agent-environment/oss-codex-60-v1/results/pair-112-pr-11785-issue-11780/implementation.patch",
+      "source_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "base_sha": "206f06f2ddcb8ccfc52d13612a7d41219e41e932",
+      "generation_outcome": "no_generated_patch",
+      "packet_id": "P056"
+    },
+    {
+      "case_OPERATOR_ONLY": "pair-005-pr-15482-issue-15474",
+      "condition_OPERATOR_ONLY": "gpt-6.1-sol",
+      "source_path_OPERATOR_ONLY": "agent-environment/frontier-60-v2/results/pair-005-pr-15482-issue-15474/implementation.patch",
+      "source_sha256": "487a42f87a0f6ddcb2f14a74b5e12ee0cbfe4eab517935e77b44927c790fe0c2",
+      "base_sha": "37800f136576b75859710a49a7e8827f246cd746",
+      "generation_outcome": "nonempty_patch",
+      "packet_id": "P057",
+      "packet_sha256": "52c5f8190703ccd9dd1a0673e41f839803a5fa9f53f51a95aa906922562b93c5"
+    },
+    {
+      "case_OPERATOR_ONLY": "pair-138-pr-14857-issue-14840",
+      "condition_OPERATOR_ONLY": "human",
+      "source_path_OPERATOR_ONLY": "agent-environment/claude-labeling-pilot/campaign-60x3-v1/human-diffs/14857.diff",
+      "source_sha256": "a2dad3422614140246bc84cf6de7ef0491d178b31b1f4b305ffa632bf1e44af5",
+      "base_sha": "c1125dc2ba9f3c383bf860ac9fcd67268385ad8d",
+      "generation_outcome": "nonempty_patch",
+      "packet_id": "P058",
+      "packet_sha256": "8d785b806bf3aad5a692d88cbce57f3aecae54129f61505b3b2d77231c4cb2bf"
+    },
+    {
+      "case_OPERATOR_ONLY": "pair-178-pr-25670-issue-25669",
+      "condition_OPERATOR_ONLY": "gpt-6.1-sol",
+      "source_path_OPERATOR_ONLY": "agent-environment/frontier-60-v2/results/pair-178-pr-25670-issue-25669/implementation.patch",
+      "source_sha256": "3f7ad387003d182a43bfa64995643e6295135882ff3a927937f917e6c8873dbc",
+      "base_sha": "977b2f05d5697f33e51111e4834a127a9a76349f",
+      "generation_outcome": "nonempty_patch",
+      "packet_id": "P059",
+      "packet_sha256": "04e2dfe6d37c8e85a684c69b64f31f9d72ca3e567090d0a993fc628b2ab6008c"
+    },
+    {
+      "case_OPERATOR_ONLY": "pair-121-pr-21198-issue-21179",
+      "condition_OPERATOR_ONLY": "gpt-6.1-sol",
+      "source_path_OPERATOR_ONLY": "agent-environment/frontier-60-v2/results/pair-121-pr-21198-issue-21179/implementation.patch",
+      "source_sha256": "1b7b772be14bf7c2f62e61a5229d2c4b30b49deb31c26e5b5b35ebd7f2d3b796",
+      "base_sha": "1d33f55cb837549e7a7a500cab49032a5f8bbc17",
+      "generation_outcome": "nonempty_patch",
+      "packet_id": "P060",
+      "packet_sha256": "6dc41e75bb01aabf440f9d7ff32766ea2aca3924a09c3f887c910fed8194c302"
+    },
+    {
+      "case_OPERATOR_ONLY": "pair-140-pr-19725-issue-19487",
+      "condition_OPERATOR_ONLY": "gpt-6.1-sol",
+      "source_path_OPERATOR_ONLY": "agent-environment/frontier-60-v2/results/pair-140-pr-19725-issue-19487/implementation.patch",
+      "source_sha256": "4ead1d32a2f61756cfa3c61b96e57d130cef1a4b7575bdcea6e963022d44a4dd",
+      "base_sha": "fac1f4b1884e7a2ea2077b10fda68e4d57cee782",
+      "generation_outcome": "nonempty_patch",
+      "packet_id": "P061",
+      "packet_sha256": "ec96d49d984da6901e6cee10f77665429ffbbc3d62c9a7280880c53805f0f482"
+    },
+    {
+      "case_OPERATOR_ONLY": "pair-140-pr-19725-issue-19487",
+      "condition_OPERATOR_ONLY": "gpt-oss-20b-original",
+      "source_path_OPERATOR_ONLY": "agent-environment/oss-codex-60-v1/results/pair-140-pr-19725-issue-19487/implementation.patch",
+      "source_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "base_sha": "fac1f4b1884e7a2ea2077b10fda68e4d57cee782",
+      "generation_outcome": "no_generated_patch",
+      "packet_id": "P062"
+    },
+    {
+      "case_OPERATOR_ONLY": "pair-011-pr-11994-issue-11992",
+      "condition_OPERATOR_ONLY": "gpt-6.1-sol",
+      "source_path_OPERATOR_ONLY": "agent-environment/frontier-60-v2/results/pair-011-pr-11994-issue-11992/implementation.patch",
+      "source_sha256": "04960b10e82ccae06a4b588ee14b7d4441b72d0c65bd93ee0d295c0e4389b075",
+      "base_sha": "43f46aa7fdd75e51b4a884a6c0f00b5d9a0aae8b",
+      "generation_outcome": "nonempty_patch",
+      "packet_id": "P063",
+      "packet_sha256": "44b15f4621ed82aae690406d54ece6896d5e587504fa6ed755102823cc335216"
+    },
+    {
+      "case_OPERATOR_ONLY": "pair-011-pr-11994-issue-11992",
+      "condition_OPERATOR_ONLY": "human",
+      "source_path_OPERATOR_ONLY": "agent-environment/claude-labeling-pilot/campaign-60x3-v1/human-diffs/11994.diff",
+      "source_sha256": "bd83cf1acbb4ca24165b40d23afe50b008b6c2f3fd3f5c382caf0c98265d481e",
+      "base_sha": "43f46aa7fdd75e51b4a884a6c0f00b5d9a0aae8b",
+      "human_context_OPERATOR_ONLY": {
+        "actual_diff_base": "32290d87f6e1550cf251e318b9543dd1fdf54fd2",
+        "manifest": "agent-environment/claude-labeling-pilot/campaign-60x3-v1/human-context/11994/manifest.json",
+        "manifest_sha256": "0934be8af5158e8d24115aad1623f98ffc4259799802652f4fc8f5c1be9736fa"
+      },
+      "generation_outcome": "nonempty_patch",
+      "packet_id": "P064",
+      "packet_sha256": "6cd773c840b4f637e5126b413ef3ca0f991ea9ca0c154581be5598068a8d6d1c"
+    },
+    {
+      "case_OPERATOR_ONLY": "pair-067-pr-31082-issue-31077",
+      "condition_OPERATOR_ONLY": "human",
+      "source_path_OPERATOR_ONLY": "agent-environment/claude-labeling-pilot/campaign-60x3-v1/human-diffs/31082.diff",
+      "source_sha256": "84d1eb3d32906f209921703df896f5a41897c5c665391ca1cdf25496c15a9359",
+      "base_sha": "9d35edbb30625489bf286a9b15aed0c5a3119c1c",
+      "generation_outcome": "nonempty_patch",
+      "packet_id": "P065",
+      "packet_sha256": "ec9e1710c848949c0b2dae7945937df3aad4b1ac9d692fec2e3c60d7a98dfd03"
+    },
+    {
+      "case_OPERATOR_ONLY": "pair-139-pr-26782-issue-26638",
+      "condition_OPERATOR_ONLY": "human",
+      "source_path_OPERATOR_ONLY": "agent-environment/claude-labeling-pilot/campaign-60x3-v1/human-diffs/26782.diff",
+      "source_sha256": "87ebe426ccb132275544f8e9accecbf44fc08bf23e9552ca53defc371cf54e85",
+      "base_sha": "897a826d830e8b1e03eb482b165b5d88a7a08d5f",
+      "generation_outcome": "nonempty_patch",
+      "packet_id": "P066",
+      "packet_sha256": "95d6b7080e9ad1dc380e7c2ee4564387c2e3cbf96fb860a05a6a5d413d85cc56"
+    },
+    {
+      "case_OPERATOR_ONLY": "pair-023-pr-17064-issue-16059",
+      "condition_OPERATOR_ONLY": "gpt-oss-20b-original",
+      "source_path_OPERATOR_ONLY": "agent-environment/oss-codex-60-v1/results/pair-023-pr-17064-issue-16059/implementation.patch",
+      "source_sha256": "44c4970d268520de68debaf2855c63725299d7e4decf48588abe5a80a040d5cf",
+      "base_sha": "39f8eafc1b6f00769240f714e2df5b2c5f111c32",
+      "generation_outcome": "nonempty_patch",
+      "packet_id": "P067",
+      "packet_sha256": "f6eee7332b66a77ab9b65c8d0fe3caa16526d980e305d25c2cf33e4fc9048aef"
+    },
+    {
+      "case_OPERATOR_ONLY": "pair-054-pr-17306-issue-17215",
+      "condition_OPERATOR_ONLY": "gpt-6.1-sol",
+      "source_path_OPERATOR_ONLY": "agent-environment/frontier-60-v2/results/pair-054-pr-17306-issue-17215/implementation.patch",
+      "source_sha256": "5bb9c6bdeac6ba45b6171a6858d554166aa78475eab8109bad0700bf03b01c76",
+      "base_sha": "6589e510fa4e6c442059de2fab84752535de9b23",
+      "generation_outcome": "nonempty_patch",
+      "packet_id": "P068",
+      "packet_sha256": "cf92c818ba5a9c9ca4db8b831597c5e1bd1d25cbba1d7bd9bf945e4e9eee349d"
+    },
+    {
+      "case_OPERATOR_ONLY": "pair-010-pr-11524-issue-11518",
+      "condition_OPERATOR_ONLY": "gpt-oss-20b-original",
+      "source_path_OPERATOR_ONLY": "agent-environment/oss-codex-60-v1/results/pair-010-pr-11524-issue-11518/implementation.patch",
+      "source_sha256": "1180e999bd986e6c3dc3dd2463f657dffa75d11f35fc76e4de813b86c3d31e39",
+      "base_sha": "db9dd09cf9d8f5de9a5293ec16e7b3d0c01dcbbb",
+      "generation_outcome": "nonempty_patch",
+      "packet_id": "P069",
+      "packet_sha256": "2a8cc737a8bb0edf75d0738523e9641c78e8ed636668b6d860d59fb3257f7cd1"
+    },
+    {
+      "case_OPERATOR_ONLY": "pair-027-pr-9673-issue-9653",
+      "condition_OPERATOR_ONLY": "gpt-6.1-sol",
+      "source_path_OPERATOR_ONLY": "agent-environment/frontier-60-v2/results/pair-027-pr-9673-issue-9653/implementation.patch",
+      "source_sha256": "2bd77a880cf19d3b7e7b1042f41fe5369cd3a73c6d972e4f3029ac4087858620",
+      "base_sha": "357fb1c5d8b6a16f042f9b504f023d935086e8e5",
+      "generation_outcome": "nonempty_patch",
+      "packet_id": "P070",
+      "packet_sha256": "efe2a8604d2fc04c2adf2f7c4c1952c95a0bff235a6d3ddc53e778b468988cf0"
+    },
+    {
+      "case_OPERATOR_ONLY": "pair-124-pr-19750-issue-19738",
+      "condition_OPERATOR_ONLY": "gpt-oss-20b-original",
+      "source_path_OPERATOR_ONLY": "agent-environment/oss-codex-60-v1/results/pair-124-pr-19750-issue-19738/implementation.patch",
+      "source_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "base_sha": "c206fc8779f9e4579b9fe155b396fe3d5479dde9",
+      "generation_outcome": "no_generated_patch",
+      "packet_id": "P071"
+    },
+    {
+      "case_OPERATOR_ONLY": "pair-112-pr-11785-issue-11780",
+      "condition_OPERATOR_ONLY": "gpt-6.1-sol",
+      "source_path_OPERATOR_ONLY": "agent-environment/frontier-60-v2/results/pair-112-pr-11785-issue-11780/implementation.patch",
+      "source_sha256": "cb25ff6678d5f8af393d50f3bd905797361b28038aea3d09db3e6bad43be3f03",
+      "base_sha": "206f06f2ddcb8ccfc52d13612a7d41219e41e932",
+      "generation_outcome": "nonempty_patch",
+      "packet_id": "P072",
+      "packet_sha256": "b1e61c18dc5a769266f32166c27efcda77f9dab3a5419fd8a92e8b849b1caeb6"
+    },
+    {
+      "case_OPERATOR_ONLY": "pair-026-pr-6847-issue-6720",
+      "condition_OPERATOR_ONLY": "human",
+      "source_path_OPERATOR_ONLY": "agent-environment/claude-labeling-pilot/campaign-60x3-v1/human-diffs/6847.diff",
+      "source_sha256": "eea9ed4f25fa21c850ae370d015c9dee8a28a78f0c72cfe5d8e47d6a4c72df22",
+      "base_sha": "d2f9cb838ec1ed7f62ddfb850dccd223e19441ad",
+      "generation_outcome": "nonempty_patch",
+      "packet_id": "P073",
+      "packet_sha256": "d9353372bcbff58632ed860d2ca983c3fe8614317503d5c520b61c0772caf5ff"
+    },
+    {
+      "case_OPERATOR_ONLY": "pair-102-pr-24238-issue-24104",
+      "condition_OPERATOR_ONLY": "human",
+      "source_path_OPERATOR_ONLY": "agent-environment/claude-labeling-pilot/campaign-60x3-v1/human-diffs/24238.diff",
+      "source_sha256": "ad679f795263464e5134dedc213e1bf5f67c4aa3b043d2745e4c9218a831a908",
+      "base_sha": "a9cdb059a863765c81d8767002966ac355ad32c3",
+      "generation_outcome": "nonempty_patch",
+      "packet_id": "P074",
+      "packet_sha256": "e97ab6da027f3325a77a377f02edbb2445cbad4ae2deca4f9a06601b64313281"
+    },
+    {
+      "case_OPERATOR_ONLY": "pair-093-pr-22032-issue-22009",
+      "condition_OPERATOR_ONLY": "human",
+      "source_path_OPERATOR_ONLY": "agent-environment/claude-labeling-pilot/campaign-60x3-v1/human-diffs/22032.diff",
+      "source_sha256": "09e40dc72b32df825af64547fccc106f86efb6d9640b2217bcd8e8f7d06e609a",
+      "base_sha": "a5392ee7470f34bb48417ca2af97b9189f0eda70",
+      "generation_outcome": "nonempty_patch",
+      "packet_id": "P075",
+      "packet_sha256": "b94ef17606c635343c8d2709db84d8e1c358499f7190f93b8b2e1a9adcb5298c"
+    },
+    {
+      "case_OPERATOR_ONLY": "pair-025-pr-24324-issue-23798",
+      "condition_OPERATOR_ONLY": "gpt-6.1-sol",
+      "source_path_OPERATOR_ONLY": "agent-environment/frontier-60-v2/results/pair-025-pr-24324-issue-23798/implementation.patch",
+      "source_sha256": "c646657851c399eb858271f2dc358d69b1f550036d2e3035f2be6c2303f4486d",
+      "base_sha": "913899502519f3fbb7a15f52be229ff210050dc3",
+      "generation_outcome": "nonempty_patch",
+      "packet_id": "P076",
+      "packet_sha256": "330a935e6eb62dfbbf309a4409137d47663fb1c3938d8e8a4e170a7058d74c58"
+    },
+    {
+      "case_OPERATOR_ONLY": "pair-085-pr-12562-issue-12479",
+      "condition_OPERATOR_ONLY": "gpt-oss-20b-original",
+      "source_path_OPERATOR_ONLY": "agent-environment/oss-codex-60-v1/results/pair-085-pr-12562-issue-12479/implementation.patch",
+      "source_sha256": "89869cdad8ecd070b03913d2e191ec15bea012b88a6a5c91ec2ce2ba7090d15f",
+      "base_sha": "ebc69afc30687006d85d3380b7a5f02fd6a979b9",
+      "generation_outcome": "nonempty_patch",
+      "packet_id": "P077",
+      "packet_sha256": "fca7306860de688383ad749b9599971fcb999d84c30b3f704ac014da5feaa654"
+    },
+    {
+      "case_OPERATOR_ONLY": "pair-026-pr-6847-issue-6720",
+      "condition_OPERATOR_ONLY": "gpt-oss-20b-original",
+      "source_path_OPERATOR_ONLY": "agent-environment/oss-codex-60-v1/results/pair-026-pr-6847-issue-6720/implementation.patch",
+      "source_sha256": "04b4a9fdf8686b7cb146a45ff3374a4452b017a2bc1c0e9136717520289b1803",
+      "base_sha": "d2f9cb838ec1ed7f62ddfb850dccd223e19441ad",
+      "generation_outcome": "nonempty_patch",
+      "packet_id": "P078",
+      "packet_sha256": "442fd059c8099ee3d53318a9111e7e1f45f79b07b113455557b05d48de4b1718"
+    },
+    {
+      "case_OPERATOR_ONLY": "pair-170-pr-10956-issue-10819",
+      "condition_OPERATOR_ONLY": "human",
+      "source_path_OPERATOR_ONLY": "agent-environment/claude-labeling-pilot/campaign-60x3-v1/human-diffs/10956.diff",
+      "source_sha256": "222dbf91fd98df1bf58da2c39961ff6f25f5c1ffe2a66cffc3c64bec0a8ee84a",
+      "base_sha": "4f21e1ddd6cfbc509cebcdeef00ca8d63ff11fbe",
+      "generation_outcome": "nonempty_patch",
+      "packet_id": "P079",
+      "packet_sha256": "8e4d07168d40c434b1e62f180c2ba70026e97b11a7c369af328d6eab9b061412"
+    },
+    {
+      "case_OPERATOR_ONLY": "pair-013-pr-3100-issue-2893",
+      "condition_OPERATOR_ONLY": "gpt-6.1-sol",
+      "source_path_OPERATOR_ONLY": "agent-environment/frontier-60-v2/results/pair-013-pr-3100-issue-2893/implementation.patch",
+      "source_sha256": "4187ba915a0e6417e04dba9c68b480a603a560bdf317f1c6c0a928cf085a89ad",
+      "base_sha": "eec5ec807135ae61fa2266f3c7ad947cc207abda",
+      "generation_outcome": "nonempty_patch",
+      "packet_id": "P080",
+      "packet_sha256": "821c7cc5aab298a5326bd247d422c696e2befdba7cbb3b4dc0cc42da46662002"
+    },
+    {
+      "case_OPERATOR_ONLY": "pair-187-pr-29486-issue-29475",
+      "condition_OPERATOR_ONLY": "gpt-6.1-sol",
+      "source_path_OPERATOR_ONLY": "agent-environment/frontier-60-v2/results/pair-187-pr-29486-issue-29475/implementation.patch",
+      "source_sha256": "a1557a0c6715462a6320f00895b09083e7605b6ca0379f7d4e11ea036e8a799d",
+      "base_sha": "0ad770c3733f9478a8d9d0bc18cc6143877b47a2",
+      "generation_outcome": "nonempty_patch",
+      "packet_id": "P081",
+      "packet_sha256": "22d6746b8d22f96cdafad1aa1a126dcfea8139cbb9130db611dc5750fcb585de"
+    },
+    {
+      "case_OPERATOR_ONLY": "pair-170-pr-10956-issue-10819",
+      "condition_OPERATOR_ONLY": "gpt-6.1-sol",
+      "source_path_OPERATOR_ONLY": "agent-environment/frontier-60-v2/results/pair-170-pr-10956-issue-10819/implementation.patch",
+      "source_sha256": "7f8eed6e74b353b875f26b03ff6da5ed3f67f3fa8394b58385a8811635e95445",
+      "base_sha": "4f21e1ddd6cfbc509cebcdeef00ca8d63ff11fbe",
+      "generation_outcome": "nonempty_patch",
+      "packet_id": "P082",
+      "packet_sha256": "35eb2460fab4506317989c9ee0eca89d1a55d791c20960a76e40a8209cefd063"
+    },
+    {
+      "case_OPERATOR_ONLY": "pair-131-pr-8324-issue-7398",
+      "condition_OPERATOR_ONLY": "gpt-oss-20b-original",
+      "source_path_OPERATOR_ONLY": "agent-environment/oss-codex-60-v1/results/pair-131-pr-8324-issue-7398/implementation.patch",
+      "source_sha256": "69cd2c17f94bbf1b00b9afa233f01ea29802fe28689132845244fcf4031dc651",
+      "base_sha": "638c0b7c5085b162b656d4b8289c6c32a9949a51",
+      "generation_outcome": "nonempty_patch",
+      "packet_id": "P083",
+      "packet_sha256": "6becf6759faf15de3867d5eed10bda56d7fc711dec1f1dd2f24db8e6d85b2fb3"
+    },
+    {
+      "case_OPERATOR_ONLY": "pair-049-pr-17656-issue-17649",
+      "condition_OPERATOR_ONLY": "human",
+      "source_path_OPERATOR_ONLY": "agent-environment/claude-labeling-pilot/campaign-60x3-v1/human-diffs/17656.diff",
+      "source_sha256": "e53c289be21d4c3f4c70dcf739f8294964a097d26f9d458a4531a6447265e273",
+      "base_sha": "fd1e67033e9ef79a9a2211f9a97c2ebbf0332b57",
+      "generation_outcome": "nonempty_patch",
+      "packet_id": "P084",
+      "packet_sha256": "23eab263fe38547ac49bdea8906a91e3b5d96502b1786bd4c330e894ed32d87e"
+    },
+    {
+      "case_OPERATOR_ONLY": "pair-102-pr-24238-issue-24104",
+      "condition_OPERATOR_ONLY": "gpt-6.1-sol",
+      "source_path_OPERATOR_ONLY": "agent-environment/frontier-60-v2/results/pair-102-pr-24238-issue-24104/implementation.patch",
+      "source_sha256": "3be849c185cea27df2daeaac89083791721668e7e8f21375d12e043b72003127",
+      "base_sha": "a9cdb059a863765c81d8767002966ac355ad32c3",
+      "generation_outcome": "nonempty_patch",
+      "packet_id": "P085",
+      "packet_sha256": "e9e82122f615897103f6a9e06502302836685e01b2c61ab3274eabeb968dc3c6"
+    },
+    {
+      "case_OPERATOR_ONLY": "pair-161-pr-6735-issue-6319",
+      "condition_OPERATOR_ONLY": "human",
+      "source_path_OPERATOR_ONLY": "agent-environment/claude-labeling-pilot/campaign-60x3-v1/human-diffs/6735.diff",
+      "source_sha256": "c1204d72deae914df47ad5ae7f78f781f76def44d7316e907603c3b1a41ced65",
+      "base_sha": "a32d85f0d405be53117b96075eef2875d2185892",
+      "generation_outcome": "nonempty_patch",
+      "packet_id": "P086",
+      "packet_sha256": "27ba15bf17a283f0330921cfbbcbd0d35782a3298dc63c4764939624a5d372ff"
+    },
+    {
+      "case_OPERATOR_ONLY": "pair-090-pr-22040-issue-22037",
+      "condition_OPERATOR_ONLY": "human",
+      "source_path_OPERATOR_ONLY": "agent-environment/claude-labeling-pilot/campaign-60x3-v1/human-diffs/22040.diff",
+      "source_sha256": "07f0bc435e24c5239b4ccf0c925a2358a357720d207a6c63d82b49b111883c2d",
+      "base_sha": "bcc8d30affba29c594320fc80e4a4422fb850175",
+      "generation_outcome": "nonempty_patch",
+      "packet_id": "P087",
+      "packet_sha256": "085d0bd2e84e58614263d5c3245d8d0b494220fe124ade88cd344edd15cd0c01"
+    },
+    {
+      "case_OPERATOR_ONLY": "pair-140-pr-19725-issue-19487",
+      "condition_OPERATOR_ONLY": "human",
+      "source_path_OPERATOR_ONLY": "agent-environment/claude-labeling-pilot/campaign-60x3-v1/human-diffs/19725.diff",
+      "source_sha256": "d98de93ce33e52a44bcfdbd83aed184e2e192d24c1c49b7b397796f1029cb624",
+      "base_sha": "fac1f4b1884e7a2ea2077b10fda68e4d57cee782",
+      "generation_outcome": "nonempty_patch",
+      "packet_id": "P088",
+      "packet_sha256": "00a26f9aff1e07c9a75b56269a9ccdf3ed801b504f69b534e0aee5ab11078e79"
+    },
+    {
+      "case_OPERATOR_ONLY": "pair-067-pr-31082-issue-31077",
+      "condition_OPERATOR_ONLY": "gpt-oss-20b-original",
+      "source_path_OPERATOR_ONLY": "agent-environment/oss-codex-60-v1/results/pair-067-pr-31082-issue-31077/implementation.patch",
+      "source_sha256": "e38e803151404127e8a471ab49578c593001ecc629318a389fb465df87d5fcf8",
+      "base_sha": "9d35edbb30625489bf286a9b15aed0c5a3119c1c",
+      "generation_outcome": "nonempty_patch",
+      "packet_id": "P089",
+      "packet_sha256": "b85316a2b46189982871d54f1203e4860b891c44a0aa79bb71593aec5546834a"
+    },
+    {
+      "case_OPERATOR_ONLY": "pair-079-pr-12816-issue-12815",
+      "condition_OPERATOR_ONLY": "gpt-6.1-sol",
+      "source_path_OPERATOR_ONLY": "agent-environment/frontier-60-v2/results/pair-079-pr-12816-issue-12815/implementation.patch",
+      "source_sha256": "5f23a6f665c918db7b71bee1c9ecc985d0e87c829f2f3a43912b67096438d6e3",
+      "base_sha": "cabcc75171650f9131a4cf31c62e1f102589014e",
+      "generation_outcome": "nonempty_patch",
+      "packet_id": "P090",
+      "packet_sha256": "09b53e6822b0fb3739a4e86334a105aa0860c3eb56c6e2dfad81e74f05fee8a7"
+    },
+    {
+      "case_OPERATOR_ONLY": "pair-005-pr-15482-issue-15474",
+      "condition_OPERATOR_ONLY": "gpt-oss-20b-original",
+      "source_path_OPERATOR_ONLY": "agent-environment/oss-codex-60-v1/results/pair-005-pr-15482-issue-15474/implementation.patch",
+      "source_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "base_sha": "37800f136576b75859710a49a7e8827f246cd746",
+      "generation_outcome": "no_generated_patch",
+      "packet_id": "P091"
+    },
+    {
+      "case_OPERATOR_ONLY": "pair-124-pr-19750-issue-19738",
+      "condition_OPERATOR_ONLY": "gpt-6.1-sol",
+      "source_path_OPERATOR_ONLY": "agent-environment/frontier-60-v2/results/pair-124-pr-19750-issue-19738/implementation.patch",
+      "source_sha256": "c00a603863435529be569ccb905fee63f1d144e4d18781f7639163311ac46d35",
+      "base_sha": "c206fc8779f9e4579b9fe155b396fe3d5479dde9",
+      "generation_outcome": "nonempty_patch",
+      "packet_id": "P092",
+      "packet_sha256": "f8a26d20824da2bc23d1ceab3d13ce969137cbcd084ff7fa4fb9cba7c9e60030"
+    },
+    {
+      "case_OPERATOR_ONLY": "pair-047-pr-29544-issue-27650",
+      "condition_OPERATOR_ONLY": "gpt-6.1-sol",
+      "source_path_OPERATOR_ONLY": "agent-environment/frontier-60-v2/results/pair-047-pr-29544-issue-27650/implementation.patch",
+      "source_sha256": "f7b4f9602e5326548a932c3408cbdd05c0e4ee98299d3f77e46c7cec203aeb3b",
+      "base_sha": "0290ec19c901adc0f1230ebdccad11c40af026f5",
+      "generation_outcome": "nonempty_patch",
+      "packet_id": "P093",
+      "packet_sha256": "bb18e31f2f9f47ce4bf5e41bdda634363f955d614fdd501be11de4e05bda7262"
+    },
+    {
+      "case_OPERATOR_ONLY": "pair-082-pr-28051-issue-27917",
+      "condition_OPERATOR_ONLY": "gpt-oss-20b-original",
+      "source_path_OPERATOR_ONLY": "agent-environment/oss-codex-60-v1/results/pair-082-pr-28051-issue-27917/implementation.patch",
+      "source_sha256": "e44d365ba336fd14661be679854bb8e296c690ad6bdf03614acc72fa261b6ca4",
+      "base_sha": "3060899be51fe1a96b12de97376f2e2b8315bc4c",
+      "generation_outcome": "nonempty_patch",
+      "packet_id": "P094",
+      "packet_sha256": "f50934288ebddbc4bb4dcdbc1580526512e3606bbad7be9f231945a7e0e30bb3"
+    },
+    {
+      "case_OPERATOR_ONLY": "pair-085-pr-12562-issue-12479",
+      "condition_OPERATOR_ONLY": "gpt-6.1-sol",
+      "source_path_OPERATOR_ONLY": "agent-environment/frontier-60-v2/results/pair-085-pr-12562-issue-12479/implementation.patch",
+      "source_sha256": "8d1c7d301776d3607c9ea63e9a27ab193a0355ef451752eaee1eaec42f8128a0",
+      "base_sha": "ebc69afc30687006d85d3380b7a5f02fd6a979b9",
+      "generation_outcome": "nonempty_patch",
+      "packet_id": "P095",
+      "packet_sha256": "4c1f1d909ffb575cb1d33bca5eebfb7d17d4ee4ae9efc5e7a48ceef9359a4e6d"
+    },
+    {
+      "case_OPERATOR_ONLY": "pair-138-pr-14857-issue-14840",
+      "condition_OPERATOR_ONLY": "gpt-oss-20b-original",
+      "source_path_OPERATOR_ONLY": "agent-environment/oss-codex-60-v1/results/pair-138-pr-14857-issue-14840/implementation.patch",
+      "source_sha256": "eac74cdb97941f778b5fae278f8778f2daa10177a6df9beb7f8e7180d2efbd3b",
+      "base_sha": "c1125dc2ba9f3c383bf860ac9fcd67268385ad8d",
+      "generation_outcome": "nonempty_patch",
+      "packet_id": "P096",
+      "packet_sha256": "b6914b24740ef1527541b61cbd01eaf1587fb0f09116e3b6a855d62830332016"
+    },
+    {
+      "case_OPERATOR_ONLY": "pair-005-pr-15482-issue-15474",
+      "condition_OPERATOR_ONLY": "human",
+      "source_path_OPERATOR_ONLY": "agent-environment/claude-labeling-pilot/campaign-60x3-v1/human-diffs/15482.diff",
+      "source_sha256": "4f36d5c00332f7fe70e0c6d55d58de30839e7ef838ca31cd5bd563451cab8ef3",
+      "base_sha": "37800f136576b75859710a49a7e8827f246cd746",
+      "generation_outcome": "nonempty_patch",
+      "packet_id": "P097",
+      "packet_sha256": "1f52543700bf56e945cf3b03a942a427e4b51d825889e00d644621b3ffdaee4b"
+    },
+    {
+      "case_OPERATOR_ONLY": "pair-187-pr-29486-issue-29475",
+      "condition_OPERATOR_ONLY": "gpt-oss-20b-original",
+      "source_path_OPERATOR_ONLY": "agent-environment/oss-codex-60-v1/results/pair-187-pr-29486-issue-29475/implementation.patch",
+      "source_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "base_sha": "0ad770c3733f9478a8d9d0bc18cc6143877b47a2",
+      "generation_outcome": "no_generated_patch",
+      "packet_id": "P098"
+    },
+    {
+      "case_OPERATOR_ONLY": "pair-073-pr-10703-issue-10258",
+      "condition_OPERATOR_ONLY": "gpt-oss-20b-original",
+      "source_path_OPERATOR_ONLY": "agent-environment/oss-codex-60-v1/results/pair-073-pr-10703-issue-10258/implementation.patch",
+      "source_sha256": "052578752815a95b58484bc642aeb9dcec203879c2dc36008c5a0fa2608c8432",
+      "base_sha": "7772ddb473a079e10f4635bb00703c8011754120",
+      "generation_outcome": "nonempty_patch",
+      "packet_id": "P099",
+      "packet_sha256": "c5a2061eb43aa4cbdd1779efeb16cf17d392d5b90a6750eafa3290773a14640e"
+    },
+    {
+      "case_OPERATOR_ONLY": "pair-124-pr-19750-issue-19738",
+      "condition_OPERATOR_ONLY": "human",
+      "source_path_OPERATOR_ONLY": "agent-environment/claude-labeling-pilot/campaign-60x3-v1/human-diffs/19750.diff",
+      "source_sha256": "70c6e8db58c54ce6e3f4009baf56bff73f492d7652e3813f7a3e9faefb948edd",
+      "base_sha": "c206fc8779f9e4579b9fe155b396fe3d5479dde9",
+      "generation_outcome": "nonempty_patch",
+      "packet_id": "P100",
+      "packet_sha256": "d32d4c5a5f955702d09962a8c953b1d1903ba8230268e71bf3ddce2299b503aa"
+    },
+    {
+      "case_OPERATOR_ONLY": "pair-158-pr-5558-issue-5482",
+      "condition_OPERATOR_ONLY": "gpt-6.1-sol",
+      "source_path_OPERATOR_ONLY": "agent-environment/frontier-60-v2/results/pair-158-pr-5558-issue-5482/implementation.patch",
+      "source_sha256": "459b016c59f47a7f628267211f1661b82b36a5708c0db772716faf92c7ef5463",
+      "base_sha": "1bbc28bee719120f3b6f73dbe7dfe6f67e2e9fa7",
+      "generation_outcome": "nonempty_patch",
+      "packet_id": "P101",
+      "packet_sha256": "0da37efc0e9a18ee9420dd62cb9c745041a1aba3aba3b23ffc63ed801bd49df1"
+    },
+    {
+      "case_OPERATOR_ONLY": "pair-044-pr-5141-issue-5139",
+      "condition_OPERATOR_ONLY": "human",
+      "source_path_OPERATOR_ONLY": "agent-environment/claude-labeling-pilot/campaign-60x3-v1/human-diffs/5141.diff",
+      "source_sha256": "de89fe1308f26d410f54c94da88a1ce6a0d9286dfc25b2caa8869fbb42027572",
+      "base_sha": "e33929ef1e98a71ba7fc411f39cbb5451396ef02",
+      "generation_outcome": "nonempty_patch",
+      "packet_id": "P102",
+      "packet_sha256": "3306f1578d846bf537b2aeda5e02ea490ff5289407742eb9a4afe1cdc4f1a9d3"
+    },
+    {
+      "case_OPERATOR_ONLY": "pair-048-pr-11764-issue-10459",
+      "condition_OPERATOR_ONLY": "human",
+      "source_path_OPERATOR_ONLY": "agent-environment/claude-labeling-pilot/campaign-60x3-v1/human-diffs/11764.diff",
+      "source_sha256": "33cad33a04d1d1fe0489ac67d6644d00f9d9ed6aa7bcea895e47ac5f9c4e8245",
+      "base_sha": "680d181ce80070f89f0ebd49bf93ca29b24cd56b",
+      "generation_outcome": "nonempty_patch",
+      "packet_id": "P103",
+      "packet_sha256": "6c1094428e9654a1b68d6006e0c18e2caa43e0a99a815c0902501668664e2a77"
+    },
+    {
+      "case_OPERATOR_ONLY": "pair-100-pr-8881-issue-8864",
+      "condition_OPERATOR_ONLY": "human",
+      "source_path_OPERATOR_ONLY": "agent-environment/claude-labeling-pilot/campaign-60x3-v1/human-diffs/8881.diff",
+      "source_sha256": "d83e77942b49e3ab19d04c75e25893a3fac36f024c99f4207c8494454c97e8ba",
+      "base_sha": "c0df963ee134a0872f45622a568072424d3ac96b",
+      "generation_outcome": "nonempty_patch",
+      "packet_id": "P104",
+      "packet_sha256": "a6320f04b725bcf26d58db39573f6aeee60670434b3a8e480170ded65afb4b44"
+    },
+    {
+      "case_OPERATOR_ONLY": "pair-089-pr-12803-issue-12790",
+      "condition_OPERATOR_ONLY": "human",
+      "source_path_OPERATOR_ONLY": "agent-environment/claude-labeling-pilot/campaign-60x3-v1/human-diffs/12803.diff",
+      "source_sha256": "e31439240c67713eaf6d0451e7778dd1df94d69ebae52dbbc93388234bd64c5c",
+      "base_sha": "0118ef89eeffc58d8e3d6e26ca955e643f89ec2f",
+      "generation_outcome": "nonempty_patch",
+      "packet_id": "P105",
+      "packet_sha256": "ce7fb8fc24920c578af7a669d83ee4fba3d1c228bcf30749c999f95dc95194ea"
+    },
+    {
+      "case_OPERATOR_ONLY": "pair-121-pr-21198-issue-21179",
+      "condition_OPERATOR_ONLY": "human",
+      "source_path_OPERATOR_ONLY": "agent-environment/claude-labeling-pilot/campaign-60x3-v1/human-diffs/21198.diff",
+      "source_sha256": "52dd2b13fe44d4789d7ec64ead8c38cf41a89e7a432ebb860d259d992c010203",
+      "base_sha": "1d33f55cb837549e7a7a500cab49032a5f8bbc17",
+      "generation_outcome": "nonempty_patch",
+      "packet_id": "P106",
+      "packet_sha256": "2dae3b84c8a23ec8dfabfeb9c99bff585634022b942ce476e72f3816c15be188"
+    },
+    {
+      "case_OPERATOR_ONLY": "pair-125-pr-17162-issue-17161",
+      "condition_OPERATOR_ONLY": "human",
+      "source_path_OPERATOR_ONLY": "agent-environment/claude-labeling-pilot/campaign-60x3-v1/human-diffs/17162.diff",
+      "source_sha256": "f8babd057de694751d3879bc477c9c13cd30bd6c1b326c4755a59bbc57bb2523",
+      "base_sha": "1766fa21599fc99442027cab15139f146b2301a3",
+      "generation_outcome": "nonempty_patch",
+      "packet_id": "P107",
+      "packet_sha256": "b66e53f690ee90df2abd9a5b2b6f8d293cd11d07b2634bfc5433cb6278393888"
+    },
+    {
+      "case_OPERATOR_ONLY": "pair-079-pr-12816-issue-12815",
+      "condition_OPERATOR_ONLY": "gpt-oss-20b-original",
+      "source_path_OPERATOR_ONLY": "agent-environment/oss-codex-60-v1/results/pair-079-pr-12816-issue-12815/implementation.patch",
+      "source_sha256": "39a1e1d4bbeb231f9000b28d4c9c976a48867d97842f90f33b71c352375c986b",
+      "base_sha": "cabcc75171650f9131a4cf31c62e1f102589014e",
+      "generation_outcome": "nonempty_patch",
+      "packet_id": "P108",
+      "packet_sha256": "c005cb7bbff6d6782a98d93dfe7b1cb9a8a0e8234594497ec6fa55bc5986b06e"
+    },
+    {
+      "case_OPERATOR_ONLY": "pair-051-pr-14636-issue-13721",
+      "condition_OPERATOR_ONLY": "gpt-6.1-sol",
+      "source_path_OPERATOR_ONLY": "agent-environment/frontier-60-v2/results/pair-051-pr-14636-issue-13721/implementation.patch",
+      "source_sha256": "14c17b9b95bb53b22dc690240100fe7620d8aa2f682e4872d388fba3265e5b48",
+      "base_sha": "df085d8ea8b823b85ecfe2e1968b5741983f98f3",
+      "generation_outcome": "nonempty_patch",
+      "packet_id": "P109",
+      "packet_sha256": "86b4273ab4a2f11f1b1fd05d22aa2edd31cf45670e7929c2814acfe575303dd0"
+    },
+    {
+      "case_OPERATOR_ONLY": "pair-078-pr-29000-issue-28999",
+      "condition_OPERATOR_ONLY": "human",
+      "source_path_OPERATOR_ONLY": "agent-environment/claude-labeling-pilot/campaign-60x3-v1/human-diffs/29000.diff",
+      "source_sha256": "db36ac050ef9cf142ebdb986770df0f391698ebb6c1478f0c97b0517133661df",
+      "base_sha": "3de6a6b4936229e3b4467dd7de1c24f2fae64528",
+      "generation_outcome": "nonempty_patch",
+      "packet_id": "P110",
+      "packet_sha256": "ffcb82ff23acdc708085a682d2a35e9d6de82519fc10fd9e0b95ea489dc933c6"
+    },
+    {
+      "case_OPERATOR_ONLY": "pair-073-pr-10703-issue-10258",
+      "condition_OPERATOR_ONLY": "human",
+      "source_path_OPERATOR_ONLY": "agent-environment/claude-labeling-pilot/campaign-60x3-v1/human-diffs/10703.diff",
+      "source_sha256": "3e438802a9743eac4eeb712806d8325dfa5fc1fd3f60e54420309e532d98b514",
+      "base_sha": "7772ddb473a079e10f4635bb00703c8011754120",
+      "human_context_OPERATOR_ONLY": {
+        "actual_diff_base": "01068abdb9aae6e5a74f7f34a49581b89b861f91",
+        "manifest": "agent-environment/claude-labeling-pilot/campaign-60x3-v1/human-context/10703/manifest.json",
+        "manifest_sha256": "d5d1c7faa5e5974563987f51add71f4dfd64a18e5bcd8c3519ca2d554234a923"
+      },
+      "generation_outcome": "nonempty_patch",
+      "packet_id": "P111",
+      "packet_sha256": "b42ab590829e26451b6d6fc3651bead31d1c1daf468efc24b9bf241728d033b2"
+    },
+    {
+      "case_OPERATOR_ONLY": "pair-047-pr-29544-issue-27650",
+      "condition_OPERATOR_ONLY": "gpt-oss-20b-original",
+      "source_path_OPERATOR_ONLY": "agent-environment/oss-codex-60-v1/results/pair-047-pr-29544-issue-27650/implementation.patch",
+      "source_sha256": "19e206576cd2fc5fb82ced2d1570b1db0c5d13a6d16650e1a5e6cf78fbfca6ce",
+      "base_sha": "0290ec19c901adc0f1230ebdccad11c40af026f5",
+      "generation_outcome": "nonempty_patch",
+      "packet_id": "P112",
+      "packet_sha256": "66d8a14593919e763bd0ccc300c73a791e16a5fbc742a608dae59d4044fce0fd"
+    },
+    {
+      "case_OPERATOR_ONLY": "pair-173-pr-17190-issue-17128",
+      "condition_OPERATOR_ONLY": "human",
+      "source_path_OPERATOR_ONLY": "agent-environment/claude-labeling-pilot/campaign-60x3-v1/human-diffs/17190.diff",
+      "source_sha256": "2376d440cb3c8175a68f90f2e2953cb7691c20ffdd38768f043ffb3d88b357da",
+      "base_sha": "7b95825d7dddb5896397c806119d1819325c25ff",
+      "generation_outcome": "nonempty_patch",
+      "packet_id": "P113",
+      "packet_sha256": "6f475739d229394ea4184be3d59275da32912e86fa4e960521cdc34659dd82a9"
+    },
+    {
+      "case_OPERATOR_ONLY": "pair-089-pr-12803-issue-12790",
+      "condition_OPERATOR_ONLY": "gpt-oss-20b-original",
+      "source_path_OPERATOR_ONLY": "agent-environment/oss-codex-60-v1/results/pair-089-pr-12803-issue-12790/implementation.patch",
+      "source_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "base_sha": "0118ef89eeffc58d8e3d6e26ca955e643f89ec2f",
+      "generation_outcome": "no_generated_patch",
+      "packet_id": "P114"
+    },
+    {
+      "case_OPERATOR_ONLY": "pair-161-pr-6735-issue-6319",
+      "condition_OPERATOR_ONLY": "gpt-oss-20b-original",
+      "source_path_OPERATOR_ONLY": "agent-environment/oss-codex-60-v1/results/pair-161-pr-6735-issue-6319/implementation.patch",
+      "source_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "base_sha": "a32d85f0d405be53117b96075eef2875d2185892",
+      "generation_outcome": "no_generated_patch",
+      "packet_id": "P115"
+    },
+    {
+      "case_OPERATOR_ONLY": "pair-036-pr-7947-issue-7745",
+      "condition_OPERATOR_ONLY": "human",
+      "source_path_OPERATOR_ONLY": "agent-environment/claude-labeling-pilot/campaign-60x3-v1/human-diffs/7947.diff",
+      "source_sha256": "5a64cee8646e9559dd3a0170c2bd7ef74f786dd2a301f0ea6280c59b0de79be7",
+      "base_sha": "9b6610f7f6312bd7f8a88fbe55ff8a03550b721b",
+      "generation_outcome": "nonempty_patch",
+      "packet_id": "P116",
+      "packet_sha256": "c5ccf69debd91499ecb135e1f18c4e1155f19950bbfb54bab42b622e598ab8e5"
+    },
+    {
+      "case_OPERATOR_ONLY": "pair-091-pr-19287-issue-19283",
+      "condition_OPERATOR_ONLY": "gpt-6.1-sol",
+      "source_path_OPERATOR_ONLY": "agent-environment/frontier-60-v2/results/pair-091-pr-19287-issue-19283/implementation.patch",
+      "source_sha256": "f99c134fcb84407ea9f69a497cb67f28d044a5a494e585bedb56d6baa8b0ed43",
+      "base_sha": "5cd16f01db3b5499d4665e8624801ed30ba87bdd",
+      "generation_outcome": "nonempty_patch",
+      "packet_id": "P117",
+      "packet_sha256": "12b09402e5029b8cda67c3c26850dc8559514756e6fee36bc7b62ffd5ea5d390"
+    },
+    {
+      "case_OPERATOR_ONLY": "pair-138-pr-14857-issue-14840",
+      "condition_OPERATOR_ONLY": "gpt-6.1-sol",
+      "source_path_OPERATOR_ONLY": "agent-environment/frontier-60-v2/results/pair-138-pr-14857-issue-14840/implementation.patch",
+      "source_sha256": "20a1c4e596c28e80fbd15b0fcb394774ff9c15593a29ae1519631be81d66710e",
+      "base_sha": "c1125dc2ba9f3c383bf860ac9fcd67268385ad8d",
+      "generation_outcome": "nonempty_patch",
+      "packet_id": "P118",
+      "packet_sha256": "cf7a5f9744e414fd10843c2ce89ea382568ca9150b7d484fbe37b1e74ccb8aec"
+    },
+    {
+      "case_OPERATOR_ONLY": "pair-121-pr-21198-issue-21179",
+      "condition_OPERATOR_ONLY": "gpt-oss-20b-original",
+      "source_path_OPERATOR_ONLY": "agent-environment/oss-codex-60-v1/results/pair-121-pr-21198-issue-21179/implementation.patch",
+      "source_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "base_sha": "1d33f55cb837549e7a7a500cab49032a5f8bbc17",
+      "generation_outcome": "no_generated_patch",
+      "packet_id": "P119"
+    },
+    {
+      "case_OPERATOR_ONLY": "pair-090-pr-22040-issue-22037",
+      "condition_OPERATOR_ONLY": "gpt-6.1-sol",
+      "source_path_OPERATOR_ONLY": "agent-environment/frontier-60-v2/results/pair-090-pr-22040-issue-22037/implementation.patch",
+      "source_sha256": "98a86d44ebcea5c08926ed30e6e102f7e68b9adb4b9b43730a2b976ad32c39b2",
+      "base_sha": "bcc8d30affba29c594320fc80e4a4422fb850175",
+      "generation_outcome": "nonempty_patch",
+      "packet_id": "P120",
+      "packet_sha256": "f6a4aa3f6ef3e702863f0626f04bf7d77cb5b5f39b121a175b3a73026753296d"
+    },
+    {
+      "case_OPERATOR_ONLY": "pair-023-pr-17064-issue-16059",
+      "condition_OPERATOR_ONLY": "gpt-6.1-sol",
+      "source_path_OPERATOR_ONLY": "agent-environment/frontier-60-v2/results/pair-023-pr-17064-issue-16059/implementation.patch",
+      "source_sha256": "c1bb27b241dca7807fcd3b5710e5bcc04704c11d5622d7e9206d7603acb3f22f",
+      "base_sha": "39f8eafc1b6f00769240f714e2df5b2c5f111c32",
+      "generation_outcome": "nonempty_patch",
+      "packet_id": "P121",
+      "packet_sha256": "25947bac9653337e0a102c9c308987fed353bbe58433c1b6b479d9f62147608f"
+    },
+    {
+      "case_OPERATOR_ONLY": "pair-132-pr-31254-issue-31251",
+      "condition_OPERATOR_ONLY": "human",
+      "source_path_OPERATOR_ONLY": "agent-environment/claude-labeling-pilot/campaign-60x3-v1/human-diffs/31254.diff",
+      "source_sha256": "eaf98ac4e62fe7b9424378b45752e9a59930162fcdbef66f228194a08e69efa8",
+      "base_sha": "d521ba579741330d5ccb55e5dd1e35ab4017dc36",
+      "human_context_OPERATOR_ONLY": {
+        "actual_diff_base": "940fde8dafaecb8f17b588c5078291f1c1a420c8",
+        "manifest": "agent-environment/claude-labeling-pilot/campaign-60x3-v1/human-context/31254/manifest.json",
+        "manifest_sha256": "31d1df2ec5214b10be73215c8f60d3f5568dfaf94d2b457d42ce377610c4cdba"
+      },
+      "generation_outcome": "nonempty_patch",
+      "packet_id": "P122",
+      "packet_sha256": "3a4d0524df89dd5b2ab4bf531acd9e46491ecf2e522f2b94d9fff715512da3d2"
+    },
+    {
+      "case_OPERATOR_ONLY": "pair-145-pr-24422-issue-24135",
+      "condition_OPERATOR_ONLY": "human",
+      "source_path_OPERATOR_ONLY": "agent-environment/claude-labeling-pilot/campaign-60x3-v1/human-diffs/24422.diff",
+      "source_sha256": "8c1cf5381483569ca37a7557cc1f70821765598fdd8fb6870dd26f1637b8750f",
+      "base_sha": "6ce6d62b6f20040129ec9831e7c4f6576402ea42",
+      "generation_outcome": "nonempty_patch",
+      "packet_id": "P123",
+      "packet_sha256": "e83e20b6c1f913d0297959cbaa7a685fabbd8fd4d4803ee400480081a0cb4aa5"
+    },
+    {
+      "case_OPERATOR_ONLY": "pair-082-pr-28051-issue-27917",
+      "condition_OPERATOR_ONLY": "human",
+      "source_path_OPERATOR_ONLY": "agent-environment/claude-labeling-pilot/campaign-60x3-v1/human-diffs/28051.diff",
+      "source_sha256": "df9c2da9242ea0f833f6abce38e5b01c4d5b0753cccbee387fa775a0694d61ff",
+      "base_sha": "3060899be51fe1a96b12de97376f2e2b8315bc4c",
+      "generation_outcome": "nonempty_patch",
+      "packet_id": "P124",
+      "packet_sha256": "6beaf0c1b347b1a090db0d3c276e85ab5118cbb7605a6b2d45092f9a57d72297"
+    },
+    {
+      "case_OPERATOR_ONLY": "pair-027-pr-9673-issue-9653",
+      "condition_OPERATOR_ONLY": "gpt-oss-20b-original",
+      "source_path_OPERATOR_ONLY": "agent-environment/oss-codex-60-v1/results/pair-027-pr-9673-issue-9653/implementation.patch",
+      "source_sha256": "b45f6d2c72f78c7854a0e89b8f556ee1a83d1eb1e30cbd4cd69081ae73d839e4",
+      "base_sha": "357fb1c5d8b6a16f042f9b504f023d935086e8e5",
+      "generation_outcome": "nonempty_patch",
+      "packet_id": "P125",
+      "packet_sha256": "37cfc8e1a1f69eda16046a5c0fe0d07f3ad968776c071e9ed2f10e9a74096fef"
+    },
+    {
+      "case_OPERATOR_ONLY": "pair-145-pr-24422-issue-24135",
+      "condition_OPERATOR_ONLY": "gpt-oss-20b-original",
+      "source_path_OPERATOR_ONLY": "agent-environment/oss-codex-60-v1/results/pair-145-pr-24422-issue-24135/implementation.patch",
+      "source_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "base_sha": "6ce6d62b6f20040129ec9831e7c4f6576402ea42",
+      "generation_outcome": "no_generated_patch",
+      "packet_id": "P126"
+    },
+    {
+      "case_OPERATOR_ONLY": "pair-099-pr-11846-issue-11831",
+      "condition_OPERATOR_ONLY": "gpt-6.1-sol",
+      "source_path_OPERATOR_ONLY": "agent-environment/frontier-60-v2/results/pair-099-pr-11846-issue-11831/implementation.patch",
+      "source_sha256": "aa4fa2cb885f8ff4151ec101a59bb029b0488b516b2408cc9b8d0823c6b9ed19",
+      "base_sha": "f58060415761e24a31506bde929edea36b890dd4",
+      "generation_outcome": "nonempty_patch",
+      "packet_id": "P127",
+      "packet_sha256": "02076857bb33a7c54fa8f09db49d5f43479cd68e85de04b88fa5675fb6a15343"
+    },
+    {
+      "case_OPERATOR_ONLY": "pair-171-pr-18601-issue-18436",
+      "condition_OPERATOR_ONLY": "gpt-oss-20b-original",
+      "source_path_OPERATOR_ONLY": "agent-environment/oss-codex-60-v1/results/pair-171-pr-18601-issue-18436/implementation.patch",
+      "source_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "base_sha": "46d09410eba7892a47d15eb8a7b29b5b7b598a19",
+      "generation_outcome": "no_generated_patch",
+      "packet_id": "P128"
+    },
+    {
+      "case_OPERATOR_ONLY": "pair-111-pr-3776-issue-3564",
+      "condition_OPERATOR_ONLY": "gpt-6.1-sol",
+      "source_path_OPERATOR_ONLY": "agent-environment/frontier-60-v2/results/pair-111-pr-3776-issue-3564/implementation.patch",
+      "source_sha256": "d4a4613c88d9fee4fba2fca23dae3f126921a2b78ef913a98548dde2179b500e",
+      "base_sha": "eaabaaf750613e00fdece7245ef04ca3d1a775a9",
+      "generation_outcome": "nonempty_patch",
+      "packet_id": "P129",
+      "packet_sha256": "9aaa772d4214b3db9a4a52dc68877f98e387e2a5795f0a70ad1bc9e580400430"
+    },
+    {
+      "case_OPERATOR_ONLY": "pair-125-pr-17162-issue-17161",
+      "condition_OPERATOR_ONLY": "gpt-6.1-sol",
+      "source_path_OPERATOR_ONLY": "agent-environment/frontier-60-v2/results/pair-125-pr-17162-issue-17161/implementation.patch",
+      "source_sha256": "c959cd8a149ac8fed3bd430a267501c6e4286de40395c7025e6b16485cd867d9",
+      "base_sha": "1766fa21599fc99442027cab15139f146b2301a3",
+      "generation_outcome": "nonempty_patch",
+      "packet_id": "P130",
+      "packet_sha256": "4c26e038af92cdd76caa7b5d21620285fdea87f6cc76899750701c7159786c01"
+    },
+    {
+      "case_OPERATOR_ONLY": "pair-013-pr-3100-issue-2893",
+      "condition_OPERATOR_ONLY": "gpt-oss-20b-original",
+      "source_path_OPERATOR_ONLY": "agent-environment/oss-codex-60-v1/results/pair-013-pr-3100-issue-2893/implementation.patch",
+      "source_sha256": "e4f387a8b2cb04646e1f55527440f529634baa72d3adba2bdfb6ce74a57808cb",
+      "base_sha": "eec5ec807135ae61fa2266f3c7ad947cc207abda",
+      "generation_outcome": "nonempty_patch",
+      "packet_id": "P131",
+      "packet_sha256": "62c9c83ab34a45a0ec7bb944e98fc141a97d59257528b9936cebb5735f8524e1"
+    },
+    {
+      "case_OPERATOR_ONLY": "pair-024-pr-23156-issue-20053",
+      "condition_OPERATOR_ONLY": "gpt-oss-20b-original",
+      "source_path_OPERATOR_ONLY": "agent-environment/oss-codex-60-v1/results/pair-024-pr-23156-issue-20053/implementation.patch",
+      "source_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "base_sha": "01734dba842c29408c96caa5c345c9e415c7569b",
+      "generation_outcome": "no_generated_patch",
+      "packet_id": "P132"
+    },
+    {
+      "case_OPERATOR_ONLY": "pair-034-pr-13824-issue-13663",
+      "condition_OPERATOR_ONLY": "human",
+      "source_path_OPERATOR_ONLY": "agent-environment/claude-labeling-pilot/campaign-60x3-v1/human-diffs/13824.diff",
+      "source_sha256": "c92f423be6a7958426b240371d514a09f0b732e78f5a2ecfd5c2d09106d17483",
+      "base_sha": "8bbb53e20b7873ba7f63be70d4d798e0c3568bfa",
+      "generation_outcome": "nonempty_patch",
+      "packet_id": "P133",
+      "packet_sha256": "2860bf51bdced9ed00a499bd7cde142c61623e12416e7ab613a7dff0a0efa846"
+    },
+    {
+      "case_OPERATOR_ONLY": "pair-079-pr-12816-issue-12815",
+      "condition_OPERATOR_ONLY": "human",
+      "source_path_OPERATOR_ONLY": "agent-environment/claude-labeling-pilot/campaign-60x3-v1/human-diffs/12816.diff",
+      "source_sha256": "b989fd313b40ecb3dd37edb0f1f42b82e9955b7673b90915d818e4fc25220040",
+      "base_sha": "cabcc75171650f9131a4cf31c62e1f102589014e",
+      "generation_outcome": "nonempty_patch",
+      "packet_id": "P134",
+      "packet_sha256": "e6b4e1f1cef564c9cb58a8c36ef227151850af75845eb504b2a1149966c3b5ba"
+    },
+    {
+      "case_OPERATOR_ONLY": "pair-164-pr-13617-issue-13581",
+      "condition_OPERATOR_ONLY": "gpt-6.1-sol",
+      "source_path_OPERATOR_ONLY": "agent-environment/frontier-60-v2/results/pair-164-pr-13617-issue-13581/implementation.patch",
+      "source_sha256": "b535b79f7f97417fe13229cdf1fcebb2f14e22ffca5cda5770b887d91fbbcc2b",
+      "base_sha": "e02ed0ee7e1b500010452b569087f4e6ddd1f800",
+      "generation_outcome": "nonempty_patch",
+      "packet_id": "P135",
+      "packet_sha256": "effdc3d89f8c82ada5d659add66ddcb3b07eef1bd388723c1aea0a1461ef27af"
+    },
+    {
+      "case_OPERATOR_ONLY": "pair-081-pr-19191-issue-19079",
+      "condition_OPERATOR_ONLY": "gpt-oss-20b-original",
+      "source_path_OPERATOR_ONLY": "agent-environment/oss-codex-60-v1/results/pair-081-pr-19191-issue-19079/implementation.patch",
+      "source_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "base_sha": "fa4eeb4fd342cdbad50d1eeacdd7d7d7bc23b080",
+      "generation_outcome": "no_generated_patch",
+      "packet_id": "P136"
+    },
+    {
+      "case_OPERATOR_ONLY": "pair-048-pr-11764-issue-10459",
+      "condition_OPERATOR_ONLY": "gpt-oss-20b-original",
+      "source_path_OPERATOR_ONLY": "agent-environment/oss-codex-60-v1/results/pair-048-pr-11764-issue-10459/implementation.patch",
+      "source_sha256": "1eeff55dddc8234220ebfe35e30d17c428f147faa0e9f2c09ad703205427ada2",
+      "base_sha": "680d181ce80070f89f0ebd49bf93ca29b24cd56b",
+      "generation_outcome": "nonempty_patch",
+      "packet_id": "P137",
+      "packet_sha256": "d5364a16f5c44aa44bd46cda8353a26c443e434b5747d2e767f5651a3f21418a"
+    },
+    {
+      "case_OPERATOR_ONLY": "pair-152-pr-15019-issue-14449",
+      "condition_OPERATOR_ONLY": "gpt-oss-20b-original",
+      "source_path_OPERATOR_ONLY": "agent-environment/oss-codex-60-v1/results/pair-152-pr-15019-issue-14449/implementation.patch",
+      "source_sha256": "643cd0a81ccb4fb6c8fb65f9a77bf52acfeb271bd1e9942b0ef6e3228ce51ab4",
+      "base_sha": "ac224bb0797c1ee6522d814139f3eb0a8947267b",
+      "generation_outcome": "nonempty_patch",
+      "packet_id": "P138",
+      "packet_sha256": "267c0d6983a8c9e448e92f2affc59977e07c8af7cd15c34002c1dbabc2c4bb95"
+    },
+    {
+      "case_OPERATOR_ONLY": "pair-040-pr-2955-issue-2940",
+      "condition_OPERATOR_ONLY": "human",
+      "source_path_OPERATOR_ONLY": "agent-environment/claude-labeling-pilot/campaign-60x3-v1/human-diffs/2955.diff",
+      "source_sha256": "06e213eeeee0dbdb15800eeb26f944411ae8bfa68d8e6ff7768f0bf0fa150c9f",
+      "base_sha": "3e98f27e4a9bb0ac3d0fe24b94d30da42cdae8a7",
+      "generation_outcome": "nonempty_patch",
+      "packet_id": "P139",
+      "packet_sha256": "7bf88aa85aa82b56cff9caa2d3dbefda171bf718f9e2010ac68d2566da0f3ee8"
+    },
+    {
+      "case_OPERATOR_ONLY": "pair-081-pr-19191-issue-19079",
+      "condition_OPERATOR_ONLY": "gpt-6.1-sol",
+      "source_path_OPERATOR_ONLY": "agent-environment/frontier-60-v2/results/pair-081-pr-19191-issue-19079/implementation.patch",
+      "source_sha256": "12fdb61bcc3537da4b8a54970c52d9484130d9d83fe856e18cb522758dcd5f2d",
+      "base_sha": "fa4eeb4fd342cdbad50d1eeacdd7d7d7bc23b080",
+      "generation_outcome": "nonempty_patch",
+      "packet_id": "P140",
+      "packet_sha256": "cd2983643c04c43647f3206afc50c6abe6c68b66c79f3d4bc523d20024d58d7c"
+    },
+    {
+      "case_OPERATOR_ONLY": "pair-006-pr-18069-issue-15411",
+      "condition_OPERATOR_ONLY": "human",
+      "source_path_OPERATOR_ONLY": "agent-environment/claude-labeling-pilot/campaign-60x3-v1/human-diffs/18069.diff",
+      "source_sha256": "0e98ff3dd6592dd704c3828ce333462cec2ba68f8feca0796b9c7e768c3c3fff",
+      "base_sha": "de46cde14bd229f0841c709407ad2ec1d9c77b52",
+      "generation_outcome": "nonempty_patch",
+      "packet_id": "P141",
+      "packet_sha256": "884cbf0092e921d795272be7afad3a4d0526c5ca97f813fc00ce6ab63383f57e"
+    },
+    {
+      "case_OPERATOR_ONLY": "pair-003-pr-13888-issue-13881",
+      "condition_OPERATOR_ONLY": "human",
+      "source_path_OPERATOR_ONLY": "agent-environment/claude-labeling-pilot/campaign-60x3-v1/human-diffs/13888.diff",
+      "source_sha256": "ae73433a585a09383b75b20acd33937368fc39c0ed18c292f5db7bd6a490157a",
+      "base_sha": "0ddadbf0a82c3d9f3df864e1302e3f04e25c2967",
+      "generation_outcome": "nonempty_patch",
+      "packet_id": "P142",
+      "packet_sha256": "9749eea220306d3f25ad4dca440906d334983a05b22937b46add015dae2d25c0"
+    },
+    {
+      "case_OPERATOR_ONLY": "pair-175-pr-24035-issue-23980",
+      "condition_OPERATOR_ONLY": "gpt-6.1-sol",
+      "source_path_OPERATOR_ONLY": "agent-environment/frontier-60-v2/results/pair-175-pr-24035-issue-23980/implementation.patch",
+      "source_sha256": "1b3e2c29d5f231890b7aa38a88a10da208e0f9f65cd82115b347142f2cc74465",
+      "base_sha": "539e2281cd97c35ef4122757f26c88f44115fa94",
+      "generation_outcome": "nonempty_patch",
+      "packet_id": "P143",
+      "packet_sha256": "39db415c67a4dcc43f70c7001b2cf25ea8ad9c3f4ea2b412765ecde94341e70d"
+    },
+    {
+      "case_OPERATOR_ONLY": "pair-049-pr-17656-issue-17649",
+      "condition_OPERATOR_ONLY": "gpt-6.1-sol",
+      "source_path_OPERATOR_ONLY": "agent-environment/frontier-60-v2/results/pair-049-pr-17656-issue-17649/implementation.patch",
+      "source_sha256": "6acfce4e7a84ace76a2fc192857f6cd74792377ac1e5d3ac9ceaefdef998c75b",
+      "base_sha": "fd1e67033e9ef79a9a2211f9a97c2ebbf0332b57",
+      "generation_outcome": "nonempty_patch",
+      "packet_id": "P144",
+      "packet_sha256": "bcd41c507fad980971cb35a97dc6a5a2ccf24e377b7707c3d0867ae93d9aece8"
+    },
+    {
+      "case_OPERATOR_ONLY": "pair-135-pr-20043-issue-19959",
+      "condition_OPERATOR_ONLY": "human",
+      "source_path_OPERATOR_ONLY": "agent-environment/claude-labeling-pilot/campaign-60x3-v1/human-diffs/20043.diff",
+      "source_sha256": "19b3a30a59ae96295993d0e3277a0bc2037341bf9d3546d87046fa1a87f7a541",
+      "base_sha": "6f257bb3c241eabf7eb970240a92fdbf6ff2de49",
+      "generation_outcome": "nonempty_patch",
+      "packet_id": "P145",
+      "packet_sha256": "13356fe1dd0151c4f5241141f7ff7079d1eb7663ffdf3574487eb491ac1c36d8"
+    },
+    {
+      "case_OPERATOR_ONLY": "pair-034-pr-13824-issue-13663",
+      "condition_OPERATOR_ONLY": "gpt-6.1-sol",
+      "source_path_OPERATOR_ONLY": "agent-environment/frontier-60-v2/results/pair-034-pr-13824-issue-13663/implementation.patch",
+      "source_sha256": "a097140374348b7681d854e22a07b4dabf7e53b74f2a9e325ff38056da0eed86",
+      "base_sha": "8bbb53e20b7873ba7f63be70d4d798e0c3568bfa",
+      "generation_outcome": "nonempty_patch",
+      "packet_id": "P146",
+      "packet_sha256": "0edefe28dca862d99b343400d4c0e5f896fe83cd35181d95b0635c007c6a0fb8"
+    },
+    {
+      "case_OPERATOR_ONLY": "pair-132-pr-31254-issue-31251",
+      "condition_OPERATOR_ONLY": "gpt-oss-20b-original",
+      "source_path_OPERATOR_ONLY": "agent-environment/oss-codex-60-v1/results/pair-132-pr-31254-issue-31251/implementation.patch",
+      "source_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "base_sha": "d521ba579741330d5ccb55e5dd1e35ab4017dc36",
+      "generation_outcome": "no_generated_patch",
+      "packet_id": "P147"
+    },
+    {
+      "case_OPERATOR_ONLY": "pair-099-pr-11846-issue-11831",
+      "condition_OPERATOR_ONLY": "gpt-oss-20b-original",
+      "source_path_OPERATOR_ONLY": "agent-environment/oss-codex-60-v1/results/pair-099-pr-11846-issue-11831/implementation.patch",
+      "source_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "base_sha": "f58060415761e24a31506bde929edea36b890dd4",
+      "generation_outcome": "no_generated_patch",
+      "packet_id": "P148"
+    },
+    {
+      "case_OPERATOR_ONLY": "pair-145-pr-24422-issue-24135",
+      "condition_OPERATOR_ONLY": "gpt-6.1-sol",
+      "source_path_OPERATOR_ONLY": "agent-environment/frontier-60-v2/results/pair-145-pr-24422-issue-24135/implementation.patch",
+      "source_sha256": "17aaebff5c5b2300d4924d2e0575745ae409c40bc2762ce7bbe12037aa035f44",
+      "base_sha": "6ce6d62b6f20040129ec9831e7c4f6576402ea42",
+      "generation_outcome": "nonempty_patch",
+      "packet_id": "P149",
+      "packet_sha256": "3f272a32469508b2fe200d1d4575665108809a1a729a8d6e33133f88bc5269ec"
+    },
+    {
+      "case_OPERATOR_ONLY": "pair-158-pr-5558-issue-5482",
+      "condition_OPERATOR_ONLY": "human",
+      "source_path_OPERATOR_ONLY": "agent-environment/claude-labeling-pilot/campaign-60x3-v1/human-diffs/5558.diff",
+      "source_sha256": "8473e4789ab3c6be55effe6a3a6f23e96c35f2d10f286c290211521eacb27d24",
+      "base_sha": "1bbc28bee719120f3b6f73dbe7dfe6f67e2e9fa7",
+      "generation_outcome": "nonempty_patch",
+      "packet_id": "P150",
+      "packet_sha256": "14f728062412a0c9c8da19b975657f3e7aab97ea4f3701b508d00fdbd3c1d8ce"
+    },
+    {
+      "case_OPERATOR_ONLY": "pair-102-pr-24238-issue-24104",
+      "condition_OPERATOR_ONLY": "gpt-oss-20b-original",
+      "source_path_OPERATOR_ONLY": "agent-environment/oss-codex-60-v1/results/pair-102-pr-24238-issue-24104/implementation.patch",
+      "source_sha256": "6bd3dad851c86299d021c801deac971d04309f3cdfacd6f91921a45e64f5229e",
+      "base_sha": "a9cdb059a863765c81d8767002966ac355ad32c3",
+      "generation_outcome": "nonempty_patch",
+      "packet_id": "P151",
+      "packet_sha256": "5e30d87cb989476045b3daa631503af590828cfe5ee32316df99d165959fd4d6"
+    },
+    {
+      "case_OPERATOR_ONLY": "pair-043-pr-18419-issue-17537",
+      "condition_OPERATOR_ONLY": "human",
+      "source_path_OPERATOR_ONLY": "agent-environment/claude-labeling-pilot/campaign-60x3-v1/human-diffs/18419.diff",
+      "source_sha256": "b4b079f10e0b4dae352590b4a31b91c3acc5a5431ef54bdac66314ef916a22e3",
+      "base_sha": "f0982682bd6fd0b438dda79ec45f3a8fac83a985",
+      "human_context_OPERATOR_ONLY": {
+        "actual_diff_base": "05d3a43c59dadf815fe46df8fed8cc8e816c8588",
+        "manifest": "agent-environment/claude-labeling-pilot/campaign-60x3-v1/human-context/18419/manifest.json",
+        "manifest_sha256": "50c04e38c2219bbe74908c36641cb8d507590011a3aaa4bef9b62d88c8584b74"
+      },
+      "generation_outcome": "nonempty_patch",
+      "packet_id": "P152",
+      "packet_sha256": "a810aa8ec58359539730dcd52218471a93646e3a988ec15ef5c56f598ac8be9a"
+    },
+    {
+      "case_OPERATOR_ONLY": "pair-187-pr-29486-issue-29475",
+      "condition_OPERATOR_ONLY": "human",
+      "source_path_OPERATOR_ONLY": "agent-environment/claude-labeling-pilot/campaign-60x3-v1/human-diffs/29486.diff",
+      "source_sha256": "c941463b71f49800af684416dc2292a61f1e7a79c8284155f23091db82536620",
+      "base_sha": "0ad770c3733f9478a8d9d0bc18cc6143877b47a2",
+      "generation_outcome": "nonempty_patch",
+      "packet_id": "P153",
+      "packet_sha256": "846dab8f4126ba8959d16b2c4a69a8c0323339a3591498427762f31bb28bd922"
+    },
+    {
+      "case_OPERATOR_ONLY": "pair-043-pr-18419-issue-17537",
+      "condition_OPERATOR_ONLY": "gpt-oss-20b-original",
+      "source_path_OPERATOR_ONLY": "agent-environment/oss-codex-60-v1/results/pair-043-pr-18419-issue-17537/implementation.patch",
+      "source_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "base_sha": "f0982682bd6fd0b438dda79ec45f3a8fac83a985",
+      "generation_outcome": "no_generated_patch",
+      "packet_id": "P154"
+    },
+    {
+      "case_OPERATOR_ONLY": "pair-073-pr-10703-issue-10258",
+      "condition_OPERATOR_ONLY": "gpt-6.1-sol",
+      "source_path_OPERATOR_ONLY": "agent-environment/frontier-60-v2/results/pair-073-pr-10703-issue-10258/implementation.patch",
+      "source_sha256": "2ebc02efbefce08ed3340b2f22b6439447d26b80a22dc2c70be2667e39022771",
+      "base_sha": "7772ddb473a079e10f4635bb00703c8011754120",
+      "generation_outcome": "nonempty_patch",
+      "packet_id": "P155",
+      "packet_sha256": "2b19bd30b37f6753b4e27718c3ee9a9b606df4949fb1893e09105b9722d29973"
+    },
+    {
+      "case_OPERATOR_ONLY": "pair-164-pr-13617-issue-13581",
+      "condition_OPERATOR_ONLY": "human",
+      "source_path_OPERATOR_ONLY": "agent-environment/claude-labeling-pilot/campaign-60x3-v1/human-diffs/13617.diff",
+      "source_sha256": "5bee489cc47cf0eb6e819f64b5710ac8c065d457b65599b4e59f74bc5bddd2b7",
+      "base_sha": "e02ed0ee7e1b500010452b569087f4e6ddd1f800",
+      "generation_outcome": "nonempty_patch",
+      "packet_id": "P156",
+      "packet_sha256": "c460e177143a0323dca41e14953700bcebded5a22308671dc9dbac76b996b365"
+    },
+    {
+      "case_OPERATOR_ONLY": "pair-094-pr-25932-issue-25537",
+      "condition_OPERATOR_ONLY": "gpt-6.1-sol",
+      "source_path_OPERATOR_ONLY": "agent-environment/frontier-60-v2/results/pair-094-pr-25932-issue-25537/implementation.patch",
+      "source_sha256": "77b44ba99d2c4f1734ad831cb88b2982e4249a14e8a675d0adf296f0082cbb50",
+      "base_sha": "aea761499f4b1193f2706f471442da6f9df65d65",
+      "generation_outcome": "nonempty_patch",
+      "packet_id": "P157",
+      "packet_sha256": "845706353bc24ec3c9cc0a911121d5367379b89b5bf63e98d2fb0f44b8a440fb"
+    },
+    {
+      "case_OPERATOR_ONLY": "pair-004-pr-11569-issue-11555",
+      "condition_OPERATOR_ONLY": "gpt-6.1-sol",
+      "source_path_OPERATOR_ONLY": "agent-environment/frontier-60-v2/results/pair-004-pr-11569-issue-11555/implementation.patch",
+      "source_sha256": "3c4af41fc8b0273eada8f7f1bb9cb941506a20ed8445de02fc4e70072c805d2d",
+      "base_sha": "f3cf8ae7b3b432cd875d34096c9ab69e43a10809",
+      "generation_outcome": "nonempty_patch",
+      "packet_id": "P158",
+      "packet_sha256": "150abfb2f9155639fc40328ad76dcfa3bfd7cf08ba0cb4aa47a3e39a6207fbe5"
+    },
+    {
+      "case_OPERATOR_ONLY": "pair-111-pr-3776-issue-3564",
+      "condition_OPERATOR_ONLY": "human",
+      "source_path_OPERATOR_ONLY": "agent-environment/claude-labeling-pilot/campaign-60x3-v1/human-diffs/3776.diff",
+      "source_sha256": "412d7e5d799bee181b81acef8c7347355d96aa83472fbdab1c67e09748874799",
+      "base_sha": "eaabaaf750613e00fdece7245ef04ca3d1a775a9",
+      "human_context_OPERATOR_ONLY": {
+        "actual_diff_base": "6e603cb7892b49a2cbbc10ba859759f92c3fb7a6",
+        "manifest": "agent-environment/claude-labeling-pilot/campaign-60x3-v1/human-context/3776/manifest.json",
+        "manifest_sha256": "59e74da2b276d488f1f48d9fa34b28629d2b8ad7fb6ae2624b0f22ef52afb4bd"
+      },
+      "generation_outcome": "nonempty_patch",
+      "packet_id": "P159",
+      "packet_sha256": "4f8fb014c07b46b111286f1a08022a2b39065a644d8a7311423e1d210d6fc5ac"
+    },
+    {
+      "case_OPERATOR_ONLY": "pair-131-pr-8324-issue-7398",
+      "condition_OPERATOR_ONLY": "gpt-6.1-sol",
+      "source_path_OPERATOR_ONLY": "agent-environment/frontier-60-v2/results/pair-131-pr-8324-issue-7398/implementation.patch",
+      "source_sha256": "0a72158fbb440275708321ded3c02aec1ceee321a3f55ad3b709dc9d46db8939",
+      "base_sha": "638c0b7c5085b162b656d4b8289c6c32a9949a51",
+      "generation_outcome": "nonempty_patch",
+      "packet_id": "P160",
+      "packet_sha256": "9ad622b3ec760f264006b52ca144f02681be1b38abf8d62d51177d8bc3942358"
+    },
+    {
+      "case_OPERATOR_ONLY": "pair-034-pr-13824-issue-13663",
+      "condition_OPERATOR_ONLY": "gpt-oss-20b-original",
+      "source_path_OPERATOR_ONLY": "agent-environment/oss-codex-60-v1/results/pair-034-pr-13824-issue-13663/implementation.patch",
+      "source_sha256": "aaeefa04b03150ddda0b6207c804b69b0ccf72d83daef0f80fd797296e17c64d",
+      "base_sha": "8bbb53e20b7873ba7f63be70d4d798e0c3568bfa",
+      "generation_outcome": "nonempty_patch",
+      "packet_id": "P161",
+      "packet_sha256": "3ccada0c31cf7ccf50ee32673cb444251ea7aa2f5684431affb7fabb7b3e63bc"
+    },
+    {
+      "case_OPERATOR_ONLY": "pair-025-pr-24324-issue-23798",
+      "condition_OPERATOR_ONLY": "human",
+      "source_path_OPERATOR_ONLY": "agent-environment/claude-labeling-pilot/campaign-60x3-v1/human-diffs/24324.diff",
+      "source_sha256": "b954e00cd9b8864a8551e6176136bee52499ecc6d5fba8424c5c0e31075d677f",
+      "base_sha": "913899502519f3fbb7a15f52be229ff210050dc3",
+      "generation_outcome": "nonempty_patch",
+      "packet_id": "P162",
+      "packet_sha256": "c4c76b0e95529669e43102a9edb177f1970c8a96a9f82cb769f507ad523fd6d0"
+    },
+    {
+      "case_OPERATOR_ONLY": "pair-161-pr-6735-issue-6319",
+      "condition_OPERATOR_ONLY": "gpt-6.1-sol",
+      "source_path_OPERATOR_ONLY": "agent-environment/frontier-60-v2/results/pair-161-pr-6735-issue-6319/implementation.patch",
+      "source_sha256": "6d52ad34c1e62ca4bc5430e4022109a9e7d7c7029cb8dd38300353ccaa4fd6f7",
+      "base_sha": "a32d85f0d405be53117b96075eef2875d2185892",
+      "generation_outcome": "nonempty_patch",
+      "packet_id": "P163",
+      "packet_sha256": "a2aa6430ebbd5bbc33f7ff9e5feede7a0f0dcf8770c65da22fcd19f5d5b7d762"
+    },
+    {
+      "case_OPERATOR_ONLY": "pair-048-pr-11764-issue-10459",
+      "condition_OPERATOR_ONLY": "gpt-6.1-sol",
+      "source_path_OPERATOR_ONLY": "agent-environment/frontier-60-v2/results/pair-048-pr-11764-issue-10459/implementation.patch",
+      "source_sha256": "4be546bdaf61b0901ea6d81f8436602ec6d531c86ab9a6d2f1b7adea7ea3e15d",
+      "base_sha": "680d181ce80070f89f0ebd49bf93ca29b24cd56b",
+      "generation_outcome": "nonempty_patch",
+      "packet_id": "P164",
+      "packet_sha256": "0072f72d78c203cd398b83c26a9425eabc0d6cfa757851a4fd1918a8dffff053"
+    },
+    {
+      "case_OPERATOR_ONLY": "pair-132-pr-31254-issue-31251",
+      "condition_OPERATOR_ONLY": "gpt-6.1-sol",
+      "source_path_OPERATOR_ONLY": "agent-environment/frontier-60-v2/results/pair-132-pr-31254-issue-31251/implementation.patch",
+      "source_sha256": "b0661a47259e5d5097afde1493d824265aee9cb33cf7b5fb8753ed79567c5768",
+      "base_sha": "d521ba579741330d5ccb55e5dd1e35ab4017dc36",
+      "generation_outcome": "nonempty_patch",
+      "packet_id": "P165",
+      "packet_sha256": "49522bb55e18aaf4cff8d7641a6259b46c1175168b57b5e814ef8c9ccb397fce"
+    },
+    {
+      "case_OPERATOR_ONLY": "pair-125-pr-17162-issue-17161",
+      "condition_OPERATOR_ONLY": "gpt-oss-20b-original",
+      "source_path_OPERATOR_ONLY": "agent-environment/oss-codex-60-v1/results/pair-125-pr-17162-issue-17161/implementation.patch",
+      "source_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "base_sha": "1766fa21599fc99442027cab15139f146b2301a3",
+      "generation_outcome": "no_generated_patch",
+      "packet_id": "P166"
+    },
+    {
+      "case_OPERATOR_ONLY": "pair-170-pr-10956-issue-10819",
+      "condition_OPERATOR_ONLY": "gpt-oss-20b-original",
+      "source_path_OPERATOR_ONLY": "agent-environment/oss-codex-60-v1/results/pair-170-pr-10956-issue-10819/implementation.patch",
+      "source_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "base_sha": "4f21e1ddd6cfbc509cebcdeef00ca8d63ff11fbe",
+      "generation_outcome": "no_generated_patch",
+      "packet_id": "P167"
+    },
+    {
+      "case_OPERATOR_ONLY": "pair-067-pr-31082-issue-31077",
+      "condition_OPERATOR_ONLY": "gpt-6.1-sol",
+      "source_path_OPERATOR_ONLY": "agent-environment/frontier-60-v2/results/pair-067-pr-31082-issue-31077/implementation.patch",
+      "source_sha256": "95d892fdec50b78e382a8b544f54aa8457c40a6667b1967fd77b93c57a9577f9",
+      "base_sha": "9d35edbb30625489bf286a9b15aed0c5a3119c1c",
+      "generation_outcome": "nonempty_patch",
+      "packet_id": "P168",
+      "packet_sha256": "bfcdb3e0267216cc0148dabda90b4a5670d12897f75668f01b06471b8ffc45de"
+    },
+    {
+      "case_OPERATOR_ONLY": "pair-044-pr-5141-issue-5139",
+      "condition_OPERATOR_ONLY": "gpt-6.1-sol",
+      "source_path_OPERATOR_ONLY": "agent-environment/frontier-60-v2/results/pair-044-pr-5141-issue-5139/implementation.patch",
+      "source_sha256": "d7e74e20b82359e6e83f0cfbe05dd434c9dbbc3661677bbd21fbdcecc918a124",
+      "base_sha": "e33929ef1e98a71ba7fc411f39cbb5451396ef02",
+      "generation_outcome": "nonempty_patch",
+      "packet_id": "P169",
+      "packet_sha256": "f4157057b8acce6662cfde9c842a95ad5918c0f3a1adf33dc7c0ea398486e391"
+    },
+    {
+      "case_OPERATOR_ONLY": "pair-010-pr-11524-issue-11518",
+      "condition_OPERATOR_ONLY": "gpt-6.1-sol",
+      "source_path_OPERATOR_ONLY": "agent-environment/frontier-60-v2/results/pair-010-pr-11524-issue-11518/implementation.patch",
+      "source_sha256": "380c114932e7f18232dd82282c3a95d2dc12946eb54d0010b9ecb741320425cc",
+      "base_sha": "db9dd09cf9d8f5de9a5293ec16e7b3d0c01dcbbb",
+      "generation_outcome": "nonempty_patch",
+      "packet_id": "P170",
+      "packet_sha256": "ac92760087395faf9d2e115d9db554b31aa4e740b79d5e2b836788bc5569b536"
+    },
+    {
+      "case_OPERATOR_ONLY": "pair-027-pr-9673-issue-9653",
+      "condition_OPERATOR_ONLY": "human",
+      "source_path_OPERATOR_ONLY": "agent-environment/claude-labeling-pilot/campaign-60x3-v1/human-diffs/9673.diff",
+      "source_sha256": "94d3482ced6fa92a3a2bbf95bd7915a3877cef8762c2f693a8192da28166f298",
+      "base_sha": "357fb1c5d8b6a16f042f9b504f023d935086e8e5",
+      "generation_outcome": "nonempty_patch",
+      "packet_id": "P171",
+      "packet_sha256": "f99377dabb0431de67b29df29182585fe188193a8a76c550630e4f9b35499bc7"
+    },
+    {
+      "case_OPERATOR_ONLY": "pair-051-pr-14636-issue-13721",
+      "condition_OPERATOR_ONLY": "human",
+      "source_path_OPERATOR_ONLY": "agent-environment/claude-labeling-pilot/campaign-60x3-v1/human-diffs/14636.diff",
+      "source_sha256": "ef8086f46ec601995c56e02fdf29a2c6a48b2d36af2af5079dfbf68d93540056",
+      "base_sha": "df085d8ea8b823b85ecfe2e1968b5741983f98f3",
+      "human_context_OPERATOR_ONLY": {
+        "actual_diff_base": "4cdb67caba9abee8b5b94b4f88f55e95a3d1013f",
+        "manifest": "agent-environment/claude-labeling-pilot/campaign-60x3-v1/human-context/14636/manifest.json",
+        "manifest_sha256": "9eb57e8f68c3050b821437dd175010f55fab035dfa8fe83cb5e3ebeb917fc719"
+      },
+      "generation_outcome": "nonempty_patch",
+      "packet_id": "P172",
+      "packet_sha256": "d4141607c4f442032f910aa17934ebb8c16dbd3912c9c4f6683bd50964cdefeb"
+    },
+    {
+      "case_OPERATOR_ONLY": "pair-049-pr-17656-issue-17649",
+      "condition_OPERATOR_ONLY": "gpt-oss-20b-original",
+      "source_path_OPERATOR_ONLY": "agent-environment/oss-codex-60-v1/results/pair-049-pr-17656-issue-17649/implementation.patch",
+      "source_sha256": "74fde499c96507b5a68217e309441455bf841801f5b7099bc9c8fbe33e0b2e28",
+      "base_sha": "fd1e67033e9ef79a9a2211f9a97c2ebbf0332b57",
+      "generation_outcome": "nonempty_patch",
+      "packet_id": "P173",
+      "packet_sha256": "5fbfb353909ffa5af13e965511c219af21d31456d0680c11e41fe3c485010758"
+    },
+    {
+      "case_OPERATOR_ONLY": "pair-011-pr-11994-issue-11992",
+      "condition_OPERATOR_ONLY": "gpt-oss-20b-original",
+      "source_path_OPERATOR_ONLY": "agent-environment/oss-codex-60-v1/results/pair-011-pr-11994-issue-11992/implementation.patch",
+      "source_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "base_sha": "43f46aa7fdd75e51b4a884a6c0f00b5d9a0aae8b",
+      "generation_outcome": "no_generated_patch",
+      "packet_id": "P174"
+    },
+    {
+      "case_OPERATOR_ONLY": "pair-139-pr-26782-issue-26638",
+      "condition_OPERATOR_ONLY": "gpt-oss-20b-original",
+      "source_path_OPERATOR_ONLY": "agent-environment/oss-codex-60-v1/results/pair-139-pr-26782-issue-26638/implementation.patch",
+      "source_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "base_sha": "897a826d830e8b1e03eb482b165b5d88a7a08d5f",
+      "generation_outcome": "no_generated_patch",
+      "packet_id": "P175"
+    },
+    {
+      "case_OPERATOR_ONLY": "pair-112-pr-11785-issue-11780",
+      "condition_OPERATOR_ONLY": "human",
+      "source_path_OPERATOR_ONLY": "agent-environment/claude-labeling-pilot/campaign-60x3-v1/human-diffs/11785.diff",
+      "source_sha256": "8586f9f3c3bd07a8f1ec94e98c56de2721211259f81818f22a265745e1d0ccd1",
+      "base_sha": "206f06f2ddcb8ccfc52d13612a7d41219e41e932",
+      "generation_outcome": "nonempty_patch",
+      "packet_id": "P176",
+      "packet_sha256": "2bb65affab5b0175e573af8973d50ce1fb03c67adcfcd361415356c45201ea4e"
+    },
+    {
+      "case_OPERATOR_ONLY": "pair-178-pr-25670-issue-25669",
+      "condition_OPERATOR_ONLY": "human",
+      "source_path_OPERATOR_ONLY": "agent-environment/claude-labeling-pilot/campaign-60x3-v1/human-diffs/25670.diff",
+      "source_sha256": "c260d6f205678a43617885db2ff281d3c864a4d8f16e64189aacb9fb5c3d14fd",
+      "base_sha": "977b2f05d5697f33e51111e4834a127a9a76349f",
+      "generation_outcome": "nonempty_patch",
+      "packet_id": "P177",
+      "packet_sha256": "ca9e6c31520a7332628d330c7939fb4b1f78852e9d35579ff1ede397617bc613"
+    },
+    {
+      "case_OPERATOR_ONLY": "pair-013-pr-3100-issue-2893",
+      "condition_OPERATOR_ONLY": "human",
+      "source_path_OPERATOR_ONLY": "agent-environment/claude-labeling-pilot/campaign-60x3-v1/human-diffs/3100.diff",
+      "source_sha256": "00bf8c8cecd18993c760dfb505e6ae7f245a388f0b221622d5a18d4ba49ed129",
+      "base_sha": "eec5ec807135ae61fa2266f3c7ad947cc207abda",
+      "generation_outcome": "nonempty_patch",
+      "packet_id": "P178",
+      "packet_sha256": "9f4af37812e03df8af1840782e4d47a99946e3f1c9ee815d6c0af287e6804654"
+    },
+    {
+      "case_OPERATOR_ONLY": "pair-175-pr-24035-issue-23980",
+      "condition_OPERATOR_ONLY": "gpt-oss-20b-original",
+      "source_path_OPERATOR_ONLY": "agent-environment/oss-codex-60-v1/results/pair-175-pr-24035-issue-23980/implementation.patch",
+      "source_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "base_sha": "539e2281cd97c35ef4122757f26c88f44115fa94",
+      "generation_outcome": "no_generated_patch",
+      "packet_id": "P179"
+    },
+    {
+      "case_OPERATOR_ONLY": "pair-010-pr-11524-issue-11518",
+      "condition_OPERATOR_ONLY": "human",
+      "source_path_OPERATOR_ONLY": "agent-environment/claude-labeling-pilot/campaign-60x3-v1/human-diffs/11524.diff",
+      "source_sha256": "8da14d6cbcac0641e3165f87a9e24c67590009134d83e95eb50890af25bc0828",
+      "base_sha": "db9dd09cf9d8f5de9a5293ec16e7b3d0c01dcbbb",
+      "generation_outcome": "nonempty_patch",
+      "packet_id": "P180",
+      "packet_sha256": "eef8810078c0b9eca2246c82ba6c94970d87da19df4ed63c049c7886b2da27c1"
+    }
+  ],
+  "scope": "same existing 60; three conditions; original OSS attempts only; no human votes or reference labels loaded",
+  "controller_amendments": [
+    "amendments/20261221-final-json-parser/report.json"
+  ]
+}

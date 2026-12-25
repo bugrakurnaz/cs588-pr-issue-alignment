@@ -1,0 +1,51 @@
+diff --git a/src/transformers/models/llava/modeling_llava.py b/src/transformers/models/llava/modeling_llava.py
+index 3a7dbc1..453ab76 100644
+--- a/src/transformers/models/llava/modeling_llava.py
++++ b/src/transformers/models/llava/modeling_llava.py
+@@ -130,6 +130,7 @@ class LlavaPreTrainedModel(PreTrainedModel):
+     base_model_prefix = "model"
+     supports_gradient_checkpointing = True
+     _no_split_modules = ["LlavaVisionAttention"]
++    _skip_keys_device_placement = "past_key_values"
+     _supports_flash_attn_2 = True
+ 
+     def _init_weights(self, module):
+diff --git a/tests/models/llava/test_modeling_llava.py b/tests/models/llava/test_modeling_llava.py
+index 23daaec..33a63e6 100644
+--- a/tests/models/llava/test_modeling_llava.py
++++ b/tests/models/llava/test_modeling_llava.py
+@@ -26,7 +26,7 @@ from transformers import (
+     is_torch_available,
+     is_vision_available,
+ )
+-from transformers.testing_utils import require_bitsandbytes, require_torch, slow, torch_device
++from transformers.testing_utils import require_accelerate, require_bitsandbytes, require_torch, slow, torch_device
+ 
+ from ...test_configuration_common import ConfigTester
+ from ...test_modeling_common import ModelTesterMixin, floats_tensor, ids_tensor
+@@ -168,6 +168,25 @@ class LlavaForConditionalGenerationModelTest(ModelTesterMixin, unittest.TestCase
+         self.model_tester = LlavaVisionText2TextModelTester(self)
+         self.config_tester = ConfigTester(self, config_class=LlavaConfig, has_text_modality=False)
+ 
++    @require_accelerate
++    def test_dispatch_preserves_cache_device(self):
++        from accelerate.hooks import AlignDevicesHook
++
++        config, _ = self.model_tester.prepare_config_and_inputs_for_common()
++        model = LlavaForConditionalGeneration(config)
++        hook = AlignDevicesHook(
++            execution_device="cpu", io_same_device=True, skip_keys=model._skip_keys_device_placement
++        )
++        hook.pre_forward(model, torch.ones(1))
++
++        # Stand in for a cache on another decoder device without requiring multiple GPUs.
++        # Moving a meta tensor to CPU would fail if the output hook tried to relocate it.
++        cache = ((torch.empty(1, device="meta"), torch.empty(1, device="meta")),)
++        output = hook.post_forward(model, {"logits": torch.ones(1), "past_key_values": cache})
++
++        self.assertIs(output["past_key_values"], cache)
++        self.assertEqual(output["logits"].device, torch.device("cpu"))
++
+     @unittest.skip(
+         reason="This architecure seem to not compute gradients properly when using GC, check: https://github.com/huggingface/transformers/pull/27124"
+     )

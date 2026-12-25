@@ -1,0 +1,497 @@
+diff --git a/examples/pytorch/image-pretraining/README.md b/examples/pytorch/image-pretraining/README.md
+index 814f160..91accf7 100644
+--- a/examples/pytorch/image-pretraining/README.md
++++ b/examples/pytorch/image-pretraining/README.md
+@@ -34,6 +34,39 @@ alt="drawing" width="300"/>
+ 
+ The goal for the model is to predict raw pixel values for the masked patches, using just a linear layer as prediction head. The model is trained using a simple L1 loss.
+ 
++### Training without Trainer
++
++`run_mim_no_trainer.py` implements SimMIM with an explicit PyTorch training loop
++using 🤗 Accelerate for device placement, distributed training and mixed precision.
++Install this directory's requirements, then configure Accelerate with `accelerate config`.
++For example, to train a ViT from scratch:
++
++```bash
++accelerate launch run_mim_no_trainer.py \
++    --model_type vit \
++    --dataset_name cifar10 \
++    --image_column_name img \
++    --output_dir ./simmim-no-trainer \
++    --num_train_epochs 100 \
++    --learning_rate 2e-5 \
++    --weight_decay 0.05 \
++    --seed 1337
++```
++
++Use `--model_name_or_path` to continue pretraining a checkpoint, or
++`--config_name_or_path` to initialize from a custom configuration. For local
++images, replace `--dataset_name` with `--train_dir /path/to/images` and optionally
++`--validation_dir /path/to/validation`. These use the `imagefolder` loader and the
++directory layout described below. Without a validation directory/split,
++`--train_val_split` (default 0.15) is held out from training.
++
++The script supports `--gradient_accumulation_steps`, `--max_train_steps`,
++`--lr_scheduler_type` and `--num_warmup_steps`. Use `--max_train_samples` and
++`--max_eval_samples` for a quick smoke test. Run with `--help` for all options.
++It saves the final model, image processor and evaluation loss (`all_results.json`)
++to `--output_dir`. Like the Trainer example, evaluation samples fresh masks and
++augmentations. This example does not implement checkpoint resumption or Hub uploads.
++
+ ### Using datasets from 🤗 datasets
+ 
+ Here we show how to pre-train a `ViT` from scratch for masked image modeling on the [cifar10](https://huggingface.co/datasets/cifar10) dataset.
+diff --git a/examples/pytorch/image-pretraining/requirements.txt b/examples/pytorch/image-pretraining/requirements.txt
+index a789fee..3c2bfdd 100644
+--- a/examples/pytorch/image-pretraining/requirements.txt
++++ b/examples/pytorch/image-pretraining/requirements.txt
+@@ -1,3 +1,4 @@
+ torch>=1.5.0
+ torchvision>=0.6.0
+-datasets>=1.8.0
+\ No newline at end of file
++datasets>=2.0.0
++accelerate>=0.12.0
+diff --git a/examples/pytorch/image-pretraining/run_mim_no_trainer.py b/examples/pytorch/image-pretraining/run_mim_no_trainer.py
+new file mode 100644
+index 0000000..f66b5fe
+--- /dev/null
++++ b/examples/pytorch/image-pretraining/run_mim_no_trainer.py
+@@ -0,0 +1,306 @@
++#!/usr/bin/env python
++# coding=utf-8
++# Copyright 2022 The HuggingFace Inc. team. All rights reserved.
++#
++# Licensed under the Apache License, Version 2.0 (the "License");
++# you may not use this file except in compliance with the License.
++# You may obtain a copy of the License at
++#
++#     http://www.apache.org/licenses/LICENSE-2.0
++#
++# Unless required by applicable law or agreed to in writing, software
++# distributed under the License is distributed on an "AS IS" BASIS,
++# WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
++# See the License for the specific language governing permissions and
++# limitations under the License.
++
++"""Pre-train a masked image model (SimMIM) with an explicit Accelerate training loop."""
++
++import argparse
++import json
++import logging
++import math
++import os
++
++import numpy as np
++import torch
++from accelerate import Accelerator
++from accelerate.utils import set_seed
++from datasets import load_dataset
++from torch.utils.data import DataLoader
++from tqdm.auto import tqdm
++
++from transformers import (
++    CONFIG_MAPPING,
++    IMAGE_PROCESSOR_MAPPING,
++    MODEL_FOR_MASKED_IMAGE_MODELING_MAPPING,
++    AutoConfig,
++    AutoImageProcessor,
++    AutoModelForMaskedImageModeling,
++    SchedulerType,
++    get_scheduler,
++)
++from transformers.utils import check_min_version, send_example_telemetry
++from transformers.utils.versions import require_version
++
++
++check_min_version("4.29.0.dev0")
++require_version("datasets>=2.0.0", "Install examples/pytorch/image-pretraining/requirements.txt")
++require_version("accelerate>=0.12.0", "Install examples/pytorch/image-pretraining/requirements.txt")
++logger = logging.getLogger(__name__)
++MODEL_TYPES = tuple(config.model_type for config in MODEL_FOR_MASKED_IMAGE_MODELING_MAPPING)
++
++
++class MaskGenerator:
++    """
++    A class to generate boolean masks for the pretraining task.
++
++    A mask is a 1D tensor of shape ((input_size // model_patch_size)**2,) where the value is either 0 or 1,
++    where 1 indicates "masked".
++    """
++
++    def __init__(self, input_size=192, mask_patch_size=32, model_patch_size=4, mask_ratio=0.6):
++        if min(input_size, mask_patch_size, model_patch_size) <= 0:
++            raise ValueError("Patch sizes and input size must be positive")
++        if not 0 < mask_ratio <= 1:
++            raise ValueError("mask_ratio must be in (0, 1]")
++        self.input_size = input_size
++        self.mask_patch_size = mask_patch_size
++        self.model_patch_size = model_patch_size
++        self.mask_ratio = mask_ratio
++
++        if self.input_size % self.mask_patch_size != 0:
++            raise ValueError("Input size must be divisible by mask patch size")
++        if self.mask_patch_size % self.model_patch_size != 0:
++            raise ValueError("Mask patch size must be divisible by model patch size")
++
++        self.rand_size = self.input_size // self.mask_patch_size
++        self.scale = self.mask_patch_size // self.model_patch_size
++
++        self.token_count = self.rand_size**2
++        self.mask_count = int(np.ceil(self.token_count * self.mask_ratio))
++
++    def __call__(self):
++        mask_idx = np.random.permutation(self.token_count)[: self.mask_count]
++        mask = np.zeros(self.token_count, dtype=int)
++        mask[mask_idx] = 1
++
++        mask = mask.reshape((self.rand_size, self.rand_size))
++        mask = mask.repeat(self.scale, axis=0).repeat(self.scale, axis=1)
++
++        return torch.tensor(mask.flatten())
++
++
++def collate_fn(examples):
++    pixel_values = torch.stack([example["pixel_values"] for example in examples])
++    mask = torch.stack([example["mask"] for example in examples])
++    return {"pixel_values": pixel_values, "bool_masked_pos": mask}
++
++
++def parse_args():
++    parser = argparse.ArgumentParser(description=__doc__)
++    parser.add_argument("--dataset_name", default="cifar10")
++    parser.add_argument("--dataset_config_name")
++    parser.add_argument("--train_dir", help="Local imagefolder training directory (overrides dataset_name).")
++    parser.add_argument("--validation_dir")
++    parser.add_argument("--image_column_name")
++    parser.add_argument("--train_val_split", type=float, default=0.15)
++    parser.add_argument("--max_train_samples", type=int)
++    parser.add_argument("--max_eval_samples", type=int)
++    parser.add_argument("--model_name_or_path")
++    parser.add_argument("--model_type", choices=MODEL_TYPES)
++    parser.add_argument("--config_name_or_path")
++    parser.add_argument("--config_overrides", help="Comma-separated config overrides for training from scratch.")
++    parser.add_argument("--image_processor_name")
++    parser.add_argument("--cache_dir")
++    parser.add_argument("--image_size", type=int)
++    parser.add_argument("--patch_size", type=int)
++    parser.add_argument("--encoder_stride", type=int)
++    parser.add_argument("--mask_patch_size", type=int, default=32)
++    parser.add_argument("--mask_ratio", type=float, default=0.6)
++    parser.add_argument("--output_dir", required=True)
++    parser.add_argument("--per_device_train_batch_size", type=int, default=8)
++    parser.add_argument("--per_device_eval_batch_size", type=int, default=8)
++    parser.add_argument("--learning_rate", type=float, default=5e-5)
++    parser.add_argument("--weight_decay", type=float, default=0.05)
++    parser.add_argument("--num_train_epochs", type=int, default=3)
++    parser.add_argument("--max_train_steps", type=int)
++    parser.add_argument("--gradient_accumulation_steps", type=int, default=1)
++    parser.add_argument("--lr_scheduler_type", type=SchedulerType, default="linear", choices=list(SchedulerType))
++    parser.add_argument("--num_warmup_steps", type=int, default=0)
++    parser.add_argument("--seed", type=int, default=42)
++    args = parser.parse_args()
++    if not (args.model_name_or_path or args.config_name_or_path or args.model_type):
++        parser.error("Provide --model_name_or_path, --config_name_or_path or --model_type")
++    if args.config_overrides and args.model_name_or_path:
++        parser.error("--config_overrides is only supported when training from scratch")
++    for name in (
++        "per_device_train_batch_size",
++        "per_device_eval_batch_size",
++        "gradient_accumulation_steps",
++        "num_train_epochs",
++        "max_train_steps",
++        "max_train_samples",
++        "max_eval_samples",
++    ):
++        if getattr(args, name) is not None and getattr(args, name) <= 0:
++            parser.error(f"--{name} must be positive")
++    if not 0 < args.train_val_split < 1:
++        parser.error("--train_val_split must be between 0 and 1")
++    if args.validation_dir and not args.train_dir:
++        parser.error("--validation_dir requires --train_dir")
++    return args
++
++
++def train_model(args, accelerator, model, train_dataloader, eval_dataloader):
++    """Train and evaluate with explicit optimizer and scheduler updates."""
++    no_decay = ("bias", "LayerNorm.weight", "layernorm.weight")
++    optimizer = torch.optim.AdamW(
++        [
++            {
++                "params": [p for n, p in model.named_parameters() if not any(nd in n for nd in no_decay)],
++                "weight_decay": args.weight_decay,
++            },
++            {
++                "params": [p for n, p in model.named_parameters() if any(nd in n for nd in no_decay)],
++                "weight_decay": 0.0,
++            },
++        ],
++        lr=args.learning_rate,
++    )
++    model, optimizer, train_dataloader, eval_dataloader = accelerator.prepare(
++        model, optimizer, train_dataloader, eval_dataloader
++    )
++    # Compute update counts after sharding the dataloader across processes.
++    updates_per_epoch = math.ceil(len(train_dataloader) / args.gradient_accumulation_steps)
++    max_steps = args.max_train_steps or args.num_train_epochs * updates_per_epoch
++    num_epochs = math.ceil(max_steps / updates_per_epoch)
++    lr_scheduler = get_scheduler(
++        args.lr_scheduler_type,
++        optimizer=optimizer,
++        num_warmup_steps=args.num_warmup_steps,
++        num_training_steps=max_steps,
++    )
++    progress = tqdm(range(max_steps), disable=not accelerator.is_local_main_process)
++    completed_steps = 0
++    optimizer.zero_grad()
++    for epoch in range(num_epochs):
++        model.train()
++        for batch in train_dataloader:
++            with accelerator.accumulate(model):
++                loss = model(**batch).loss
++                accelerator.backward(loss)
++                optimizer.step()
++                if accelerator.sync_gradients and not accelerator.optimizer_step_was_skipped:
++                    lr_scheduler.step()
++                optimizer.zero_grad()
++            if accelerator.sync_gradients:
++                completed_steps += 1
++                progress.update(1)
++            if completed_steps >= max_steps:
++                break
++
++        model.eval()
++        losses = []
++        for batch in eval_dataloader:
++            with torch.no_grad():
++                loss = model(**batch).loss
++            # gather_for_metrics removes duplicated examples in the final distributed batch.
++            losses.append(accelerator.gather_for_metrics(loss.repeat(batch["pixel_values"].shape[0])))
++        eval_loss = torch.cat(losses).mean().item()
++        logger.info("epoch %s: eval_loss = %s", epoch, eval_loss)
++
++    progress.close()
++    return model, eval_loss
++
++
++def main():
++    args = parse_args()
++    # Imported here so argument help and mask utilities do not require torchvision.
++    from torchvision.transforms import Compose, Lambda, Normalize, RandomHorizontalFlip, RandomResizedCrop, ToTensor
++
++    send_example_telemetry("run_mim_no_trainer", args)
++    accelerator = Accelerator(gradient_accumulation_steps=args.gradient_accumulation_steps)
++    logging.basicConfig(level=logging.INFO)
++    set_seed(args.seed)
++
++    if args.train_dir:
++        data_files = {"train": os.path.join(args.train_dir, "**")}
++        if args.validation_dir:
++            data_files["validation"] = os.path.join(args.validation_dir, "**")
++        ds = load_dataset("imagefolder", data_files=data_files, cache_dir=args.cache_dir)
++    else:
++        ds = load_dataset(args.dataset_name, args.dataset_config_name, cache_dir=args.cache_dir)
++    if "validation" not in ds:
++        split = ds["train"].train_test_split(args.train_val_split, seed=args.seed)
++        ds["train"], ds["validation"] = split["train"], split["test"]
++
++    config_path = args.config_name_or_path or args.model_name_or_path
++    if config_path:
++        config = AutoConfig.from_pretrained(config_path, cache_dir=args.cache_dir)
++    else:
++        config = CONFIG_MAPPING[args.model_type]()
++    if args.config_overrides:
++        config.update_from_string(args.config_overrides)
++    if hasattr(config, "decoder_type"):
++        config.decoder_type = "simmim"
++    for name in ("image_size", "patch_size", "encoder_stride"):
++        if getattr(args, name) is not None:
++            setattr(config, name, getattr(args, name))
++    processor_path = args.image_processor_name or args.model_name_or_path
++    if processor_path:
++        image_processor = AutoImageProcessor.from_pretrained(processor_path, cache_dir=args.cache_dir)
++    else:
++        image_processor = IMAGE_PROCESSOR_MAPPING[type(config)]()
++    model = (
++        AutoModelForMaskedImageModeling.from_pretrained(args.model_name_or_path, config=config, cache_dir=args.cache_dir)
++        if args.model_name_or_path
++        else AutoModelForMaskedImageModeling.from_config(config)
++    )
++
++    column = args.image_column_name
++    if column is None:
++        column = "image" if "image" in ds["train"].column_names else "img"
++    if column not in ds["train"].column_names:
++        raise ValueError("No image column found; specify --image_column_name")
++    transforms = Compose(
++        [
++            Lambda(lambda image: image.convert("RGB")),
++            RandomResizedCrop(config.image_size, scale=(0.67, 1.0), ratio=(3.0 / 4.0, 4.0 / 3.0)),
++            RandomHorizontalFlip(),
++            ToTensor(),
++            Normalize(mean=image_processor.image_mean, std=image_processor.image_std),
++        ]
++    )
++    mask_generator = MaskGenerator(config.image_size, args.mask_patch_size, config.patch_size, args.mask_ratio)
++
++    def preprocess_images(examples):
++        examples["pixel_values"] = [transforms(image) for image in examples[column]]
++        examples["mask"] = [mask_generator() for _ in examples[column]]
++        return examples
++
++    for split, limit in (("train", args.max_train_samples), ("validation", args.max_eval_samples)):
++        if limit is not None:
++            ds[split] = ds[split].shuffle(seed=args.seed).select(range(min(limit, len(ds[split]))))
++        ds[split].set_transform(preprocess_images)
++    train_dataloader = DataLoader(
++        ds["train"], shuffle=True, collate_fn=collate_fn, batch_size=args.per_device_train_batch_size
++    )
++    eval_dataloader = DataLoader(
++        ds["validation"], collate_fn=collate_fn, batch_size=args.per_device_eval_batch_size
++    )
++    model, eval_loss = train_model(args, accelerator, model, train_dataloader, eval_dataloader)
++
++    accelerator.wait_for_everyone()
++    unwrapped_model = accelerator.unwrap_model(model)
++    unwrapped_model.save_pretrained(
++        args.output_dir, is_main_process=accelerator.is_main_process, save_function=accelerator.save
++    )
++    if accelerator.is_main_process:
++        image_processor.save_pretrained(args.output_dir)
++        with open(os.path.join(args.output_dir, "all_results.json"), "w") as f:
++            json.dump({"eval_loss": eval_loss}, f)
++
++
++if __name__ == "__main__":
++    main()
+diff --git a/examples/pytorch/image-pretraining/test_run_mim_no_trainer.py b/examples/pytorch/image-pretraining/test_run_mim_no_trainer.py
+new file mode 100644
+index 0000000..b172eaf
+--- /dev/null
++++ b/examples/pytorch/image-pretraining/test_run_mim_no_trainer.py
+@@ -0,0 +1,124 @@
++# Copyright 2023 The HuggingFace Team. All rights reserved.
++#
++# Licensed under the Apache License, Version 2.0 (the "License");
++# you may not use this file except in compliance with the License.
++# You may obtain a copy of the License at
++#
++#     http://www.apache.org/licenses/LICENSE-2.0
++#
++# Unless required by applicable law or agreed to in writing, software
++# distributed under the License is distributed on an "AS IS" BASIS,
++# WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
++# See the License for the specific language governing permissions and
++# limitations under the License.
++
++"""Offline tests for the no-Trainer SimMIM utilities and training loop."""
++
++import importlib.util
++import math
++import sys
++from pathlib import Path
++from types import SimpleNamespace
++
++import pytest
++import torch
++from accelerate import Accelerator
++from accelerate.utils import set_seed
++from torch.utils.data import DataLoader
++
++from transformers import AutoModelForMaskedImageModeling, ViTConfig
++
++
++spec = importlib.util.spec_from_file_location("run_mim_no_trainer", Path(__file__).with_name("run_mim_no_trainer.py"))
++mim = importlib.util.module_from_spec(spec)
++spec.loader.exec_module(mim)
++
++
++def test_mask_generator():
++    generator = mim.MaskGenerator(input_size=32, mask_patch_size=16, model_patch_size=4, mask_ratio=0.6)
++    set_seed(123)
++    mask = generator()
++    set_seed(123)
++    assert torch.equal(mask, generator())
++    assert mask.shape == (64,)
++    assert set(mask.tolist()) == {0, 1}
++    assert mask.sum().item() == math.ceil(4 * 0.6) * 16
++    blocks = mask.reshape(2, 4, 2, 4).permute(0, 2, 1, 3).reshape(4, 16)
++    assert torch.all(blocks == blocks[:, :1])
++
++
++@pytest.mark.parametrize(
++    "kwargs",
++    [
++        {"input_size": 30},
++        {"mask_patch_size": 6},
++        {"model_patch_size": 0},
++        {"mask_ratio": 0},
++        {"mask_ratio": -0.1},
++        {"mask_ratio": 1.1},
++    ],
++)
++def test_invalid_mask_generator(kwargs):
++    with pytest.raises(ValueError):
++        mim.MaskGenerator(**kwargs)
++
++
++def test_argument_validation(monkeypatch):
++    monkeypatch.setattr(sys, "argv", ["run_mim_no_trainer.py", "--output_dir", "unused"])
++    with pytest.raises(SystemExit):
++        mim.parse_args()
++    monkeypatch.setattr(sys, "argv", ["run_mim_no_trainer.py", "--output_dir", "unused", "--model_type", "vit"])
++    assert mim.parse_args().model_type == "vit"
++
++
++@pytest.mark.parametrize("max_steps, expected_steps", [(None, 2), (1, 1), (3, 3)])
++def test_tiny_training_loop(tmp_path, monkeypatch, max_steps, expected_steps):
++    # Three microbatches exercise accumulation, including a short final accumulation group.
++    set_seed(42)
++    config = ViTConfig(
++        image_size=16,
++        patch_size=4,
++        encoder_stride=4,
++        hidden_size=16,
++        num_hidden_layers=1,
++        num_attention_heads=2,
++        intermediate_size=32,
++    )
++    model = AutoModelForMaskedImageModeling.from_config(config)
++    initial_weights = model.vit.embeddings.patch_embeddings.projection.weight.detach().clone()
++    generator = mim.MaskGenerator(input_size=16, mask_patch_size=8, model_patch_size=4)
++    examples = [{"pixel_values": torch.randn(3, 16, 16), "mask": generator()} for _ in range(5)]
++    loader = DataLoader(examples, batch_size=2, collate_fn=mim.collate_fn)
++    args = SimpleNamespace(
++        learning_rate=1e-3,
++        weight_decay=0.05,
++        gradient_accumulation_steps=2,
++        max_train_steps=max_steps,
++        num_train_epochs=1,
++        lr_scheduler_type="linear",
++        num_warmup_steps=0,
++    )
++    accelerator = Accelerator(cpu=True, gradient_accumulation_steps=2)
++    schedulers = []
++    get_scheduler = mim.get_scheduler
++
++    def capture_scheduler(*args, **kwargs):
++        scheduler = get_scheduler(*args, **kwargs)
++        schedulers.append(scheduler)
++        return scheduler
++
++    monkeypatch.setattr(mim, "get_scheduler", capture_scheduler)
++    model, loss = mim.train_model(args, accelerator, model, loader, loader)
++    model = accelerator.unwrap_model(model)
++    assert math.isfinite(loss)
++    assert not torch.equal(initial_weights, model.vit.embeddings.patch_embeddings.projection.weight)
++    # The schedule advances once per optimizer update, not once per microbatch.
++    assert schedulers[0].last_epoch == expected_steps
++    assert schedulers[0].get_last_lr() == [0.0, 0.0]
++    model.save_pretrained(tmp_path)
++    reloaded = AutoModelForMaskedImageModeling.from_pretrained(tmp_path)
++    batch = mim.collate_fn(examples[:2])
++    model.eval()
++    reloaded.eval()
++    with torch.no_grad():
++        torch.testing.assert_close(model(**batch).loss, reloaded(**batch).loss)

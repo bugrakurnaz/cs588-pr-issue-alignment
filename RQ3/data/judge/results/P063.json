@@ -1,0 +1,24 @@
+{
+  "packet_id": "P063",
+  "status": "labeled",
+  "assessment": {
+    "packet_id": "P063",
+    "assessable": true,
+    "label": "Exact",
+    "missing": false,
+    "tangling": false,
+    "evidence": [
+      "Issue asks CLIPFeatureExtractor to resize with kept aspect ratio (shorter edge matched to size, like torchvision Resize(int)). The patch adds default_to_square=False in CLIPFeatureExtractor.__call__ (feature_extraction_clip.py hunk), which makes the shorter edge equal to size.",
+      "image_utils.py resize: new default_to_square param with default True preserves existing behavior for other callers; the non-square branch computes (size, int(size*h/w)) when width<=height and (int(size*w/h), size) otherwise, matching the torchvision semantics described in the issue comment.",
+      "Tuple handling: the old code only treated tuples as sizes; the new code only handles int specially, so lists/tuples pass through. This is a small necessary change.",
+      "The CLIPFeatureExtractor docstring for size is updated to describe the shorter-edge behavior, which is directly relevant. The resample docstring typo fix ('user' to 'use') is trivial.",
+      "Tests added in test_feature_extraction_clip.py and test_image_utils.py check aspect-preserving resize, resize followed by center crop, and the default-square behavior. These are supporting tests for the change."
+    ],
+    "limitations": [
+      "Exact numerical parity with the OpenAI CLIP output (e.g., rounding differences between int() and torchvision's rounding) was not verified.",
+      "Other feature extractors that may share the resize mixin were not reviewed."
+    ]
+  },
+  "attempt": "attempts/P063/20261221-222933",
+  "recorded_at": "2026-12-21T19:29:38.222684+00:00"
+}

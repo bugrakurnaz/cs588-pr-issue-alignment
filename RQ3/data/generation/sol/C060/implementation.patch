@@ -1,0 +1,58 @@
+diff --git a/examples/pytorch/text-classification/run_glue_no_trainer.py b/examples/pytorch/text-classification/run_glue_no_trainer.py
+index f2658db..8d2f376 100644
+--- a/examples/pytorch/text-classification/run_glue_no_trainer.py
++++ b/examples/pytorch/text-classification/run_glue_no_trainer.py
+@@ -404,7 +404,7 @@ def main():
+         model.eval()
+         for step, batch in enumerate(eval_dataloader):
+             outputs = model(**batch)
+-            predictions = outputs.logits.argmax(dim=-1)
++            predictions = outputs.logits.squeeze(-1) if is_regression else outputs.logits.argmax(dim=-1)
+             metric.add_batch(
+                 predictions=accelerator.gather(predictions),
+                 references=accelerator.gather(batch["labels"]),
+diff --git a/examples/pytorch/text-classification/test_run_glue_no_trainer.py b/examples/pytorch/text-classification/test_run_glue_no_trainer.py
+new file mode 100644
+index 0000000..f808d34
+--- /dev/null
++++ b/examples/pytorch/text-classification/test_run_glue_no_trainer.py
+@@ -0,0 +1,39 @@
++"""Offline tests for prediction handling in the no-Trainer GLUE example."""
++
++import ast
++from pathlib import Path
++from types import SimpleNamespace
++
++import pytest
++import torch
++
++
++@pytest.mark.parametrize(
++    "is_regression, logits, expected",
++    [
++        (True, [[0.5], [2.0], [4.5]], [0.5, 2.0, 4.5]),
++        (True, [[2.5]], [2.5]),
++        (False, [[0.1, 0.9], [0.8, 0.2]], [1, 0]),
++        (False, [[0.1, 0.9]], [1]),
++    ],
++)
++def test_evaluation_predictions(is_regression, logits, expected):
++    # Execute the example's prediction expression without importing its optional
++    # dataset/accelerate dependencies or downloading a model and GLUE data.
++    script = Path(__file__).with_name("run_glue_no_trainer.py")
++    tree = ast.parse(script.read_text(encoding="utf-8"))
++    main = next(node for node in tree.body if isinstance(node, ast.FunctionDef) and node.name == "main")
++    assignment = next(
++        node
++        for node in ast.walk(main)
++        if isinstance(node, ast.Assign)
++        and any(isinstance(target, ast.Name) and target.id == "predictions" for target in node.targets)
++    )
++    expression = compile(ast.Expression(body=assignment.value), str(script), "eval")
++    predictions = eval(
++        expression,
++        {"outputs": SimpleNamespace(logits=torch.tensor(logits)), "is_regression": is_regression},
++    )
++
++    torch.testing.assert_close(predictions, torch.tensor(expected))
++    assert predictions.shape == (len(logits),)

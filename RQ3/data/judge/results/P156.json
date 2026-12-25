@@ -1,0 +1,32 @@
+{
+  "packet_id": "P156",
+  "status": "labeled",
+  "assessment": {
+    "packet_id": "P156",
+    "assessable": true,
+    "label": "Missing",
+    "missing": true,
+    "tangling": false,
+    "evidence": [
+      "Issue: after finetuning with run_clm.py (which resizes embeddings to the 50257 tokenizer size), loading the checkpoint fails with a size mismatch (checkpoint 50257 vs. model 50400). The cause is that config vocab_size=50400 does not match the tokenizer.",
+      "Patch changes only the GPTJConfig default vocab_size from 50400 to 50257 in configuration_gptj.py (signature and docstring).",
+      "The fix is ineffective for the reported scenario. The saved checkpoint's config.json should already store the resized vocab_size, and from_pretrained for 'EleutherAI/gpt-j-6B' reads vocab_size=50400 from the hub config rather than the default. A changed default does not affect either case.",
+      "The hub model's embedding matrix is 50400 rows. A default of 50257 would make a freshly instantiated GPTJConfig() mismatch the hub weights, which is a regression for users relying on the default.",
+      "The patch does not address the discussion's proposals (handling the extra tokens in the embeddings or the hub model, or a workaround for loading the finetuned checkpoint). No tests or handling changes are included.",
+      "No unrelated changes; the edit is limited to the default and its docstring."
+    ],
+    "limitations": [
+      "Cannot inspect the hub config or the saved checkpoint config.json to confirm the exact load behavior.",
+      "The maintainers' intended resolution is not visible in the supplied discussion."
+    ]
+  },
+  "attempt": "attempts/P156/20261221-232350",
+  "recorded_at": "2026-12-21T20:23:55.240802+00:00",
+  "parsing": {
+    "policy": "last complete assessment JSON within the same single response",
+    "complete_assessment_objects": 1,
+    "selected_start": 0,
+    "selected_end": 1547,
+    "raw_response_preserved": true
+  }
+}

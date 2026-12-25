@@ -1,0 +1,4 @@
+{
+  "returncode": 0,
+  "output": "You are offline and the cache for model files in Transformers v4.22.0 has been updated while your local cache seems to be the one of a previous version. It is very likely that all your calls to any `from_pretrained()` method will fail. Remove the offline mode and enable internet connection to have your cache be updated automatically, then you can go back to offline mode.\nMoving 0 files to the new cache system\n\n0it [00:00, ?it/s]\n0it [00:00, ?it/s]\n/workspace/src/transformers/__init__.py\n4.22.0.dev0 2.2.2+cpu 0.12.1\n"
+}

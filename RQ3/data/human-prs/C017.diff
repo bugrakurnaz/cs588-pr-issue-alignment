@@ -1,0 +1,672 @@
+diff --git a/examples/flax/language-modeling/run_clm_flax.py b/examples/flax/language-modeling/run_clm_flax.py
+index 706970aaa46d..46cb16a921a6 100755
+--- a/examples/flax/language-modeling/run_clm_flax.py
++++ b/examples/flax/language-modeling/run_clm_flax.py
+@@ -27,7 +27,8 @@
+ import os
+ import sys
+ import time
+-from dataclasses import dataclass, field
++from dataclasses import asdict, dataclass, field
++from enum import Enum
+ from itertools import chain
+ from pathlib import Path
+ from typing import Callable, Optional
+@@ -53,7 +54,6 @@
+     AutoTokenizer,
+     FlaxAutoModelForCausalLM,
+     HfArgumentParser,
+-    TrainingArguments,
+     is_tensorboard_available,
+     set_seed,
+ )
+@@ -67,6 +67,68 @@
+ MODEL_TYPES = tuple(conf.model_type for conf in MODEL_CONFIG_CLASSES)
+ 
+ 
++@dataclass
++class TrainingArguments:
++    output_dir: str = field(
++        metadata={"help": "The output directory where the model predictions and checkpoints will be written."},
++    )
++    overwrite_output_dir: bool = field(
++        default=False,
++        metadata={
++            "help": (
++                "Overwrite the content of the output directory. "
++                "Use this to continue training if output_dir points to a checkpoint directory."
++            )
++        },
++    )
++    do_train: bool = field(default=False, metadata={"help": "Whether to run training."})
++    do_eval: bool = field(default=False, metadata={"help": "Whether to run eval on the dev set."})
++    per_device_train_batch_size: int = field(
++        default=8, metadata={"help": "Batch size per GPU/TPU core/CPU for training."}
++    )
++    per_device_eval_batch_size: int = field(
++        default=8, metadata={"help": "Batch size per GPU/TPU core/CPU for evaluation."}
++    )
++    learning_rate: float = field(default=5e-5, metadata={"help": "The initial learning rate for AdamW."})
++    weight_decay: float = field(default=0.0, metadata={"help": "Weight decay for AdamW if we apply some."})
++    adam_beta1: float = field(default=0.9, metadata={"help": "Beta1 for AdamW optimizer"})
++    adam_beta2: float = field(default=0.999, metadata={"help": "Beta2 for AdamW optimizer"})
++    adam_epsilon: float = field(default=1e-8, metadata={"help": "Epsilon for AdamW optimizer."})
++    adafactor: bool = field(default=False, metadata={"help": "Whether or not to replace AdamW by Adafactor."})
++    num_train_epochs: float = field(default=3.0, metadata={"help": "Total number of training epochs to perform."})
++    warmup_steps: int = field(default=0, metadata={"help": "Linear warmup over warmup_steps."})
++    logging_steps: int = field(default=500, metadata={"help": "Log every X updates steps."})
++    save_steps: int = field(default=500, metadata={"help": "Save checkpoint every X updates steps."})
++    eval_steps: int = field(default=None, metadata={"help": "Run an evaluation every X steps."})
++    seed: int = field(default=42, metadata={"help": "Random seed that will be set at the beginning of training."})
++    push_to_hub: bool = field(
++        default=False, metadata={"help": "Whether or not to upload the trained model to the model hub after training."}
++    )
++    hub_model_id: str = field(
++        default=None, metadata={"help": "The name of the repository to keep in sync with the local `output_dir`."}
++    )
++    hub_token: str = field(default=None, metadata={"help": "The token to use to push to the Model Hub."})
++
++    def __post_init__(self):
++        if self.output_dir is not None:
++            self.output_dir = os.path.expanduser(self.output_dir)
++
++    def to_dict(self):
++        """
++        Serializes this instance while replace `Enum` by their values (for JSON serialization support). It obfuscates
++        the token values by removing their value.
++        """
++        d = asdict(self)
++        for k, v in d.items():
++            if isinstance(v, Enum):
++                d[k] = v.value
++            if isinstance(v, list) and len(v) > 0 and isinstance(v[0], Enum):
++                d[k] = [x.value for x in v]
++            if k.endswith("_token"):
++                d[k] = f"<{k.upper()}>"
++        return d
++
++
+ @dataclass
+ class ModelArguments:
+     """
+diff --git a/examples/flax/language-modeling/run_mlm_flax.py b/examples/flax/language-modeling/run_mlm_flax.py
+index 73457eb4f202..9f7a36d29346 100755
+--- a/examples/flax/language-modeling/run_mlm_flax.py
++++ b/examples/flax/language-modeling/run_mlm_flax.py
+@@ -26,7 +26,8 @@
+ import os
+ import sys
+ import time
+-from dataclasses import dataclass, field
++from dataclasses import asdict, dataclass, field
++from enum import Enum
+ from itertools import chain
+ 
+ # You can also adapt this script on your own masked language modeling task. Pointers for this are left as comments.
+@@ -54,7 +55,6 @@
+     HfArgumentParser,
+     PreTrainedTokenizerBase,
+     TensorType,
+-    TrainingArguments,
+     is_tensorboard_available,
+     set_seed,
+ )
+@@ -65,6 +65,68 @@
+ MODEL_TYPES = tuple(conf.model_type for conf in MODEL_CONFIG_CLASSES)
+ 
+ 
++@dataclass
++class TrainingArguments:
++    output_dir: str = field(
++        metadata={"help": "The output directory where the model predictions and checkpoints will be written."},
++    )
++    overwrite_output_dir: bool = field(
++        default=False,
++        metadata={
++            "help": (
++                "Overwrite the content of the output directory. "
++                "Use this to continue training if output_dir points to a checkpoint directory."
++            )
++        },
++    )
++    do_train: bool = field(default=False, metadata={"help": "Whether to run training."})
++    do_eval: bool = field(default=False, metadata={"help": "Whether to run eval on the dev set."})
++    per_device_train_batch_size: int = field(
++        default=8, metadata={"help": "Batch size per GPU/TPU core/CPU for training."}
++    )
++    per_device_eval_batch_size: int = field(
++        default=8, metadata={"help": "Batch size per GPU/TPU core/CPU for evaluation."}
++    )
++    learning_rate: float = field(default=5e-5, metadata={"help": "The initial learning rate for AdamW."})
++    weight_decay: float = field(default=0.0, metadata={"help": "Weight decay for AdamW if we apply some."})
++    adam_beta1: float = field(default=0.9, metadata={"help": "Beta1 for AdamW optimizer"})
++    adam_beta2: float = field(default=0.999, metadata={"help": "Beta2 for AdamW optimizer"})
++    adam_epsilon: float = field(default=1e-8, metadata={"help": "Epsilon for AdamW optimizer."})
++    adafactor: bool = field(default=False, metadata={"help": "Whether or not to replace AdamW by Adafactor."})
++    num_train_epochs: float = field(default=3.0, metadata={"help": "Total number of training epochs to perform."})
++    warmup_steps: int = field(default=0, metadata={"help": "Linear warmup over warmup_steps."})
++    logging_steps: int = field(default=500, metadata={"help": "Log every X updates steps."})
++    save_steps: int = field(default=500, metadata={"help": "Save checkpoint every X updates steps."})
++    eval_steps: int = field(default=None, metadata={"help": "Run an evaluation every X steps."})
++    seed: int = field(default=42, metadata={"help": "Random seed that will be set at the beginning of training."})
++    push_to_hub: bool = field(
++        default=False, metadata={"help": "Whether or not to upload the trained model to the model hub after training."}
++    )
++    hub_model_id: str = field(
++        default=None, metadata={"help": "The name of the repository to keep in sync with the local `output_dir`."}
++    )
++    hub_token: str = field(default=None, metadata={"help": "The token to use to push to the Model Hub."})
++
++    def __post_init__(self):
++        if self.output_dir is not None:
++            self.output_dir = os.path.expanduser(self.output_dir)
++
++    def to_dict(self):
++        """
++        Serializes this instance while replace `Enum` by their values (for JSON serialization support). It obfuscates
++        the token values by removing their value.
++        """
++        d = asdict(self)
++        for k, v in d.items():
++            if isinstance(v, Enum):
++                d[k] = v.value
++            if isinstance(v, list) and len(v) > 0 and isinstance(v[0], Enum):
++                d[k] = [x.value for x in v]
++            if k.endswith("_token"):
++                d[k] = f"<{k.upper()}>"
++        return d
++
++
+ @dataclass
+ class ModelArguments:
+     """
+diff --git a/examples/flax/language-modeling/run_t5_mlm_flax.py b/examples/flax/language-modeling/run_t5_mlm_flax.py
+index b6b243f5cb5a..4a66a3cd5148 100755
+--- a/examples/flax/language-modeling/run_t5_mlm_flax.py
++++ b/examples/flax/language-modeling/run_t5_mlm_flax.py
+@@ -19,13 +19,15 @@
+ Here is the full list of checkpoints on the hub that can be pretrained by this script:
+ https://huggingface.co/models?filter=t5
+ """
+-# You can also adapt this script on your own masked language modeling task. Pointers for this are left as comments.
+ import json
+ import logging
+ import os
+ import sys
+ import time
+-from dataclasses import dataclass, field
++from dataclasses import asdict, dataclass, field
++
++# You can also adapt this script on your own masked language modeling task. Pointers for this are left as comments.
++from enum import Enum
+ from itertools import chain
+ from pathlib import Path
+ from typing import Dict, List, Optional
+@@ -51,7 +53,6 @@
+     HfArgumentParser,
+     PreTrainedTokenizerBase,
+     T5Config,
+-    TrainingArguments,
+     is_tensorboard_available,
+     set_seed,
+ )
+@@ -63,6 +64,68 @@
+ MODEL_TYPES = tuple(conf.model_type for conf in MODEL_CONFIG_CLASSES)
+ 
+ 
++@dataclass
++class TrainingArguments:
++    output_dir: str = field(
++        metadata={"help": "The output directory where the model predictions and checkpoints will be written."},
++    )
++    overwrite_output_dir: bool = field(
++        default=False,
++        metadata={
++            "help": (
++                "Overwrite the content of the output directory. "
++                "Use this to continue training if output_dir points to a checkpoint directory."
++            )
++        },
++    )
++    do_train: bool = field(default=False, metadata={"help": "Whether to run training."})
++    do_eval: bool = field(default=False, metadata={"help": "Whether to run eval on the dev set."})
++    per_device_train_batch_size: int = field(
++        default=8, metadata={"help": "Batch size per GPU/TPU core/CPU for training."}
++    )
++    per_device_eval_batch_size: int = field(
++        default=8, metadata={"help": "Batch size per GPU/TPU core/CPU for evaluation."}
++    )
++    learning_rate: float = field(default=5e-5, metadata={"help": "The initial learning rate for AdamW."})
++    weight_decay: float = field(default=0.0, metadata={"help": "Weight decay for AdamW if we apply some."})
++    adam_beta1: float = field(default=0.9, metadata={"help": "Beta1 for AdamW optimizer"})
++    adam_beta2: float = field(default=0.999, metadata={"help": "Beta2 for AdamW optimizer"})
++    adam_epsilon: float = field(default=1e-8, metadata={"help": "Epsilon for AdamW optimizer."})
++    adafactor: bool = field(default=False, metadata={"help": "Whether or not to replace AdamW by Adafactor."})
++    num_train_epochs: float = field(default=3.0, metadata={"help": "Total number of training epochs to perform."})
++    warmup_steps: int = field(default=0, metadata={"help": "Linear warmup over warmup_steps."})
++    logging_steps: int = field(default=500, metadata={"help": "Log every X updates steps."})
++    save_steps: int = field(default=500, metadata={"help": "Save checkpoint every X updates steps."})
++    eval_steps: int = field(default=None, metadata={"help": "Run an evaluation every X steps."})
++    seed: int = field(default=42, metadata={"help": "Random seed that will be set at the beginning of training."})
++    push_to_hub: bool = field(
++        default=False, metadata={"help": "Whether or not to upload the trained model to the model hub after training."}
++    )
++    hub_model_id: str = field(
++        default=None, metadata={"help": "The name of the repository to keep in sync with the local `output_dir`."}
++    )
++    hub_token: str = field(default=None, metadata={"help": "The token to use to push to the Model Hub."})
++
++    def __post_init__(self):
++        if self.output_dir is not None:
++            self.output_dir = os.path.expanduser(self.output_dir)
++
++    def to_dict(self):
++        """
++        Serializes this instance while replace `Enum` by their values (for JSON serialization support). It obfuscates
++        the token values by removing their value.
++        """
++        d = asdict(self)
++        for k, v in d.items():
++            if isinstance(v, Enum):
++                d[k] = v.value
++            if isinstance(v, list) and len(v) > 0 and isinstance(v[0], Enum):
++                d[k] = [x.value for x in v]
++            if k.endswith("_token"):
++                d[k] = f"<{k.upper()}>"
++        return d
++
++
+ @dataclass
+ class ModelArguments:
+     """
+diff --git a/examples/flax/question-answering/run_qa.py b/examples/flax/question-answering/run_qa.py
+index 0e7f1ad26c6d..914108d9fce9 100644
+--- a/examples/flax/question-answering/run_qa.py
++++ b/examples/flax/question-answering/run_qa.py
+@@ -24,7 +24,8 @@
+ import random
+ import sys
+ import time
+-from dataclasses import dataclass, field
++from dataclasses import asdict, dataclass, field
++from enum import Enum
+ from itertools import chain
+ from pathlib import Path
+ from typing import Any, Callable, Dict, Optional, Tuple
+@@ -50,7 +51,6 @@
+     FlaxAutoModelForQuestionAnswering,
+     HfArgumentParser,
+     PreTrainedTokenizerFast,
+-    TrainingArguments,
+     is_tensorboard_available,
+ )
+ from transformers.file_utils import get_full_repo_name
+@@ -69,6 +69,69 @@
+ 
+ 
+ # region Arguments
++@dataclass
++class TrainingArguments:
++    output_dir: str = field(
++        metadata={"help": "The output directory where the model predictions and checkpoints will be written."},
++    )
++    overwrite_output_dir: bool = field(
++        default=False,
++        metadata={
++            "help": (
++                "Overwrite the content of the output directory. "
++                "Use this to continue training if output_dir points to a checkpoint directory."
++            )
++        },
++    )
++    do_train: bool = field(default=False, metadata={"help": "Whether to run training."})
++    do_eval: bool = field(default=False, metadata={"help": "Whether to run eval on the dev set."})
++    do_predict: bool = field(default=False, metadata={"help": "Whether to run predictions on the test set."})
++    per_device_train_batch_size: int = field(
++        default=8, metadata={"help": "Batch size per GPU/TPU core/CPU for training."}
++    )
++    per_device_eval_batch_size: int = field(
++        default=8, metadata={"help": "Batch size per GPU/TPU core/CPU for evaluation."}
++    )
++    learning_rate: float = field(default=5e-5, metadata={"help": "The initial learning rate for AdamW."})
++    weight_decay: float = field(default=0.0, metadata={"help": "Weight decay for AdamW if we apply some."})
++    adam_beta1: float = field(default=0.9, metadata={"help": "Beta1 for AdamW optimizer"})
++    adam_beta2: float = field(default=0.999, metadata={"help": "Beta2 for AdamW optimizer"})
++    adam_epsilon: float = field(default=1e-8, metadata={"help": "Epsilon for AdamW optimizer."})
++    adafactor: bool = field(default=False, metadata={"help": "Whether or not to replace AdamW by Adafactor."})
++    num_train_epochs: float = field(default=3.0, metadata={"help": "Total number of training epochs to perform."})
++    warmup_steps: int = field(default=0, metadata={"help": "Linear warmup over warmup_steps."})
++    logging_steps: int = field(default=500, metadata={"help": "Log every X updates steps."})
++    save_steps: int = field(default=500, metadata={"help": "Save checkpoint every X updates steps."})
++    eval_steps: int = field(default=None, metadata={"help": "Run an evaluation every X steps."})
++    seed: int = field(default=42, metadata={"help": "Random seed that will be set at the beginning of training."})
++    push_to_hub: bool = field(
++        default=False, metadata={"help": "Whether or not to upload the trained model to the model hub after training."}
++    )
++    hub_model_id: str = field(
++        default=None, metadata={"help": "The name of the repository to keep in sync with the local `output_dir`."}
++    )
++    hub_token: str = field(default=None, metadata={"help": "The token to use to push to the Model Hub."})
++
++    def __post_init__(self):
++        if self.output_dir is not None:
++            self.output_dir = os.path.expanduser(self.output_dir)
++
++    def to_dict(self):
++        """
++        Serializes this instance while replace `Enum` by their values (for JSON serialization support). It obfuscates
++        the token values by removing their value.
++        """
++        d = asdict(self)
++        for k, v in d.items():
++            if isinstance(v, Enum):
++                d[k] = v.value
++            if isinstance(v, list) and len(v) > 0 and isinstance(v[0], Enum):
++                d[k] = [x.value for x in v]
++            if k.endswith("_token"):
++                d[k] = f"<{k.upper()}>"
++        return d
++
++
+ @dataclass
+ class ModelArguments:
+     """
+diff --git a/examples/flax/summarization/run_summarization_flax.py b/examples/flax/summarization/run_summarization_flax.py
+index 25bde389a88b..f82ddeee967a 100644
+--- a/examples/flax/summarization/run_summarization_flax.py
++++ b/examples/flax/summarization/run_summarization_flax.py
+@@ -23,7 +23,8 @@
+ import os
+ import sys
+ import time
+-from dataclasses import dataclass, field
++from dataclasses import asdict, dataclass, field
++from enum import Enum
+ from functools import partial
+ from pathlib import Path
+ from typing import Callable, Optional
+@@ -51,7 +52,6 @@
+     AutoTokenizer,
+     FlaxAutoModelForSeq2SeqLM,
+     HfArgumentParser,
+-    TrainingArguments,
+     is_tensorboard_available,
+ )
+ from transformers.file_utils import get_full_repo_name, is_offline_mode
+@@ -74,6 +74,72 @@
+ MODEL_TYPES = tuple(conf.model_type for conf in MODEL_CONFIG_CLASSES)
+ 
+ 
++@dataclass
++class TrainingArguments:
++    output_dir: str = field(
++        metadata={"help": "The output directory where the model predictions and checkpoints will be written."},
++    )
++    overwrite_output_dir: bool = field(
++        default=False,
++        metadata={
++            "help": (
++                "Overwrite the content of the output directory. "
++                "Use this to continue training if output_dir points to a checkpoint directory."
++            )
++        },
++    )
++    do_train: bool = field(default=False, metadata={"help": "Whether to run training."})
++    do_eval: bool = field(default=False, metadata={"help": "Whether to run eval on the dev set."})
++    do_predict: bool = field(default=False, metadata={"help": "Whether to run predictions on the test set."})
++    per_device_train_batch_size: int = field(
++        default=8, metadata={"help": "Batch size per GPU/TPU core/CPU for training."}
++    )
++    per_device_eval_batch_size: int = field(
++        default=8, metadata={"help": "Batch size per GPU/TPU core/CPU for evaluation."}
++    )
++    learning_rate: float = field(default=5e-5, metadata={"help": "The initial learning rate for AdamW."})
++    weight_decay: float = field(default=0.0, metadata={"help": "Weight decay for AdamW if we apply some."})
++    adam_beta1: float = field(default=0.9, metadata={"help": "Beta1 for AdamW optimizer"})
++    adam_beta2: float = field(default=0.999, metadata={"help": "Beta2 for AdamW optimizer"})
++    adam_epsilon: float = field(default=1e-8, metadata={"help": "Epsilon for AdamW optimizer."})
++    label_smoothing_factor: float = field(
++        default=0.0, metadata={"help": "The label smoothing epsilon to apply (zero means no label smoothing)."}
++    )
++    adafactor: bool = field(default=False, metadata={"help": "Whether or not to replace AdamW by Adafactor."})
++    num_train_epochs: float = field(default=3.0, metadata={"help": "Total number of training epochs to perform."})
++    warmup_steps: int = field(default=0, metadata={"help": "Linear warmup over warmup_steps."})
++    logging_steps: int = field(default=500, metadata={"help": "Log every X updates steps."})
++    save_steps: int = field(default=500, metadata={"help": "Save checkpoint every X updates steps."})
++    eval_steps: int = field(default=None, metadata={"help": "Run an evaluation every X steps."})
++    seed: int = field(default=42, metadata={"help": "Random seed that will be set at the beginning of training."})
++    push_to_hub: bool = field(
++        default=False, metadata={"help": "Whether or not to upload the trained model to the model hub after training."}
++    )
++    hub_model_id: str = field(
++        default=None, metadata={"help": "The name of the repository to keep in sync with the local `output_dir`."}
++    )
++    hub_token: str = field(default=None, metadata={"help": "The token to use to push to the Model Hub."})
++
++    def __post_init__(self):
++        if self.output_dir is not None:
++            self.output_dir = os.path.expanduser(self.output_dir)
++
++    def to_dict(self):
++        """
++        Serializes this instance while replace `Enum` by their values (for JSON serialization support). It obfuscates
++        the token values by removing their value.
++        """
++        d = asdict(self)
++        for k, v in d.items():
++            if isinstance(v, Enum):
++                d[k] = v.value
++            if isinstance(v, list) and len(v) > 0 and isinstance(v[0], Enum):
++                d[k] = [x.value for x in v]
++            if k.endswith("_token"):
++                d[k] = f"<{k.upper()}>"
++        return d
++
++
+ @dataclass
+ class ModelArguments:
+     """
+diff --git a/examples/flax/test_examples.py b/examples/flax/test_examples.py
+index 2f6f83cc842a..d57c0d36c6d2 100644
+--- a/examples/flax/test_examples.py
++++ b/examples/flax/test_examples.py
+@@ -137,7 +137,7 @@ def test_run_summarization(self):
+             --test_file tests/fixtures/tests_samples/xsum/sample.json
+             --output_dir {tmp_dir}
+             --overwrite_output_dir
+-            --max_steps=50
++            --num_train_epochs=3
+             --warmup_steps=8
+             --do_train
+             --do_eval
+@@ -257,7 +257,7 @@ def test_run_qa(self):
+             --validation_file tests/fixtures/tests_samples/SQUAD/sample.json
+             --output_dir {tmp_dir}
+             --overwrite_output_dir
+-            --max_steps=10
++            --num_train_epochs=3
+             --warmup_steps=2
+             --do_train
+             --do_eval
+diff --git a/examples/flax/token-classification/run_flax_ner.py b/examples/flax/token-classification/run_flax_ner.py
+index 9109c0469285..2a9deb966f2e 100644
+--- a/examples/flax/token-classification/run_flax_ner.py
++++ b/examples/flax/token-classification/run_flax_ner.py
+@@ -20,7 +20,8 @@
+ import random
+ import sys
+ import time
+-from dataclasses import dataclass, field
++from dataclasses import asdict, dataclass, field
++from enum import Enum
+ from itertools import chain
+ from pathlib import Path
+ from typing import Any, Callable, Dict, Optional, Tuple
+@@ -44,7 +45,6 @@
+     AutoTokenizer,
+     FlaxAutoModelForTokenClassification,
+     HfArgumentParser,
+-    TrainingArguments,
+     is_tensorboard_available,
+ )
+ from transformers.file_utils import get_full_repo_name
+@@ -63,6 +63,68 @@
+ PRNGKey = Any
+ 
+ 
++@dataclass
++class TrainingArguments:
++    output_dir: str = field(
++        metadata={"help": "The output directory where the model predictions and checkpoints will be written."},
++    )
++    overwrite_output_dir: bool = field(
++        default=False,
++        metadata={
++            "help": (
++                "Overwrite the content of the output directory. "
++                "Use this to continue training if output_dir points to a checkpoint directory."
++            )
++        },
++    )
++    do_train: bool = field(default=False, metadata={"help": "Whether to run training."})
++    do_eval: bool = field(default=False, metadata={"help": "Whether to run eval on the dev set."})
++    per_device_train_batch_size: int = field(
++        default=8, metadata={"help": "Batch size per GPU/TPU core/CPU for training."}
++    )
++    per_device_eval_batch_size: int = field(
++        default=8, metadata={"help": "Batch size per GPU/TPU core/CPU for evaluation."}
++    )
++    learning_rate: float = field(default=5e-5, metadata={"help": "The initial learning rate for AdamW."})
++    weight_decay: float = field(default=0.0, metadata={"help": "Weight decay for AdamW if we apply some."})
++    adam_beta1: float = field(default=0.9, metadata={"help": "Beta1 for AdamW optimizer"})
++    adam_beta2: float = field(default=0.999, metadata={"help": "Beta2 for AdamW optimizer"})
++    adam_epsilon: float = field(default=1e-8, metadata={"help": "Epsilon for AdamW optimizer."})
++    adafactor: bool = field(default=False, metadata={"help": "Whether or not to replace AdamW by Adafactor."})
++    num_train_epochs: float = field(default=3.0, metadata={"help": "Total number of training epochs to perform."})
++    warmup_steps: int = field(default=0, metadata={"help": "Linear warmup over warmup_steps."})
++    logging_steps: int = field(default=500, metadata={"help": "Log every X updates steps."})
++    save_steps: int = field(default=500, metadata={"help": "Save checkpoint every X updates steps."})
++    eval_steps: int = field(default=None, metadata={"help": "Run an evaluation every X steps."})
++    seed: int = field(default=42, metadata={"help": "Random seed that will be set at the beginning of training."})
++    push_to_hub: bool = field(
++        default=False, metadata={"help": "Whether or not to upload the trained model to the model hub after training."}
++    )
++    hub_model_id: str = field(
++        default=None, metadata={"help": "The name of the repository to keep in sync with the local `output_dir`."}
++    )
++    hub_token: str = field(default=None, metadata={"help": "The token to use to push to the Model Hub."})
++
++    def __post_init__(self):
++        if self.output_dir is not None:
++            self.output_dir = os.path.expanduser(self.output_dir)
++
++    def to_dict(self):
++        """
++        Serializes this instance while replace `Enum` by their values (for JSON serialization support). It obfuscates
++        the token values by removing their value.
++        """
++        d = asdict(self)
++        for k, v in d.items():
++            if isinstance(v, Enum):
++                d[k] = v.value
++            if isinstance(v, list) and len(v) > 0 and isinstance(v[0], Enum):
++                d[k] = [x.value for x in v]
++            if k.endswith("_token"):
++                d[k] = f"<{k.upper()}>"
++        return d
++
++
+ @dataclass
+ class ModelArguments:
+     """
+diff --git a/examples/flax/vision/run_image_classification.py b/examples/flax/vision/run_image_classification.py
+index 882d846b6f8a..5c6d00200a99 100644
+--- a/examples/flax/vision/run_image_classification.py
++++ b/examples/flax/vision/run_image_classification.py
+@@ -24,7 +24,8 @@
+ import os
+ import sys
+ import time
+-from dataclasses import dataclass, field
++from dataclasses import asdict, dataclass, field
++from enum import Enum
+ from pathlib import Path
+ from typing import Callable, Optional
+ 
+@@ -49,7 +50,6 @@
+     AutoConfig,
+     FlaxAutoModelForImageClassification,
+     HfArgumentParser,
+-    TrainingArguments,
+     is_tensorboard_available,
+     set_seed,
+ )
+@@ -63,6 +63,68 @@
+ MODEL_TYPES = tuple(conf.model_type for conf in MODEL_CONFIG_CLASSES)
+ 
+ 
++@dataclass
++class TrainingArguments:
++    output_dir: str = field(
++        metadata={"help": "The output directory where the model predictions and checkpoints will be written."},
++    )
++    overwrite_output_dir: bool = field(
++        default=False,
++        metadata={
++            "help": (
++                "Overwrite the content of the output directory. "
++                "Use this to continue training if output_dir points to a checkpoint directory."
++            )
++        },
++    )
++    do_train: bool = field(default=False, metadata={"help": "Whether to run training."})
++    do_eval: bool = field(default=False, metadata={"help": "Whether to run eval on the dev set."})
++    per_device_train_batch_size: int = field(
++        default=8, metadata={"help": "Batch size per GPU/TPU core/CPU for training."}
++    )
++    per_device_eval_batch_size: int = field(
++        default=8, metadata={"help": "Batch size per GPU/TPU core/CPU for evaluation."}
++    )
++    learning_rate: float = field(default=5e-5, metadata={"help": "The initial learning rate for AdamW."})
++    weight_decay: float = field(default=0.0, metadata={"help": "Weight decay for AdamW if we apply some."})
++    adam_beta1: float = field(default=0.9, metadata={"help": "Beta1 for AdamW optimizer"})
++    adam_beta2: float = field(default=0.999, metadata={"help": "Beta2 for AdamW optimizer"})
++    adam_epsilon: float = field(default=1e-8, metadata={"help": "Epsilon for AdamW optimizer."})
++    adafactor: bool = field(default=False, metadata={"help": "Whether or not to replace AdamW by Adafactor."})
++    num_train_epochs: float = field(default=3.0, metadata={"help": "Total number of training epochs to perform."})
++    warmup_steps: int = field(default=0, metadata={"help": "Linear warmup over warmup_steps."})
++    logging_steps: int = field(default=500, metadata={"help": "Log every X updates steps."})
++    save_steps: int = field(default=500, metadata={"help": "Save checkpoint every X updates steps."})
++    eval_steps: int = field(default=None, metadata={"help": "Run an evaluation every X steps."})
++    seed: int = field(default=42, metadata={"help": "Random seed that will be set at the beginning of training."})
++    push_to_hub: bool = field(
++        default=False, metadata={"help": "Whether or not to upload the trained model to the model hub after training."}
++    )
++    hub_model_id: str = field(
++        default=None, metadata={"help": "The name of the repository to keep in sync with the local `output_dir`."}
++    )
++    hub_token: str = field(default=None, metadata={"help": "The token to use to push to the Model Hub."})
++
++    def __post_init__(self):
++        if self.output_dir is not None:
++            self.output_dir = os.path.expanduser(self.output_dir)
++
++    def to_dict(self):
++        """
++        Serializes this instance while replace `Enum` by their values (for JSON serialization support). It obfuscates
++        the token values by removing their value.
++        """
++        d = asdict(self)
++        for k, v in d.items():
++            if isinstance(v, Enum):
++                d[k] = v.value
++            if isinstance(v, list) and len(v) > 0 and isinstance(v[0], Enum):
++                d[k] = [x.value for x in v]
++            if k.endswith("_token"):
++                d[k] = f"<{k.upper()}>"
++        return d
++
++
+ @dataclass
+ class ModelArguments:
+     """

@@ -1,0 +1,23 @@
+{
+  "packet_id": "P075",
+  "status": "labeled",
+  "assessment": {
+    "packet_id": "P075",
+    "assessable": true,
+    "label": "Exact",
+    "missing": false,
+    "tangling": false,
+    "evidence": [
+      "Issue requires casting inputs to tf.int64 in DataCollatorForWholeWordMask.tf_call so numpy int32 inputs work; the data_collator.py hunk adds `import tensorflow as tf` and `tf.cast(batch_input, tf.int64)` before tf_mask_tokens, matching the suggested fix and the DataCollatorForLanguageModeling behavior.",
+      "The tf_call change is minimal and confined to the whole-word-mask collator named in the issue.",
+      "Test changes add a numpy-input case (np.arange) to the TF whole-word-mask test, directly reproducing the issue.",
+      "Added numpy-input cases in the PT and NumPy whole-word-mask tests are small supporting regression tests for the same input type; they do not change behavior and are closely related to the issue's scenario, so not clearly unrelated."
+    ],
+    "limitations": [
+      "Cannot run tests; correctness of tf.cast on the collated batch is assumed from the issue's diagnosis.",
+      "PT/NumPy test additions go slightly beyond the TF-only issue but are low-risk supporting tests."
+    ]
+  },
+  "attempt": "attempts/P075/20261221-223052",
+  "recorded_at": "2026-12-21T19:30:56.118536+00:00"
+}

@@ -1,0 +1,63 @@
+{
+  "scope": "Primary RQ3 and exploratory automated assessment; RQ1/RQ2 supplied separately",
+  "excludes": [
+    "inventory.json",
+    "CHECKSUMS.json",
+    "Git metadata",
+    "ignored generated outputs"
+  ],
+  "sections": {
+    "[root documentation/config]": {
+      "files": 7,
+      "bytes": 29105
+    },
+    "archive": {
+      "files": 45,
+      "bytes": 211203
+    },
+    "data": {
+      "files": 3119,
+      "bytes": 18665577
+    },
+    "expected": {
+      "files": 4,
+      "bytes": 149208
+    },
+    "licenses": {
+      "files": 1,
+      "bytes": 11418
+    },
+    "provenance": {
+      "files": 1,
+      "bytes": 1253437
+    },
+    "results": {
+      "files": 11,
+      "bytes": 35536
+    },
+    "scripts": {
+      "files": 9,
+      "bytes": 60268
+    },
+    "validation": {
+      "files": 4,
+      "bytes": 14160
+    }
+  },
+  "total_measured_files": 3201,
+  "total_measured_bytes": 20429912,
+  "coverage": {
+    "original_pairs": 194,
+    "eligible_pairs": 186,
+    "selected_pairs": 60,
+    "initial_votes": 120,
+    "adjudications": 13,
+    "generation_attempts": 120,
+    "human_pr_diffs": 60,
+    "judge_records": 180,
+    "nonempty_judge_packets": 150,
+    "no_patch_outcomes": 30
+  },
+  "verification": "See validation/VERIFICATION.md and executable verification scripts",
+  "fresh_inference_tested": false
+}

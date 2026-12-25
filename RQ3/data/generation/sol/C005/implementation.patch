@@ -1,0 +1,91 @@
+diff --git a/src/transformers/models/auto/modeling_auto.py b/src/transformers/models/auto/modeling_auto.py
+index 77422bc..64e1e41 100644
+--- a/src/transformers/models/auto/modeling_auto.py
++++ b/src/transformers/models/auto/modeling_auto.py
+@@ -410,6 +410,7 @@ MODEL_FOR_MASKED_LM_MAPPING = OrderedDict(
+         (LayoutLMConfig, LayoutLMForMaskedLM),
+         (DistilBertConfig, DistilBertForMaskedLM),
+         (AlbertConfig, AlbertForMaskedLM),
++        (MBartConfig, MBartForConditionalGeneration),
+         (BartConfig, BartForConditionalGeneration),
+         (CamembertConfig, CamembertForMaskedLM),
+         (XLMRobertaConfig, XLMRobertaForMaskedLM),
+diff --git a/tests/test_modeling_auto.py b/tests/test_modeling_auto.py
+index d395d96..09c546d 100644
+--- a/tests/test_modeling_auto.py
++++ b/tests/test_modeling_auto.py
+@@ -14,6 +14,7 @@
+ # limitations under the License.
+ 
+ 
++import tempfile
+ import unittest
+ 
+ from transformers import is_torch_available
+@@ -46,13 +47,17 @@ if is_torch_available():
+         BertForSequenceClassification,
+         BertForTokenClassification,
+         BertModel,
++        BertTokenizer,
+         GPT2Config,
+         GPT2LMHeadModel,
++        MBartConfig,
++        MBartForConditionalGeneration,
+         RobertaForMaskedLM,
+         T5Config,
+         T5ForConditionalGeneration,
+         TapasConfig,
+         TapasForQuestionAnswering,
++        pipeline,
+     )
+     from transformers.models.auto.modeling_auto import (
+         MODEL_FOR_CAUSAL_LM_MAPPING,
+@@ -74,6 +79,48 @@ if is_torch_available():
+ 
+ @require_torch
+ class AutoModelTest(unittest.TestCase):
++    def test_mbart_for_masked_lm(self):
++        import torch
++
++        config = MBartConfig(
++            vocab_size=32,
++            d_model=16,
++            encoder_layers=1,
++            decoder_layers=1,
++            encoder_attention_heads=2,
++            decoder_attention_heads=2,
++            encoder_ffn_dim=32,
++            decoder_ffn_dim=32,
++        )
++        model = AutoModelForMaskedLM.from_config(config)
++        self.assertIsInstance(model, MBartForConditionalGeneration)
++
++        with tempfile.TemporaryDirectory() as directory:
++            model.save_pretrained(directory)
++            loaded_model, loading_info = AutoModelForMaskedLM.from_pretrained(directory, output_loading_info=True)
++
++            # Exercise the same auto-model loading path used by the fill-mask pipeline,
++            # with a local vocabulary rather than a downloaded MBART tokenizer.
++            with open(directory + "/vocab.txt", "w") as vocab_file:
++                vocab_file.write("[PAD]\n[UNK]\n[CLS]\n[SEP]\n[MASK]\nhello\n")
++            tokenizer = BertTokenizer(directory + "/vocab.txt")
++            tokenizer.model_input_names = ["input_ids", "attention_mask"]
++            fill_mask = pipeline("fill-mask", model=directory, tokenizer=tokenizer, framework="pt", top_k=2)
++            predictions = fill_mask("hello [MASK]")
++            self.assertIsInstance(fill_mask.model, MBartForConditionalGeneration)
++            self.assertEqual(len(predictions), 2)
++            for prediction in predictions:
++                self.assertTrue(0 <= prediction["token"] < config.vocab_size)
++                self.assertTrue(0 <= prediction["score"] <= 1)
++
++        self.assertIsInstance(loaded_model, MBartForConditionalGeneration)
++        self.assertEqual(loading_info["missing_keys"], [])
++        self.assertEqual(loading_info["unexpected_keys"], [])
++        input_ids = torch.tensor([[0, 5, 4, 2]])
++        with torch.no_grad():
++            logits = loaded_model(input_ids).logits
++        self.assertEqual(logits.shape, (1, 4, config.vocab_size))
++
+     @slow
+     def test_model_from_pretrained(self):
+         for model_name in BERT_PRETRAINED_MODEL_ARCHIVE_LIST[:1]:

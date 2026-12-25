@@ -1,0 +1,87 @@
+diff --git a/src/transformers/models/t5/modeling_tf_t5.py b/src/transformers/models/t5/modeling_tf_t5.py
+index 77a6555..29d7242 100644
+--- a/src/transformers/models/t5/modeling_tf_t5.py
++++ b/src/transformers/models/t5/modeling_tf_t5.py
+@@ -716,7 +716,7 @@ class TFT5MainLayer(tf.keras.layers.Layer):
+ 
+         # Since attention_mask is 1.0 for positions we want to attend and 0.0 for
+         # masked positions, this operation will create a tensor which is 0.0 for
+-        # positions we want to attend and  -1e9 for masked positions.
++        # positions we want to attend and -10000.0 for masked positions.
+         # Since we are adding it to the raw scores before the softmax, this is
+         # effectively the same as removing these entirely.
+ 
+@@ -725,7 +725,8 @@ class TFT5MainLayer(tf.keras.layers.Layer):
+         # extended_attention_mask = tf.math.equal(extended_attention_mask,
+         #                                         tf.transpose(extended_attention_mask, perm=(-1, -2)))
+ 
+-        extended_attention_mask = (1.0 - extended_attention_mask) * -1e9
++        # Use a value that is finite in float16 to avoid NaNs in mixed precision training.
++        extended_attention_mask = (1.0 - extended_attention_mask) * -10000.0
+ 
+         if self.is_decoder and encoder_attention_mask is not None:
+             # If a 2D ou 3D attention mask is provided for the cross-attention
+@@ -743,7 +744,7 @@ class TFT5MainLayer(tf.keras.layers.Layer):
+             # encoder_extended_attention_mask = tf.math.equal(encoder_extended_attention_mask,
+             #                                         tf.transpose(encoder_extended_attention_mask, perm=(-1, -2)))
+ 
+-            encoder_extended_attention_mask = (1.0 - encoder_extended_attention_mask) * -1e9
++            encoder_extended_attention_mask = (1.0 - encoder_extended_attention_mask) * -10000.0
+         else:
+             encoder_extended_attention_mask = None
+ 
+diff --git a/tests/models/t5/test_modeling_tf_t5.py b/tests/models/t5/test_modeling_tf_t5.py
+index 5ad746e..92e6451 100644
+--- a/tests/models/t5/test_modeling_tf_t5.py
++++ b/tests/models/t5/test_modeling_tf_t5.py
+@@ -274,6 +274,50 @@ class TFT5ModelTest(TFModelTesterMixin, unittest.TestCase):
+         config_and_inputs = self.model_tester.prepare_config_and_inputs()
+         self.model_tester.create_and_check_t5_model(*config_and_inputs)
+ 
++    def test_mixed_precision_attention_masks(self):
++        original_policy = tf.keras.mixed_precision.global_policy()
++        tf.keras.mixed_precision.set_global_policy("mixed_float16")
++        try:
++            config = T5Config(
++                vocab_size=32, d_model=16, d_kv=4, d_ff=32, num_layers=1, num_heads=4, dropout_rate=0.0
++            )
++            model = TFT5Model(config)
++            input_ids = tf.constant([[2, 3, 0]])
++            padding_mask = tf.constant([[1, 1, 0]])
++            for mask_rank in (2, 3):
++                with self.subTest(mask_rank=mask_rank):
++                    mask = padding_mask
++                    if mask_rank == 3:
++                        mask = tf.tile(mask[:, None, :], [1, 3, 1])
++                    with tf.GradientTape() as tape:
++                        outputs = model(
++                            input_ids=input_ids,
++                            decoder_input_ids=input_ids,
++                            attention_mask=mask,
++                            decoder_attention_mask=mask,
++                            output_attentions=True,
++                            training=True,
++                        )
++                        loss = tf.reduce_sum(tf.cast(outputs.last_hidden_state, tf.float32))
++                    self.assertEqual(outputs.last_hidden_state.dtype, tf.float16)
++                    tf.debugging.assert_all_finite(outputs.last_hidden_state, "Non-finite decoder output")
++                    for attentions in (
++                        outputs.encoder_attentions, outputs.decoder_attentions, outputs.cross_attentions
++                    ):
++                        for attention in attentions:
++                            tf.debugging.assert_all_finite(attention, "Non-finite attention")
++                            tf.debugging.assert_near(attention[..., -1], tf.zeros_like(attention[..., -1]))
++                    if mask_rank == 2:
++                        attention = outputs.decoder_attentions[0]
++                        tf.debugging.assert_near(attention[:, :, 0, 1:], tf.zeros_like(attention[:, :, 0, 1:]))
++                    gradients = tape.gradient(loss, model.trainable_variables)
++                    self.assertTrue(any(gradient is not None for gradient in gradients))
++                    for gradient in gradients:
++                        if gradient is not None:
++                            tf.debugging.assert_all_finite(tf.convert_to_tensor(gradient), "Non-finite gradient")
++        finally:
++            tf.keras.mixed_precision.set_global_policy(original_policy)
++
+     def test_t5_model_v1_1(self):
+         config_and_inputs = self.model_tester.prepare_config_and_inputs()
+         config = config_and_inputs[0]

@@ -1,0 +1,69 @@
+{
+  "is_error": false,
+  "num_turns": 1,
+  "terminal_reason": "completed",
+  "result": "{\"packet_id\":\"P106\",\"assessable\":true,\"label\":\"Exact\",\"missing\":false,\"tangling\":false,\"evidence\":[\"Issue root cause: WhisperTimeStampLogitsProcessor is always added in _forward, causing the leading '!'. The patch changes automatic_speech_recognition.py _forward to add it only `if return_timestamps` (else None).\",\"Maintainer discussion (Narsil) suggested keeping `return_timestamps` and passing it to _forward; the patch adds it to forward_params[\\\"generate_kwargs\\\"] in _sanitize_parameters and pops it in _forward before calling generate, so it is not passed to generate().\",\"The postprocess_params still receive return_timestamps and the forced_decoder_ids=None behavior is unchanged, so timestamp output is preserved.\",\"The added test test_return_timestamps_in_preprocess checks both the default (no timestamps, no '!') and return_timestamps=True cases, directly supporting the fix.\",\"No unrelated changes in the diff.\"],\"limitations\":[\"Cannot run the tests; the expected values in the test (text and timestamps) cannot be verified.\",\"The pop of return_timestamps occurs for all pipeline types, but it is only present in generate_kwargs when explicitly passed, so this is benign.\"]}",
+  "usage": {
+    "input_tokens": 2,
+    "cache_creation_input_tokens": 10161,
+    "cache_read_input_tokens": 718,
+    "output_tokens": 427,
+    "output_tokens_details": {
+      "thinking_tokens": 0
+    },
+    "server_tool_use": {
+      "web_search_requests": 0,
+      "web_fetch_requests": 0
+    },
+    "service_tier": "standard",
+    "cache_creation": {
+      "ephemeral_1h_input_tokens": 10161,
+      "ephemeral_5m_input_tokens": 0
+    },
+    "inference_geo": "global",
+    "iterations": [],
+    "speed": "standard"
+  },
+  "modelUsage": {
+    "claude-sonnet-5-5": {
+      "inputTokens": 2,
+      "outputTokens": 427,
+      "cacheReadInputTokens": 718,
+      "cacheCreationInputTokens": 10161,
+      "webSearchRequests": 0,
+      "costUSD": 0.0450616,
+      "contextWindow": 1000000,
+      "maxOutputTokens": 64000,
+      "canonicalModel": "claude-sonnet-5",
+      "provider": "firstParty"
+    }
+  },
+  "total_cost_usd": 0.0450616,
+  "duration_ms": 3667,
+  "duration_api_ms": 3642,
+  "subagent_stats": {
+    "spawned": 0,
+    "requested": {
+      "background": 0,
+      "foreground": 0,
+      "unset": 0
+    },
+    "started_in_background": 0,
+    "max_depth": 0,
+    "spawned_by_subagents": 0,
+    "completed": 0,
+    "failed": 0,
+    "killed": {
+      "parent": 0,
+      "user": 0,
+      "system": 0
+    },
+    "refused": {
+      "depth_limit": 0,
+      "concurrency_limit": 0,
+      "budget": 0
+    },
+    "by_type": {}
+  },
+  "permission_denials": []
+}

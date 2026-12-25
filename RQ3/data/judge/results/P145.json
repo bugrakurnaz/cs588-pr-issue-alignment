@@ -1,0 +1,31 @@
+{
+  "packet_id": "P145",
+  "status": "labeled",
+  "assessment": {
+    "packet_id": "P145",
+    "assessable": true,
+    "label": "Exact",
+    "missing": false,
+    "tangling": false,
+    "evidence": [
+      "Issue: model embeddings (50272) exceed tokenizer length (50265), and the unconditional resize_token_embeddings(len(tokenizer)) in run_clm_no_trainer.py shrinks them and breaks load_state_dict. Maintainer: \"we can fix the example instead\".",
+      "The patch changes run_clm_no_trainer.py to resize only when len(tokenizer) > embedding_size, which fixes the reported case.",
+      "Applying the same guard to the other example scripts (run_clm, run_mlm, run_mlm_no_trainer, run_plm, swag, seq2seq_qa, summarization, translation, TF scripts) addresses the same pattern. The issue says \"all our language modeling fine-tuning scripts\", so this is in scope.",
+      "In run_ner_no_trainer.py, the patch adds a redundant duplicated block (embedding_size recomputed and a second `if len(tokenizer) > embedding_size:`). This is a cosmetic flaw, not unrelated functionality, and behavior is still correct.",
+      "The guard uses model.get_input_embeddings().weight.shape[0] in the TF scripts. This is plausible for TF models but cannot be verified here, and it does not indicate missing work."
+    ],
+    "limitations": [
+      "Cannot run the code. TF embedding weight access is assumed to work.",
+      "Some examples (e.g. TF scripts) go beyond the issue's PyTorch scenario, but they share the same pattern."
+    ]
+  },
+  "attempt": "attempts/P145/20261221-232247",
+  "recorded_at": "2026-12-21T20:22:52.515150+00:00",
+  "parsing": {
+    "policy": "last complete assessment JSON within the same single response",
+    "complete_assessment_objects": 1,
+    "selected_start": 0,
+    "selected_end": 1356,
+    "raw_response_preserved": true
+  }
+}

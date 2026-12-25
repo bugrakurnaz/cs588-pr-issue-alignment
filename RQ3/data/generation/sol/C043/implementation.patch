@@ -1,0 +1,105 @@
+diff --git a/src/transformers/models/bert/tokenization_bert_tf.py b/src/transformers/models/bert/tokenization_bert_tf.py
+index e0e38d6..0b0d452 100644
+--- a/src/transformers/models/bert/tokenization_bert_tf.py
++++ b/src/transformers/models/bert/tokenization_bert_tf.py
+@@ -49,6 +49,11 @@ class TFBertTokenizer(tf.keras.layers.Layer):
+             Whether to return the attention_mask.
+         use_fast_bert_tokenizer (`bool`, *optional*, defaults to `True`):
+             If set to false will use standard TF Text BertTokenizer, making it servable by TF Serving.
++        preserve_unused_token (`bool`, *optional*, defaults to `False`):
++            Whether to preserve tokens of the form `[unused0]`, `[unused1]`, etc. instead of splitting them.
++            This uses the standard TF Text BertTokenizer even if `use_fast_bert_tokenizer` is `True`.
++            Arbitrary tokens such as `[abstract]` are not preserved; they can be replaced with unused tokens
++            before tokenization and their IDs remapped afterwards.
+     """
+ 
+     def __init__(
+@@ -65,9 +70,10 @@ class TFBertTokenizer(tf.keras.layers.Layer):
+         return_token_type_ids: bool = True,
+         return_attention_mask: bool = True,
+         use_fast_bert_tokenizer: bool = True,
++        preserve_unused_token: bool = False,
+     ):
+         super().__init__()
+-        if use_fast_bert_tokenizer:
++        if use_fast_bert_tokenizer and not preserve_unused_token:
+             self.tf_tokenizer = FastBertTokenizer(
+                 vocab_list, token_out_type=tf.int64, lower_case_nfd_strip_accents=do_lower_case
+             )
+@@ -81,8 +87,15 @@ class TFBertTokenizer(tf.keras.layers.Layer):
+                 ),
+                 num_oov_buckets=1,
+             )
+-            self.tf_tokenizer = BertTokenizerLayer(lookup_table, token_out_type=tf.int64, lower_case=do_lower_case)
++            self.tf_tokenizer = BertTokenizerLayer(
++                lookup_table,
++                token_out_type=tf.int64,
++                lower_case=do_lower_case,
++                preserve_unused_token=preserve_unused_token,
++            )
+ 
++        self.use_fast_bert_tokenizer = use_fast_bert_tokenizer
++        self.preserve_unused_token = preserve_unused_token
+         self.vocab_list = vocab_list
+         self.do_lower_case = do_lower_case
+         self.cls_token_id = cls_token_id or vocab_list.index("[CLS]")
+@@ -240,6 +253,8 @@ class TFBertTokenizer(tf.keras.layers.Layer):
+ 
+     def get_config(self):
+         return {
++            "use_fast_bert_tokenizer": self.use_fast_bert_tokenizer,
++            "preserve_unused_token": self.preserve_unused_token,
+             "vocab_list": self.vocab_list,
+             "do_lower_case": self.do_lower_case,
+             "cls_token_id": self.cls_token_id,
+diff --git a/tests/models/bert/test_tokenization_bert_tf.py b/tests/models/bert/test_tokenization_bert_tf.py
+index 14a1c12..14d241e 100644
+--- a/tests/models/bert/test_tokenization_bert_tf.py
++++ b/tests/models/bert/test_tokenization_bert_tf.py
+@@ -106,3 +106,46 @@ class BertTokenizationTest(unittest.TestCase):
+             loaded_output = loaded_model(test_inputs)
+             # We may see small differences because the loaded model is compiled, so we need an epsilon for the test
+             self.assertLessEqual(tf.reduce_max(tf.abs(out - loaded_output)), 1e-5)
++
++
++@require_tf
++@require_tensorflow_text
++class BertUnusedTokenTest(unittest.TestCase):
++    vocab = ["[PAD]", "[UNK]", "[CLS]", "[SEP]", "[MASK]", "[unused0]", "[unused1]", "[", "]", "unused0", "text"]
++
++    def test_preserve_unused_token(self):
++        for use_fast in (True, False):
++            for lower_case in (True, False):
++                with self.subTest(use_fast=use_fast, lower_case=lower_case):
++                    tokenizer = TFBertTokenizer(
++                        self.vocab,
++                        do_lower_case=lower_case,
++                        use_fast_bert_tokenizer=use_fast,
++                        preserve_unused_token=True,
++                    )
++                    inputs = tf.constant(["[unused0] text [unused1]"])
++                    for tokenize in (tokenizer, tf.function(tokenizer)):
++                        outputs = tokenize(inputs)
++                        self.assertEqual(outputs["input_ids"].numpy().tolist(), [[2, 5, 10, 6, 3]])
++                        self.assertEqual(outputs["attention_mask"].numpy().tolist(), [[1, 1, 1, 1, 1]])
++                        self.assertEqual(outputs["token_type_ids"].numpy().tolist(), [[0, 0, 0, 0, 0]])
++                    paired = tf.function(tokenizer)(inputs, text_pair=tf.constant(["[unused1]"]))
++                    self.assertEqual(paired["input_ids"].numpy().tolist(), [[2, 5, 10, 6, 3, 6, 3]])
++                    self.assertEqual(paired["token_type_ids"].numpy().tolist(), [[0, 0, 0, 0, 0, 1, 1]])
++                    restored = TFBertTokenizer.from_config(tokenizer.get_config())
++                    self.assertTrue(restored.preserve_unused_token)
++                    self.assertEqual(restored(inputs)["input_ids"].numpy().tolist(), [[2, 5, 10, 6, 3]])
++
++    def test_default_splits_unused_token(self):
++        for use_fast in (True, False):
++            tokenizer = TFBertTokenizer(self.vocab, do_lower_case=True, use_fast_bert_tokenizer=use_fast)
++            outputs = tokenizer(tf.constant(["[unused0] text"]))
++            self.assertEqual(outputs["input_ids"].numpy().tolist(), [[2, 7, 9, 8, 10, 3]])
++
++    def test_from_pretrained(self):
++        with TemporaryDirectory() as tempdir:
++            vocab_file = Path(tempdir) / "vocab.txt"
++            vocab_file.write_text("\n".join(self.vocab), encoding="utf-8")
++            tokenizer = TFBertTokenizer.from_pretrained(tempdir, preserve_unused_token=True)
++            outputs = tokenizer(tf.constant(["[unused0] text"]))
++            self.assertEqual(outputs["input_ids"].numpy().tolist(), [[2, 5, 10, 3]])

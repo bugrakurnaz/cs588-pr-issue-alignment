@@ -1,0 +1,32 @@
+{
+  "packet_id": "P164",
+  "status": "labeled",
+  "assessment": {
+    "packet_id": "P164",
+    "assessable": true,
+    "label": "Tangling",
+    "missing": false,
+    "tangling": true,
+    "evidence": [
+      "Issue asks to convert numpy-based `_compute_mask_indices` to PyTorch with the same functionality. The patch rewrites it with torch ops (torch.zeros, torch.randperm, torch.unique, vectorized span expansion via `mask_idc[:, None] + offsets[None, :]`) and removes the np.random calls, which covers the core request.",
+      "The caller in Wav2Vec2Model.forward is updated: removes `torch.from_numpy(mask_time_indices)` and `torch.from_numpy(mask_feature_indices).to(...)`, and passes `device=hidden_states.device`. This is a necessary supporting change.",
+      "The maintainer asked to replace for-loops with vector ops; the patch vectorizes the inner span expansion, though the per-batch loop remains, which is acceptable.",
+      "Unrelated or extra behavior: a new `ValueError` when `mask_length < 1`, an early return for `bsz == 0 or all_sz == 0`, `num_mask = min(num_mask, sz)` clamping, and removal of the `sum(lengths)==0` handling. These alter edge-case semantics beyond a straight port and are not requested.",
+      "Added `device` parameter is arguably needed for GPU compatibility, which is the goal of the issue.",
+      "Tests: the new tests for device/seed, padding, zero/min_masks edge cases, and a training-mode SpecAugment forward test with backward are mostly supporting. The ValueError and edge-case tests cover the extra behavior added."
+    ],
+    "limitations": [
+      "Excerpted source; the exact original semantics of edge cases (e.g., mask_length=0) were judged only from the shown code.",
+      "Whether the extra validation and clamping are considered unrelated is a judgment call; they were treated as minor scope creep."
+    ]
+  },
+  "attempt": "attempts/P164/20261221-232455",
+  "recorded_at": "2026-12-21T20:25:00.616133+00:00",
+  "parsing": {
+    "policy": "last complete assessment JSON within the same single response",
+    "complete_assessment_objects": 1,
+    "selected_start": 0,
+    "selected_end": 1693,
+    "raw_response_preserved": true
+  }
+}

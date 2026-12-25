@@ -1,0 +1,32 @@
+{
+  "packet_id": "P102",
+  "status": "labeled",
+  "assessment": {
+    "packet_id": "P102",
+    "assessable": true,
+    "label": "Missing",
+    "missing": true,
+    "tangling": false,
+    "evidence": [
+      "Issue: facebook/bart-large-mnli gets random accuracy (0.35) when evaluated on MNLI with run_glue.py. The likely cause is a label-index mismatch, since the classification head is loaded correctly.",
+      "Patch hunk in src/transformers/data/datasets/glue.py adds BartTokenizer and BartTokenizerFast to the tokenizer tuple that triggers the label_list[1], label_list[2] swap for mnli/mnli-mm. This directly targets the label-order mismatch and is related to the issue.",
+      "The patch changes only GlueDataset. The older glue_convert_examples_to_features path in processors/glue.py, and other label-handling paths such as the evaluation or legacy pipelines, are not touched. The visible source does not show whether they need the same fix.",
+      "The patch adds no test or verification that BART MNLI accuracy is restored, and no other issue requirements are visible. It makes no unrelated changes, so no tangling.",
+      "The patch relies on tokenizer.__class__ being exactly BartTokenizer or BartTokenizerFast. The cache filename is keyed on the tokenizer class name, so a stale cache could keep the old label order unless overwrite_cache is set. This is minor and not necessarily required."
+    ],
+    "limitations": [
+      "The swap is the plausible fix, but the BART label order is not verified from the supplied material.",
+      "Full upstream context is unavailable. Whether other files, such as a BART tokenizer class hierarchy or a different label map, need changes cannot be confirmed.",
+      "Missing is a tentative call. If the one-line tuple extension is the complete intended fix, the label would be Exact."
+    ]
+  },
+  "attempt": "attempts/P102/20261221-231828",
+  "recorded_at": "2026-12-21T20:18:34.393945+00:00",
+  "parsing": {
+    "policy": "last complete assessment JSON within the same single response",
+    "complete_assessment_objects": 1,
+    "selected_start": 0,
+    "selected_end": 1672,
+    "raw_response_preserved": true
+  }
+}

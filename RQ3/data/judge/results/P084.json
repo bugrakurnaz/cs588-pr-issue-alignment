@@ -1,0 +1,31 @@
+{
+  "packet_id": "P084",
+  "status": "labeled",
+  "assessment": {
+    "packet_id": "P084",
+    "assessable": true,
+    "label": "Tangling + Missing",
+    "missing": true,
+    "tangling": true,
+    "evidence": [
+      "Issue: get_parameter_dtype raises UnboundLocalError under nn.DataParallel because parameters() is empty, so the for-else hits `t` unbound. The patch changes the first else to `next(parameter.parameters()).dtype`, which raises StopIteration when parameters() is empty. That is inside the try block, so it is caught by `except StopIteration` and the fallback path runs. This part works.",
+      "The patch changes the fallback else branch: `first_tuple = next(gen); return first_tuple[1].dtype`. In the historical source, `gen` is a generator already consumed by the for loop. The else branch runs only after the loop finishes without returning, so `next(gen)` raises StopIteration (a bare one escaping the function) and fails. The original `tuple` variable would have worked when gen was non-empty. This is a regression and leaves the non-floating fallback unfixed.",
+      "The fix is also incomplete when parameters exist but none are floating. `next(parameter.parameters())` re-iterates and is fine there. For the DataParallel case with only non-floating tensor attributes, the new fallback is broken as noted above.",
+      "get_state_dict_dtype change: `next(state_dict.values()).dtype` is invalid because dict_values is not an iterator, so it raises TypeError. It is also an edit to a function the issue did not mention, and it introduces a new bug. It is unrelated to the reported error, though it is the same family of for-else bug.",
+      "Docstring edits (last -> first dtype) are minor supporting changes."
+    ],
+    "limitations": [
+      "Judged only from the diff and excerpted source; no code was run.",
+      "Whether editing get_state_dict_dtype counts as tangling is debatable, since it has the same for-else pattern."
+    ]
+  },
+  "attempt": "attempts/P084/20261221-231617",
+  "recorded_at": "2026-12-21T20:16:22.894151+00:00",
+  "parsing": {
+    "policy": "last complete assessment JSON within the same single response",
+    "complete_assessment_objects": 1,
+    "selected_start": 0,
+    "selected_end": 1797,
+    "raw_response_preserved": true
+  }
+}

@@ -1,0 +1,6 @@
+{
+  "title": "Fix GPT-J output embedding resizing and checkpoint round trips",
+  "description": "Expose GPT-J's language-model head through the output embedding getter/setter so vocabulary resizing updates both embeddings and the output head. Default GPT-J to untied word embeddings to preserve its architecture. Add an offline regression covering vocabulary shrinking/growing, preserved weights and bias, output shapes, and save/reload consistency.",
+  "tests": "python -m pytest tests/test_modeling_gptj.py -k 'resize_token_embeddings_save_load' -q: 1 passed. Final python -m pytest tests/test_modeling_gptj.py -m 'not slow' -q: 8 passed, 5 skipped, one existing PyTorch checkpoint warning. git diff --check passed.",
+  "limitations": "Full pretrained GPT-J and DeepSpeed ZeRO-3 training were not tested in this offline CPU environment. Existing malformed checkpoints are not automatically repaired. Five existing tests were skipped by their existing decorators."
+}

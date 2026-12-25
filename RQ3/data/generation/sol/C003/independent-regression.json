@@ -1,0 +1,19 @@
+{
+  "policy": "At most three existing test modules matched by changed source basename or changed test path; sorted lexicographically. Original baseline tests are restored before candidate checking. Network unavailable. A pass is not an alignment label.",
+  "selected_modules": [
+    "tests/test_modeling_gptj.py"
+  ],
+  "apply_check": {
+    "returncode": 0,
+    "output": ""
+  },
+  "baseline": {
+    "returncode": 0,
+    "output": "s.......ssss                                                             [100%]\n=============================== warnings summary ===============================\ntests/test_modeling_gptj.py::GPTJModelTest::test_gptj_gradient_checkpointing\n  /usr/local/lib/python3.8/site-packages/torch/utils/checkpoint.py:460: UserWarning: torch.utils.checkpoint: please pass in use_reentrant=True or use_reentrant=False explicitly. The default value of use_reentrant will be updated to be False in the future. To maintain current behavior, pass use_reentrant=True. It is recommended that you use use_reentrant=False. Refer to docs for more details on the differences between the two variants.\n    warnings.warn(\n\n-- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html\n7 passed, 5 skipped, 1 warning in 0.69s\n"
+  },
+  "candidate_with_original_tests": {
+    "returncode": 0,
+    "output": "s.......ssss                                                             [100%]\n=============================== warnings summary ===============================\ntests/test_modeling_gptj.py::GPTJModelTest::test_gptj_gradient_checkpointing\n  /usr/local/lib/python3.8/site-packages/torch/utils/checkpoint.py:460: UserWarning: torch.utils.checkpoint: please pass in use_reentrant=True or use_reentrant=False explicitly. The default value of use_reentrant will be updated to be False in the future. To maintain current behavior, pass use_reentrant=True. It is recommended that you use use_reentrant=False. Refer to docs for more details on the differences between the two variants.\n    warnings.warn(\n\n-- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html\n7 passed, 5 skipped, 1 warning in 0.69s\n"
+  },
+  "status": "checks_recorded"
+}

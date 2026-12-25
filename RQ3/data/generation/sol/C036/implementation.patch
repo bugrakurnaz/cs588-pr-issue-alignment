@@ -1,0 +1,63 @@
+diff --git a/src/transformers/activations.py b/src/transformers/activations.py
+index 587dc2e..ec3b6f6 100644
+--- a/src/transformers/activations.py
++++ b/src/transformers/activations.py
+@@ -36,7 +36,7 @@ class PytorchGELUTanh(nn.Module):
+ 
+     def __init__(self):
+         super().__init__()
+-        if version.parse(torch.__version__) < version.parse("1.12.0"):
++        if version.parse(str(torch.__version__)) < version.parse("1.12.0"):
+             raise ImportError(
+                 f"You are using torch=={torch.__version__}, but torch>=1.12.0 is required to use "
+                 "PytorchGELUTanh. Please upgrade torch."
+@@ -158,7 +158,7 @@ class MishActivation(nn.Module):
+ 
+     def __init__(self):
+         super().__init__()
+-        if version.parse(torch.__version__) < version.parse("1.9.0"):
++        if version.parse(str(torch.__version__)) < version.parse("1.9.0"):
+             self.act = self._mish_python
+         else:
+             self.act = nn.functional.mish
+diff --git a/tests/utils/test_activations.py b/tests/utils/test_activations.py
+index bc20341..44423ca 100644
+--- a/tests/utils/test_activations.py
++++ b/tests/utils/test_activations.py
+@@ -13,6 +13,9 @@
+ # limitations under the License.
+ 
+ import unittest
++from unittest.mock import patch
++
++from packaging.version import Version
+ 
+ from transformers import is_torch_available
+ from transformers.testing_utils import require_torch
+@@ -26,6 +29,26 @@ if is_torch_available():
+ 
+ @require_torch
+ class TestActivations(unittest.TestCase):
++    def test_torch_version_checks(self):
++        x = torch.tensor([-1.0, 0.0, 1.0])
++        for version_string in ("1.8.0", "1.9.0", "1.12.0", "2.2.2+cpu"):
++            for torch_version in (version_string, Version(version_string)):
++                with self.subTest(torch_version=torch_version), patch.object(torch, "__version__", torch_version):
++                    mish = get_activation("mish")
++                    expected_act = (
++                        mish._mish_python
++                        if Version(version_string) < Version("1.9.0")
++                        else torch.nn.functional.mish
++                    )
++                    self.assertEqual(mish.act, expected_act)
++                    self.assertTrue(torch.allclose(mish(x), x * torch.tanh(torch.nn.functional.softplus(x))))
++                    if Version(version_string) < Version("1.12.0"):
++                        with self.assertRaisesRegex(ImportError, "torch>=1.12.0 is required"):
++                            get_activation("gelu_pytorch_tanh")
++                    else:
++                        gelu = get_activation("gelu_pytorch_tanh")
++                        self.assertTrue(torch.allclose(gelu(x), torch.nn.functional.gelu(x, approximate="tanh")))
++
+     def test_gelu_versions(self):
+         x = torch.tensor([-100, -1, -0.1, 0, 0.1, 1.0, 100])
+         torch_builtin = get_activation("gelu")

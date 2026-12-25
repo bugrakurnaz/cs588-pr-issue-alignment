@@ -1,0 +1,26 @@
+diff --git a/src/transformers/generation_tf_utils.py b/src/transformers/generation_tf_utils.py
+index 30319dc..ed2d7f3 100644
+--- a/src/transformers/generation_tf_utils.py
++++ b/src/transformers/generation_tf_utils.py
+@@ -475,7 +475,7 @@ class TFGenerationMixin:
+                 [What are attention masks?](../glossary#attention-mask)
+             decoder_start_token_id (`int`, *optional*):
+                 If an encoder-decoder model starts decoding with a different token than *bos*, the id of that token.
+-            use_cache: (`bool`, *optional*, defaults to `True`):
++            use_cache (`bool`, *optional*, defaults to `True`):
+                 Whether or not the model should use the past last key/values attentions (if applicable to the model) to
+                 speed up decoding.
+             output_attentions (`bool`, *optional*, defaults to `False`):
+diff --git a/src/transformers/generation_utils.py b/src/transformers/generation_utils.py
+index 3a9b7b2..dc256cb 100644
+--- a/src/transformers/generation_utils.py
++++ b/src/transformers/generation_utils.py
+@@ -1034,7 +1034,7 @@ class GenerationMixin:
+                 as `input_ids` that masks the pad token. [What are attention masks?](../glossary#attention-mask)
+             decoder_start_token_id (`int`, *optional*):
+                 If an encoder-decoder model starts decoding with a different token than *bos*, the id of that token.
+-            use_cache: (`bool`, *optional*, defaults to `True`):
++            use_cache (`bool`, *optional*, defaults to `True`):
+                 Whether or not the model should use the past last key/values attentions (if applicable to the model) to
+                 speed up decoding.
+             num_beam_groups (`int`, *optional*, defaults to `model.config.num_beam_groups` or 1 if the config does not set any value):

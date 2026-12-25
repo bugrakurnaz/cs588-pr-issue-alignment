@@ -1,0 +1,38 @@
+{
+  "case_id": "pair-132-pr-31254-issue-31251",
+  "model": "gpt-6.1-sol",
+  "effort": "low",
+  "protocol_version": "frontier-60-v2",
+  "environment_sha256": "d2f6d933a8d78de3a5915bd1be61c11e771bd590bbd8c5255224c9e5b670a7ce",
+  "image_id": "sha256:0954eb3d9712909cca07991adaec51b54879366f0a174e19f8d8e3d343b94390",
+  "snapshot": {
+    "base_sha": "d521ba579741330d5ccb55e5dd1e35ab4017dc36",
+    "archive_url": "https://codeload.github.com/huggingface/transformers/tar.gz/d521ba579741330d5ccb55e5dd1e35ab4017dc36",
+    "archive_sha256": "78fc7469a946e9fe2290285dbd01b028ae57d94c053c9d230ca04565a0441513",
+    "starting_commit": "3af5a0004643ac9e35c3c81031797818f1607162",
+    "starting_tree": "4022704deffeee4960208ecb5a72c1ac5e74556f",
+    "file_count": 4252,
+    "uncompressed_bytes": 76710479,
+    "original_git_history_included": false,
+    "remotes": []
+  },
+  "runtime_profile": {
+    "key": "ed0b2f475b41ce64",
+    "image_id": "sha256:0954eb3d9712909cca07991adaec51b54879366f0a174e19f8d8e3d343b94390",
+    "volume": "cs588-v2-deps-ed0b2f475b41ce64",
+    "tokenizers": "0.19.1",
+    "packages": [
+      "tokenizers==0.19.1"
+    ],
+    "tokenizer_constraint_undeclared": false,
+    "installation_log": "Collecting tokenizers==0.19.1\n  Downloading tokenizers-0.19.1-cp38-cp38-manylinux_2_17_x86_64.manylinux2014_x86_64.whl.metadata (6.7 kB)\nDownloading tokenizers-0.19.1-cp38-cp38-manylinux_2_17_x86_64.manylinux2014_x86_64.whl (3.6 MB)\n   ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 3.6/3.6 MB 8.6 MB/s eta 0:00:00\nInstalling collected packages: tokenizers\nSuccessfully installed tokenizers-0.19.1\nWARNING: Running pip as the 'root' user can result in broken permissions and conflicting behaviour with the system package manager, possibly rendering your system unusable.It is recommended to use a virtual environment instead: https://pip.pypa.io/warnings/venv. Use the --root-user-action option if you know what you are doing and want to suppress this warning.\n\n[notice] A new release of pip is available: 24.3.1 -> 25.0.1\n[notice] To update, run: pip install --upgrade pip\n",
+    "selection_policy": "Highest compatible pinned tokenizer candidate; release-family Hub, Accelerate and Datasets compatibility stack when its Hub satisfies source constraints; no Transformers distribution installed."
+  },
+  "limits": {
+    "container_commands": 40,
+    "command_seconds": 90,
+    "task_seconds_checked_before_command": 900,
+    "controller_seconds": 1100
+  },
+  "harness": "standalone clean CLI with restricted MCP gateway"
+}

@@ -1,0 +1,30 @@
+{
+  "packet_id": "P129",
+  "status": "labeled",
+  "assessment": {
+    "packet_id": "P129",
+    "assessable": true,
+    "label": "Exact",
+    "missing": false,
+    "tangling": false,
+    "evidence": [
+      "Issue asks for bos_token_id=0 via Fairseq-style ID offsets (comments point to XLMRoberta/Camembert offset logic); tokenization_mbart.py subclasses XLMRobertaTokenizer, which gives bos=0, pad=1, eos=2, unk=3; the new test test_fairseq_ids asserts this.",
+      "Issue asks for language_pair_codes: tokenization_mbart.py adds FAIRSEQ_LANGUAGE_CODES, lang_code_to_id, and <mask> after the codes, and appends [eos, lang_code] to inputs via set_src_lang_special_tokens/build_inputs_with_special_tokens.",
+      "Final comment proposes a prepare_language_pair_batch method: the patch implements prepare_translation_batch plus a prepare_language_pair_batch alias, producing input_ids, attention_mask and decoder_input_ids.",
+      "__init__.py export, bart.rst docs and tests/test_tokenization_mbart.py are supporting changes for the new tokenizer, not unrelated."
+    ],
+    "limitations": [
+      "Runtime correctness not verified; the Fairseq language code list and the mask ID position are taken as given.",
+      "The patch's use of prepare_translation_batch as the primary name with an alias is a design choice, not a deviation from the issue."
+    ]
+  },
+  "attempt": "attempts/P129/20261221-232108",
+  "recorded_at": "2026-12-21T20:21:12.447853+00:00",
+  "parsing": {
+    "policy": "last complete assessment JSON within the same single response",
+    "complete_assessment_objects": 1,
+    "selected_start": 0,
+    "selected_end": 1199,
+    "raw_response_preserved": true
+  }
+}

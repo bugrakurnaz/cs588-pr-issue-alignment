@@ -1,0 +1,6 @@
+{
+  "title": "Handle parsed PyTorch versions in activation version checks",
+  "description": "Normalize torch.__version__ to a string before parsing in Mish and PytorchGELUTanh. This supports both strings and packaging Version objects; replacing parse with Version alone would not fix non-string inputs. Add regression coverage for both representations, version boundaries, local version suffixes, and activation outputs.",
+  "tests": "python -m pytest tests/utils/test_activations.py -q: 5 passed. git diff --check: passed.",
+  "limitations": "Full suite and pipeline integration were not run. Pytest reported an existing unknown doctest_glob configuration warning."
+}

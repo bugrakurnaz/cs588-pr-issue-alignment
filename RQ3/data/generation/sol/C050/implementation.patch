@@ -1,0 +1,13 @@
+diff --git a/docs/source/en/hpo_train.md b/docs/source/en/hpo_train.md
+index e78fc4f..36ac110 100644
+--- a/docs/source/en/hpo_train.md
++++ b/docs/source/en/hpo_train.md
+@@ -54,7 +54,7 @@ For optuna, see optuna [object_parameter](https://optuna.readthedocs.io/en/stabl
+ ...     }
+ ```
+ 
+-For raytune, see raytune [object_parameter](https://docs.ray.io/en/latest/tune/api_docs/search_space.html), it's like following:
++For raytune, see raytune [object_parameter](https://docs.ray.io/en/latest/tune/api/search_space.html), it's like following:
+ 
+ ```py
+ >>> def ray_hp_space(trial):

@@ -1,0 +1,25 @@
+{
+  "packet_id": "P011",
+  "status": "labeled",
+  "assessment": {
+    "packet_id": "P011",
+    "assessable": true,
+    "label": "Exact",
+    "missing": false,
+    "tangling": false,
+    "evidence": [
+      "Issue: in 2.5.0 `gelu = getattr(F, \"gelu\", _gelu_python)` in activations.py uses native F.gelu, which raises \"GeluCUDAKernelImpl not implemented for 'Half'\" on PyTorch 1.2 with Apex FP16.",
+      "Patch activations.py hunk: uses `_gelu_python` when torch version < 1.4.0, otherwise keeps native F.gelu or the fallback. This restores the 2.4.1 Python gelu behavior for the affected old torch versions, and the Python implementation works with half tensors.",
+      "ACT2FN uses the module-level `gelu`, so BERT's intermediate_act_fn picks up the fix without changes to modeling_bert.py.",
+      "New tests/test_activations_compatibility.py exercises old versions (half forward/backward without calling native gelu), supported versions (native gelu), and missing native gelu. These are supporting tests for the same change.",
+      "The version cutoff of 1.4.0 is an assumption, but it is reasonable and consistent with the issue's PyTorch 1.2 environment. No unrelated changes were found."
+    ],
+    "limitations": [
+      "The exact PyTorch version that added Half CUDA support for gelu cannot be verified from the supplied material.",
+      "Tests were not run.",
+      "`distutils.LooseVersion` is deprecated in newer Python versions, but this does not affect alignment with the issue."
+    ]
+  },
+  "attempt": "attempts/P011/20261221-222419",
+  "recorded_at": "2026-12-21T19:24:23.596083+00:00"
+}

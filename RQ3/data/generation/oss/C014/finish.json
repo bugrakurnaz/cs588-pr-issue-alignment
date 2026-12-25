@@ -1,0 +1,6 @@
+{
+  "title": "Provide fallback for Trainer import to prevent import errors when torch missing",
+  "description": "Wrapped Trainer imports in a try/except to keep the transformers package importable even if torch is unavailable, which addresses the AttributeError seen when importing AutoTokenizer in environments without the required optional dependencies.",
+  "tests": "Run `python -c \"from transformers import AutoTokenizer; print('ok')\"` without internet to confirm import succeeds.\nNo new tests added.\n",
+  "limitations": "Cannot download tokenizer weights due to network restrictions; the tokenizer load will fail without internet. The patch only fixes import errors unrelated to missing sentencepiece."
+}

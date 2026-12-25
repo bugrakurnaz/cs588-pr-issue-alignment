@@ -1,0 +1,49 @@
+diff --git a/src/transformers/models/poolformer/configuration_poolformer.py b/src/transformers/models/poolformer/configuration_poolformer.py
+index d5cb07b..12f0cce 100644
+--- a/src/transformers/models/poolformer/configuration_poolformer.py
++++ b/src/transformers/models/poolformer/configuration_poolformer.py
+@@ -74,12 +74,12 @@ class PoolFormerConfig(PretrainedConfig):
+     Example:
+ 
+     ```python
+-    >>> from transformers import PoolFormerModel, PoolFormerConfig
++    >>> from transformers import PoolFormerConfig, PoolFormerModel
+ 
+     >>> # Initializing a PoolFormer sail/poolformer_s12 style configuration
+     >>> configuration = PoolFormerConfig()
+ 
+-    >>> # Initializing a model from the sail/poolformer_s12 style configuration
++    >>> # Initializing a model (with random weights) from the sail/poolformer_s12 style configuration
+     >>> model = PoolFormerModel(configuration)
+ 
+     >>> # Accessing the model configuration
+diff --git a/src/transformers/models/regnet/configuration_regnet.py b/src/transformers/models/regnet/configuration_regnet.py
+index 13b61c2..e37e72f 100644
+--- a/src/transformers/models/regnet/configuration_regnet.py
++++ b/src/transformers/models/regnet/configuration_regnet.py
+@@ -60,7 +60,7 @@ class RegNetConfig(PretrainedConfig):
+ 
+     >>> # Initializing a RegNet regnet-y-40 style configuration
+     >>> configuration = RegNetConfig()
+-    >>> # Initializing a model from the regnet-y-40 style configuration
++    >>> # Initializing a model (with random weights) from the regnet-y-40 style configuration
+     >>> model = RegNetModel(configuration)
+     >>> # Accessing the model configuration
+     >>> configuration = model.config
+diff --git a/utils/documentation_tests.txt b/utils/documentation_tests.txt
+index df7f01f..516837c 100644
+--- a/utils/documentation_tests.txt
++++ b/utils/documentation_tests.txt
+@@ -93,10 +93,12 @@ src/transformers/models/pegasus/configuration_pegasus.py
+ src/transformers/models/pegasus/modeling_pegasus.py
+ src/transformers/models/perceiver/modeling_perceiver.py
+ src/transformers/models/plbart/modeling_plbart.py
++src/transformers/models/poolformer/configuration_poolformer.py
+ src/transformers/models/poolformer/modeling_poolformer.py
+ src/transformers/models/realm/configuration_realm.py
+ src/transformers/models/reformer/configuration_reformer.py
+ src/transformers/models/reformer/modeling_reformer.py
++src/transformers/models/regnet/configuration_regnet.py
+ src/transformers/models/regnet/modeling_regnet.py
+ src/transformers/models/regnet/modeling_tf_regnet.py
+ src/transformers/models/resnet/configuration_resnet.py

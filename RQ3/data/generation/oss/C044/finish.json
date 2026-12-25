@@ -1,0 +1,6 @@
+{
+  "title": "Add support for returning full Ray Tune analysis from hyperparameter_search",
+  "description": "Implemented changes to allow the `Trainer.hyperparameter_search` method to return a full Ray Tune `ExperimentAnalysis` object instead of only the best run. Updated signatures and documentation accordingly.",
+  "tests": "None executed due to external dependency constraints.",
+  "limitations": "The repository lacks full test support for all backends; this change may require additional updates to other backends and type hints if used outside of Ray."
+}

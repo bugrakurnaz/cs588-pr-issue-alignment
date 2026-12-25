@@ -1,0 +1,19 @@
+{
+  "policy": "At most three existing test modules matched by changed source basename or changed test path; sorted lexicographically. Original baseline tests are restored before candidate checking. Network unavailable. A pass is not an alignment label.",
+  "selected_modules": [
+    "tests/test_modeling_wav2vec2.py"
+  ],
+  "apply_check": {
+    "returncode": 0,
+    "output": ""
+  },
+  "baseline": {
+    "returncode": 0,
+    "output": "................s.ssss.................................s.ssss........... [ 87%]\n.......sss                                                               [100%]\n=============================== warnings summary ===============================\ntests/test_modeling_wav2vec2.py: 33 warnings\n  /usr/local/lib/python3.8/site-packages/torch/nn/utils/weight_norm.py:28: UserWarning: torch.nn.utils.weight_norm is deprecated in favor of torch.nn.utils.parametrizations.weight_norm.\n    warnings.warn(\"torch.nn.utils.weight_norm is deprecated in favor of torch.nn.utils.parametrizations.weight_norm.\")\n\ntests/test_modeling_wav2vec2.py: 24 warnings\n  /workspace/src/transformers/models/wav2vec2/modeling_wav2vec2.py:892: FutureWarning: The class `Wav2Vec2ForMaskedLM` is deprecated. Please use `Wav2Vec2ForCTC` instead.\n    warnings.warn(\n\n-- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html\n69 passed, 13 skipped, 57 warnings in 3.44s\n"
+  },
+  "candidate_with_original_tests": {
+    "returncode": 0,
+    "output": "................s.ssss.................................s.ssss........... [ 87%]\n.......sss                                                               [100%]\n=============================== warnings summary ===============================\ntests/test_modeling_wav2vec2.py: 33 warnings\n  /usr/local/lib/python3.8/site-packages/torch/nn/utils/weight_norm.py:28: UserWarning: torch.nn.utils.weight_norm is deprecated in favor of torch.nn.utils.parametrizations.weight_norm.\n    warnings.warn(\"torch.nn.utils.weight_norm is deprecated in favor of torch.nn.utils.parametrizations.weight_norm.\")\n\ntests/test_modeling_wav2vec2.py: 24 warnings\n  /workspace/src/transformers/models/wav2vec2/modeling_wav2vec2.py:894: FutureWarning: The class `Wav2Vec2ForMaskedLM` is deprecated. Please use `Wav2Vec2ForCTC` instead.\n    warnings.warn(\n\n-- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html\n69 passed, 13 skipped, 57 warnings in 3.43s\n"
+  },
+  "status": "checks_recorded"
+}

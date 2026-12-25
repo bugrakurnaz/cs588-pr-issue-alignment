@@ -1,0 +1,98 @@
+diff --git a/src/transformers/modeling_tf_utils.py b/src/transformers/modeling_tf_utils.py
+index c79c7d3..6f853d4 100644
+--- a/src/transformers/modeling_tf_utils.py
++++ b/src/transformers/modeling_tf_utils.py
+@@ -2272,12 +2272,12 @@ class TFPreTrainedModel(tf.keras.Model, TFModelUtilsMixin, TFGenerationMixin, Pu
+                     f"'https://huggingface.co/{pretrained_model_name_or_path}' for available revisions."
+                 )
+             except EntryNotFoundError:
+-                if filename == TF2_WEIGHTS_NAME:
++                if filename in (TF2_WEIGHTS_NAME, WEIGHTS_NAME):
+                     try:
+                         # Maybe the checkpoint is sharded, we try to grab the index name in this case.
+                         archive_file = hf_bucket_url(
+                             pretrained_model_name_or_path,
+-                            filename=TF2_WEIGHTS_INDEX_NAME,
++                            filename=WEIGHTS_INDEX_NAME if from_pt else TF2_WEIGHTS_INDEX_NAME,
+                             revision=revision,
+                             mirror=mirror,
+                         )
+@@ -2293,6 +2293,11 @@ class TFPreTrainedModel(tf.keras.Model, TFModelUtilsMixin, TFGenerationMixin, Pu
+                         )
+                         is_sharded = True
+                     except EntryNotFoundError:
++                        if from_pt:
++                            raise EnvironmentError(
++                                f"{pretrained_model_name_or_path} does not appear to have a file named"
++                                f" {WEIGHTS_NAME} or {WEIGHTS_INDEX_NAME}."
++                            )
+                         # Otherwise, maybe there is a TF or Flax model file.  We try those to give a helpful error
+                         # message.
+                         has_file_kwargs = {
+diff --git a/tests/test_modeling_tf_common.py b/tests/test_modeling_tf_common.py
+index 8751622..cff40bd 100644
+--- a/tests/test_modeling_tf_common.py
++++ b/tests/test_modeling_tf_common.py
+@@ -1981,13 +1981,57 @@ class UtilsFunctionsTest(unittest.TestCase):
+ 
+     @is_pt_tf_cross_test
+     def test_checkpoint_sharding_local_from_pt(self):
++        from transformers import BertModel
++        from transformers.utils import WEIGHTS_INDEX_NAME
++
++        config = BertConfig(
++            vocab_size=32, hidden_size=16, num_hidden_layers=2, num_attention_heads=2, intermediate_size=20
++        )
++        pt_model = BertModel(config)
+         with tempfile.TemporaryDirectory() as tmp_dir:
+-            _ = Repository(local_dir=tmp_dir, clone_from="hf-internal-testing/tiny-random-bert-sharded")
+-            model = TFBertModel.from_pretrained(tmp_dir, from_pt=True)
+-            # the model above is the same as the model below, just a sharded pytorch version.
+-            ref_model = TFBertModel.from_pretrained("hf-internal-testing/tiny-random-bert")
++            pt_model.save_pretrained(tmp_dir)
++            ref_model = TFBertModel.from_pretrained(tmp_dir, from_pt=True)
++            pt_model.save_pretrained(tmp_dir, max_shard_size="1kB")
++            self.assertTrue(os.path.isfile(os.path.join(tmp_dir, WEIGHTS_INDEX_NAME)))
++            model, info = TFBertModel.from_pretrained(tmp_dir, from_pt=True, output_loading_info=True)
++            self.assertEqual(info["missing_keys"], [])
++            self.assertEqual(info["unexpected_keys"], [])
++            for p1, p2 in zip(model.weights, ref_model.weights):
++                np.testing.assert_allclose(p1.numpy(), p2.numpy())
++
++    @is_pt_tf_cross_test
++    def test_checkpoint_sharding_from_pt_hub_fallback(self):
++        from transformers import BertModel
++        from transformers.utils import WEIGHTS_INDEX_NAME, WEIGHTS_NAME
++        from transformers.utils.hub import EntryNotFoundError, get_checkpoint_shard_files
++
++        config = BertConfig(
++            vocab_size=32, hidden_size=16, num_hidden_layers=2, num_attention_heads=2, intermediate_size=20
++        )
++        with tempfile.TemporaryDirectory() as tmp_dir:
++            BertModel(config).save_pretrained(tmp_dir, max_shard_size="1kB")
++            ref_model = TFBertModel.from_pretrained(tmp_dir, from_pt=True)
++
++            def cached_path(url, **kwargs):
++                filename = url.rsplit("/", 1)[-1]
++                if filename == WEIGHTS_NAME:
++                    raise EntryNotFoundError("No unsharded checkpoint")
++                self.assertEqual(filename, WEIGHTS_INDEX_NAME)
++                return os.path.join(tmp_dir, filename)
++
++            def get_shards(model_id, index_file, **kwargs):
++                self.assertEqual(model_id, "test/sharded-bert")
++                self.assertEqual(kwargs["revision"], "test-revision")
++                return get_checkpoint_shard_files(tmp_dir, index_file)
++
++            with mock.patch("transformers.modeling_tf_utils.cached_path", side_effect=cached_path) as cache:
++                with mock.patch("transformers.modeling_tf_utils.get_checkpoint_shard_files", side_effect=get_shards):
++                    model = TFBertModel.from_pretrained(
++                        "test/sharded-bert", config=config, from_pt=True, revision="test-revision"
++                    )
++            self.assertEqual(cache.call_count, 2)
+             for p1, p2 in zip(model.weights, ref_model.weights):
+-                assert np.allclose(p1.numpy(), p2.numpy())
++                np.testing.assert_allclose(p1.numpy(), p2.numpy())
+ 
+     def test_shard_checkpoint(self):
+         # This is the model we will use, total size 340,000 bytes.

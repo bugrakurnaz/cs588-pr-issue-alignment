@@ -1,0 +1,62 @@
+diff --git a/src/transformers/integrations.py b/src/transformers/integrations.py
+index cb5836f..6ddbf71 100644
+--- a/src/transformers/integrations.py
++++ b/src/transformers/integrations.py
+@@ -358,9 +358,13 @@ def rewrite_logs(d):
+     new_d = {}
+     eval_prefix = "eval_"
+     eval_prefix_len = len(eval_prefix)
++    test_prefix = "test_"
++    test_prefix_len = len(test_prefix)
+     for k, v in d.items():
+         if k.startswith(eval_prefix):
+             new_d["eval/" + k[eval_prefix_len:]] = v
++        elif k.startswith(test_prefix):
++            new_d["test/" + k[test_prefix_len:]] = v
+         else:
+             new_d["train/" + k] = v
+     return new_d
+diff --git a/tests/test_integrations.py b/tests/test_integrations.py
+new file mode 100644
+index 0000000..de7a5fe
+--- /dev/null
++++ b/tests/test_integrations.py
+@@ -0,0 +1,38 @@
++# Copyright 2020 The HuggingFace Team. All rights reserved.
++#
++# Licensed under the Apache License, Version 2.0 (the "License");
++# you may not use this file except in compliance with the License.
++# You may obtain a copy of the License at
++#
++#     http://www.apache.org/licenses/LICENSE-2.0
++#
++# Unless required by applicable law or agreed to in writing, software
++# distributed under the License is distributed on an "AS IS" BASIS,
++# WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
++# See the License for the specific language governing permissions and
++# limitations under the License.
++
++import unittest
++
++from transformers.integrations import rewrite_logs
++
++
++class RewriteLogsTest(unittest.TestCase):
++    def test_rewrite_logs(self):
++        logs = {"loss": 0.5, "eval_loss": 0.4, "test_f1": 0.9, "test_runtime": 1.2, "epoch": 2}
++        original_logs = logs.copy()
++
++        self.assertEqual(
++            rewrite_logs(logs),
++            {"train/loss": 0.5, "eval/loss": 0.4, "test/f1": 0.9, "test/runtime": 1.2, "train/epoch": 2},
++        )
++        self.assertEqual(logs, original_logs)
++
++    def test_rewrite_logs_empty(self):
++        self.assertEqual(rewrite_logs({}), {})
++
++    def test_rewrite_logs_only_matches_leading_prefix(self):
++        self.assertEqual(
++            rewrite_logs({"test": 1, "testing_loss": 2, "custom_test_loss": 3, "test_eval_loss": 4}),
++            {"train/test": 1, "train/testing_loss": 2, "train/custom_test_loss": 3, "test/eval_loss": 4},
++        )

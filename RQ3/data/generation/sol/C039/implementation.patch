@@ -1,0 +1,274 @@
+diff --git a/docs/source/en/model_doc/deberta-v2.md b/docs/source/en/model_doc/deberta-v2.md
+index 38f5758..8dec57a 100644
+--- a/docs/source/en/model_doc/deberta-v2.md
++++ b/docs/source/en/model_doc/deberta-v2.md
+@@ -152,3 +152,8 @@ contributed by [kamalkraj](https://huggingface.co/kamalkraj). The original code
+ 
+ [[autodoc]] TFDebertaV2ForQuestionAnswering
+     - call
++
++## TFDebertaV2ForMultipleChoice
++
++[[autodoc]] TFDebertaV2ForMultipleChoice
++    - call
+diff --git a/src/transformers/__init__.py b/src/transformers/__init__.py
+index 5766608..a162354 100644
+--- a/src/transformers/__init__.py
++++ b/src/transformers/__init__.py
+@@ -3359,6 +3359,7 @@ else:
+         [
+             "TF_DEBERTA_V2_PRETRAINED_MODEL_ARCHIVE_LIST",
+             "TFDebertaV2ForMaskedLM",
++            "TFDebertaV2ForMultipleChoice",
+             "TFDebertaV2ForQuestionAnswering",
+             "TFDebertaV2ForSequenceClassification",
+             "TFDebertaV2ForTokenClassification",
+@@ -6967,6 +6968,7 @@ if TYPE_CHECKING:
+         from .models.deberta_v2 import (
+             TF_DEBERTA_V2_PRETRAINED_MODEL_ARCHIVE_LIST,
+             TFDebertaV2ForMaskedLM,
++            TFDebertaV2ForMultipleChoice,
+             TFDebertaV2ForQuestionAnswering,
+             TFDebertaV2ForSequenceClassification,
+             TFDebertaV2ForTokenClassification,
+diff --git a/src/transformers/models/auto/modeling_tf_auto.py b/src/transformers/models/auto/modeling_tf_auto.py
+index ecf9b06..d2068a4 100644
+--- a/src/transformers/models/auto/modeling_tf_auto.py
++++ b/src/transformers/models/auto/modeling_tf_auto.py
+@@ -409,6 +409,7 @@ TF_MODEL_FOR_MULTIPLE_CHOICE_MAPPING_NAMES = OrderedDict(
+         ("bert", "TFBertForMultipleChoice"),
+         ("camembert", "TFCamembertForMultipleChoice"),
+         ("convbert", "TFConvBertForMultipleChoice"),
++        ("deberta-v2", "TFDebertaV2ForMultipleChoice"),
+         ("distilbert", "TFDistilBertForMultipleChoice"),
+         ("electra", "TFElectraForMultipleChoice"),
+         ("flaubert", "TFFlaubertForMultipleChoice"),
+diff --git a/src/transformers/models/deberta_v2/__init__.py b/src/transformers/models/deberta_v2/__init__.py
+index 2c5bf57..022cc22 100644
+--- a/src/transformers/models/deberta_v2/__init__.py
++++ b/src/transformers/models/deberta_v2/__init__.py
+@@ -45,6 +45,7 @@ else:
+     _import_structure["modeling_tf_deberta_v2"] = [
+         "TF_DEBERTA_V2_PRETRAINED_MODEL_ARCHIVE_LIST",
+         "TFDebertaV2ForMaskedLM",
++        "TFDebertaV2ForMultipleChoice",
+         "TFDebertaV2ForQuestionAnswering",
+         "TFDebertaV2ForSequenceClassification",
+         "TFDebertaV2ForTokenClassification",
+@@ -95,6 +96,7 @@ if TYPE_CHECKING:
+         from .modeling_tf_deberta_v2 import (
+             TF_DEBERTA_V2_PRETRAINED_MODEL_ARCHIVE_LIST,
+             TFDebertaV2ForMaskedLM,
++            TFDebertaV2ForMultipleChoice,
+             TFDebertaV2ForQuestionAnswering,
+             TFDebertaV2ForSequenceClassification,
+             TFDebertaV2ForTokenClassification,
+diff --git a/src/transformers/models/deberta_v2/modeling_tf_deberta_v2.py b/src/transformers/models/deberta_v2/modeling_tf_deberta_v2.py
+index e53d86d..37e8362 100644
+--- a/src/transformers/models/deberta_v2/modeling_tf_deberta_v2.py
++++ b/src/transformers/models/deberta_v2/modeling_tf_deberta_v2.py
+@@ -26,6 +26,7 @@ from ...activations_tf import get_tf_activation
+ from ...modeling_tf_outputs import (
+     TFBaseModelOutput,
+     TFMaskedLMOutput,
++    TFMultipleChoiceModelOutput,
+     TFQuestionAnsweringModelOutput,
+     TFSequenceClassifierOutput,
+     TFTokenClassifierOutput,
+@@ -33,6 +34,7 @@ from ...modeling_tf_outputs import (
+ from ...modeling_tf_utils import (
+     TFMaskedLanguageModelingLoss,
+     TFModelInputType,
++    TFMultipleChoiceLoss,
+     TFPreTrainedModel,
+     TFQuestionAnsweringLoss,
+     TFSequenceClassificationLoss,
+@@ -1373,6 +1375,101 @@ class TFDebertaV2ForSequenceClassification(TFDebertaV2PreTrainedModel, TFSequenc
+         )
+ 
+ 
++@add_start_docstrings(
++    """
++    DeBERTa Model transformer with a multiple choice classification head on top (a linear layer on top of the
++    pooled output) e.g. for SWAG tasks.
++    """,
++    DEBERTA_START_DOCSTRING,
++)
++class TFDebertaV2ForMultipleChoice(TFDebertaV2PreTrainedModel, TFMultipleChoiceLoss):
++    def __init__(self, config: DebertaV2Config, *inputs, **kwargs):
++        super().__init__(config, *inputs, **kwargs)
++
++        self.deberta = TFDebertaV2MainLayer(config, name="deberta")
++        self.pooler = TFDebertaV2ContextPooler(config, name="pooler")
++
++        drop_out = getattr(config, "cls_dropout", None)
++        drop_out = self.config.hidden_dropout_prob if drop_out is None else drop_out
++        self.dropout = TFDebertaV2StableDropout(drop_out, name="cls_dropout")
++        self.classifier = tf.keras.layers.Dense(
++            units=1,
++            kernel_initializer=get_initializer(config.initializer_range),
++            name="classifier",
++        )
++
++    @unpack_inputs
++    @add_start_docstrings_to_model_forward(DEBERTA_INPUTS_DOCSTRING.format("batch_size, num_choices, sequence_length"))
++    @add_code_sample_docstrings(
++        checkpoint=_CHECKPOINT_FOR_DOC,
++        output_type=TFMultipleChoiceModelOutput,
++        config_class=_CONFIG_FOR_DOC,
++    )
++    def call(
++        self,
++        input_ids: TFModelInputType | None = None,
++        attention_mask: np.ndarray | tf.Tensor | None = None,
++        token_type_ids: np.ndarray | tf.Tensor | None = None,
++        position_ids: np.ndarray | tf.Tensor | None = None,
++        inputs_embeds: np.ndarray | tf.Tensor | None = None,
++        output_attentions: Optional[bool] = None,
++        output_hidden_states: Optional[bool] = None,
++        return_dict: Optional[bool] = None,
++        labels: np.ndarray | tf.Tensor | None = None,
++        training: Optional[bool] = False,
++    ) -> Union[TFMultipleChoiceModelOutput, Tuple[tf.Tensor]]:
++        r"""
++        labels (`tf.Tensor` or `np.ndarray` of shape `(batch_size,)`, *optional*):
++            Labels for computing the multiple choice classification loss. Indices should be in
++            `[0, ..., num_choices - 1]`, where `num_choices` is the second dimension of the inputs.
++        """
++        return_dict = return_dict if return_dict is not None else self.config.use_return_dict
++        num_choices = shape_list(input_ids if input_ids is not None else inputs_embeds)[1]
++        input_ids = tf.reshape(input_ids, (-1, shape_list(input_ids)[-1])) if input_ids is not None else None
++        attention_mask = (
++            tf.reshape(attention_mask, (-1, shape_list(attention_mask)[-1])) if attention_mask is not None else None
++        )
++        token_type_ids = (
++            tf.reshape(token_type_ids, (-1, shape_list(token_type_ids)[-1])) if token_type_ids is not None else None
++        )
++        position_ids = (
++            tf.reshape(position_ids, (-1, shape_list(position_ids)[-1])) if position_ids is not None else None
++        )
++        inputs_embeds = (
++            tf.reshape(inputs_embeds, (-1, shape_list(inputs_embeds)[-2], shape_list(inputs_embeds)[-1]))
++            if inputs_embeds is not None
++            else None
++        )
++        outputs = self.deberta(
++            input_ids=input_ids,
++            attention_mask=attention_mask,
++            token_type_ids=token_type_ids,
++            position_ids=position_ids,
++            inputs_embeds=inputs_embeds,
++            output_attentions=output_attentions,
++            output_hidden_states=output_hidden_states,
++            return_dict=return_dict,
++            training=training,
++        )
++        sequence_output = outputs[0]
++        pooled_output = self.pooler(sequence_output, training=training)
++        pooled_output = self.dropout(pooled_output, training=training)
++        logits = tf.reshape(self.classifier(pooled_output), (-1, num_choices))
++        loss = None if labels is None else self.hf_compute_loss(labels=labels, logits=logits)
++
++        if not return_dict:
++            output = (logits,) + outputs[1:]
++
++            return ((loss,) + output) if loss is not None else output
++
++        return TFMultipleChoiceModelOutput(
++            loss=loss,
++            logits=logits,
++            hidden_states=outputs.hidden_states,
++            attentions=outputs.attentions,
++        )
++
++
+ @add_start_docstrings(
+     """
+     DeBERTa Model with a token classification head on top (a linear layer on top of the hidden-states output) e.g. for
+diff --git a/src/transformers/utils/dummy_tf_objects.py b/src/transformers/utils/dummy_tf_objects.py
+index 9b1aae4..972ab49 100644
+--- a/src/transformers/utils/dummy_tf_objects.py
++++ b/src/transformers/utils/dummy_tf_objects.py
+@@ -974,6 +974,13 @@ class TFDebertaV2ForMaskedLM(metaclass=DummyObject):
+         requires_backends(self, ["tf"])
+ 
+ 
++class TFDebertaV2ForMultipleChoice(metaclass=DummyObject):
++    _backends = ["tf"]
++
++    def __init__(self, *args, **kwargs):
++        requires_backends(self, ["tf"])
++
++
+ class TFDebertaV2ForQuestionAnswering(metaclass=DummyObject):
+     _backends = ["tf"]
+ 
+diff --git a/tests/models/deberta_v2/test_modeling_tf_deberta_v2.py b/tests/models/deberta_v2/test_modeling_tf_deberta_v2.py
+index 8b9bcc1..ac05131 100644
+--- a/tests/models/deberta_v2/test_modeling_tf_deberta_v2.py
++++ b/tests/models/deberta_v2/test_modeling_tf_deberta_v2.py
+@@ -16,6 +16,7 @@
+ 
+ from __future__ import annotations
+ 
++import tempfile
+ import unittest
+ 
+ from transformers import DebertaV2Config, is_tf_available
+@@ -30,7 +31,9 @@ if is_tf_available():
+     import tensorflow as tf
+ 
+     from transformers import (
++        TFAutoModelForMultipleChoice,
+         TFDebertaV2ForMaskedLM,
++        TFDebertaV2ForMultipleChoice,
+         TFDebertaV2ForQuestionAnswering,
+         TFDebertaV2ForSequenceClassification,
+         TFDebertaV2ForTokenClassification,
+@@ -217,6 +220,7 @@ class TFDebertaModelTest(TFModelTesterMixin, PipelineTesterMixin, unittest.TestC
+         (
+             TFDebertaV2Model,
+             TFDebertaV2ForMaskedLM,
++            TFDebertaV2ForMultipleChoice,
+             TFDebertaV2ForQuestionAnswering,
+             TFDebertaV2ForSequenceClassification,
+             TFDebertaV2ForTokenClassification,
+@@ -263,6 +267,38 @@ class TFDebertaModelTest(TFModelTesterMixin, PipelineTesterMixin, unittest.TestC
+         config_and_inputs = self.model_tester.prepare_config_and_inputs()
+         self.model_tester.create_and_check_for_sequence_classification(*config_and_inputs)
+ 
++    def test_for_multiple_choice(self):
++        config, inputs = self.model_tester.prepare_config_and_inputs_for_common()
++        model = TFAutoModelForMultipleChoice.from_config(config)
++        self.assertIsInstance(model, TFDebertaV2ForMultipleChoice)
++        num_choices = self.model_tester.num_choices
++        inputs = {name: tf.tile(value[:, None, :], [1, num_choices, 1]) for name, value in inputs.items()}
++        labels = tf.zeros((self.model_tester.batch_size,), dtype=tf.int32)
++        result = model(inputs, labels=labels, output_hidden_states=True, output_attentions=True)
++        self.assertEqual(result.logits.shape, (self.model_tester.batch_size, num_choices))
++        self.assertEqual(result.loss.shape, (self.model_tester.batch_size,))
++        self.assertEqual(result.hidden_states[-1].shape[0], self.model_tester.batch_size * num_choices)
++        self.assertEqual(result.attentions[0].shape[0], self.model_tester.batch_size * num_choices)
++        tuple_result = model(inputs, labels=labels, return_dict=False)
++        tf.debugging.assert_near(tuple_result[0], result.loss)
++        tf.debugging.assert_near(tuple_result[1], result.logits)
++
++        embed_inputs = dict(inputs)
++        input_ids = embed_inputs.pop("input_ids")
++        embed_inputs["inputs_embeds"] = tf.gather(model.get_input_embeddings().weight, input_ids)
++        tf.debugging.assert_near(model(embed_inputs).logits, result.logits)
++
++        @tf.function(input_signature=[tf.TensorSpec([None, None, None], tf.int32)])
++        def graph_call(input_ids):
++            return model(input_ids).logits
++
++        self.assertEqual(graph_call(inputs["input_ids"]).shape, result.logits.shape)
++        self.assertEqual(graph_call(inputs["input_ids"][:, :2]).shape, (self.model_tester.batch_size, 2))
++        with tempfile.TemporaryDirectory() as directory:
++            model.save_pretrained(directory)
++            restored = TFAutoModelForMultipleChoice.from_pretrained(directory)
++            tf.debugging.assert_near(restored(inputs).logits, result.logits)
++
+     def test_for_token_classification(self):
+         config_and_inputs = self.model_tester.prepare_config_and_inputs()
+         self.model_tester.create_and_check_for_token_classification(*config_and_inputs)

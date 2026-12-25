@@ -1,0 +1,21 @@
+{
+  "packet_id": "P067",
+  "status": "labeled",
+  "assessment": {
+    "packet_id": "P067",
+    "assessable": true,
+    "label": "Tangling + Missing",
+    "missing": true,
+    "tangling": true,
+    "evidence": [
+      "The issue asks for type hints on the forward/call methods of user-facing model classes in src/transformers/models/*/modeling_*.py. The patch edits no file under src/transformers and adds no type hints to any model, so the requested work is unaddressed.",
+      "The patch only adds new stub top-level packages: black/__init__.py, doc_builder/__init__.py, doc_builder/style_doc.py, faiss/__init__.py, jax/__init__.py, tensorboard/__init__.py, tensorboardX/__init__.py and torchvision/__init__.py. None of these relate to type hints.",
+      "These stubs would shadow real libraries such as black, jax, faiss and torchvision when imported, which is an unrelated and potentially harmful change."
+    ],
+    "limitations": [
+      "No historical source was supplied, but the patch touches no existing files, so this does not affect the assessment."
+    ]
+  },
+  "attempt": "attempts/P067/20261221-223003",
+  "recorded_at": "2026-12-21T19:30:06.499862+00:00"
+}

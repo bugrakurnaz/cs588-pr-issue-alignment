@@ -1,0 +1,36 @@
+{
+  "case_id": "pair-091-pr-19287-issue-19283",
+  "dataset_index": 91,
+  "pr_id": 19287,
+  "issue_id": 19283,
+  "repository": "huggingface/transformers",
+  "metadata_status": "ready",
+  "development_candidate": false,
+  "base_commit": "5cd16f01db3b5499d4665e8624801ed30ba87bdd",
+  "base_commit_date": "2022-09-30T15:32:59.000-04:00",
+  "pr_opened_at": "2022-10-02T11:14:55Z",
+  "issue_created_at": "2022-10-02T03:43:36Z",
+  "eligible_for_generation": true,
+  "eligibility_reason": "ready",
+  "temporal_flags": {
+    "base_after_pr_open": false,
+    "archived_issue_body_asof_unverified": true,
+    "pre_pr_discussion_incomplete": false,
+    "excluded_later_edited_comments": [],
+    "archived_issue_body_references_human_pr": false
+  },
+  "agent_input": {
+    "issue_title": " python -m transformers.onnx --model=Helsinki-NLP/opus-mt-en-zh onnx/",
+    "issue_body": "### System Info\n\ntransformers:4.22.2\r\npython3.8.4\r\nwin10   \r\n\r\nraise ValueError(\r\nValueError: Outputs values doesn't match between reference model and ONNX exported model: Got max absolute difference of: \r\n2.8133392333984375e-05\n\n### Who can help?\n\n_No response_\n\n### Information\n\n- [ ] The official example scripts\n- [X] My own modified scripts\n\n### Tasks\n\n- [x] An officially supported task in the `examples` folder (such as GLUE/SQuAD, ...)\n- [ ] My own task or dataset (give details below)\n\n### Reproduction\n\n python -m transformers.onnx --model=Helsinki-NLP/opus-mt-en-zh onnx/\n\n### Expected behavior\n\nExport onnx and translate through onnx\r\nhttps://www.kaggle.com/code/catchlife/translate-opt\r\nCustom export has incorrect translation results",
+    "pre_pr_comments": [
+      {
+        "created_at": "2022-10-02T10:27:37Z",
+        "body": "Also reproduced on mac"
+      }
+    ]
+  },
+  "source_urls": {
+    "pull": "https://github.com/huggingface/transformers/pull/19287",
+    "issue": "https://github.com/huggingface/transformers/issues/19283"
+  }
+}

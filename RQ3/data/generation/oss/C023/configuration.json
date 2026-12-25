@@ -1,0 +1,38 @@
+{
+  "case_id": "pair-036-pr-7947-issue-7745",
+  "model": "gpt-oss:20b",
+  "effort": "low",
+  "protocol_version": "oss-codex-60-v1",
+  "environment_sha256": "d2f6d933a8d78de3a5915bd1be61c11e771bd590bbd8c5255224c9e5b670a7ce",
+  "image_id": "sha256:0954eb3d9712909cca07991adaec51b54879366f0a174e19f8d8e3d343b94390",
+  "snapshot": {
+    "base_sha": "9b6610f7f6312bd7f8a88fbe55ff8a03550b721b",
+    "archive_url": "https://codeload.github.com/huggingface/transformers/tar.gz/9b6610f7f6312bd7f8a88fbe55ff8a03550b721b",
+    "archive_sha256": "c54f91d5a09dc0b61a08dc92ddf13f4455e76b010b8ef798c8cb2a1a29f1bc32",
+    "starting_commit": "15700611c77c72ada157ec8ac37bcdb763fd8fe7",
+    "starting_tree": "1bfa91ea301404211b25876eca3c1dd17cf16383",
+    "file_count": 1382,
+    "uncompressed_bytes": 16754514,
+    "original_git_history_included": false,
+    "remotes": []
+  },
+  "runtime_profile": {
+    "image_id": "sha256:0954eb3d9712909cca07991adaec51b54879366f0a174e19f8d8e3d343b94390",
+    "tokenizers": "0.8.1rc2 (base image)",
+    "overlay_available": false,
+    "required": "tokenizers == 0.9.2",
+    "limitation": "No compatible wheel in the bounded prepared version set; runtime checks may be unavailable."
+  },
+  "limits": {
+    "container_commands": 40,
+    "command_seconds": 90,
+    "task_seconds_checked_before_command": 900,
+    "controller_seconds": 1100
+  },
+  "harness": "standalone clean CLI with restricted MCP gateway",
+  "requested_model": "gpt-oss:20b",
+  "transport_revision": "v1.1-validation-feedback",
+  "comparison_protocol": "frontier-60-v2",
+  "local_provider": "ollama",
+  "context_length": 65536
+}

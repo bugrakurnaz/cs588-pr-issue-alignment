@@ -1,0 +1,6 @@
+{
+  "title": "Add missing forward type hints to PyTorch ALBERT",
+  "description": "Annotate AlbertModel and all six ALBERT task-head forward methods with optional tensor/boolean inputs and tuple-or-ModelOutput return types. Preserve defaults and execution behavior. Add seven local regression cases checking annotations and equivalent structured/tuple outputs, including hidden states and attentions.",
+  "tests": "Passed: OMP_NUM_THREADS=1 python -m pytest tests/models/albert/test_modeling_albert_annotations.py -q (7 passed). Passed git diff --check and AST comparison confirming source changes are limited to annotations and typing import.",
+  "limitations": "Scope is PyTorch ALBERT, not all architectures or TensorFlow. Existing ALBERT suite could not collect because installed huggingface_hub lacks login. make fixup could not run because make is unavailable; direct black/isort and check_copies checks were blocked by missing black/isort. No dependencies installed."
+}

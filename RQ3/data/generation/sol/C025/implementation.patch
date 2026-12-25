@@ -1,0 +1,89 @@
+diff --git a/src/transformers/modeling_utils.py b/src/transformers/modeling_utils.py
+index fb14243..01cc76e 100644
+--- a/src/transformers/modeling_utils.py
++++ b/src/transformers/modeling_utils.py
+@@ -25,7 +25,7 @@ import warnings
+ from contextlib import contextmanager
+ from dataclasses import dataclass
+ from functools import partial
+-from typing import Any, Callable, Dict, List, Optional, Tuple, Union
++from typing import Any, Callable, Dict, List, Optional, Tuple, Type, TypeVar, Union
+ 
+ import torch
+ from packaging import version
+@@ -78,6 +78,9 @@ from .utils.quantization_config import BitsAndBytesConfig
+ from .utils.versions import require_version_core
+ 
+ 
++SpecificPreTrainedModelType = TypeVar("SpecificPreTrainedModelType", bound="PreTrainedModel")
++
++
+ XLA_USE_BF16 = os.environ.get("XLA_USE_BF16", "0").upper()
+ XLA_DOWNCAST_BF16 = os.environ.get("XLA_DOWNCAST_BF16", "0").upper()
+ 
+@@ -1918,7 +1921,12 @@ class PreTrainedModel(nn.Module, ModuleUtilsMixin, GenerationMixin, PushToHubMix
+             return super().float(*args)
+ 
+     @classmethod
+-    def from_pretrained(cls, pretrained_model_name_or_path: Optional[Union[str, os.PathLike]], *model_args, **kwargs):
++    def from_pretrained(
++        cls: Type[SpecificPreTrainedModelType],
++        pretrained_model_name_or_path: Optional[Union[str, os.PathLike]],
++        *model_args,
++        **kwargs,
++    ) -> SpecificPreTrainedModelType:
+         r"""
+         Instantiate a pretrained pytorch model from a pre-trained model configuration.
+ 
+diff --git a/tests/utils/test_modeling_utils.py b/tests/utils/test_modeling_utils.py
+new file mode 100644
+index 0000000..e4fae0b
+--- /dev/null
++++ b/tests/utils/test_modeling_utils.py
+@@ -0,0 +1,46 @@
++# Copyright 2023 The HuggingFace Inc. team. All rights reserved.
++#
++# Licensed under the Apache License, Version 2.0 (the "License");
++# you may not use this file except in compliance with the License.
++# You may obtain a copy of the License at
++#
++#     http://www.apache.org/licenses/LICENSE-2.0
++#
++# Unless required by applicable law or agreed to in writing, software
++# distributed under the License is distributed on an "AS IS" BASIS,
++# WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
++# See the License for the specific language governing permissions and
++# limitations under the License.
++
++import tempfile
++import unittest
++from typing import ForwardRef, Type, get_type_hints
++
++from transformers import is_torch_available
++from transformers.testing_utils import require_torch
++
++
++if is_torch_available():
++    from transformers import BertConfig, BertForSequenceClassification, BertModel, PreTrainedModel
++
++
++@require_torch
++class FromPretrainedTypeTest(unittest.TestCase):
++    def test_subclass_return_annotation(self):
++        hints = get_type_hints(PreTrainedModel.from_pretrained)
++        model_type = hints["return"]
++        self.assertEqual(hints["cls"], Type[model_type])
++        self.assertEqual(model_type.__bound__, ForwardRef("PreTrainedModel"))
++
++    def test_subclass_local_loading(self):
++        config = BertConfig(
++            vocab_size=16, hidden_size=8, num_hidden_layers=1, num_attention_heads=2, intermediate_size=16
++        )
++        for model_class in (BertModel, BertForSequenceClassification):
++            with self.subTest(model_class=model_class.__name__), tempfile.TemporaryDirectory() as directory:
++                model_class(config).save_pretrained(directory)
++                self.assertIsInstance(model_class.from_pretrained(directory), model_class)
++                model, loading_info = model_class.from_pretrained(directory, output_loading_info=True)
++                self.assertIsInstance(model, model_class)
++                self.assertEqual(loading_info["missing_keys"], [])
++                self.assertEqual(loading_info["unexpected_keys"], [])

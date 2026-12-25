@@ -1,0 +1,10 @@
+{
+  "issue_title": " python -m transformers.onnx --model=Helsinki-NLP/opus-mt-en-zh onnx/",
+  "issue_body": "### System Info\n\ntransformers:4.22.2\r\npython3.8.4\r\nwin10   \r\n\r\nraise ValueError(\r\nValueError: Outputs values doesn't match between reference model and ONNX exported model: Got max absolute difference of: \r\n2.8133392333984375e-05\n\n### Who can help?\n\n_No response_\n\n### Information\n\n- [ ] The official example scripts\n- [X] My own modified scripts\n\n### Tasks\n\n- [x] An officially supported task in the `examples` folder (such as GLUE/SQuAD, ...)\n- [ ] My own task or dataset (give details below)\n\n### Reproduction\n\n python -m transformers.onnx --model=Helsinki-NLP/opus-mt-en-zh onnx/\n\n### Expected behavior\n\nExport onnx and translate through onnx\r\nhttps://www.kaggle.com/code/catchlife/translate-opt\r\nCustom export has incorrect translation results",
+  "pre_pr_comments": [
+    {
+      "created_at": "2022-10-02T10:27:37Z",
+      "body": "Also reproduced on mac"
+    }
+  ]
+}

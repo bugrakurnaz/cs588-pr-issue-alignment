@@ -1,0 +1,6 @@
+{
+  "title": "Load pipeline-compatible simple QA heads for FlauBERT, XLM and XLNet",
+  "description": "Update AutoModelForQuestionAnswering to select simple start/end-logit heads for FlauBERT, XLM and XLNet. Add tiny offline regression tests covering configuration dispatch, checkpoint round trips, loading diagnostics and output shapes/values. Document checkpoint loading, dictionary results and the incompatibility of beam-search QA checkpoints with pipelines.",
+  "tests": "Passed: python -m compileall -q src/transformers/modeling_auto.py tests/test_modeling_auto.py; git diff --check. Attempted: python -m pytest tests/test_modeling_auto.py -k 'simple_heads or parents_and_children' -q; collection failed because boto3 is not installed.",
+  "limitations": "Runtime regression tests could not execute due to missing boto3. No remote weights were downloaded or tested. Existing beam-search QA checkpoints still require custom inference; this change does not convert their heads."
+}

@@ -1,0 +1,10 @@
+{
+  "issue_title": "Can't pickle tokenizers ...",
+  "issue_body": "Tokenizers are losing all their special tokens when un-pickled.  Not sure if there are other attributes that aren't being rehydrated as well ...\r\n\r\n```\r\nhf_tokenizer\r\n# <transformers.tokenization_roberta.RobertaTokenizer at 0x7fc4ce625f10>\r\n\r\nhf_tokenizer.special_tokens_map\r\n# {'bos_token': '<s>',\r\n# 'eos_token': '</s>',\r\n# 'unk_token': '<unk>',\r\n# 'sep_token': '</s>',\r\n# 'pad_token': '<pad>',\r\n# 'cls_token': '<s>',\r\n# 'mask_token': '<mask>'}\r\n\r\npickle.dump( hf_tokenizer, open( \"save.p\", \"wb\" ) )\r\nhf_tokenizer = pickle.load( open( \"save.p\", \"rb\" ) )\r\n\r\nhf_tokenizer.special_tokens_map\r\n# {'bos_token': '',\r\n# 'eos_token': '',\r\n# 'unk_token': '',\r\n# 'sep_token': '',\r\n# 'pad_token': '',\r\n# 'cls_token': '',\r\n# 'mask_token': ''}\r\n\r\n```",
+  "pre_pr_comments": [
+    {
+      "created_at": "2020-07-03T08:30:32Z",
+      "body": "Hi, ok I can reproduce, this is a bug in the `AddedToken`class of `huggingface/tokenizers`. Moving this up."
+    }
+  ]
+}

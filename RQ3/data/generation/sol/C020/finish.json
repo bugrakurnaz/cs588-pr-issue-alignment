@@ -1,0 +1,6 @@
+{
+  "title": "Fix Marian ONNX export validation tolerance",
+  "description": "Set MarianOnnxConfig's absolute validation tolerance to 1e-4 to accommodate the reported 2.813e-5 floating-point discrepancy without changing other model families. Add regression coverage across all supported Marian ONNX features.",
+  "tests": "python -m pytest tests/onnx/test_onnx_v2.py -k 'OnnxConfigTestCaseV2' -q: 2 passed. Broader configuration selection including OnnxConfigWithPastTestCaseV2: 4 passed. git diff --check: passed.",
+  "limitations": "Full Helsinki-NLP/opus-mt-en-zh export and translation quality were not verified: onnx and onnxruntime are not installed, and model weights/network access are unavailable. This addresses numerical validation tolerance, not independently reported custom-export translation issues."
+}

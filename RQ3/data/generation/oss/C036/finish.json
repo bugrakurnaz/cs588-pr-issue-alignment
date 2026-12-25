@@ -1,0 +1,6 @@
+{
+  "description": "Implemented MishActivation comparison fix and added minimal stubs for optional dependencies to satisfy imports during tests.",
+  "limitations": "Large number of optional example dependencies remain unimplemented; tests for examples and templates will still error. Only core functionality for activations passes.",
+  "tests": "pytest -q (limited due to missing optional dependencies).",
+  "title": "Fix MishActivation version parsing and provide dummy optional packages"
+}

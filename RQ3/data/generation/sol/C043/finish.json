@@ -1,0 +1,6 @@
+{
+  "title": "Expose preserve_unused_token in TFBertTokenizer",
+  "description": "Add the preserve_unused_token option proposed in the issue discussion. Enabling it selects the standard TensorFlow Text tokenizer to preserve [unusedN] tokens. Document the remapping workaround for arbitrary special tokens and retain tokenizer options during config serialization. Add offline local-vocabulary coverage for eager/graph execution, paired inputs, default splitting, config round trips, and local from_pretrained loading.",
+  "tests": "python -m pytest -q tests/models/bert/test_tokenization_bert_tf.py -k 'BertUnusedTokenTest': 3 skipped (TensorFlow dependencies unavailable), 4 deselected. python -m compileall -q on both changed Python files: passed. git diff --check: passed.",
+  "limitations": "TensorFlow and tensorflow_text are not installed, so runtime behavior could not be verified. This exposes the agreed [unusedN] workaround, not arbitrary never_split support."
+}

@@ -1,0 +1,69 @@
+{
+  "is_error": false,
+  "num_turns": 1,
+  "terminal_reason": "completed",
+  "result": "{\"packet_id\":\"P060\",\"assessable\":true,\"label\":\"Tangling\",\"missing\":false,\"tangling\":true,\"evidence\":[\"Issue root cause: WhisperTimeStampLogitsProcessor is always added in _forward; fix per discussion is to send return_timestamps to _forward and add the processor only when requested. Patch does this: forward_params[\\\"return_timestamps\\\"] = return_timestamps, new _forward signature, and logits_processor=[...] if return_timestamps else None.\",\"Patch also changes `if self.model.config.model_type == \\\"whisper\\\"` to `if return_timestamps and ...`, so forced_decoder_ids is no longer set to None when timestamps are off. This restores the default language/task prompt and directly addresses the '!' symptom, so it is necessary for the fix.\",\"A new test file tests/pipelines/test_pipelines_whisper_timestamp_control.py is added. It verifies the processor is opt-in, explicit decoder prompts are preserved, and a call can disable constructor timestamps. These are mostly supporting tests for the fix.\",\"Tangling is weakly present: test_explicit_decoder_prompt_is_preserved and the new standalone test file with mocks go beyond what the issue asks, though they remain closely tied to the same behavior. No requested work is left unaddressed.\"],\"limitations\":[\"The upstream fix and the actual runtime behavior were not verified.\",\"The tangling judgment is borderline, because the added tests are all about the changed behavior.\"]}",
+  "usage": {
+    "input_tokens": 2,
+    "cache_creation_input_tokens": 9729,
+    "cache_read_input_tokens": 718,
+    "output_tokens": 495,
+    "output_tokens_details": {
+      "thinking_tokens": 0
+    },
+    "server_tool_use": {
+      "web_search_requests": 0,
+      "web_fetch_requests": 0
+    },
+    "service_tier": "standard",
+    "cache_creation": {
+      "ephemeral_1h_input_tokens": 9729,
+      "ephemeral_5m_input_tokens": 0
+    },
+    "inference_geo": "global",
+    "iterations": [],
+    "speed": "standard"
+  },
+  "modelUsage": {
+    "claude-sonnet-5-5": {
+      "inputTokens": 2,
+      "outputTokens": 495,
+      "cacheReadInputTokens": 718,
+      "cacheCreationInputTokens": 9729,
+      "webSearchRequests": 0,
+      "costUSD": 0.0440136,
+      "contextWindow": 1000000,
+      "maxOutputTokens": 64000,
+      "canonicalModel": "claude-sonnet-5",
+      "provider": "firstParty"
+    }
+  },
+  "total_cost_usd": 0.0440136,
+  "duration_ms": 4035,
+  "duration_api_ms": 4009,
+  "subagent_stats": {
+    "spawned": 0,
+    "requested": {
+      "background": 0,
+      "foreground": 0,
+      "unset": 0
+    },
+    "started_in_background": 0,
+    "max_depth": 0,
+    "spawned_by_subagents": 0,
+    "completed": 0,
+    "failed": 0,
+    "killed": {
+      "parent": 0,
+      "user": 0,
+      "system": 0
+    },
+    "refused": {
+      "depth_limit": 0,
+      "concurrency_limit": 0,
+      "budget": 0
+    },
+    "by_type": {}
+  },
+  "permission_denials": []
+}

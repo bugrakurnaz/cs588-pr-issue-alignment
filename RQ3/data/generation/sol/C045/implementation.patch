@@ -1,0 +1,129 @@
+diff --git a/src/transformers/image_utils.py b/src/transformers/image_utils.py
+index add2cca..7b40419 100644
+--- a/src/transformers/image_utils.py
++++ b/src/transformers/image_utils.py
+@@ -140,7 +140,7 @@ class ImageFeatureExtractionMixin:
+         else:
+             return (image - mean) / std
+ 
+-    def resize(self, image, size, resample=PIL.Image.BILINEAR):
++    def resize(self, image, size, resample=PIL.Image.BILINEAR, default_to_square=True):
+         """
+         Resizes :obj:`image`. Note that this will trigger a conversion of :obj:`image` to a PIL Image.
+ 
+@@ -150,15 +150,26 @@ class ImageFeatureExtractionMixin:
+             size (:obj:`int` or :obj:`Tuple[int, int]`):
+                 The size to use for resizing the image.
+             resample (:obj:`int`, `optional`, defaults to :obj:`PIL.Image.BILINEAR`):
+-                The filter to user for resampling.
++                The filter to use for resampling.
++            default_to_square (:obj:`bool`, `optional`, defaults to :obj:`True`):
++                If :obj:`size` is an integer, whether to resize to a square or match the shorter edge to
++                :obj:`size` while preserving the aspect ratio. Ignored if :obj:`size` is a tuple or list.
+         """
+         self._ensure_format_supported(image)
+ 
+-        if not isinstance(size, tuple):
+-            size = (size, size)
+         if not isinstance(image, PIL.Image.Image):
+             image = self.to_pil_image(image)
+ 
++        if isinstance(size, int):
++            if default_to_square:
++                size = (size, size)
++            else:
++                width, height = image.size
++                if width <= height:
++                    size = (size, int(size * height / width))
++                else:
++                    size = (int(size * width / height), size)
++
+         return image.resize(size, resample=resample)
+ 
+     def center_crop(self, image, size):
+diff --git a/src/transformers/models/clip/feature_extraction_clip.py b/src/transformers/models/clip/feature_extraction_clip.py
+index d282526..6687d69 100644
+--- a/src/transformers/models/clip/feature_extraction_clip.py
++++ b/src/transformers/models/clip/feature_extraction_clip.py
+@@ -39,7 +39,8 @@ class CLIPFeatureExtractor(FeatureExtractionMixin, ImageFeatureExtractionMixin):
+         do_resize (:obj:`bool`, `optional`, defaults to :obj:`True`):
+             Whether to resize the input to a certain :obj:`size`.
+         size (:obj:`int`, `optional`, defaults to 224):
+-            Resize the input to the given size. Only has an effect if :obj:`do_resize` is set to :obj:`True`.
++            Resize the shorter edge of the input to the given size, keeping the aspect ratio. Only has an effect if
++            :obj:`do_resize` is set to :obj:`True`.
+         resample (:obj:`int`, `optional`, defaults to :obj:`PIL.Image.BICUBIC`):
+             An optional resampling filter. This can be one of :obj:`PIL.Image.NEAREST`, :obj:`PIL.Image.BOX`,
+             :obj:`PIL.Image.BILINEAR`, :obj:`PIL.Image.HAMMING`, :obj:`PIL.Image.BICUBIC` or :obj:`PIL.Image.LANCZOS`.
+@@ -143,7 +144,10 @@ class CLIPFeatureExtractor(FeatureExtractionMixin, ImageFeatureExtractionMixin):
+ 
+         # transformations (resizing + center cropping + normalization)
+         if self.do_resize and self.size is not None and self.resample is not None:
+-            images = [self.resize(image=image, size=self.size, resample=self.resample) for image in images]
++            images = [
++                self.resize(image=image, size=self.size, resample=self.resample, default_to_square=False)
++                for image in images
++            ]
+         if self.do_center_crop and self.crop_size is not None:
+             images = [self.center_crop(image, self.crop_size) for image in images]
+         if self.do_normalize:
+diff --git a/tests/test_feature_extraction_clip.py b/tests/test_feature_extraction_clip.py
+index eac10af..397474f 100644
+--- a/tests/test_feature_extraction_clip.py
++++ b/tests/test_feature_extraction_clip.py
+@@ -132,6 +132,35 @@ class CLIPFeatureExtractionTest(FeatureExtractionSavingTestMixin, unittest.TestC
+     def test_batch_feature(self):
+         pass
+ 
++    def test_resize_preserves_aspect_ratio(self):
++        feature_extractor = self.feature_extraction_class(size=8, do_center_crop=False, do_normalize=False)
++        for width, height, expected_size in [
++            (20, 10, (16, 8)),
++            (10, 20, (8, 16)),
++            (10, 10, (8, 8)),
++            (13, 10, (10, 8)),
++            (16, 8, (16, 8)),
++        ]:
++            image = Image.fromarray(np.arange(width * height * 3, dtype=np.uint8).reshape(height, width, 3))
++            expected = np.array(image.resize(expected_size, resample=Image.BICUBIC))
++            for input_image in [image, np.array(image).transpose(2, 0, 1)]:
++                actual = feature_extractor(input_image).pixel_values[0]
++                np.testing.assert_array_equal(np.array(actual), expected)
++
++    def test_resize_then_center_crop(self):
++        feature_extractor = self.feature_extraction_class(size=8, crop_size=6)
++        for width, height in [(20, 10), (10, 20)]:
++            image = Image.fromarray(np.arange(width * height * 3, dtype=np.uint8).reshape(height, width, 3))
++            resized_size = (16, 8) if width > height else (8, 16)
++            resized = image.resize(resized_size, resample=Image.BICUBIC)
++            left, top = (resized.width - 6) // 2, (resized.height - 6) // 2
++            expected = np.array(resized.crop((left, top, left + 6, top + 6))).transpose(2, 0, 1) / 255.0
++            expected = (expected - np.array(feature_extractor.image_mean)[:, None, None]) / np.array(
++                feature_extractor.image_std
++            )[:, None, None]
++            actual = feature_extractor(image, return_tensors="np").pixel_values[0]
++            np.testing.assert_allclose(actual, expected, atol=1e-6)
++
+     def test_call_pil(self):
+         # Initialize feature_extractor
+         feature_extractor = self.feature_extraction_class(**self.feat_extract_dict)
+diff --git a/tests/test_image_utils.py b/tests/test_image_utils.py
+index 584cf3f..6878488 100644
+--- a/tests/test_image_utils.py
++++ b/tests/test_image_utils.py
+@@ -203,6 +203,15 @@ class ImageFeatureExtractionTester(unittest.TestCase):
+         self.assertTrue(isinstance(image5, PIL.Image.Image))
+         self.assertTrue(np.array_equal(np.array(image5), array))
+ 
++    def test_resize_shorter_edge(self):
++        feature_extractor = ImageFeatureExtractionMixin()
++        for width, height, expected in [(20, 10, (16, 8)), (10, 20, (8, 16)), (10, 10, (8, 8))]:
++            image = get_random_image(height, width)
++            self.assertEqual(feature_extractor.resize(image, 8, default_to_square=False).size, expected)
++            self.assertEqual(feature_extractor.resize(image, 8).size, (8, 8))
++            for size in [(7, 9), [7, 9]]:
++                self.assertEqual(feature_extractor.resize(image, size, default_to_square=False).size, (7, 9))
++
+     def test_resize_image_and_array(self):
+         feature_extractor = ImageFeatureExtractionMixin()
+         image = get_random_image(16, 32)

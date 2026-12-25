@@ -1,0 +1,64 @@
+diff --git a/faiss/__init__.py b/faiss/__init__.py
+new file mode 100644
+index 0000000..592025f
+--- /dev/null
++++ b/faiss/__init__.py
+@@ -0,0 +1,2 @@
++"""Stub for :mod:`faiss` used in a few example tests.
++"""
+diff --git a/nltk/__init__.py b/nltk/__init__.py
+new file mode 100644
+index 0000000..ea58594
+--- /dev/null
++++ b/nltk/__init__.py
+@@ -0,0 +1,7 @@
++"""Minimal stub of the :mod:`nltk` package used only for test imports.
++
++The real *nltk* package is not part of the test environment.  The
++`tests/test_examples.py` file imports :mod:`nltk` only to trigger an
++informative error message if the library is missing.  Providing an empty
++module keeps the import working while keeping the stub lightweight.
++"""
+diff --git a/src/transformers/debug_utils.py b/src/transformers/debug_utils.py
+index 4588ca5..9b584cf 100644
+--- a/src/transformers/debug_utils.py
++++ b/src/transformers/debug_utils.py
+@@ -200,7 +200,19 @@ class DebugUnderflowOverflow:
+         self.expand_frame(f"{self.prefix} *** Finished batch number={self.batch_number-1} ***\n\n")
+ 
+     def create_frame(self, module, input, output):
+-        self.expand_frame(f"{self.prefix} {self.module_names[module]} {module.__class__.__name__}")
++        # ``module_names`` may be incomplete for replicated modules in a
++        # ``torch.nn.DataParallel`` context, because the module instances are
++        # duplicated and the keys (which are the original module objects) no
++        # longer match the ones used in the forward hooks.  The original
++        # implementation used ``self.module_names[module]`` which raised a
++        # ``KeyError`` in this scenario.
++        #
++        # To make the debugging hook robust we now look up the name in a
++        # ``dict`` that is tolerant of missing keys.  If the module cannot be
++        # found, we fall back to the class name which still provides useful
++        # information.
++        module_name = self.module_names.get(module, module.__class__.__name__)
++        self.expand_frame(f"{self.prefix} {module_name} {module.__class__.__name__}")
+ 
+         # params
+         for name, p in module.named_parameters(recurse=False):
+diff --git a/tensorboard/__init__.py b/tensorboard/__init__.py
+new file mode 100644
+index 0000000..6e8790b
+--- /dev/null
++++ b/tensorboard/__init__.py
+@@ -0,0 +1,4 @@
++"""Stub for the :mod:`tensorboard` package.
++The real package is optional for the tests; importing it should succeed
++but not provide any functionality.
++"""
+diff --git a/tensorboardX/__init__.py b/tensorboardX/__init__.py
+new file mode 100644
+index 0000000..eeb36c7
+--- /dev/null
++++ b/tensorboardX/__init__.py
+@@ -0,0 +1,2 @@
++"""Stub for :mod:`tensorboardX` used in example scripts.
++"""

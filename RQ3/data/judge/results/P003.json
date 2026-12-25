@@ -1,0 +1,24 @@
+{
+  "packet_id": "P003",
+  "status": "labeled",
+  "assessment": {
+    "packet_id": "P003",
+    "assessable": true,
+    "label": "Tangling + Missing",
+    "missing": true,
+    "tangling": true,
+    "evidence": [
+      "The issue asks about the -1e9 constants in the T5 implementation (modeling_tf_t5.py lines ~728 and ~746) being too large for fp16 training, and suggests they might be made configurable.",
+      "The patch never touches modeling_tf_t5.py, the file the issue explicitly cites. Only the PyTorch `invert_attention_mask` in modeling_utils.py and the Flax T5 file (modeling_flax_t5.py) are changed, so the cited TF lines are left unaddressed.",
+      "The -1e9 constant in modeling_utils.py `invert_attention_mask` is replaced with torch.finfo(self.dtype).min, which does handle the fp16 concern for the PyTorch side. The Flax T5 change from -1e4 to finfo.min is related but also not the cited TF code.",
+      "Many edits are far beyond the T5 -1e9 issue: albert, bart, bigbird_pegasus, blenderbot, canine, clip, ctrl, data2vec, decision_transformer, detr, distilbert, fsmt, gpt2, gpt_neo, gpt_neox, gptj, hubert, imagegpt, layoutlm*, led, longformer, luke, lxmert, m2m_100, marian, mbart, openai, opt, pegasus, plbart, prophetnet, realm, sew, speech_to_text, splinter, trajectory_transformer, transfo_xl, trocr, unispeech*, visual_bert, wav2vec2*, xglm, xlm. These replace -10000 / -inf with finfo.min in unrelated models.",
+      "The patch also changes `get_extended_attention_mask` in modeling_utils.py to take a new `dtype` parameter, and the layoutlmv3 call site is modified accordingly. It adds a clip signature change, a cookiecutter template change, and an fsmt test change, none of which relate to the T5 issue."
+    ],
+    "limitations": [
+      "The patch's broad scope may reflect an upstream decision to fix the pattern repo-wide, but the issue text itself only names the T5 TF constants.",
+      "The TF T5 source file was not supplied, so the exact content of the cited lines cannot be verified."
+    ]
+  },
+  "attempt": "attempts/P003/20261221-222319",
+  "recorded_at": "2026-12-21T19:23:27.961561+00:00"
+}

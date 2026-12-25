@@ -1,0 +1,24 @@
+{
+  "packet_id": "P064",
+  "status": "labeled",
+  "assessment": {
+    "packet_id": "P064",
+    "assessable": true,
+    "label": "Tangling",
+    "missing": false,
+    "tangling": true,
+    "evidence": [
+      "Issue requires CLIPFeatureExtractor to resize with kept aspect ratio (shorter side matched to size) like torchvision Resize. The patch adds a CLIPFeatureExtractor.resize override in feature_extraction_clip.py that, for int size, matches the shorter side and scales the longer side proportionally. This addresses the core requirement.",
+      "The patch also adds a center_crop override that uses PIL crop with the reference's rounding (int((h - crop_h + 1) * 0.5)). This is arguably supportive of matching the reference preprocessing, since the issue is about output mismatch, so it is plausibly necessary. Note that PIL crop pads out-of-bounds regions, consistent with the docstring.",
+      "tests/test_modeling_clip.py: the expected logits are updated from [[24.5056, 18.8076]] to [[24.5701, 19.3049]], a necessary consequence of the changed preprocessing.",
+      "tests/test_modeling_clip.py: wrapping the forward pass in torch.no_grad() is unrelated to the issue (an incidental cleanup), so it is a minor tangled change.",
+      "No unit test for the new resize behaviour was added, but this is not an issue requirement."
+    ],
+    "limitations": [
+      "Cannot run the code to verify numerical equivalence with the reference implementation.",
+      "The center_crop change's necessity is judged from the issue description, not from execution."
+    ]
+  },
+  "attempt": "attempts/P064/20261221-222941",
+  "recorded_at": "2026-12-21T19:29:45.886881+00:00"
+}

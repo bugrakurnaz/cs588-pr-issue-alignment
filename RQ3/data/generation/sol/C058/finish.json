@@ -1,0 +1,6 @@
+{
+  "title": "Fail early with actionable guidance for uploads over 5 GiB",
+  "description": "Partial fix: detect files exceeding S3's single-PUT limit before requesting upload credentials or sending data. Explain the multipart requirement and the external S3/GCS import workaround, warning against truncating model files. Add mocked regression coverage for oversized files and supported size boundaries.",
+  "tests": "Passed: python -m py_compile src/transformers/hf_api.py tests/test_hf_api.py; git diff --check. Attempted python -m pytest -q tests/test_hf_api.py -k HfApiUploadSizeTest; startup failed because installed tokenizers.models lacks Unigram.",
+  "limitations": "Does not enable uploads above 5 GiB. Actual multipart upload support requires a server-side signing/completion API contract absent from this repository. No live Hub uploads tested; network is disabled. Regression tests could not run due to the installed tokenizer incompatibility."
+}

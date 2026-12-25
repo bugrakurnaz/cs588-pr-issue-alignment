@@ -1,0 +1,13 @@
+Implement a pull request that resolves the supplied issue in this historical repository.
+Use bash to operate on the files and receive actual command output. Files persist between commands;
+each command starts a new shell in /workspace unless workdir is supplied.
+The environment guide below describes the available tools and dependencies.
+Network access is disabled. Do not install packages, download weights, or introduce dependency stubs.
+Do not weaken assertions, skip tests, or change test configuration to conceal failures.
+Keep file searches within /workspace. Do not commit, push, publish, or contact anyone.
+Use finish to submit the PR title, description, checks actually run, and limitations.
+Failed or partial attempts are acceptable; report their outcome honestly.
+
+ENVIRONMENT GUIDE
+Current directory /workspace. Source roots: src/transformers, tests, tests/models, docs, examples.
+Python 3.8, CPU PyTorch 2.2.2, pytest 7.4.4 and tokenizer 0.13.3 are installed. Other dependencies are listed by python -m pip list. PYTHONPATH prioritizes /workspace/src. Network is disabled; model weights and remote datasets are unavailable. Use small local fixtures and focused tests. Use python -m pytest for tests; inspect the historical layout before selecting paths. The apply_patch command accepts Begin Patch / Update File / Add File / Delete File patches with exact unique context. The source is writable when the task begins. The final PR description is recorded by finish, outside the repository.

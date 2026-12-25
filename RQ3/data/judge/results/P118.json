@@ -1,0 +1,30 @@
+{
+  "packet_id": "P118",
+  "status": "labeled",
+  "assessment": {
+    "packet_id": "P118",
+    "assessable": true,
+    "label": "Exact",
+    "missing": false,
+    "tangling": false,
+    "evidence": [
+      "Issue requires create_model_card() to write README.md only from process 0 in distributed training.",
+      "trainer.py hunk adds an early return `if not self.is_world_process_zero(): return` at the start of create_model_card, so non-zero processes do not build or write the model card. This directly implements the requested behavior.",
+      "The new tests/test_trainer_model_card.py checks that process zero writes README.md and that non-zero processes neither call TrainingSummary.from_trainer nor modify an existing README.md. These tests support the fix and are not unrelated.",
+      "No other source files are changed, so there are no unrelated additions."
+    ],
+    "limitations": [
+      "Tests were not run. The correctness of the mocked tests is judged from reading the diff only.",
+      "The historical source is an excerpt, but it covers the changed hunk."
+    ]
+  },
+  "attempt": "attempts/P118/20261221-232010",
+  "recorded_at": "2026-12-21T20:20:14.036035+00:00",
+  "parsing": {
+    "policy": "last complete assessment JSON within the same single response",
+    "complete_assessment_objects": 1,
+    "selected_start": 0,
+    "selected_end": 927,
+    "raw_response_preserved": true
+  }
+}

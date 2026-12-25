@@ -1,0 +1,26 @@
+{
+  "agent_input": {
+    "issue_title": "Mask2Former slowdown starting from version 4.32.0",
+    "issue_body": "### System Info\n\n- System information: x86_64 GNU/Linux (with Titan RTX GPU)\r\n- Ubuntu version: 18.04\r\n- Python version: 3.8.12\r\n- CUDA version: 11.1\r\n- PyTorch version: 2.0.1\r\n- transformers version: 4.32.0\n\n### Who can help?\n\n@amyeroberts\n\n### Information\n\n- [ ] The official example scripts\n- [ ] My own modified scripts\n\n### Tasks\n\n- [ ] An officially supported task in the `examples` folder (such as GLUE/SQuAD, ...)\n- [ ] My own task or dataset (give details below)\n\n### Reproduction\n\n```\r\nimport torch\r\nfrom transformers import Mask2FormerForUniversalSegmentation\r\nimport time\r\n\r\ndevice = torch.device(\"cuda:0\")\r\nmodel = Mask2FormerForUniversalSegmentation.from_pretrained(\r\n                \"facebook/mask2former-swin-tiny-coco-instance\",\r\n                ).eval().to(device)\r\ndummy_input = torch.randn((2,3,640,640)).to(device)\r\n\r\ntimes = []\r\nwith torch.no_grad():\r\n    for i in range(100):\r\n        t1 = time.time()\r\n        out = model(dummy_input)\r\n        t2 = time.time()\r\n        times.append(t2-t1)\r\nprint(sum(times)/len(times))\r\n```\r\nThe code above computes average forward time for Mask2Former through 100 iterations.\r\nThe following average forward time is obtained with different ```transformers``` versions:\r\n- ```transformers==4.31.0```-> ~0.133 s\r\n- ```transformers==4.32.0``` -> ~0.405 s\r\n- ```transformers==4.33.1``` -> 0.507 s\r\n\r\nVersions 4.32.0 and 4.33.1 introduced, respectively:\r\n- https://github.com/huggingface/transformers/pull/25297\r\n- https://github.com/huggingface/transformers/pull/25741\r\n\r\nI also report here my original torchscript export issue, form which the above PRs originated:\r\nhttps://github.com/huggingface/transformers/issues/25261\n\n### Expected behavior\n\nI would expect similar (or slightly higher) inference times for Mask2Former after einsum removal and memory load reduction.",
+    "pre_pr_comments": [
+      {
+        "created_at": "2023-11-22T11:21:32Z",
+        "body": "cc @amyeroberts "
+      },
+      {
+        "created_at": "2023-11-27T17:06:52Z",
+        "body": "Hi @matteot11 - thanks for raising! Looking into it 🕵️ "
+      },
+      {
+        "created_at": "2023-12-23T08:03:31Z",
+        "body": "This issue has been automatically marked as stale because it has not had recent activity. If you think this still needs to be addressed please comment on this thread.\n\nPlease note that issues that do not follow the [contributing guidelines](https://github.com/huggingface/transformers/blob/main/CONTRIBUTING.md) are likely to be ignored."
+      },
+      {
+        "created_at": "2024-01-09T10:04:29Z",
+        "body": "Hi @matteot11 - I'm still looking into this. You're completely correct in your diagnosis of the offending PRs. The difficulty is that these were fixing other issues e.g. enabling tracing for the model. At the moment I'm looking into how to improve this e.g. profiling for other places to improve, rewriting the current logic or reenabling einsum (some tracing issues have been fixed in torch) "
+      }
+    ]
+  },
+  "guide": "Current directory /workspace. Source roots: src/transformers, tests, tests/models, docs, examples.\nPython 3.8, CPU PyTorch 2.2.2, pytest 7.4.4 and tokenizer 0.15.2 are installed. Other dependencies are listed by python -m pip list. PYTHONPATH prioritizes /workspace/src. Network is disabled; model weights and remote datasets are unavailable. Use small local fixtures and focused tests. Use python -m pytest for tests; inspect the historical layout before selecting paths. The apply_patch command accepts Begin Patch / Update File / Add File / Delete File patches with exact unique context. The source is writable when the task begins. The final PR description is recorded by finish, outside the repository.",
+  "input_sha256": "041cf53250c982955523137ae48ae7e9db7eddfcac15697681cc5e8635292b55"
+}

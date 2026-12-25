@@ -1,0 +1,30 @@
+{
+  "packet_id": "P152",
+  "status": "labeled",
+  "assessment": {
+    "packet_id": "P152",
+    "assessable": true,
+    "label": "Missing",
+    "missing": true,
+    "tangling": false,
+    "evidence": [
+      "The issue is about loading sharded PyTorch checkpoints in TensorFlow (TFOPTModel/TFBertModel.from_pretrained with from_pt=True, reproducer TFBertModel.from_pretrained('sgugger/bert-sharded')). The patch changes only modeling_flax_utils.py and modeling_flax_pytorch_utils.py, which are Flax files.",
+      "No change is made to modeling_tf_utils.py or modeling_tf_pytorch_utils.py, so the TF loading path from the traceback (modeling_tf_utils.from_pretrained raising 'does not appear to have a file named pytorch_model.bin') is untouched and the reported bug remains.",
+      "The Flax additions (WEIGHTS_INDEX_NAME handling, convert_pytorch_sharded_state_dict_to_flax, test_from_sharded_pt with FlaxBertModel) are coherent Flax analogs but do not address the requested TF work.",
+      "No unrelated changes are visible: the diff consists entirely of Flax sharded-PT loading support, which is off-target rather than extraneous."
+    ],
+    "limitations": [
+      "The historical source for TF files was not supplied, so the true fix scope is inferred from the issue text and traceback only.",
+      "Flax support might have been part of the original combined fix, but the issue text does not request it."
+    ]
+  },
+  "attempt": "attempts/P152/20261221-232325",
+  "recorded_at": "2026-12-21T20:23:30.362255+00:00",
+  "parsing": {
+    "policy": "last complete assessment JSON within the same single response",
+    "complete_assessment_objects": 1,
+    "selected_start": 0,
+    "selected_end": 1261,
+    "raw_response_preserved": true
+  }
+}

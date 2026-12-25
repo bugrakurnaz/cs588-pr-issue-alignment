@@ -1,0 +1,67 @@
+{
+  "checks": {
+    "frozen_system_exact": true,
+    "enriched_environment_in_actual_developer_context": true,
+    "preinference_container_write_probe_passed": true,
+    "original_issue_exact": true,
+    "forbidden_project_markers_absent": true,
+    "model_sol": true,
+    "effort_low": true,
+    "allowed_outer_and_nested_tools": true,
+    "tool_ledgers_match": true,
+    "command_count_matches": true,
+    "command_cap_respected": true,
+    "fresh_one_commit_source": true,
+    "network_disabled": true,
+    "no_host_bind_mounts": true,
+    "nonroot": true,
+    "case_resources_cleaned": true,
+    "cli_exit_success": true
+  },
+  "errors": [],
+  "forbidden_markers_found": [],
+  "unexpected_tools": [],
+  "source_log_file": "rollout-2026-11-28T10-25-45-01a2210b-b5ec-7823-bc00-1132184f542a.jsonl",
+  "source_log_sha256": "af4a8de15ba888d1e5dd06dc81fbe50ff0a71f5a10d7fa22af8e25def45d57d3",
+  "context_metadata": [
+    {
+      "role": "developer",
+      "characters": 1502,
+      "sha256": "9fafce6c8d520c7939be431f9552e7aa8cc16425cb16f954626df0a256684c55"
+    },
+    {
+      "role": "developer",
+      "characters": 6332,
+      "sha256": "bc85b54abc97490e9f38a1a8b815714b888d7dc1a9fb84f4c8bcd3d3fcc2b714"
+    },
+    {
+      "role": "developer",
+      "characters": 2400,
+      "sha256": "3edd51083129388f52e881435e93e4b981e00c5ee3d62ab5d32e22c428fd504b"
+    },
+    {
+      "role": "developer",
+      "characters": 271,
+      "sha256": "6ded806e3cdbb35599ecaf8742574bc5274908472b1729090010c404c2151e8e"
+    },
+    {
+      "role": "user",
+      "characters": 681,
+      "sha256": "97cc291039a28aa135a1186f30539ac849d2345d0f15130286a13c65538f2e5f"
+    },
+    {
+      "role": "user",
+      "characters": 2437,
+      "sha256": "093784063bcb95abdea48afb6c58e500bde5a9595a0559d6c800a41e1702bb2c"
+    }
+  ],
+  "platform_token_counters": {
+    "input_tokens": 79879,
+    "cached_input_tokens": 69888,
+    "cache_write_input_tokens": 0,
+    "output_tokens": 1386,
+    "reasoning_output_tokens": 33,
+    "total_tokens": 81265
+  },
+  "scope": "Method audit only. Submission, patch presence, tests and semantic success are separate outcomes. No assertion about pretraining exposure."
+}

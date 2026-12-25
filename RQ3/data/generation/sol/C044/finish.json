@@ -1,0 +1,6 @@
+{
+  "title": "Expose Ray hyperparameter search analysis in BestRun",
+  "description": "Add an optional run_summary field to BestRun and populate it with Ray Tune's complete ExperimentAnalysis. Preserve best-run attributes and three-argument construction; other backends default to None. Document access through Trainer.hyperparameter_search and add unit tests plus Ray integration assertions.",
+  "tests": "python -m pytest tests/trainer/test_trainer_utils.py -q: 20 passed, 3 deprecation warnings. git diff --check: passed. Confirmed Ray is not installed.",
+  "limitations": "Ray integration assertions could not be executed because Ray is unavailable. Adding a NamedTuple field changes tuple length, so callers unpacking BestRun into exactly three variables must use attribute access or accommodate the fourth field."
+}

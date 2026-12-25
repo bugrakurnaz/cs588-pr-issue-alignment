@@ -1,0 +1,13 @@
+{
+  "original_pairs": 194,
+  "eligible_pairs": 186,
+  "selected_pairs": 60,
+  "seed": 20261127,
+  "quotas": {
+    "Exact": 41,
+    "Tangling": 10,
+    "Missing": 8,
+    "Tangling + Missing": 1
+  },
+  "selection_reproduced": true
+}

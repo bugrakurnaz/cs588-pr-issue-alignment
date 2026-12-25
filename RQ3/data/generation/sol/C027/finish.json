@@ -1,0 +1,6 @@
+{
+  "title": "[docstring] Complete BloomConfig argument documentation",
+  "description": "Document bos_token_id and eos_token_id, correct dropout defaults, and align argument ordering and default formatting with the constructor. Remove BloomConfig from OBJECTS_TO_IGNORE so its docstring is validated going forward. Changes are documentation-only.",
+  "tests": "Passed: python utils/check_docstrings.py; python -m pytest -q tests/repo_utils/test_check_docstrings.py (2 passed); git diff --check. Re-ran docstring autofix and verified it made no further changes.",
+  "limitations": "make fixup was attempted but could not run because make is not installed. No packages installed and no external issue comments or publishing performed."
+}

@@ -1,0 +1,286 @@
+diff --git a/examples/pytorch/language-modeling/run_clm.py b/examples/pytorch/language-modeling/run_clm.py
+index a8cec50..d84a820 100755
+--- a/examples/pytorch/language-modeling/run_clm.py
++++ b/examples/pytorch/language-modeling/run_clm.py
+@@ -387,7 +387,11 @@ def main():
+         n_params = sum(dict((p.data_ptr(), p.numel()) for p in model.parameters()).values())
+         logger.info(f"Training new model from scratch - Total size={n_params/2**20:.2f}M params")
+ 
+-    model.resize_token_embeddings(len(tokenizer))
++    # Only resize when the tokenizer contains more tokens than the embeddings, to avoid
++    # shrinking padded vocabularies (e.g. OPT).
++    embedding_size = model.get_input_embeddings().weight.shape[0]
++    if len(tokenizer) > embedding_size:
++        model.resize_token_embeddings(len(tokenizer))
+ 
+     # Preprocessing the datasets.
+     # First we tokenize all the texts.
+diff --git a/examples/pytorch/language-modeling/run_clm_no_trainer.py b/examples/pytorch/language-modeling/run_clm_no_trainer.py
+index af0544c..cbac2ea 100755
+--- a/examples/pytorch/language-modeling/run_clm_no_trainer.py
++++ b/examples/pytorch/language-modeling/run_clm_no_trainer.py
+@@ -378,7 +378,11 @@ def main():
+         logger.info("Training new model from scratch")
+         model = AutoModelForCausalLM.from_config(config)
+ 
+-    model.resize_token_embeddings(len(tokenizer))
++    # Only resize when the tokenizer contains more tokens than the embeddings, to avoid
++    # shrinking padded vocabularies (e.g. OPT).
++    embedding_size = model.get_input_embeddings().weight.shape[0]
++    if len(tokenizer) > embedding_size:
++        model.resize_token_embeddings(len(tokenizer))
+ 
+     # Preprocessing the datasets.
+     # First we tokenize all the texts.
+diff --git a/examples/pytorch/language-modeling/run_mlm.py b/examples/pytorch/language-modeling/run_mlm.py
+index 340e3a1..74227c3 100755
+--- a/examples/pytorch/language-modeling/run_mlm.py
++++ b/examples/pytorch/language-modeling/run_mlm.py
+@@ -389,7 +389,11 @@ def main():
+         logger.info("Training new model from scratch")
+         model = AutoModelForMaskedLM.from_config(config)
+ 
+-    model.resize_token_embeddings(len(tokenizer))
++    # Only resize when the tokenizer contains more tokens than the embeddings, to avoid
++    # shrinking padded vocabularies (e.g. OPT).
++    embedding_size = model.get_input_embeddings().weight.shape[0]
++    if len(tokenizer) > embedding_size:
++        model.resize_token_embeddings(len(tokenizer))
+ 
+     # Preprocessing the datasets.
+     # First we tokenize all the texts.
+diff --git a/examples/pytorch/language-modeling/run_mlm_no_trainer.py b/examples/pytorch/language-modeling/run_mlm_no_trainer.py
+index dbfb50d..80b985b 100755
+--- a/examples/pytorch/language-modeling/run_mlm_no_trainer.py
++++ b/examples/pytorch/language-modeling/run_mlm_no_trainer.py
+@@ -383,7 +383,11 @@ def main():
+         logger.info("Training new model from scratch")
+         model = AutoModelForMaskedLM.from_config(config)
+ 
+-    model.resize_token_embeddings(len(tokenizer))
++    # Only resize when the tokenizer contains more tokens than the embeddings, to avoid
++    # shrinking padded vocabularies (e.g. OPT).
++    embedding_size = model.get_input_embeddings().weight.shape[0]
++    if len(tokenizer) > embedding_size:
++        model.resize_token_embeddings(len(tokenizer))
+ 
+     # Preprocessing the datasets.
+     # First we tokenize all the texts.
+diff --git a/examples/pytorch/language-modeling/run_plm.py b/examples/pytorch/language-modeling/run_plm.py
+index 1cc7acf..ed29505 100755
+--- a/examples/pytorch/language-modeling/run_plm.py
++++ b/examples/pytorch/language-modeling/run_plm.py
+@@ -376,7 +376,11 @@ def main():
+         logger.info("Training new model from scratch")
+         model = XLNetLMHeadModel(config)
+ 
+-    model.resize_token_embeddings(len(tokenizer))
++    # Only resize when the tokenizer contains more tokens than the embeddings, to avoid
++    # shrinking padded vocabularies (e.g. OPT).
++    embedding_size = model.get_input_embeddings().weight.shape[0]
++    if len(tokenizer) > embedding_size:
++        model.resize_token_embeddings(len(tokenizer))
+ 
+     # Preprocessing the datasets.
+     # First we tokenize all the texts.
+diff --git a/examples/pytorch/multiple-choice/run_swag_no_trainer.py b/examples/pytorch/multiple-choice/run_swag_no_trainer.py
+index d5213d8..b6e810b 100755
+--- a/examples/pytorch/multiple-choice/run_swag_no_trainer.py
++++ b/examples/pytorch/multiple-choice/run_swag_no_trainer.py
+@@ -398,7 +398,11 @@ def main():
+         logger.info("Training new model from scratch")
+         model = AutoModelForMultipleChoice.from_config(config)
+ 
+-    model.resize_token_embeddings(len(tokenizer))
++    # Only resize when the tokenizer contains more tokens than the embeddings, to avoid
++    # shrinking padded vocabularies (e.g. OPT).
++    embedding_size = model.get_input_embeddings().weight.shape[0]
++    if len(tokenizer) > embedding_size:
++        model.resize_token_embeddings(len(tokenizer))
+ 
+     # Preprocessing the datasets.
+     # First we tokenize all the texts.
+diff --git a/examples/pytorch/question-answering/run_seq2seq_qa.py b/examples/pytorch/question-answering/run_seq2seq_qa.py
+index 98ef71d..7190f55 100644
+--- a/examples/pytorch/question-answering/run_seq2seq_qa.py
++++ b/examples/pytorch/question-answering/run_seq2seq_qa.py
+@@ -380,7 +380,11 @@ def main():
+         use_auth_token=True if model_args.use_auth_token else None,
+     )
+ 
+-    model.resize_token_embeddings(len(tokenizer))
++    # Only resize when the tokenizer contains more tokens than the embeddings, to avoid
++    # shrinking padded vocabularies (e.g. OPT).
++    embedding_size = model.get_input_embeddings().weight.shape[0]
++    if len(tokenizer) > embedding_size:
++        model.resize_token_embeddings(len(tokenizer))
+ 
+     if model.config.decoder_start_token_id is None:
+         raise ValueError("Make sure that `config.decoder_start_token_id` is correctly defined")
+diff --git a/examples/pytorch/summarization/run_summarization.py b/examples/pytorch/summarization/run_summarization.py
+index 4215034..0f53539 100755
+--- a/examples/pytorch/summarization/run_summarization.py
++++ b/examples/pytorch/summarization/run_summarization.py
+@@ -422,7 +422,11 @@ def main():
+         use_auth_token=True if model_args.use_auth_token else None,
+     )
+ 
+-    model.resize_token_embeddings(len(tokenizer))
++    # Only resize when the tokenizer contains more tokens than the embeddings, to avoid
++    # shrinking padded vocabularies (e.g. OPT).
++    embedding_size = model.get_input_embeddings().weight.shape[0]
++    if len(tokenizer) > embedding_size:
++        model.resize_token_embeddings(len(tokenizer))
+ 
+     if model.config.decoder_start_token_id is None and isinstance(tokenizer, (MBartTokenizer, MBartTokenizerFast)):
+         if isinstance(tokenizer, MBartTokenizer):
+diff --git a/examples/pytorch/summarization/run_summarization_no_trainer.py b/examples/pytorch/summarization/run_summarization_no_trainer.py
+index 2e17d53..3409730 100644
+--- a/examples/pytorch/summarization/run_summarization_no_trainer.py
++++ b/examples/pytorch/summarization/run_summarization_no_trainer.py
+@@ -439,7 +439,11 @@ def main():
+         logger.info("Training new model from scratch")
+         model = AutoModelForSeq2SeqLM.from_config(config)
+ 
+-    model.resize_token_embeddings(len(tokenizer))
++    # Only resize when the tokenizer contains more tokens than the embeddings, to avoid
++    # shrinking padded vocabularies (e.g. OPT).
++    embedding_size = model.get_input_embeddings().weight.shape[0]
++    if len(tokenizer) > embedding_size:
++        model.resize_token_embeddings(len(tokenizer))
+     if model.config.decoder_start_token_id is None:
+         raise ValueError("Make sure that `config.decoder_start_token_id` is correctly defined")
+ 
+diff --git a/examples/pytorch/test_embedding_resize.py b/examples/pytorch/test_embedding_resize.py
+new file mode 100644
+index 0000000..d3dafbc
+--- /dev/null
++++ b/examples/pytorch/test_embedding_resize.py
+@@ -0,0 +1,76 @@
++# coding=utf-8
++# Copyright 2018 HuggingFace Inc..
++#
++# Licensed under the Apache License, Version 2.0 (the "License");
++# you may not use this file except in compliance with the License.
++# You may obtain a copy of the License at
++#
++#     http://www.apache.org/licenses/LICENSE-2.0
++#
++# Unless required by applicable law or agreed to in writing, software
++# distributed under the License is distributed on an "AS IS" BASIS,
++# WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
++# See the License for the specific language governing permissions and
++# limitations under the License.
++
++
++"""Offline regression tests for vocabulary resizing in the PyTorch examples."""
++
++import ast
++from pathlib import Path
++
++import pytest
++import torch
++
++from transformers import OPTConfig, OPTForCausalLM
++
++
++EXAMPLES = Path(__file__).resolve().parent
++RESIZING_EXAMPLES = sorted(
++    path for path in EXAMPLES.rglob("run_*.py") if "model.resize_token_embeddings(" in path.read_text()
++)
++
++
++@pytest.mark.parametrize("path", RESIZING_EXAMPLES, ids=lambda path: str(path.relative_to(EXAMPLES)))
++@pytest.mark.parametrize("tokenizer_size", [25, 32, 40])
++def test_example_embedding_resize(path, tokenizer_size):
++    # Execute the actual resizing block without importing the example's optional
++    # training dependencies or downloading a model/dataset.
++    tree = ast.parse(path.read_text())
++    main = next(node for node in tree.body if isinstance(node, ast.FunctionDef) and node.name == "main")
++    resize = next(
++        node
++        for node in main.body
++        if isinstance(node, ast.If)
++        and any(
++            isinstance(child, ast.Call)
++            and isinstance(child.func, ast.Attribute)
++            and child.func.attr == "resize_token_embeddings"
++            for child in ast.walk(node)
++        )
++    )
++    config = OPTConfig(
++        vocab_size=32,
++        hidden_size=8,
++        word_embed_proj_dim=8,
++        ffn_dim=16,
++        num_hidden_layers=1,
++        num_attention_heads=2,
++    )
++    model = OPTForCausalLM(config)
++    original_weight = model.get_input_embeddings().weight.detach().clone()
++    namespace = {"model": model, "tokenizer": list(range(tokenizer_size))}
++    # Include the embedding-size assignment immediately before the conditional.
++    index = main.body.index(resize)
++    block = ast.Module(body=main.body[index - 1 : index + 1], type_ignores=[])
++    exec(compile(block, str(path), "exec"), namespace)
++
++    expected_size = max(32, tokenizer_size)
++    assert model.config.vocab_size == expected_size
++    assert model.get_input_embeddings().weight.shape == (expected_size, 8)
++    assert model.get_output_embeddings().weight.shape == (expected_size, 8)
++    assert model.get_input_embeddings().weight is model.get_output_embeddings().weight
++    torch.testing.assert_close(model.get_input_embeddings().weight[:32], original_weight)
++    # A padded vocabulary must still load into the original architecture.
++    if tokenizer_size <= 32:
++        OPTForCausalLM(OPTConfig(**config.to_dict())).load_state_dict(model.state_dict())
+diff --git a/examples/pytorch/token-classification/run_ner_no_trainer.py b/examples/pytorch/token-classification/run_ner_no_trainer.py
+index a2aa750..f5cb60b 100755
+--- a/examples/pytorch/token-classification/run_ner_no_trainer.py
++++ b/examples/pytorch/token-classification/run_ner_no_trainer.py
+@@ -414,7 +414,11 @@ def main():
+         logger.info("Training new model from scratch")
+         model = AutoModelForTokenClassification.from_config(config)
+ 
+-    model.resize_token_embeddings(len(tokenizer))
++    # Only resize when the tokenizer contains more tokens than the embeddings, to avoid
++    # shrinking padded vocabularies (e.g. OPT).
++    embedding_size = model.get_input_embeddings().weight.shape[0]
++    if len(tokenizer) > embedding_size:
++        model.resize_token_embeddings(len(tokenizer))
+ 
+     # Model has labels -> use them.
+     if model.config.label2id != PretrainedConfig(num_labels=num_labels).label2id:
+diff --git a/examples/pytorch/translation/run_translation.py b/examples/pytorch/translation/run_translation.py
+index a684368..c52d414 100755
+--- a/examples/pytorch/translation/run_translation.py
++++ b/examples/pytorch/translation/run_translation.py
+@@ -380,7 +380,11 @@ def main():
+         use_auth_token=True if model_args.use_auth_token else None,
+     )
+ 
+-    model.resize_token_embeddings(len(tokenizer))
++    # Only resize when the tokenizer contains more tokens than the embeddings, to avoid
++    # shrinking padded vocabularies (e.g. OPT).
++    embedding_size = model.get_input_embeddings().weight.shape[0]
++    if len(tokenizer) > embedding_size:
++        model.resize_token_embeddings(len(tokenizer))
+ 
+     # Set decoder_start_token_id
+     if model.config.decoder_start_token_id is None and isinstance(tokenizer, (MBartTokenizer, MBartTokenizerFast)):
+diff --git a/examples/pytorch/translation/run_translation_no_trainer.py b/examples/pytorch/translation/run_translation_no_trainer.py
+index 40e980e..bbbac85 100644
+--- a/examples/pytorch/translation/run_translation_no_trainer.py
++++ b/examples/pytorch/translation/run_translation_no_trainer.py
+@@ -411,7 +411,11 @@ def main():
+         logger.info("Training new model from scratch")
+         model = AutoModelForSeq2SeqLM.from_config(config)
+ 
+-    model.resize_token_embeddings(len(tokenizer))
++    # Only resize when the tokenizer contains more tokens than the embeddings, to avoid
++    # shrinking padded vocabularies (e.g. OPT).
++    embedding_size = model.get_input_embeddings().weight.shape[0]
++    if len(tokenizer) > embedding_size:
++        model.resize_token_embeddings(len(tokenizer))
+ 
+     # Set decoder_start_token_id
+     if model.config.decoder_start_token_id is None and isinstance(tokenizer, (MBartTokenizer, MBartTokenizerFast)):

@@ -1,0 +1,43 @@
+{
+  "case_id": "pair-085-pr-12562-issue-12479",
+  "model": "gpt-oss:20b",
+  "effort": "low",
+  "protocol_version": "oss-codex-60-v1",
+  "environment_sha256": "d2f6d933a8d78de3a5915bd1be61c11e771bd590bbd8c5255224c9e5b670a7ce",
+  "image_id": "sha256:0954eb3d9712909cca07991adaec51b54879366f0a174e19f8d8e3d343b94390",
+  "snapshot": {
+    "base_sha": "ebc69afc30687006d85d3380b7a5f02fd6a979b9",
+    "archive_url": "https://codeload.github.com/huggingface/transformers/tar.gz/ebc69afc30687006d85d3380b7a5f02fd6a979b9",
+    "archive_sha256": "d585bfd3ad70db63e50d18c19f213e5d0ce9ccca191ac71add888ad2b3c196ad",
+    "starting_commit": "5e692f3242fe278af8341cebba42195d02b31893",
+    "starting_tree": "8bb573bb1463639f71e5aba159a452dbaf355946",
+    "file_count": 1404,
+    "uncompressed_bytes": 27122145,
+    "original_git_history_included": false,
+    "remotes": []
+  },
+  "runtime_profile": {
+    "key": "fbc98897ab29b9ad",
+    "image_id": "sha256:0954eb3d9712909cca07991adaec51b54879366f0a174e19f8d8e3d343b94390",
+    "volume": "cs588-v2-deps-fbc98897ab29b9ad",
+    "tokenizers": "0.10.3",
+    "packages": [
+      "tokenizers==0.10.3"
+    ],
+    "tokenizer_constraint_undeclared": false,
+    "installation_log": "Collecting tokenizers==0.10.3\n  Downloading tokenizers-0.10.3-cp38-cp38-manylinux_2_5_x86_64.manylinux1_x86_64.manylinux_2_12_x86_64.manylinux2010_x86_64.whl.metadata (5.8 kB)\nDownloading tokenizers-0.10.3-cp38-cp38-manylinux_2_5_x86_64.manylinux1_x86_64.manylinux_2_12_x86_64.manylinux2010_x86_64.whl (3.3 MB)\n   ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 3.3/3.3 MB 131.1 kB/s eta 0:00:00\nInstalling collected packages: tokenizers\nSuccessfully installed tokenizers-0.10.3\nWARNING: Running pip as the 'root' user can result in broken permissions and conflicting behaviour with the system package manager, possibly rendering your system unusable.It is recommended to use a virtual environment instead: https://pip.pypa.io/warnings/venv. Use the --root-user-action option if you know what you are doing and want to suppress this warning.\n\n[notice] A new release of pip is available: 24.3.1 -> 25.0.1\n[notice] To update, run: pip install --upgrade pip\n",
+    "selection_policy": "Highest compatible pinned tokenizer candidate; release-family Hub, Accelerate and Datasets compatibility stack when its Hub satisfies source constraints; no Transformers distribution installed."
+  },
+  "limits": {
+    "container_commands": 40,
+    "command_seconds": 90,
+    "task_seconds_checked_before_command": 900,
+    "controller_seconds": 1100
+  },
+  "harness": "standalone clean CLI with restricted MCP gateway",
+  "requested_model": "gpt-oss:20b",
+  "transport_revision": "v1.1-validation-feedback",
+  "comparison_protocol": "frontier-60-v2",
+  "local_provider": "ollama",
+  "context_length": 65536
+}

@@ -1,0 +1,24 @@
+{
+  "packet_id": "P045",
+  "status": "labeled",
+  "assessment": {
+    "packet_id": "P045",
+    "assessable": true,
+    "label": "Missing",
+    "missing": true,
+    "tangling": false,
+    "evidence": [
+      "Issue requires TF from_pretrained(from_pt=True) to load sharded PyTorch checkpoints from the hub; the patch in modeling_tf_utils.py changes the EntryNotFoundError fallback to try WEIGHTS_INDEX_NAME when from_pt, and sets is_sharded=True, which addresses the hub fallback.",
+      "The visible excerpt only shows the hub-resolution branch. The patch does not touch the later loading logic (the is_sharded path with from_pt), which in the historical code likely only handles TF2 shard files; the excerpt omits the loading code, so whether PT shards are correctly converted is unverified from the patch. The local-directory branch (lines before 2232) is also not modified, and it is unclear whether local dirs with a PT index were already handled (the existing local test suggests so).",
+      "The patch fallback condition `filename in (TF2_WEIGHTS_NAME, WEIGHTS_NAME)` and the new from_pt error message are directly related to the issue.",
+      "Tests (test_checkpoint_sharding_local_from_pt rewrite and new hub fallback test with mocks) support the fix and are related.",
+      "The second error path: the other `else` branch now never triggers for WEIGHTS_NAME, fine. But the unchanged generic handlers still mention only TF2/WEIGHTS file names, minor."
+    ],
+    "limitations": [
+      "Loading code for sharded PT checkpoints (after resolved_archive_file) is outside the supplied excerpt; cannot confirm the from_pt sharded loading branch exists and works.",
+      "Missing label is moderate-confidence, based on possible incompleteness of the shard-loading path rather than a visible gap."
+    ]
+  },
+  "attempt": "attempts/P045/20261221-222743",
+  "recorded_at": "2026-12-21T19:27:48.727052+00:00"
+}

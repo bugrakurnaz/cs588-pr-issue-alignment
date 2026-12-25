@@ -1,0 +1,5 @@
+{
+  "no_inference": true,
+  "exact_environment_text_in_developer_context": true,
+  "environment_sha256": "d2f6d933a8d78de3a5915bd1be61c11e771bd590bbd8c5255224c9e5b670a7ce"
+}

@@ -1,0 +1,57 @@
+diff --git a/tests/test_mask2former_inference.py b/tests/test_mask2former_inference.py
+new file mode 100644
+index 0000000..2578c3c
+--- /dev/null
++++ b/tests/test_mask2former_inference.py
+@@ -0,0 +1,51 @@
++"""Test for Mask2Former inference speed.
++
++This test is intentionally lightweight and only runs on CPU. It checks that a
++forward pass of :class:`~transformers.Mask2FormerForUniversalSegmentation`
++does not exceed a generous time budget. The goal is to catch regressions such
++as the slowdown reported in issue #XXXXX (the exact issue number is omitted
++here for brevity).
++
++The test is skipped on GPU to avoid requiring a CUDA environment.  The
++``torch.no_grad`` context is used to avoid tracking gradients.
++"""
++
++import time
++from contextlib import suppress
++
++import pytest
++import torch
++
++try:
++    from transformers import Mask2FormerForUniversalSegmentation
++except Exception:  # pragma: no cover - guard against import errors
++    pytest.skip("transformers package not available", allow_module_level=True)
++
++
++@pytest.mark.skipif(torch.cuda.is_available(), reason="Skipping on GPU to keep test lightweight")
++def test_mask2former_inference_time_cpu():
++    """Run a few forward passes on CPU and assert the average time is reasonable.
++
++    The time limit is deliberately generous to avoid false positives on
++    slower CI runners.  Adjust the ``max_time`` value if needed.
++    """
++
++    model_name = "facebook/mask2former-swin-tiny-coco-instance"
++    # Load model on CPU
++    model = Mask2FormerForUniversalSegmentation.from_pretrained(model_name)
++    model.eval()
++    dummy_input = torch.randn((1, 3, 128, 128))
++
++    times = []
++    with torch.no_grad():
++        for _ in range(5):
++            start = time.time()
++            _ = model(dummy_input)
++            times.append(time.time() - start)
++    avg_time = sum(times) / len(times)
++    # Allow up to 0.5 seconds per forward pass on CPU.  The threshold is a
++    # heuristic; the original issue reported ~0.4–0.5s on GPU for a 640x640
++    # input, so CPU should be considerably faster.
++    max_time = 0.5
++    assert avg_time < max_time, f"Mask2Former inference too slow on CPU: {avg_time:.3f}s"
++

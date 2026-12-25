@@ -1,0 +1,6 @@
+{
+  "title": "Preserve padded model vocabularies in PyTorch training examples",
+  "description": "Only resize token embeddings when the tokenizer is larger than the existing embedding table across PyTorch training examples. This prevents OPT's padded vocabulary from shrinking and producing checkpoints incompatible with the original model architecture, while retaining support for added tokens. Add offline regression coverage using tiny OPT models for smaller, equal, and larger tokenizer sizes, weight preservation, tied embeddings, and state-dict loading.",
+  "tests": "python -m pytest -q examples/pytorch/test_embedding_resize.py: 36 passed. python -m pytest -q tests/models/opt/test_modeling_opt.py -k 'resize' --tb=short: 3 passed, 75 deselected. git diff --check: passed. Initial regression run failed because ast.unparse is unavailable on Python 3.8; replaced it with compatible AST inspection and reran successfully.",
+  "limitations": "No full Accelerate/DeepSpeed multi-GPU training or remote OPT checkpoint validation was run in the offline CPU environment. TensorFlow examples were not changed."
+}

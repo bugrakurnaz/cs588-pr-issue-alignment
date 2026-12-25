@@ -1,0 +1,22 @@
+{
+  "packet_id": "P046",
+  "status": "labeled",
+  "assessment": {
+    "packet_id": "P046",
+    "assessable": true,
+    "label": "Exact",
+    "missing": false,
+    "tangling": false,
+    "evidence": [
+      "Issue asks to remove one entry (BloomConfig) from OBJECTS_TO_IGNORE in utils/check_docstrings.py; the patch removes exactly \"BloomConfig\" in that hunk.",
+      "Issue step 5-6 asks to fix the docstring to match the signature; the configuration_bloom.py hunk adds the missing documented args use_cache, bos_token_id, eos_token_id and corrects defaults (hidden_dropout/attention_dropout 0.0, 1e-05, pretraining_tp 1), which is the typical output of check_docstrings --fix_and_overwrite.",
+      "The changes are confined to BloomConfig's docstring and the ignore list; no unrelated code or entries are touched. The reordering of use_cache to follow initializer_range matches signature order, as the checker requires."
+    ],
+    "limitations": [
+      "Cannot see the __init__ signature beyond line 120, so the defaults of bos_token_id, eos_token_id, hidden_dropout and attention_dropout were not verified against the source.",
+      "The checker was not run, so I cannot confirm that no further docstring discrepancies remain."
+    ]
+  },
+  "attempt": "attempts/P046/20261221-222751",
+  "recorded_at": "2026-12-21T19:27:55.706886+00:00"
+}

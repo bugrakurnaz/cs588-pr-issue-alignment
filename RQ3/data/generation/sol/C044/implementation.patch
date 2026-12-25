@@ -1,0 +1,106 @@
+diff --git a/src/transformers/integrations.py b/src/transformers/integrations.py
+index a2effea..14857f8 100644
+--- a/src/transformers/integrations.py
++++ b/src/transformers/integrations.py
+@@ -346,7 +346,7 @@ def run_hp_search_ray(trainer, n_trials: int, direction: str, **kwargs) -> BestR
+         **kwargs,
+     )
+     best_trial = analysis.get_best_trial(metric="objective", mode=direction[:3], scope=trainer.args.ray_scope)
+-    best_run = BestRun(best_trial.trial_id, best_trial.last_result["objective"], best_trial.config)
++    best_run = BestRun(best_trial.trial_id, best_trial.last_result["objective"], best_trial.config, analysis)
+     if _tb_writer is not None:
+         trainer.add_callback(_tb_writer)
+     return best_run
+diff --git a/src/transformers/trainer.py b/src/transformers/trainer.py
+index 518e583..b58f7cf 100755
+--- a/src/transformers/trainer.py
++++ b/src/transformers/trainer.py
+@@ -2492,7 +2492,8 @@ class Trainer:
+                 - the documentation of [sigopt](https://app.sigopt.com/docs/endpoints/experiments/create)
+ 
+         Returns:
+-            [`trainer_utils.BestRun`]: All the information about the best run.
++            [`trainer_utils.BestRun`]: Information about the best run. For the Ray backend, the `run_summary`
++            attribute also contains the full `ray.tune.ExperimentAnalysis` object for further analysis.
+         """
+         if backend is None:
+             backend = default_hp_search_backend()
+diff --git a/src/transformers/trainer_utils.py b/src/transformers/trainer_utils.py
+index 9f273ab..736987b 100644
+--- a/src/transformers/trainer_utils.py
++++ b/src/transformers/trainer_utils.py
+@@ -202,11 +202,15 @@ class BestRun(NamedTuple):
+             The objective that was obtained for this run.
+         hyperparameters (`Dict[str, Any]`):
+             The hyperparameters picked to get this run.
++        run_summary (`Any`, *optional*):
++            A backend-specific summary of the search. For the Ray backend, this is the
++            `ray.tune.ExperimentAnalysis` object containing all trials. Other backends return `None`.
+     """
+ 
+     run_id: str
+     objective: float
+     hyperparameters: Dict[str, Any]
++    run_summary: Optional[Any] = None
+ 
+ 
+ def default_compute_objective(metrics: Dict[str, float]) -> float:
+diff --git a/tests/trainer/test_trainer.py b/tests/trainer/test_trainer.py
+index 2ff81e5..ddbdca9 100644
+--- a/tests/trainer/test_trainer.py
++++ b/tests/trainer/test_trainer.py
+@@ -2219,9 +2219,19 @@ class TrainerHyperParameterRayIntegrationTest(unittest.TestCase):
+                 run_name="test",
+                 model_init=model_init,
+             )
+-            trainer.hyperparameter_search(
++            best_run = trainer.hyperparameter_search(
+                 direction="minimize", hp_space=hp_space, hp_name=hp_name, backend="ray", n_trials=4
+             )
++            from ray.tune import ExperimentAnalysis
++
++            self.assertIsInstance(best_run.run_summary, ExperimentAnalysis)
++            self.assertEqual(len(best_run.run_summary.trials), 4)
++            best_trial = best_run.run_summary.get_best_trial(
++                metric="objective", mode="min", scope=trainer.args.ray_scope
++            )
++            self.assertEqual(best_run.run_id, best_trial.trial_id)
++            self.assertEqual(best_run.objective, best_trial.last_result["objective"])
++            self.assertEqual(best_run.hyperparameters, best_trial.config)
+ 
+     def test_hyperparameter_search(self):
+         self.ray_hyperparameter_search()
+diff --git a/tests/trainer/test_trainer_utils.py b/tests/trainer/test_trainer_utils.py
+index ccf1626..5dfe704 100644
+--- a/tests/trainer/test_trainer_utils.py
++++ b/tests/trainer/test_trainer_utils.py
+@@ -20,7 +20,7 @@ import numpy as np
+ 
+ from transformers.data.data_collator import default_data_collator
+ from transformers.testing_utils import require_accelerate, require_torch
+-from transformers.trainer_utils import RemoveColumnsCollator, find_executable_batch_size
++from transformers.trainer_utils import BestRun, RemoveColumnsCollator, find_executable_batch_size
+ from transformers.utils import is_torch_available
+ 
+ 
+@@ -76,6 +76,20 @@ if is_torch_available():
+                 stop = number < self.p_stop
+ 
+ 
++class BestRunTest(unittest.TestCase):
++    def test_optional_run_summary(self):
++        best_run = BestRun("trial-1", 0.5, {"learning_rate": 0.01})
++        self.assertEqual(best_run.run_id, "trial-1")
++        self.assertEqual(best_run.objective, 0.5)
++        self.assertEqual(best_run.hyperparameters, {"learning_rate": 0.01})
++        self.assertIsNone(best_run.run_summary)
++
++    def test_backend_run_summary(self):
++        summary = object()
++        best_run = BestRun("trial-1", 0.5, {}, summary)
++        self.assertIs(best_run.run_summary, summary)
++
++
+ @require_torch
+ class TrainerUtilsTest(unittest.TestCase):
+     def test_distributed_tensor_gatherer(self):

@@ -1,0 +1,6 @@
+{
+  "title": "Support test metric prefixes in rewrite_logs",
+  "description": "Map test_ metrics to the test/ namespace instead of train/test_, preserving existing evaluation and training behavior. Add regression tests for mixed metrics, empty input, exact leading-prefix matching, and input preservation.",
+  "tests": "python -m pytest -q tests/test_integrations.py: 3 passed. git diff --check: passed.",
+  "limitations": "Focused local tests only; no live W&B integration or full test suite was run."
+}

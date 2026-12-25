@@ -1,0 +1,24 @@
+{
+  "packet_id": "P049",
+  "status": "labeled",
+  "assessment": {
+    "packet_id": "P049",
+    "assessable": true,
+    "label": "Exact",
+    "missing": false,
+    "tangling": false,
+    "evidence": [
+      "The issue asks for a no_trainer version of image pretraining; maintainers specify adding run_mim_no_trainer.py in examples/pytorch/image-pretraining. The patch adds exactly that file.",
+      "The script uses Accelerator, a custom training loop, SimMIM masking via MaskGenerator, checkpointing, tracking, push_to_hub, and eval, matching other *_no_trainer examples.",
+      "No unrelated files are changed; the patch is a single new file.",
+      "The script has bugs: args.hub_model_id and args.hub_token are used but never defined as arguments; --validation_dir has type=None; the encoder_stride help is a dict; the check_min_version is '4.25.0.dev0'. These are implementation defects in the requested feature, not missing requirements or unrelated additions.",
+      "No tests, README, or docs are added, but the issue does not explicitly request them."
+    ],
+    "limitations": [
+      "No historical source was supplied, and the script was not executed, so runtime correctness is unverified.",
+      "Whether the example should also be added to README or CI tests is not stated in the issue."
+    ]
+  },
+  "attempt": "attempts/P049/20261221-222813",
+  "recorded_at": "2026-12-21T19:28:17.615988+00:00"
+}

@@ -1,0 +1,31 @@
+{
+  "case_id": "pair-125-pr-17162-issue-17161",
+  "dataset_index": 125,
+  "pr_id": 17162,
+  "issue_id": 17161,
+  "repository": "huggingface/transformers",
+  "metadata_status": "ready",
+  "development_candidate": false,
+  "base_commit": "1766fa21599fc99442027cab15139f146b2301a3",
+  "base_commit_date": "2022-05-10T10:09:34.000-04:00",
+  "pr_opened_at": "2022-05-10T15:19:17Z",
+  "issue_created_at": "2022-05-10T15:16:48Z",
+  "eligible_for_generation": true,
+  "eligibility_reason": "ready",
+  "temporal_flags": {
+    "base_after_pr_open": false,
+    "archived_issue_body_asof_unverified": true,
+    "pre_pr_discussion_incomplete": false,
+    "excluded_later_edited_comments": [],
+    "archived_issue_body_references_human_pr": false
+  },
+  "agent_input": {
+    "issue_title": "Inconsistent output of code example in Proprocessing Chapter in Docu",
+    "issue_body": "The following [docu](https://huggingface.co/docs/transformers/preprocessing) contains some inconsistent/wrong output examples for the `Build Tensor` subsection:\r\n\r\n```python\r\nbatch_sentences = [\r\n    \"But what about second breakfast?\",\r\n    \"Don't think he knows about second breakfast, Pip.\",\r\n    \"What about elevensies?\",\r\n]\r\nencoded_input = tokenizer(batch, padding=True, truncation=True, return_tensors=\"pt\")\r\nprint(encoded_input)\r\n```\r\nOutput:\r\n```txt\r\n{'input_ids': tensor([[  101,   153,  7719, 21490,  1122,  1114,  9582,  1623,   102],\r\n                      [  101,  5226,  1122,  9649,  1199,  2610,  1236,   102,     0]]), \r\n 'token_type_ids': tensor([[0, 0, 0, 0, 0, 0, 0, 0, 0],\r\n                           [0, 0, 0, 0, 0, 0, 0, 0, 0]]), \r\n 'attention_mask': tensor([[1, 1, 1, 1, 1, 1, 1, 1, 1],\r\n                           [1, 1, 1, 1, 1, 1, 1, 1, 0]])}\r\n```\r\n\r\nThe output does not contain the applied truncation and padding and also misses the last sentence of `batch_sentences`. This also applies to the TensorFlow example. \r\n",
+    "pre_pr_comments": []
+  },
+  "source_urls": {
+    "pull": "https://github.com/huggingface/transformers/pull/17162",
+    "issue": "https://github.com/huggingface/transformers/issues/17161"
+  }
+}

@@ -1,0 +1,17 @@
+diff --git a/src/transformers/trainer.py b/src/transformers/trainer.py
+index d88e26c..042c1c2 100755
+--- a/src/transformers/trainer.py
++++ b/src/transformers/trainer.py
+@@ -2643,6 +2643,12 @@ class Trainer:
+             dataset=dataset,
+             dataset_args=dataset_args,
+         )
++        # Only the main process (process_index == 0) should write the
++        # model card to disk in a distributed setting.  In a single
++        # process run `process_index` is ``None`` and the check below
++        # will still allow writing.
++        if getattr(self.args, "process_index", None) not in (None, 0):
++            return
+         model_card = training_summary.to_model_card()
+         with open(os.path.join(self.args.output_dir, "README.md"), "w") as f:
+             f.write(model_card)

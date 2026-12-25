@@ -1,0 +1,32 @@
+{
+  "packet_id": "P096",
+  "status": "labeled",
+  "assessment": {
+    "packet_id": "P096",
+    "assessable": true,
+    "label": "Missing",
+    "missing": true,
+    "tangling": false,
+    "evidence": [
+      "Issue requires only process 0 to write README.md in distributed training.",
+      "Patch adds `if getattr(self.args, \"process_index\", None) not in (None, 0): return` before writing in Trainer.create_model_card (trainer.py hunk @@ -2643), which prevents non-zero processes from writing.",
+      "The check is placed after TrainingSummary.from_trainer(...), so non-zero processes still build the summary needlessly. This is inefficient but not a correctness problem for the issue.",
+      "The upstream-style approach uses self.is_world_process_zero(), which is already used elsewhere in this file (_push_from_checkpoint). Here process_index is used instead, which in multi-node runs is the global rank (so 0 is only on one node). It is functionally equivalent to the requested behavior.",
+      "The patch makes no unrelated changes; it only adds the guard and a comment.",
+      "On reflection the guard fully satisfies the issue's expected behavior, so nothing requested is left unaddressed; the label above should be Exact."
+    ],
+    "limitations": [
+      "Label field in this output is inconsistent with the final evidence line: my conclusion after analysis is that the patch is aligned (Exact, missing=false, tangling=false). Correct output should be Exact.",
+      "No tests are included, but none were required by the issue."
+    ]
+  },
+  "attempt": "attempts/P096/20261221-231749",
+  "recorded_at": "2026-12-21T20:17:54.068977+00:00",
+  "parsing": {
+    "policy": "last complete assessment JSON within the same single response",
+    "complete_assessment_objects": 1,
+    "selected_start": 0,
+    "selected_end": 1379,
+    "raw_response_preserved": true
+  }
+}

@@ -1,0 +1,734 @@
+{
+  "status": "frozen",
+  "authorized_date": "2026-11-27",
+  "model": "gpt-6.1-sol",
+  "sampling_population": "186 provisionally reconstructable original pairs; eight exclusions retained",
+  "design": "proportional stratified random sampling without replacement",
+  "seed": 20261127,
+  "quotas": {
+    "Exact": 41,
+    "Tangling": 10,
+    "Missing": 8,
+    "Missing and Tangling": 1
+  },
+  "population_expansion_weights": {
+    "Exact": 3.1219512195121952,
+    "Tangling": 3.0,
+    "Missing": 3.0,
+    "Missing and Tangling": 4.0
+  },
+  "candidate_source_sha256": "a98fe2f95d0ef283f816391e99956e8957d2809fa111472f4dd384b15ffc56fc",
+  "diagnostics": {
+    "unmerged": 7,
+    "repeated_issue_rows": 0,
+    "repeated_pr_rows": 0,
+    "known_frontier_pilot_cases": 2,
+    "provisional_reverse_id_joins": 1
+  },
+  "identifier_corrections": [
+    {
+      "canonical_pr_id": 20717,
+      "canonical_issue_id": 20055,
+      "workbook_pr_id": 20055,
+      "workbook_issue_id": 20717,
+      "pull_title": "Added resources for albert architecture",
+      "issue_title": "Model resources contribution",
+      "source_hashes": {
+        "agent-environment/campaign-v2/reference/pulls/20717.json": "78bf20b7ec0437d65d03d22eb7140c890f27cdd7fab0d157c289f9f5d3f32515",
+        "agent-environment/campaign-v2/reference/issues/20055.json": "b4c3289cbb1d7a2637b958ef4100376907fe9dd3e30e7ad374fa2c8bb789f3b7"
+      }
+    },
+    {
+      "canonical_pr_id": 29486,
+      "canonical_issue_id": 29475,
+      "workbook_pr_id": 29475,
+      "workbook_issue_id": 29486,
+      "pull_title": "[pipeline] allow fp16/bf16 inputs on cpu",
+      "issue_title": "Whisper Inference in BF16 precision.",
+      "source_hashes": {
+        "agent-environment/campaign-v2/reference/pulls/29486.json": "b846276ad92709c594f07b614fd440059f0064f27b45bad983789cec69bdaf5f",
+        "agent-environment/campaign-v2/reference/issues/29475.json": "a4b882f5f4b7c1e2cad6e6f474180600f5873341efbf3536a1bc985537336a98"
+      }
+    },
+    {
+      "canonical_pr_id": 22232,
+      "canonical_issue_id": 22222,
+      "workbook_pr_id": 22222,
+      "workbook_issue_id": 22232,
+      "pull_title": "Fix llama_tokenizer",
+      "issue_title": "ValueError: Tokenizer class LLaMATokenizer does not exist or is not currently imported.",
+      "source_hashes": {
+        "agent-environment/campaign-v2/reference/pulls/22232.json": "b00ffeb8827c5ffb0782727b34b6ca1b74bf6acda1056942c76b1cab13e8b7c0",
+        "agent-environment/campaign-v2/reference/issues/22222.json": "6a05f0623a87931cca0365748d56fce4e161789a4807057d193ea1f0b2d48efa"
+      }
+    }
+  ],
+  "duplicate_policy": "Original pairs retained; realized sample has unique PR and issue IDs; no rerolling",
+  "prior_exposure_policy": "Retain random selection; flag known pilot cases and generate fresh attempts without prior outputs",
+  "known_selected_frontier_pilot_cases": [
+    "pair-003-pr-13888-issue-13881",
+    "pair-004-pr-11569-issue-11555"
+  ],
+  "records": [
+    {
+      "case_id": "pair-003-pr-13888-issue-13881",
+      "pr_id": 13888,
+      "issue_id": 13881,
+      "workbook_ids_reversed": false,
+      "final_label": "Exact",
+      "merge_status": "Merged",
+      "eligible": true,
+      "eligibility_reason": "ready",
+      "known_frontier_pilot_case": true
+    },
+    {
+      "case_id": "pair-004-pr-11569-issue-11555",
+      "pr_id": 11569,
+      "issue_id": 11555,
+      "workbook_ids_reversed": false,
+      "final_label": "Exact",
+      "merge_status": "Merged",
+      "eligible": true,
+      "eligibility_reason": "ready",
+      "known_frontier_pilot_case": true
+    },
+    {
+      "case_id": "pair-005-pr-15482-issue-15474",
+      "pr_id": 15482,
+      "issue_id": 15474,
+      "workbook_ids_reversed": false,
+      "final_label": "Exact",
+      "merge_status": "Merged",
+      "eligible": true,
+      "eligibility_reason": "ready",
+      "known_frontier_pilot_case": false
+    },
+    {
+      "case_id": "pair-006-pr-18069-issue-15411",
+      "pr_id": 18069,
+      "issue_id": 15411,
+      "workbook_ids_reversed": false,
+      "final_label": "Exact",
+      "merge_status": "Merged",
+      "eligible": true,
+      "eligibility_reason": "ready",
+      "known_frontier_pilot_case": false
+    },
+    {
+      "case_id": "pair-010-pr-11524-issue-11518",
+      "pr_id": 11524,
+      "issue_id": 11518,
+      "workbook_ids_reversed": false,
+      "final_label": "Exact",
+      "merge_status": "Merged",
+      "eligible": true,
+      "eligibility_reason": "ready",
+      "known_frontier_pilot_case": false
+    },
+    {
+      "case_id": "pair-011-pr-11994-issue-11992",
+      "pr_id": 11994,
+      "issue_id": 11992,
+      "workbook_ids_reversed": false,
+      "final_label": "Tangling",
+      "merge_status": "Merged",
+      "eligible": true,
+      "eligibility_reason": "ready",
+      "known_frontier_pilot_case": false
+    },
+    {
+      "case_id": "pair-013-pr-3100-issue-2893",
+      "pr_id": 3100,
+      "issue_id": 2893,
+      "workbook_ids_reversed": false,
+      "final_label": "Exact",
+      "merge_status": "Merged",
+      "eligible": true,
+      "eligibility_reason": "ready",
+      "known_frontier_pilot_case": false
+    },
+    {
+      "case_id": "pair-023-pr-17064-issue-16059",
+      "pr_id": 17064,
+      "issue_id": 16059,
+      "workbook_ids_reversed": false,
+      "final_label": "Tangling",
+      "merge_status": "Merged",
+      "eligible": true,
+      "eligibility_reason": "ready",
+      "known_frontier_pilot_case": false
+    },
+    {
+      "case_id": "pair-024-pr-23156-issue-20053",
+      "pr_id": 23156,
+      "issue_id": 20053,
+      "workbook_ids_reversed": false,
+      "final_label": "Exact",
+      "merge_status": "Merged",
+      "eligible": true,
+      "eligibility_reason": "ready",
+      "known_frontier_pilot_case": false
+    },
+    {
+      "case_id": "pair-025-pr-24324-issue-23798",
+      "pr_id": 24324,
+      "issue_id": 23798,
+      "workbook_ids_reversed": false,
+      "final_label": "Exact",
+      "merge_status": "Merged",
+      "eligible": true,
+      "eligibility_reason": "ready",
+      "known_frontier_pilot_case": false
+    },
+    {
+      "case_id": "pair-026-pr-6847-issue-6720",
+      "pr_id": 6847,
+      "issue_id": 6720,
+      "workbook_ids_reversed": false,
+      "final_label": "Exact",
+      "merge_status": "Merged",
+      "eligible": true,
+      "eligibility_reason": "ready",
+      "known_frontier_pilot_case": false
+    },
+    {
+      "case_id": "pair-027-pr-9673-issue-9653",
+      "pr_id": 9673,
+      "issue_id": 9653,
+      "workbook_ids_reversed": false,
+      "final_label": "Exact",
+      "merge_status": "Merged",
+      "eligible": true,
+      "eligibility_reason": "ready",
+      "known_frontier_pilot_case": false
+    },
+    {
+      "case_id": "pair-034-pr-13824-issue-13663",
+      "pr_id": 13824,
+      "issue_id": 13663,
+      "workbook_ids_reversed": false,
+      "final_label": "Tangling",
+      "merge_status": "Merged",
+      "eligible": true,
+      "eligibility_reason": "ready",
+      "known_frontier_pilot_case": false
+    },
+    {
+      "case_id": "pair-036-pr-7947-issue-7745",
+      "pr_id": 7947,
+      "issue_id": 7745,
+      "workbook_ids_reversed": false,
+      "final_label": "Exact",
+      "merge_status": "Merged",
+      "eligible": true,
+      "eligibility_reason": "ready",
+      "known_frontier_pilot_case": false
+    },
+    {
+      "case_id": "pair-040-pr-2955-issue-2940",
+      "pr_id": 2955,
+      "issue_id": 2940,
+      "workbook_ids_reversed": false,
+      "final_label": "Exact",
+      "merge_status": "Merged",
+      "eligible": true,
+      "eligibility_reason": "ready",
+      "known_frontier_pilot_case": false
+    },
+    {
+      "case_id": "pair-043-pr-18419-issue-17537",
+      "pr_id": 18419,
+      "issue_id": 17537,
+      "workbook_ids_reversed": false,
+      "final_label": "Exact",
+      "merge_status": "Merged",
+      "eligible": true,
+      "eligibility_reason": "ready",
+      "known_frontier_pilot_case": false
+    },
+    {
+      "case_id": "pair-044-pr-5141-issue-5139",
+      "pr_id": 5141,
+      "issue_id": 5139,
+      "workbook_ids_reversed": false,
+      "final_label": "Exact",
+      "merge_status": "Merged",
+      "eligible": true,
+      "eligibility_reason": "ready",
+      "known_frontier_pilot_case": false
+    },
+    {
+      "case_id": "pair-047-pr-29544-issue-27650",
+      "pr_id": 29544,
+      "issue_id": 27650,
+      "workbook_ids_reversed": false,
+      "final_label": "Exact",
+      "merge_status": "Merged",
+      "eligible": true,
+      "eligibility_reason": "ready",
+      "known_frontier_pilot_case": false
+    },
+    {
+      "case_id": "pair-048-pr-11764-issue-10459",
+      "pr_id": 11764,
+      "issue_id": 10459,
+      "workbook_ids_reversed": false,
+      "final_label": "Tangling",
+      "merge_status": "Merged",
+      "eligible": true,
+      "eligibility_reason": "ready",
+      "known_frontier_pilot_case": false
+    },
+    {
+      "case_id": "pair-049-pr-17656-issue-17649",
+      "pr_id": 17656,
+      "issue_id": 17649,
+      "workbook_ids_reversed": false,
+      "final_label": "Exact",
+      "merge_status": "Merged",
+      "eligible": true,
+      "eligibility_reason": "ready",
+      "known_frontier_pilot_case": false
+    },
+    {
+      "case_id": "pair-051-pr-14636-issue-13721",
+      "pr_id": 14636,
+      "issue_id": 13721,
+      "workbook_ids_reversed": false,
+      "final_label": "Exact",
+      "merge_status": "Merged",
+      "eligible": true,
+      "eligibility_reason": "ready",
+      "known_frontier_pilot_case": false
+    },
+    {
+      "case_id": "pair-054-pr-17306-issue-17215",
+      "pr_id": 17306,
+      "issue_id": 17215,
+      "workbook_ids_reversed": false,
+      "final_label": "Tangling",
+      "merge_status": "Merged",
+      "eligible": true,
+      "eligibility_reason": "ready",
+      "known_frontier_pilot_case": false
+    },
+    {
+      "case_id": "pair-067-pr-31082-issue-31077",
+      "pr_id": 31082,
+      "issue_id": 31077,
+      "workbook_ids_reversed": false,
+      "final_label": "Exact",
+      "merge_status": "Merged",
+      "eligible": true,
+      "eligibility_reason": "ready",
+      "known_frontier_pilot_case": false
+    },
+    {
+      "case_id": "pair-073-pr-10703-issue-10258",
+      "pr_id": 10703,
+      "issue_id": 10258,
+      "workbook_ids_reversed": false,
+      "final_label": "Tangling",
+      "merge_status": "Merged",
+      "eligible": true,
+      "eligibility_reason": "ready",
+      "known_frontier_pilot_case": false
+    },
+    {
+      "case_id": "pair-078-pr-29000-issue-28999",
+      "pr_id": 29000,
+      "issue_id": 28999,
+      "workbook_ids_reversed": false,
+      "final_label": "Exact",
+      "merge_status": "Merged",
+      "eligible": true,
+      "eligibility_reason": "ready",
+      "known_frontier_pilot_case": false
+    },
+    {
+      "case_id": "pair-079-pr-12816-issue-12815",
+      "pr_id": 12816,
+      "issue_id": 12815,
+      "workbook_ids_reversed": false,
+      "final_label": "Missing",
+      "merge_status": "Merged",
+      "eligible": true,
+      "eligibility_reason": "ready",
+      "known_frontier_pilot_case": false
+    },
+    {
+      "case_id": "pair-081-pr-19191-issue-19079",
+      "pr_id": 19191,
+      "issue_id": 19079,
+      "workbook_ids_reversed": false,
+      "final_label": "Exact",
+      "merge_status": "Merged",
+      "eligible": true,
+      "eligibility_reason": "ready",
+      "known_frontier_pilot_case": false
+    },
+    {
+      "case_id": "pair-082-pr-28051-issue-27917",
+      "pr_id": 28051,
+      "issue_id": 27917,
+      "workbook_ids_reversed": false,
+      "final_label": "Exact",
+      "merge_status": "Merged",
+      "eligible": true,
+      "eligibility_reason": "ready",
+      "known_frontier_pilot_case": false
+    },
+    {
+      "case_id": "pair-085-pr-12562-issue-12479",
+      "pr_id": 12562,
+      "issue_id": 12479,
+      "workbook_ids_reversed": false,
+      "final_label": "Exact",
+      "merge_status": "Merged",
+      "eligible": true,
+      "eligibility_reason": "ready",
+      "known_frontier_pilot_case": false
+    },
+    {
+      "case_id": "pair-089-pr-12803-issue-12790",
+      "pr_id": 12803,
+      "issue_id": 12790,
+      "workbook_ids_reversed": false,
+      "final_label": "Exact",
+      "merge_status": "Merged",
+      "eligible": true,
+      "eligibility_reason": "ready",
+      "known_frontier_pilot_case": false
+    },
+    {
+      "case_id": "pair-090-pr-22040-issue-22037",
+      "pr_id": 22040,
+      "issue_id": 22037,
+      "workbook_ids_reversed": false,
+      "final_label": "Exact",
+      "merge_status": "Merged",
+      "eligible": true,
+      "eligibility_reason": "ready",
+      "known_frontier_pilot_case": false
+    },
+    {
+      "case_id": "pair-091-pr-19287-issue-19283",
+      "pr_id": 19287,
+      "issue_id": 19283,
+      "workbook_ids_reversed": false,
+      "final_label": "Tangling",
+      "merge_status": "Merged",
+      "eligible": true,
+      "eligibility_reason": "ready",
+      "known_frontier_pilot_case": false
+    },
+    {
+      "case_id": "pair-093-pr-22032-issue-22009",
+      "pr_id": 22032,
+      "issue_id": 22009,
+      "workbook_ids_reversed": false,
+      "final_label": "Tangling",
+      "merge_status": "Merged",
+      "eligible": true,
+      "eligibility_reason": "ready",
+      "known_frontier_pilot_case": false
+    },
+    {
+      "case_id": "pair-094-pr-25932-issue-25537",
+      "pr_id": 25932,
+      "issue_id": 25537,
+      "workbook_ids_reversed": false,
+      "final_label": "Exact",
+      "merge_status": "Merged",
+      "eligible": true,
+      "eligibility_reason": "ready",
+      "known_frontier_pilot_case": false
+    },
+    {
+      "case_id": "pair-099-pr-11846-issue-11831",
+      "pr_id": 11846,
+      "issue_id": 11831,
+      "workbook_ids_reversed": false,
+      "final_label": "Exact",
+      "merge_status": "Merged",
+      "eligible": true,
+      "eligibility_reason": "ready",
+      "known_frontier_pilot_case": false
+    },
+    {
+      "case_id": "pair-100-pr-8881-issue-8864",
+      "pr_id": 8881,
+      "issue_id": 8864,
+      "workbook_ids_reversed": false,
+      "final_label": "Exact",
+      "merge_status": "Merged",
+      "eligible": true,
+      "eligibility_reason": "ready",
+      "known_frontier_pilot_case": false
+    },
+    {
+      "case_id": "pair-102-pr-24238-issue-24104",
+      "pr_id": 24238,
+      "issue_id": 24104,
+      "workbook_ids_reversed": false,
+      "final_label": "Exact",
+      "merge_status": "Merged",
+      "eligible": true,
+      "eligibility_reason": "ready",
+      "known_frontier_pilot_case": false
+    },
+    {
+      "case_id": "pair-111-pr-3776-issue-3564",
+      "pr_id": 3776,
+      "issue_id": 3564,
+      "workbook_ids_reversed": false,
+      "final_label": "Exact",
+      "merge_status": "Merged",
+      "eligible": true,
+      "eligibility_reason": "ready",
+      "known_frontier_pilot_case": false
+    },
+    {
+      "case_id": "pair-112-pr-11785-issue-11780",
+      "pr_id": 11785,
+      "issue_id": 11780,
+      "workbook_ids_reversed": false,
+      "final_label": "Exact",
+      "merge_status": "Merged",
+      "eligible": true,
+      "eligibility_reason": "ready",
+      "known_frontier_pilot_case": false
+    },
+    {
+      "case_id": "pair-116-pr-12561-issue-12499",
+      "pr_id": 12561,
+      "issue_id": 12499,
+      "workbook_ids_reversed": false,
+      "final_label": "Exact",
+      "merge_status": "Merged",
+      "eligible": true,
+      "eligibility_reason": "ready",
+      "known_frontier_pilot_case": false
+    },
+    {
+      "case_id": "pair-121-pr-21198-issue-21179",
+      "pr_id": 21198,
+      "issue_id": 21179,
+      "workbook_ids_reversed": false,
+      "final_label": "Exact",
+      "merge_status": "Merged",
+      "eligible": true,
+      "eligibility_reason": "ready",
+      "known_frontier_pilot_case": false
+    },
+    {
+      "case_id": "pair-124-pr-19750-issue-19738",
+      "pr_id": 19750,
+      "issue_id": 19738,
+      "workbook_ids_reversed": false,
+      "final_label": "Exact",
+      "merge_status": "Merged",
+      "eligible": true,
+      "eligibility_reason": "ready",
+      "known_frontier_pilot_case": false
+    },
+    {
+      "case_id": "pair-125-pr-17162-issue-17161",
+      "pr_id": 17162,
+      "issue_id": 17161,
+      "workbook_ids_reversed": false,
+      "final_label": "Exact",
+      "merge_status": "Merged",
+      "eligible": true,
+      "eligibility_reason": "ready",
+      "known_frontier_pilot_case": false
+    },
+    {
+      "case_id": "pair-131-pr-8324-issue-7398",
+      "pr_id": 8324,
+      "issue_id": 7398,
+      "workbook_ids_reversed": false,
+      "final_label": "Exact",
+      "merge_status": "Merged",
+      "eligible": true,
+      "eligibility_reason": "ready",
+      "known_frontier_pilot_case": false
+    },
+    {
+      "case_id": "pair-132-pr-31254-issue-31251",
+      "pr_id": 31254,
+      "issue_id": 31251,
+      "workbook_ids_reversed": false,
+      "final_label": "Exact",
+      "merge_status": "Merged",
+      "eligible": true,
+      "eligibility_reason": "ready",
+      "known_frontier_pilot_case": false
+    },
+    {
+      "case_id": "pair-135-pr-20043-issue-19959",
+      "pr_id": 20043,
+      "issue_id": 19959,
+      "workbook_ids_reversed": false,
+      "final_label": "Exact",
+      "merge_status": "Merged",
+      "eligible": true,
+      "eligibility_reason": "ready",
+      "known_frontier_pilot_case": false
+    },
+    {
+      "case_id": "pair-138-pr-14857-issue-14840",
+      "pr_id": 14857,
+      "issue_id": 14840,
+      "workbook_ids_reversed": false,
+      "final_label": "Exact",
+      "merge_status": "Merged",
+      "eligible": true,
+      "eligibility_reason": "ready",
+      "known_frontier_pilot_case": false
+    },
+    {
+      "case_id": "pair-139-pr-26782-issue-26638",
+      "pr_id": 26782,
+      "issue_id": 26638,
+      "workbook_ids_reversed": false,
+      "final_label": "Missing",
+      "merge_status": "Merged",
+      "eligible": true,
+      "eligibility_reason": "ready",
+      "known_frontier_pilot_case": false
+    },
+    {
+      "case_id": "pair-140-pr-19725-issue-19487",
+      "pr_id": 19725,
+      "issue_id": 19487,
+      "workbook_ids_reversed": false,
+      "final_label": "Missing",
+      "merge_status": "Merged",
+      "eligible": true,
+      "eligibility_reason": "ready",
+      "known_frontier_pilot_case": false
+    },
+    {
+      "case_id": "pair-145-pr-24422-issue-24135",
+      "pr_id": 24422,
+      "issue_id": 24135,
+      "workbook_ids_reversed": false,
+      "final_label": "Exact",
+      "merge_status": "Merged",
+      "eligible": true,
+      "eligibility_reason": "ready",
+      "known_frontier_pilot_case": false
+    },
+    {
+      "case_id": "pair-152-pr-15019-issue-14449",
+      "pr_id": 15019,
+      "issue_id": 14449,
+      "workbook_ids_reversed": false,
+      "final_label": "Exact",
+      "merge_status": "Merged",
+      "eligible": true,
+      "eligibility_reason": "ready",
+      "known_frontier_pilot_case": false
+    },
+    {
+      "case_id": "pair-158-pr-5558-issue-5482",
+      "pr_id": 5558,
+      "issue_id": 5482,
+      "workbook_ids_reversed": false,
+      "final_label": "Tangling",
+      "merge_status": "Merged",
+      "eligible": true,
+      "eligibility_reason": "ready",
+      "known_frontier_pilot_case": false
+    },
+    {
+      "case_id": "pair-161-pr-6735-issue-6319",
+      "pr_id": 6735,
+      "issue_id": 6319,
+      "workbook_ids_reversed": false,
+      "final_label": "Tangling",
+      "merge_status": "Merged",
+      "eligible": true,
+      "eligibility_reason": "ready",
+      "known_frontier_pilot_case": false
+    },
+    {
+      "case_id": "pair-164-pr-13617-issue-13581",
+      "pr_id": 13617,
+      "issue_id": 13581,
+      "workbook_ids_reversed": false,
+      "final_label": "Missing",
+      "merge_status": "Unmerged",
+      "eligible": true,
+      "eligibility_reason": "ready",
+      "known_frontier_pilot_case": false
+    },
+    {
+      "case_id": "pair-170-pr-10956-issue-10819",
+      "pr_id": 10956,
+      "issue_id": 10819,
+      "workbook_ids_reversed": false,
+      "final_label": "Missing",
+      "merge_status": "Unmerged",
+      "eligible": true,
+      "eligibility_reason": "ready",
+      "known_frontier_pilot_case": false
+    },
+    {
+      "case_id": "pair-171-pr-18601-issue-18436",
+      "pr_id": 18601,
+      "issue_id": 18436,
+      "workbook_ids_reversed": false,
+      "final_label": "Missing",
+      "merge_status": "Unmerged",
+      "eligible": true,
+      "eligibility_reason": "ready",
+      "known_frontier_pilot_case": false
+    },
+    {
+      "case_id": "pair-173-pr-17190-issue-17128",
+      "pr_id": 17190,
+      "issue_id": 17128,
+      "workbook_ids_reversed": false,
+      "final_label": "Missing",
+      "merge_status": "Unmerged",
+      "eligible": true,
+      "eligibility_reason": "ready",
+      "known_frontier_pilot_case": false
+    },
+    {
+      "case_id": "pair-175-pr-24035-issue-23980",
+      "pr_id": 24035,
+      "issue_id": 23980,
+      "workbook_ids_reversed": false,
+      "final_label": "Exact",
+      "merge_status": "Unmerged",
+      "eligible": true,
+      "eligibility_reason": "ready",
+      "known_frontier_pilot_case": false
+    },
+    {
+      "case_id": "pair-178-pr-25670-issue-25669",
+      "pr_id": 25670,
+      "issue_id": 25669,
+      "workbook_ids_reversed": false,
+      "final_label": "Missing and Tangling",
+      "merge_status": "Unmerged",
+      "eligible": true,
+      "eligibility_reason": "ready",
+      "known_frontier_pilot_case": false
+    },
+    {
+      "case_id": "pair-187-pr-29486-issue-29475",
+      "pr_id": 29486,
+      "issue_id": 29475,
+      "workbook_ids_reversed": true,
+      "final_label": "Missing",
+      "merge_status": "Unmerged",
+      "eligible": true,
+      "eligibility_reason": "ready",
+      "known_frontier_pilot_case": false
+    }
+  ]
+}

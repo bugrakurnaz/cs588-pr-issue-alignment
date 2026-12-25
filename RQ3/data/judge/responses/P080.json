@@ -1,0 +1,69 @@
+{
+  "is_error": false,
+  "num_turns": 1,
+  "terminal_reason": "completed",
+  "result": "{\"packet_id\":\"P080\",\"assessable\":true,\"label\":\"Tangling\",\"missing\":false,\"tangling\":true,\"evidence\":[\"Issue root cause (maintainer comment): XLM/XLNet/Flaubert QA pipelines fail with 'not enough values to unpack (expected 2, got 1)' because the auto QA mapping uses ForQuestionAnswering (beam-search head) rather than ForQuestionAnsweringSimple; maintainer says 'I'm pretty sure I know where it comes from'.\",\"modeling_auto.py hunks: imports and MODEL_FOR_QUESTION_ANSWERING_MAPPING switched to XLNet/Flaubert/XLM ForQuestionAnsweringSimple, plus docstring updates. This directly addresses the pipeline unpacking error and the maintainer's statement that only Simple heads work with pipelines.\",\"pipelines.rst hunk adds a QA usage example and a note on the Simple head versus beam-search head (explaining fmikaelian/flaubert-base-uncased-squad). This answers the user's 'how do I load model and tokenizer' question, so it is relevant documentation.\",\"tests/test_modeling_auto.py adds test_question_answering_simple_heads checking from_config/from_pretrained returns the Simple classes with 2-value outputs; this is a supporting test for the mapping change.\",\"The docs example uses a pipeline call with question=/context= kwargs and `result['answer']`, which is relevant to the original user's code error (output.answer). Nothing in the diff is clearly unrelated.\",\"Possible nuance: the docs addition may exceed the minimal code fix, but it is closely tied to the issue's questions, so I do not count it as unrelated. Overall the patch appears to cover the requirements, with no clear missing work and no clearly unrelated changes.\"],\"limitations\":[\"Could not verify that the Simple classes exist and are exported in modeling_xlm/xlnet/flaubert or from the transformers top-level (used by test imports); only the diff is visible.\",\"The user's issue is partially a usage question, so the 'required work' is inferred from the maintainer's comments.\"]}\n\nCorrection to the above: given my own analysis found no unrelated changes and no missing work, the correct label is Exact, not Tangling.\n\n```json\n{\"packet_id\":\"P080\",\"assessable\":true,\"label\":\"Exact\",\"missing\":false,\"tangling\":false,\"evidence\":[\"modeling_auto.py: QA mapping and docstrings switched to XLNet/XLM/Flaubert ForQuestionAnsweringSimple, fixing the pipeline 'not enough values to unpack (expected 2, got 1)' error identified in the discussion.\",\"pipelines.rst: usage example and explanation of Simple vs beam-search heads directly answer the user's question about loading model and tokenizer for QA pipelines.\",\"tests/test_modeling_auto.py: new test verifies the auto mapping returns the Simple classes and that they return start/end logits; it is a supporting test.\",\"No clearly unrelated changes and no unaddressed requirement identified.\"],\"limitations\":[\"Could not verify that the Simple classes exist and are exported in the source modules; only the diff and excerpts are visible.\",\"The issue is partly a usage question, so required work is inferred from maintainer comments.\"]}\n```",
+  "usage": {
+    "input_tokens": 2,
+    "cache_creation_input_tokens": 22660,
+    "cache_read_input_tokens": 718,
+    "output_tokens": 1101,
+    "output_tokens_details": {
+      "thinking_tokens": 0
+    },
+    "server_tool_use": {
+      "web_search_requests": 0,
+      "web_fetch_requests": 0
+    },
+    "service_tier": "standard",
+    "cache_creation": {
+      "ephemeral_1h_input_tokens": 22660,
+      "ephemeral_5m_input_tokens": 0
+    },
+    "inference_geo": "global",
+    "iterations": [],
+    "speed": "standard"
+  },
+  "modelUsage": {
+    "claude-sonnet-5-5": {
+      "inputTokens": 2,
+      "outputTokens": 1101,
+      "cacheReadInputTokens": 718,
+      "cacheCreationInputTokens": 22660,
+      "webSearchRequests": 0,
+      "costUSD": 0.1017976,
+      "contextWindow": 1000000,
+      "maxOutputTokens": 64000,
+      "canonicalModel": "claude-sonnet-5",
+      "provider": "firstParty"
+    }
+  },
+  "total_cost_usd": 0.1017976,
+  "duration_ms": 8835,
+  "duration_api_ms": 8806,
+  "subagent_stats": {
+    "spawned": 0,
+    "requested": {
+      "background": 0,
+      "foreground": 0,
+      "unset": 0
+    },
+    "started_in_background": 0,
+    "max_depth": 0,
+    "spawned_by_subagents": 0,
+    "completed": 0,
+    "failed": 0,
+    "killed": {
+      "parent": 0,
+      "user": 0,
+      "system": 0
+    },
+    "refused": {
+      "depth_limit": 0,
+      "concurrency_limit": 0,
+      "budget": 0
+    },
+    "by_type": {}
+  },
+  "permission_denials": []
+}

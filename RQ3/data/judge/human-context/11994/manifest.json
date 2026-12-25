@@ -1,0 +1,24 @@
+{
+  "pr": "11994",
+  "case": "pair-011-pr-11994-issue-11992",
+  "actual_diff_base": "32290d87f6e1550cf251e318b9543dd1fdf54fd2",
+  "ai_generation_base": "43f46aa7fdd75e51b4a884a6c0f00b5d9a0aae8b",
+  "compare_url": "https://api.github.com/repos/huggingface/transformers/compare/32290d87f6e1550cf251e318b9543dd1fdf54fd2...314f10d4b559fcd2dac96b6884996b37520e5849",
+  "files": [
+    {
+      "path": "src/transformers/models/clip/feature_extraction_clip.py",
+      "url": "https://raw.githubusercontent.com/huggingface/transformers/32290d87f6e1550cf251e318b9543dd1fdf54fd2/src/transformers/models/clip/feature_extraction_clip.py",
+      "git_blob_sha1": "d28252625356f91702b4f4ea79ff9dd68f4f5657",
+      "diff_old_blob_prefix": "d28252625356",
+      "sha256": "696b94e65681741f86a012f6f41ebea0f018e29ce8be007a225136da4a3fe5c1"
+    },
+    {
+      "path": "tests/test_modeling_clip.py",
+      "url": "https://raw.githubusercontent.com/huggingface/transformers/32290d87f6e1550cf251e318b9543dd1fdf54fd2/tests/test_modeling_clip.py",
+      "git_blob_sha1": "8dc0ab214c14669608570832093a0dee1d59dac3",
+      "diff_old_blob_prefix": "8dc0ab214c14",
+      "sha256": "5fea95341ddefda95f53aeefb37f4537c2f0d949b2a6160fd0afe1377eac65fe"
+    }
+  ],
+  "note": "Authentic human net diff context; no patch changed or fuzzy application allowed"
+}

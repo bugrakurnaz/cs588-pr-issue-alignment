@@ -1,0 +1,14 @@
+{
+  "human_pr_final_label": {
+    "Tangling": 10,
+    "Exact": 41,
+    "Missing": 8,
+    "Tangling + Missing": 1
+  },
+  "generated_pr_final_label": {
+    "Exact": 48,
+    "Missing": 7,
+    "Tangling + Missing": 2,
+    "Tangling": 3
+  }
+}

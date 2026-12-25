@@ -1,0 +1,30 @@
+{
+  "packet_id": "P171",
+  "status": "labeled",
+  "assessment": {
+    "packet_id": "P171",
+    "assessable": true,
+    "label": "Exact",
+    "missing": false,
+    "tangling": false,
+    "evidence": [
+      "Issue: AutoModelForMaskedLM and the fill-mask pipeline raise ValueError for MBartConfig (BARThez model); the maintainers' later comments accept that the inference API and pipeline need to work for this model.",
+      "Patch: the single hunk in modeling_auto.py adds (MBartConfig, MBartForConditionalGeneration) to MODEL_FOR_MASKED_LM_MAPPING, which directly removes the 'Unrecognized configuration class MBartConfig' error for AutoModelForMaskedLM and the fill-mask pipeline.",
+      "The mapping mirrors the existing (BartConfig, BartForConditionalGeneration) entry, and MBartConfig and MBartForConditionalGeneration are already imported and used in the seq2seq mapping, so no extra import is needed.",
+      "No unrelated changes. The earlier suggestion to fix the Hub config's architecture field is not a code change in this repository, so it is not missing."
+    ],
+    "limitations": [
+      "Runtime behaviour was not executed. Fill-mask output quality for BARThez was not verified.",
+      "The first maintainer comments argued MBart should not work with AutoModelForMaskedLM, but the later comments about the inference API and pipeline make the mapping addition a reasonable resolution."
+    ]
+  },
+  "attempt": "attempts/P171/20261221-232532",
+  "recorded_at": "2026-12-21T20:25:37.080026+00:00",
+  "parsing": {
+    "policy": "last complete assessment JSON within the same single response",
+    "complete_assessment_objects": 1,
+    "selected_start": 0,
+    "selected_end": 1251,
+    "raw_response_preserved": true
+  }
+}

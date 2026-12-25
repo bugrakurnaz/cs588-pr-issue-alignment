@@ -1,0 +1,31 @@
+{
+  "case_id": "pair-099-pr-11846-issue-11831",
+  "dataset_index": 99,
+  "pr_id": 11846,
+  "issue_id": 11831,
+  "repository": "huggingface/transformers",
+  "metadata_status": "ready",
+  "development_candidate": false,
+  "base_commit": "f58060415761e24a31506bde929edea36b890dd4",
+  "base_commit_date": "2021-05-24T10:41:10.000+01:00",
+  "pr_opened_at": "2021-05-24T13:20:44Z",
+  "issue_created_at": "2021-05-23T05:30:08Z",
+  "eligible_for_generation": true,
+  "eligibility_reason": "ready",
+  "temporal_flags": {
+    "base_after_pr_open": false,
+    "archived_issue_body_asof_unverified": true,
+    "pre_pr_discussion_incomplete": false,
+    "excluded_later_edited_comments": [],
+    "archived_issue_body_references_human_pr": false
+  },
+  "agent_input": {
+    "issue_title": "[docs] XLnet reference link bug in description of past_index Parameter of TrainingArguments ",
+    "issue_body": "XLnet reference link bug in description of past_index Parameter of TrainingArguments \r\nlink to the doc: https://huggingface.co/transformers/main_classes/trainer.html#transformers.TrainingArguments\r\n\r\n**current description:** Some models like TransformerXL or **:doc`XLNet <../model_doc/xlnet>`** can make use of the past hidden states for their predictions. If this argument is set to a positive int, the Trainer will use the corresponding output (usually index 2) as the past state and feed it to the model at the next training step under the keyword argument mems.\r\n\r\n**expected description:** Some models like TransformerXL or **XLNet** can make use of the past hidden states for their predictions. If this argument is set to a positive int, the Trainer will use the corresponding output (usually index 2) as the past state and feed it to the model at the next training step under the keyword argument mems.\r\n\r\n## Environment info\r\nNot required\r\n<!-- You can run the command `transformers-cli env` and copy-and-paste its output below.\r\n     Don't forget to fill out the missing fields in that output! -->\r\n\r\n### Who can help\r\n@sgugger\r\n<!-- Your issue will be replied to more quickly if you can figure out the right person to tag with @\r\n If you know how to use git blame, that is the easiest way, otherwise, here is a rough guide of **who to tag**.\r\n Please tag fewer than 3 people.\r\n",
+    "pre_pr_comments": []
+  },
+  "source_urls": {
+    "pull": "https://github.com/huggingface/transformers/pull/11846",
+    "issue": "https://github.com/huggingface/transformers/issues/11831"
+  }
+}

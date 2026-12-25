@@ -1,0 +1,4 @@
+{
+  "returncode": 2,
+  "output": "src/transformers/dependency_versions_check.py:21: new blank line at EOF.\n"
+}

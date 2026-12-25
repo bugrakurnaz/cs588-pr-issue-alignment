@@ -1,0 +1,22 @@
+{
+  "packet_id": "P005",
+  "status": "labeled",
+  "assessment": {
+    "packet_id": "P005",
+    "assessable": true,
+    "label": "Exact",
+    "missing": false,
+    "tangling": false,
+    "evidence": [
+      "Issue requests rewrite_logs() map test_-prefixed keys to test/ instead of train/test_*; patch adds test_prefix, test_prefix_len and an elif branch in src/transformers/integrations.py producing \"test/\" + k[test_prefix_len:], matching the issue's proposed code.",
+      "eval_ and default train/ behavior is preserved, as the issue intends.",
+      "The added docstring only documents the change and is not unrelated; no other files or logic are modified."
+    ],
+    "limitations": [
+      "No tests were added, but the issue did not request any.",
+      "rewrite_logs callers were not visible in the excerpt; runtime behavior was not verified."
+    ]
+  },
+  "attempt": "attempts/P005/20261221-222330",
+  "recorded_at": "2026-12-21T19:23:34.080015+00:00"
+}

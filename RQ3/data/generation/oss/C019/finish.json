@@ -1,0 +1,6 @@
+{
+  "description": "Added lightweight CPU inference test for Mask2Former to catch slowdown regressions. Skips if transformers not available or GPU present, uses local download only. ",
+  "limitations": "Requires internet for initial model download; test may fail offline. No GPU support to keep lightweight.",
+  "tests": "pytest -q tests/test_mask2former_inference.py",
+  "title": "Add Mask2Former inference performance test"
+}

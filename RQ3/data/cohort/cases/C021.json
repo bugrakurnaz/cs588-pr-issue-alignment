@@ -1,0 +1,31 @@
+{
+  "case_id": "pair-116-pr-12561-issue-12499",
+  "dataset_index": 116,
+  "pr_id": 12561,
+  "issue_id": 12499,
+  "repository": "huggingface/transformers",
+  "metadata_status": "ready",
+  "development_candidate": false,
+  "base_commit": "1d6623c6a25f9c1be3af36ffdcc3b0e0d3848999",
+  "base_commit_date": "2021-07-07T09:05:44.000-04:00",
+  "pr_opened_at": "2021-07-07T14:18:06Z",
+  "issue_created_at": "2021-07-05T03:36:23Z",
+  "eligible_for_generation": true,
+  "eligibility_reason": "ready",
+  "temporal_flags": {
+    "base_after_pr_open": false,
+    "archived_issue_body_asof_unverified": true,
+    "pre_pr_discussion_incomplete": false,
+    "excluded_later_edited_comments": [],
+    "archived_issue_body_references_human_pr": false
+  },
+  "agent_input": {
+    "issue_title": "`max_steps` would not override `num_train_epochs` when training with IterableDataset",
+    "issue_body": "## Environment info\r\n\r\n- `transformers` version: 4.8.2\r\n- Platform: Linux-5.4.0-1047-azure-x86_64-with-glibc2.10\r\n- Python version: 3.8.10\r\n- PyTorch version (GPU?): 1.9.0+cu102 (True)\r\n- Tensorflow version (GPU?): not installed (NA)\r\n- Flax version (CPU?/GPU?/TPU?): not installed (NA)\r\n- Jax version: not installed\r\n- JaxLib version: not installed\r\n- Using GPU in script?: N/A\r\n- Using distributed or parallel set-up in script?: No\r\n\r\n### Who can help\r\n\r\nLibrary/trainer & Documentation: @sgugger\r\n\r\n## Information\r\n\r\nModel I am using (Bert, XLNet ...): N/A\r\n\r\nThe problem arises when using:\r\n* [ ] the official example scripts: (give details below)\r\n* [x] my own modified scripts: (give details below)\r\n\r\nThe tasks I am working on is:\r\n* [ ] an official GLUE/SQUaD task: (give the name)\r\n* [x] my own task or dataset: (give details below)\r\n\r\nIn [the documentation of Trainer](https://huggingface.co/transformers/_modules/transformers/trainer.html), it says that the `max_steps` argument in `transformers.TrainingArguments`:\r\n\r\n> If set to a positive number, the total number of training steps to perform. Overrides `num_train_epochs`.\r\n\r\nHowever, the override is not true when the dataset is an `IterableDataset`. In \r\n\r\n<https://github.com/huggingface/transformers/blob/2df63282e010ac518683252d8ddba21e58d2faf3/src/transformers/trainer.py#L1091-L1111>\r\n\r\nwhen the dataset is not an instance of `collections.abc.Sized` (aka, it does not implement `__len__()`), the `num_train_epochs` is independent with `max_steps`.\r\n\r\nAnd the default value of `num_train_epochs` is set to 3.0:\r\n\r\n<https://github.com/huggingface/transformers/blob/2df63282e010ac518683252d8ddba21e58d2faf3/src/transformers/training_args.py#L410>\r\n\r\nIt brings unexpected behavior when training models with iterable dataset and `num_train_epochs` not set (model is only trained for 3 epochs). I hope it could be clarified in documentation.\r\n\r\n## To reproduce\r\n\r\nSteps to reproduce the behavior:\r\n\r\n1. Use an `IterableDatset` as trainset. We assume that it has 1024 items and use 128 as batch size.\r\n2. Set `max_steps` to 80 (= 1024 / 128 * 10) and do not set `num_train_epochs` when instancing `TrainingArguments`, and then set trainer. \r\n3. `trainer.train()`\r\n\r\n<!-- If you have code snippets, error messages, stack traces please provide them here as well.\r\n     Important! Use code tags to correctly format your code. See https://help.github.com/en/github/writing-on-github/creating-and-highlighting-code-blocks#syntax-highlighting\r\n     Do not use screenshots, as they are hard to read and (more importantly) don't allow others to copy-and-paste your code.-->\r\n\r\nMWE:\r\n\r\n```python\r\nfrom transformers import Trainer, TrainingArguments, AutoModelForSequenceClassification\r\nimport torch\r\n\r\nclass Dataset(torch.utils.data.IterableDataset):\r\n    def __init__(self):\r\n      super(Dataset).__init__()\r\n\r\n    def __iter__(self):\r\n      for i in range(1024):\r\n        yield {\r\n          'labels': [1],\r\n          'input_ids': [100, 200, 300, 400]\r\n        }\r\n\r\ndef main():\r\n  epochs = 10\r\n  batch = 128\r\n  data_line_count = 1024\r\n  steps = int(data_line_count / batch * epochs)\r\n\r\n  model = AutoModelForSequenceClassification.from_pretrained(\"bert-base-cased-finetuned-mrpc\")\r\n\r\n  dataset = Dataset()\r\n  training_args = TrainingArguments(\r\n    output_dir='/tmp',          # output directory\r\n    max_steps=steps,\r\n    per_device_train_batch_size=batch,  # batch size per device during training\r\n    logging_dir='./logs',            # directory for storing logs\r\n  )\r\n  trainer = Trainer(\r\n    args=training_args,\r\n    model=model,\r\n    train_dataset=dataset,\r\n  )\r\n  trainer.train()\r\n\r\nif __name__ == \"__main__\":\r\n  main()\r\n```\r\n\r\n## Expected behavior\r\n\r\n<!-- A clear and concise description of what you would expect to happen. -->\r\nExpected that this model is trained for 10 epochs (80 steps), but it actually been trained for 3 epochs (24 steps).",
+    "pre_pr_comments": []
+  },
+  "source_urls": {
+    "pull": "https://github.com/huggingface/transformers/pull/12561",
+    "issue": "https://github.com/huggingface/transformers/issues/12499"
+  }
+}

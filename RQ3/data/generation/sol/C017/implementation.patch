@@ -1,0 +1,74 @@
+diff --git a/src/transformers/trainer_utils.py b/src/transformers/trainer_utils.py
+index f5baad6..cb48ea9 100644
+--- a/src/transformers/trainer_utils.py
++++ b/src/transformers/trainer_utils.py
+@@ -43,9 +43,6 @@ from .file_utils import (
+ if is_torch_available():
+     import torch
+ 
+-if is_tf_available():
+-    import tensorflow as tf
+-
+ 
+ def set_seed(seed: int):
+     """
+@@ -62,6 +59,8 @@ def set_seed(seed: int):
+         torch.cuda.manual_seed_all(seed)
+         # ^^ safe to call this function even if cuda is not available
+     if is_tf_available():
++        import tensorflow as tf
++
+         tf.random.set_seed(seed)
+ 
+ 
+diff --git a/tests/test_trainer_utils.py b/tests/test_trainer_utils.py
+index 8fe8d2e..1cd4107 100644
+--- a/tests/test_trainer_utils.py
++++ b/tests/test_trainer_utils.py
+@@ -14,6 +14,10 @@
+ # limitations under the License.
+ 
+ import copy
++import os
++import subprocess
++import sys
++import textwrap
+ import unittest
+ 
+ import numpy as np
+@@ -22,6 +26,35 @@ from transformers.file_utils import is_torch_available
+ from transformers.testing_utils import require_torch
+ 
+ 
++class TrainerUtilsImportTest(unittest.TestCase):
++    def test_training_arguments_does_not_import_tensorflow(self):
++        # Run in a fresh interpreter so previously imported frameworks cannot hide
++        # an eager import. TPU TensorFlow and torch_xla can conflict at import time.
++        code = textwrap.dedent(
++            """
++            import sys
++            from transformers import file_utils
++
++            # Exercise the TensorFlow-enabled path even on a PyTorch-only host.
++            file_utils.is_tf_available = lambda: True
++
++            class RejectTensorFlowImport:
++                def find_spec(self, fullname, path=None, target=None):
++                    if fullname == "tensorflow" or fullname.startswith("tensorflow."):
++                        raise AssertionError("TrainingArguments must not import TensorFlow")
++
++            sys.meta_path.insert(0, RejectTensorFlowImport())
++            from transformers import TrainingArguments
++            assert TrainingArguments is not None
++            assert "tensorflow" not in sys.modules
++            """
++        )
++        env = os.environ.copy()
++        env["USE_TORCH"] = "1"
++        env["USE_TF"] = "0"
++        subprocess.run([sys.executable, "-c", code], env=env, check=True, capture_output=True)
++
++
+ if is_torch_available():
+     import torch
+     from torch import nn

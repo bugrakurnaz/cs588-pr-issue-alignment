@@ -1,0 +1,38 @@
+diff --git a/src/transformers/models/marian/configuration_marian.py b/src/transformers/models/marian/configuration_marian.py
+index e2db7b5..46771aa 100644
+--- a/src/transformers/models/marian/configuration_marian.py
++++ b/src/transformers/models/marian/configuration_marian.py
+@@ -171,6 +171,11 @@ class MarianConfig(PretrainedConfig):
+ 
+ 
+ class MarianOnnxConfig(OnnxSeq2SeqConfigWithPast):
++    @property
++    def atol_for_validation(self) -> float:
++        # Marian exports can exhibit floating-point differences above the default 1e-5 tolerance.
++        return 1e-4
++
+     @property
+     # Copied from transformers.models.bart.configuration_bart.BartOnnxConfig.inputs
+     def inputs(self) -> Mapping[str, Mapping[int, str]]:
+diff --git a/tests/onnx/test_onnx_v2.py b/tests/onnx/test_onnx_v2.py
+index f3c19ed..3cc2b93 100644
+--- a/tests/onnx/test_onnx_v2.py
++++ b/tests/onnx/test_onnx_v2.py
+@@ -102,6 +102,17 @@ class OnnxConfigTestCaseV2(TestCase):
+     Default means no specific features is being enabled on the model.
+     """
+ 
++    def test_marian_validation_tolerance(self):
++        from transformers import MarianConfig
++
++        features = FeaturesManager.get_supported_features_for_model_type("marian")
++        for feature, config_constructor in features.items():
++            with self.subTest(feature=feature):
++                config = config_constructor(MarianConfig())
++                self.assertEqual(config.atol_for_validation, 1e-4)
++                # Maximum absolute difference reported for Helsinki-NLP/opus-mt-en-zh.
++                self.assertLess(2.8133392333984375e-5, config.atol_for_validation)
++
+     @patch.multiple(OnnxConfig, __abstractmethods__=set())
+     def test_use_external_data_format(self):
+         """

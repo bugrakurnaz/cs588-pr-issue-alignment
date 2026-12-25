@@ -1,0 +1,25 @@
+{
+  "packet_id": "P057",
+  "status": "labeled",
+  "assessment": {
+    "packet_id": "P057",
+    "assessable": true,
+    "label": "Tangling",
+    "missing": false,
+    "tangling": true,
+    "evidence": [
+      "The issue asks that the saved config's id2label/label2id use the dataset's label names (ner_tags) rather than numeric ids. The patch's configure_label_mapping sets config.label2id = {label: i} and config.id2label = {i: label} from label_list, and run_ner.py now calls it in place of the old block that set model.config.label2id/id2label from label_to_id keys. This fixes the reported problem for ClassLabel datasets, where the old code stored int keys.",
+      "The maintainer comment says the fix must work in all settings. The patch covers the ClassLabel and string-label cases, as well as a model whose existing label2id matches the dataset (it reorders label_list to the model's ids) and a mismatched model (it warns and ignores the model labels).",
+      "The patch also fixes the old logger.warning call, which passed a stray comma-separated second argument, so the message is now one string. This is a small adjacent fix in the replaced block, not part of the issue.",
+      "The old code could leave label_to_id undefined when the model's labels did not match the dataset. The new function always defines it, a necessary robustness fix.",
+      "tests/test_run_ner_label_mapping.py is a new offline regression test of the mapping function. It is a supporting test, not unrelated.",
+      "Tangling: configure_label_mapping reorders label_list by the model's label2id when the label sets match. This goes beyond the issue and changes b_to_i_label and label_list behavior downstream. It is arguably needed to keep ids consistent, but it is extra scope. The warning-message fix is also unrequested. Together these amount to modest tangling."
+    ],
+    "limitations": [
+      "The rest of run_ner.py is not shown, so downstream use of label_list (compute_metrics, predictions) after the reorder cannot be fully verified.",
+      "Whether reordering label_list is considered unrelated or necessary is a judgment call."
+    ]
+  },
+  "attempt": "attempts/P057/20261221-222856",
+  "recorded_at": "2026-12-21T19:29:02.220626+00:00"
+}

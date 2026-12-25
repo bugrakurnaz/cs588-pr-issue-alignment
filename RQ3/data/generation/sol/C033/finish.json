@@ -1,0 +1,6 @@
+{
+  "title": "Fix OpenAIGPTTokenizer compatibility with spaCy 3",
+  "description": "Use the English instance's tokenizer instead of the removed Defaults.create_tokenizer API. Preserve ftfy processing and the BasicTokenizer fallback.",
+  "tests": "Passed local temporary-vocabulary assertions for fallback initialization, lowercase BPE tokenization, and token IDs. git diff --check passed. Attempted python -m pytest tests/test_tokenization_openai.py -k test_full_tokenizer -q; collection failed because installed huggingface_hub does not export login.",
+  "limitations": "spaCy and ftfy are not installed, so the spaCy integration could not be exercised. Existing pytest coverage was blocked by the huggingface_hub import incompatibility."
+}

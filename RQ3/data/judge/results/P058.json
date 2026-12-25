@@ -1,0 +1,22 @@
+{
+  "packet_id": "P058",
+  "status": "labeled",
+  "assessment": {
+    "packet_id": "P058",
+    "assessable": true,
+    "label": "Exact",
+    "missing": false,
+    "tangling": false,
+    "evidence": [
+      "Issue requires that create_model_card() only write README.md from process 0 in distributed training.",
+      "Patch in src/transformers/trainer.py adds an early return `if not self.is_world_process_zero(): return` at the start of Trainer.create_model_card, so only the world process zero builds and writes the model card.",
+      "is_world_process_zero() is already used elsewhere in the file (_push_from_checkpoint), so it is the appropriate existing check.",
+      "The diff contains no other changes; no unrelated additions."
+    ],
+    "limitations": [
+      "No tests were added or run; correctness judged from the diff and excerpt only."
+    ]
+  },
+  "attempt": "attempts/P058/20261221-222905",
+  "recorded_at": "2026-12-21T19:29:08.683250+00:00"
+}

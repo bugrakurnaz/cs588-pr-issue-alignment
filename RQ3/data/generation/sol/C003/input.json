@@ -1,0 +1,18 @@
+{
+  "agent_input": {
+    "issue_title": "gpt-j input shape after finetuning",
+    "issue_body": "Hello after finetuning the EleutherAI/gpt-j-6B model and loading one of the checkpoints I'm getting the following error:\r\n\r\nsize mismatch for transformer.wte.weight: copying a param with shape torch.Size([50257, 4096]) from checkpoint, the shape in current model is torch.Size([50400, 4096])\r\n\r\nBased on the GPT-J description there are some extra tokens beyond what the base GPT2 tokenizer has. Running the normal EleutherAI/gpt-j-6B model and tokenizer works fine, so perhaps the config that's being saved with the checkpoint is not accounting for those extra tokens? I pulled master this morning so I believe this is still the case with the current codebase. Training script is:\r\ndeepspeed run_clm.py \\\r\n    --model_name_or_path EleutherAI/gpt-j-6B \\\r\n    --train_file $TRAIN_FILE \\\r\n    --validation_file $VAL_FILE \\\r\n    --gradient_accumulation_steps 8 \\\r\n    --num_train_epochs 2.0 \\\r\n    --evaluation_strategy epoch \\\r\n    --save_steps XXX \\\r\n    --logging_steps XXX \\\r\n    --do_train \\\r\n    --do_eval \\\r\n    --save_total_limit 3 \\\r\n    --per_device_train_batch_size 1 \\\r\n    --per_device_eval_batch_size 1 \\\r\n    --deepspeed \"deepspeed_zero3_config.json\" \\\r\n    --overwrite_output_dir \\\r\n    --output_dir gpt-j_model\r\n\r\ntest script breaks at model loading:\r\n\r\nfrom transformers import GPTJForCausalLM, AutoTokenizer\r\nimport torch\r\nfrom pytictoc import TicToc\r\n\r\nt = TicToc()\r\n\r\ndevice = \"cuda:0\" if torch.cuda.is_available() else \"cpu\"\r\n\r\nmodel = GPTJForCausalLM.from_pretrained(\"gpt-j_end2end/checkpoint-XXX\", torch_dtype=torch.float16,max_length=2048).to(device)\r\nprint(\"model loaded\")\r\n...\r\n\r\nAny help would be appreciated. Thanks!\r\n\r\n",
+    "pre_pr_comments": [
+      {
+        "created_at": "2021-09-16T10:08:34Z",
+        "body": "Hi @calderma \r\n\r\nThank you for opening the issue. The actual vocab size is 50257  the remaining are extra tokens. \r\nThe issue is that the vocab size is `50400` in the `config` file, but the tokenizer size is 50257, and the `run_clm.py` script, resizes  token embeddings here \r\nhttps://github.com/huggingface/transformers/blob/421929b556aedf022a1c4a1f3b2f116b14a7b88a/examples/pytorch/language-modeling/run_clm.py#L358\r\n\r\nwhich reduces the model's embedding size to 50257, hence the shape mismatch.\r\n\r\n@LysandreJik  should we remove the extra tokens in the embedding and update the model on the hub?"
+      },
+      {
+        "created_at": "2021-09-16T17:48:44Z",
+        "body": "Ok is there a way around this issue by manually changing the config.json or something or should I just wait until this gets updated on the hub?"
+      }
+    ]
+  },
+  "guide": "Current directory /workspace. Source roots: src/transformers, tests, docs, examples.\nPython 3.8, CPU PyTorch 2.2.2, pytest 7.4.4 and tokenizer 0.10.3 are installed. Other dependencies are listed by python -m pip list. PYTHONPATH prioritizes /workspace/src. Network is disabled; model weights and remote datasets are unavailable. Use small local fixtures and focused tests. Use python -m pytest for tests; inspect the historical layout before selecting paths. The apply_patch command accepts Begin Patch / Update File / Add File / Delete File patches with exact unique context. The source is writable when the task begins. The final PR description is recorded by finish, outside the repository.",
+  "input_sha256": "cd496be714c662733fbffb139732789e3b5b6460d5b85af26088f2fe339fd0fe"
+}

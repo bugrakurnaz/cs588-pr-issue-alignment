@@ -1,0 +1,6 @@
+{
+  "title": "Fix GELU FP16 compatibility on older PyTorch versions",
+  "description": "Use the Python GELU implementation before PyTorch 1.4, avoiding the unsupported native CUDA Half kernel during Apex training. Preserve native GELU on supported versions and the fallback when native GELU is absent. Add regression coverage for version selection and FP16 forward/backward behavior.",
+  "tests": "python -m pytest tests/test_activations_compatibility.py -q: 8 passed. git diff --check: passed. python -m pytest tests/test_activations.py -q: collection failed because boto3 is unavailable.",
+  "limitations": "CUDA/Apex and historical PyTorch runtimes were unavailable; version selection was tested with mocked version strings and FP16 computation on CPU. Existing activation tests could not collect due to missing boto3. LooseVersion emits deprecation warnings on the installed runtime."
+}

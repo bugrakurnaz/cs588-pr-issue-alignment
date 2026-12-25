@@ -1,0 +1,29 @@
+{
+  "packet_id": "P131",
+  "status": "labeled",
+  "assessment": {
+    "packet_id": "P131",
+    "assessable": true,
+    "label": "Tangling + Missing",
+    "missing": true,
+    "tangling": true,
+    "evidence": [
+      "The issue asks how to load the 'fmikaelian/flaubert-base-uncased-squad' model and tokenizer in a question-answering pipeline. The discussion shows the real problem is that FlaubertForQuestionAnswering checkpoints are incompatible with pipelines, and that the pipeline raises 'ValueError: not enough values to unpack' for Flaubert models. The maintainer said they would investigate the pipeline error.",
+      "The patch changes no pipeline, model, or tokenizer code in transformers. It does not fix the unpacking error or add pipeline support for the Flaubert QA head, so the requested work is unaddressed.",
+      "The patch only adds stub packages: boto3/__init__.py, botocore/__init__.py, botocore/config.py, and botocore/exceptions.py. They are test-environment shims for AWS dependencies and have nothing to do with the issue.",
+      "Shipping fake boto3/botocore modules at the repo root is an unrelated change and could shadow the real libraries."
+    ],
+    "limitations": [
+      "No historical source files were supplied, so the actual pipelines.py code could not be checked."
+    ]
+  },
+  "attempt": "attempts/P131/20261221-232123",
+  "recorded_at": "2026-12-21T20:21:26.951048+00:00",
+  "parsing": {
+    "policy": "last complete assessment JSON within the same single response",
+    "complete_assessment_objects": 1,
+    "selected_start": 0,
+    "selected_end": 1161,
+    "raw_response_preserved": true
+  }
+}

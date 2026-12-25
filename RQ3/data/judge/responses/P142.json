@@ -1,0 +1,69 @@
+{
+  "is_error": false,
+  "num_turns": 1,
+  "terminal_reason": "completed",
+  "result": "{\"packet_id\":\"P142\",\"assessable\":true,\"label\":\"Exact\",\"missing\":false,\"tangling\":false,\"evidence\":[\"Issue requests rewrite_logs() map keys prefixed with \\\"test_\\\" to \\\"test/\\\" so predict() metrics don't appear as train/test_f1.\",\"Patch in src/transformers/integrations.py adds test_prefix/test_prefix_len and an elif branch producing \\\"test/\\\" + k[test_prefix_len:], matching the issue's proposed code exactly.\",\"No other files or unrelated changes in the diff; eval and train behavior unchanged.\"],\"limitations\":[\"No tests were added by the patch, but the issue did not request them.\",\"Only an excerpt of integrations.py was supplied, though it covers the changed function fully.\"]}",
+  "usage": {
+    "input_tokens": 2,
+    "cache_creation_input_tokens": 2851,
+    "cache_read_input_tokens": 718,
+    "output_tokens": 255,
+    "output_tokens_details": {
+      "thinking_tokens": 0
+    },
+    "server_tool_use": {
+      "web_search_requests": 0,
+      "web_fetch_requests": 0
+    },
+    "service_tier": "standard",
+    "cache_creation": {
+      "ephemeral_1h_input_tokens": 2851,
+      "ephemeral_5m_input_tokens": 0
+    },
+    "inference_geo": "global",
+    "iterations": [],
+    "speed": "standard"
+  },
+  "modelUsage": {
+    "claude-sonnet-5-5": {
+      "inputTokens": 2,
+      "outputTokens": 255,
+      "cacheReadInputTokens": 718,
+      "cacheCreationInputTokens": 2851,
+      "webSearchRequests": 0,
+      "costUSD": 0.014101599999999999,
+      "contextWindow": 1000000,
+      "maxOutputTokens": 64000,
+      "canonicalModel": "claude-sonnet-5",
+      "provider": "firstParty"
+    }
+  },
+  "total_cost_usd": 0.014101599999999999,
+  "duration_ms": 2487,
+  "duration_api_ms": 2479,
+  "subagent_stats": {
+    "spawned": 0,
+    "requested": {
+      "background": 0,
+      "foreground": 0,
+      "unset": 0
+    },
+    "started_in_background": 0,
+    "max_depth": 0,
+    "spawned_by_subagents": 0,
+    "completed": 0,
+    "failed": 0,
+    "killed": {
+      "parent": 0,
+      "user": 0,
+      "system": 0
+    },
+    "refused": {
+      "depth_limit": 0,
+      "concurrency_limit": 0,
+      "budget": 0
+    },
+    "by_type": {}
+  },
+  "permission_denials": []
+}

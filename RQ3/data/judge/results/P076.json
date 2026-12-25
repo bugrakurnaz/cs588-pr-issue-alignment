@@ -1,0 +1,25 @@
+{
+  "packet_id": "P076",
+  "status": "labeled",
+  "assessment": {
+    "packet_id": "P076",
+    "assessable": true,
+    "label": "Exact",
+    "missing": false,
+    "tangling": false,
+    "evidence": [
+      "The maintainer discussion converged on exposing TF Text's `preserve_unused_token` in TFBertTokenizer; the patch adds this param in `__init__` (tokenization_bert_tf.py) and passes it to `BertTokenizerLayer`.",
+      "The fast tokenizer lacks this option, so the patch falls back to the standard TF Text tokenizer when `preserve_unused_token` is set (`if use_fast_bert_tokenizer and not preserve_unused_token`). This is a necessary implementation change.",
+      "The docstring documents the new arg and the limitation that arbitrary tokens like `[abstract]` are not preserved. This matches the maintainer's proposed workaround of mapping to unused tokens.",
+      "`get_config` now includes `preserve_unused_token` and `use_fast_bert_tokenizer`, so the setting round-trips via `from_config`. This is a supporting change, not unrelated.",
+      "The added tests cover preserved unused tokens (eager, graph, paired, config round trip), default splitting behavior, and `from_pretrained` kwarg passthrough. All relate directly to the feature.",
+      "A literal `never_split` for arbitrary tokens is not implemented. The maintainer proposed `preserve_unused_token` as the agreed alternative, so this is not unaddressed work."
+    ],
+    "limitations": [
+      "Runtime behavior of tensorflow_text was not verified.",
+      "Whether `from_pretrained` forwards the kwarg to the constructor is outside the supplied excerpt."
+    ]
+  },
+  "attempt": "attempts/P076/20261221-223059",
+  "recorded_at": "2026-12-21T19:31:05.041222+00:00"
+}

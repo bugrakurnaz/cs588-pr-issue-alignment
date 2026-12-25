@@ -1,0 +1,6 @@
+{
+  "title": "Fix OWLv2 object detection post-processing for batched image sizes",
+  "description": "Replace scalar tensor conditionals with per-image maximum-edge scaling, preserving square-padding coordinate semantics. Add regression coverage for list and tensor target sizes, portrait/landscape/square images, single-image equivalence, score filtering, and unscaled boxes.",
+  "tests": "Focused regression: 1 passed. Full tests/models/owlv2/test_image_processor_owlv2.py: 12 passed, 3 skipped. git diff --check passed.",
+  "limitations": "Pretrained-model integration tests were not run (offline environment; existing slow tests skipped). One existing four-channel test is skipped. Pytest reported an unknown doctest_glob configuration warning."
+}

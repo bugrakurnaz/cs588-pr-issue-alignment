@@ -1,0 +1,29 @@
+{
+  "packet_id": "P180",
+  "status": "labeled",
+  "assessment": {
+    "packet_id": "P180",
+    "assessable": true,
+    "label": "Tangling",
+    "missing": false,
+    "tangling": true,
+    "evidence": [
+      "Issue requirement: the embedding needs to be resized in the summarization example; maintainer says 'the embedding should be resized in the example'. The patch adds `model.resize_token_embeddings(len(tokenizer))` after model loading in run_summarization.py, which addresses this.",
+      "The patch also adds the same line to examples/pytorch/translation/run_translation.py. The issue and discussion only concern run_summarization.py (pytorch/summarization). The translation change is outside the stated scope, though it is a closely analogous fix.",
+      "No requirements appear unaddressed: the summarization fix is placed right after model loading and before the decoder_start_token_id check."
+    ],
+    "limitations": [
+      "The translation change might be considered a reasonable sibling fix, but it is not requested in the issue or discussion.",
+      "No runtime verification was performed."
+    ]
+  },
+  "attempt": "attempts/P180/20261221-232621",
+  "recorded_at": "2026-12-21T20:26:24.046390+00:00",
+  "parsing": {
+    "policy": "last complete assessment JSON within the same single response",
+    "complete_assessment_objects": 1,
+    "selected_start": 0,
+    "selected_end": 966,
+    "raw_response_preserved": true
+  }
+}

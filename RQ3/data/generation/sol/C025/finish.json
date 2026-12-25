@@ -1,0 +1,6 @@
+{
+  "title": "Preserve subclass return typing for PreTrainedModel.from_pretrained",
+  "description": "Add a bound TypeVar linking the class argument and return annotation of from_pretrained, compatible with Python versions predating typing.Self. Keep runtime behavior unchanged. Add regression coverage for the annotations and local loading of BertModel and BertForSequenceClassification, including loading-info returns.",
+  "tests": "python -m pytest tests/utils/test_modeling_utils.py -q: 2 passed. Initial test run exposed an incorrect test expectation for a ForwardRef; corrected it and reran successfully. git diff --check passed.",
+  "limitations": "No mypy or pyright installed, so static reveal_type checks were not run. The simple return annotation describes the default model return; output_loading_info=True still returns a tuple at runtime and is not separately typed. Pytest emitted an existing unknown doctest_glob configuration warning. Full suite not run."
+}

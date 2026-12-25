@@ -1,0 +1,44 @@
+{
+  "case_id": "pair-135-pr-20043-issue-19959",
+  "dataset_index": 135,
+  "pr_id": 20043,
+  "issue_id": 19959,
+  "repository": "huggingface/transformers",
+  "metadata_status": "ready",
+  "development_candidate": false,
+  "base_commit": "6f257bb3c241eabf7eb970240a92fdbf6ff2de49",
+  "base_commit_date": "2022-11-03T14:58:06.000Z",
+  "pr_opened_at": "2022-11-03T15:29:33Z",
+  "issue_created_at": "2022-10-28T21:46:48Z",
+  "eligible_for_generation": true,
+  "eligibility_reason": "ready",
+  "temporal_flags": {
+    "base_after_pr_open": false,
+    "archived_issue_body_asof_unverified": true,
+    "pre_pr_discussion_incomplete": false,
+    "excluded_later_edited_comments": [],
+    "archived_issue_body_references_human_pr": false
+  },
+  "agent_input": {
+    "issue_title": "Training using accelerate and deepspeed with ZeRO results in model weights mismatch",
+    "issue_body": "### System Info\n\n- `transformers` version: 4.21.1\r\n- Platform: Linux-5.15.0-52-generic-x86_64-with-glibc2.17\r\n- Python version: 3.8.13\r\n- Huggingface_hub version: 0.10.0\r\n- PyTorch version (GPU?): 1.12.1+cu113 (True)\r\n- Tensorflow version (GPU?): 2.10.0 (True)\r\n- Flax version (CPU?/GPU?/TPU?): not installed (NA)\r\n- Jax version: not installed\r\n- JaxLib version: not installed\r\n- Using GPU in script?: Yes\r\n- Using distributed or parallel set-up in script?: Yes\n\n### Who can help?\n\n@sgugger \n\n### Information\n\n- [X] The official example scripts\n- [ ] My own modified scripts\n\n### Tasks\n\n- [X] An officially supported task in the `examples` folder (such as GLUE/SQuAD, ...)\n- [ ] My own task or dataset (give details below)\n\n### Reproduction\n\nI am currently trying to use deepspeed to finetune a AutoModelForCausalLM model (facebook/opt1.3b) on a multi-GPU instance with ZeRO optimization with the unmodified `run_clm_no_trainer.py` script from [this blog post on HF](https://huggingface.co/blog/pytorch-fsdp). The model trains correctly but when loading the model using the code snippet below.\r\n\r\n```python\r\nimport torch\r\nfrom transformers import AutoModelForCausalLM, AutoTokenizer\r\n\r\ntokenizer = AutoTokenizer.from_pretrained(\"facebook/opt-1.3b\", use_fast=True)\r\nmodel = AutoModelForCausalLM.from_pretrained(\"facebook/opt-1.3b\")\r\nmodel.load_state_dict(torch.load(\"./opt-1.3b-wikitext/pytorch_model.bin\"))\r\n\r\n```\r\n\r\nIt results in an error with the following message below.\r\n```\r\nRuntimeError: Error(s) in loading state_dict for OPTForCausalLM:\r\n        size mismatch for model.decoder.embed_tokens.weight: copying a param with shape torch.Size([50265, 2048]) \r\nfrom checkpoint, the shape in current model is torch.Size([50272, 2048]).\r\n        size mismatch for lm_head.weight: copying a param with shape torch.Size([50265, 2048]) from checkpoint, the\r\nshape in current model is torch.Size([50272, 2048]).\r\n```\r\n\r\nWhich is very confusing since the model does not raise any errors about loading weights during training, even over multiple epochs. I have tried to use a different optimizer as well as trying to disable mixed and half precision but the error still persists. I am unsure if this is a bug or I have something misconfigured, any help would be greatly appreciated.\r\n\r\nMy ds_config :\r\n\r\n```python\r\n{'train_batch_size': 'auto', 'train_micro_batch_size_per_gpu': 'auto', 'gradient_accumulation_steps': 1, 'zero_optimization': {'stage': 2, 'offload_optimizer': {'device': 'none'}, 'offload_param': {'device': 'none'}, 'stage3_gather_16bit_weights_on_model_save': False}, 'steps_per_print': 'inf', 'fp16': {'enabled': True, 'auto_cast': True}}\r\n```\r\n\r\nMy training command:\r\n```\r\naccelerate launch run_clm_no_trainer.py \\                                                                \r\n--model_name_or_path facebook/opt-1.3b \\\r\n--dataset_name  wikitext \\\r\n--num_train_epochs 6 \\\r\n--block_size 128 \\\r\n--output_dir ./opt-1.3b-wikitext\r\n```\n\n### Expected behavior\n\nModels trained using accelerate should be loadable using  `model.load_state_dict`. ",
+    "pre_pr_comments": [
+      {
+        "created_at": "2022-11-01T12:54:44Z",
+        "body": "Thanks for the report!\r\n\r\nCc @ArthurZucker\r\nThe OPT tokenizer does not have the same length (50265) as the model embeddings (50272), which causes problems with all our language modeling fine-tuning scripts where there is an automatic resize of the model embeddings to the tokenizer length.\r\nI'm guessing this is to get to a multiple of 8, but there should be fake tokens in the tokenizer to accommodate that maybe.\r\n\r\n@JohnnyRacer If you remove the line [here](https://github.com/huggingface/transformers/blob/c87ae86a8f9f56ae193461fa3db6dc20f80eabe4/examples/pytorch/language-modeling/run_clm_no_trainer.py#L381) in the example you're using, you won't have any problem."
+      },
+      {
+        "created_at": "2022-11-03T04:47:06Z",
+        "body": "I see. We should probably have all tokenizers and models have the same embed dim? Seems like people often ask the question and it's a bit confusing + could be good for zero shot learning if we have extract fake tokens. \nWDYT? "
+      },
+      {
+        "created_at": "2022-11-03T13:04:54Z",
+        "body": "In those cases, I think we add fake tokens to the tokenizer. cc @LysandreJik to make sure I'm not saying something wrong.\r\n\r\n**Edit:** Actually talked to him and we can fix the example instead. Will make a PR later today."
+      }
+    ]
+  },
+  "source_urls": {
+    "pull": "https://github.com/huggingface/transformers/pull/20043",
+    "issue": "https://github.com/huggingface/transformers/issues/19959"
+  }
+}

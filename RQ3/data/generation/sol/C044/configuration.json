@@ -1,0 +1,44 @@
+{
+  "case_id": "pair-090-pr-22040-issue-22037",
+  "model": "gpt-6.1-sol",
+  "effort": "low",
+  "protocol_version": "frontier-60-v2",
+  "environment_sha256": "d2f6d933a8d78de3a5915bd1be61c11e771bd590bbd8c5255224c9e5b670a7ce",
+  "image_id": "sha256:0954eb3d9712909cca07991adaec51b54879366f0a174e19f8d8e3d343b94390",
+  "snapshot": {
+    "base_sha": "bcc8d30affba29c594320fc80e4a4422fb850175",
+    "archive_url": "https://codeload.github.com/huggingface/transformers/tar.gz/bcc8d30affba29c594320fc80e4a4422fb850175",
+    "archive_sha256": "1684ea0861bb0bf4f1ae6b0814ff06ecd4bc86b92a6dc92ccc928d08b82c83c6",
+    "starting_commit": "ae67287cef7e7b1456bdd4f0e1d9903a8f7b793b",
+    "starting_tree": "5b7e540a7284341041a01f480ea097b5804bd535",
+    "file_count": 3092,
+    "uncompressed_bytes": 56285770,
+    "original_git_history_included": false,
+    "remotes": []
+  },
+  "runtime_profile": {
+    "key": "13d8f2fd51647ba6",
+    "image_id": "sha256:0954eb3d9712909cca07991adaec51b54879366f0a174e19f8d8e3d343b94390",
+    "volume": "cs588-v2-deps-13d8f2fd51647ba6",
+    "tokenizers": "0.13.3",
+    "packages": [
+      "tokenizers==0.13.3",
+      "huggingface-hub==0.17.3",
+      "accelerate==0.24.1",
+      "datasets==2.14.7",
+      "fsspec==2023.10.0",
+      "dill==0.3.7",
+      "multiprocess==0.70.15"
+    ],
+    "tokenizer_constraint_undeclared": false,
+    "installation_log": "Collecting tokenizers==0.13.3\n  Downloading tokenizers-0.13.3-cp38-cp38-manylinux_2_17_x86_64.manylinux2014_x86_64.whl.metadata (6.7 kB)\nCollecting huggingface-hub==0.17.3\n  Downloading huggingface_hub-0.17.3-py3-none-any.whl.metadata (13 kB)\nCollecting accelerate==0.24.1\n  Downloading accelerate-0.24.1-py3-none-any.whl.metadata (18 kB)\nCollecting datasets==2.14.7\n  Downloading datasets-2.14.7-py3-none-any.whl.metadata (19 kB)\nCollecting fsspec==2023.10.0\n  Downloading fsspec-2023.10.0-py3-none-any.whl.metadata (6.8 kB)\nCollecting dill==0.3.7\n  Downloading dill-0.3.7-py3-none-any.whl.metadata (9.9 kB)\nCollecting multiprocess==0.70.15\n  Downloading multiprocess-0.70.15-py38-none-any.whl.metadata (7.1 kB)\nDownloading tokenizers-0.13.3-cp38-cp38-manylinux_2_17_x86_64.manylinux2014_x86_64.whl (7.8 MB)\n   ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 7.8/7.8 MB 4.4 MB/s eta 0:00:00\nDownloading huggingface_hub-0.17.3-py3-none-any.whl (295 kB)\nDownloading accelerate-0.24.1-py3-none-any.whl (261 kB)\nDownloading datasets-2.14.7-py3-none-any.whl (520 kB)\nDownloading fsspec-2023.10.0-py3-none-any.whl (166 kB)\nDownloading dill-0.3.7-py3-none-any.whl (115 kB)\nDownloading multiprocess-0.70.15-py38-none-any.whl (132 kB)\nInstalling collected packages: tokenizers, multiprocess, huggingface-hub, fsspec, dill, datasets, accelerate\nSuccessfully installed accelerate-0.24.1 datasets-2.14.7 dill-0.3.7 fsspec-2023.10.0 huggingface-hub-0.17.3 multiprocess-0.70.15 tokenizers-0.13.3\nWARNING: Running pip as the 'root' user can result in broken permissions and conflicting behaviour with the system package manager, possibly rendering your system unusable.It is recommended to use a virtual environment instead: https://pip.pypa.io/warnings/venv. Use the --root-user-action option if you know what you are doing and want to suppress this warning.\n\n[notice] A new release of pip is available: 24.3.1 -> 25.0.1\n[notice] To update, run: pip install --upgrade pip\n",
+    "selection_policy": "Highest compatible pinned tokenizer candidate; release-family Hub, Accelerate and Datasets compatibility stack when its Hub satisfies source constraints; no Transformers distribution installed."
+  },
+  "limits": {
+    "container_commands": 40,
+    "command_seconds": 90,
+    "task_seconds_checked_before_command": 900,
+    "controller_seconds": 1100
+  },
+  "harness": "standalone clean CLI with restricted MCP gateway"
+}

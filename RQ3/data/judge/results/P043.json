@@ -1,0 +1,24 @@
+{
+  "packet_id": "P043",
+  "status": "labeled",
+  "assessment": {
+    "packet_id": "P043",
+    "assessable": true,
+    "label": "Exact",
+    "missing": false,
+    "tangling": false,
+    "evidence": [
+      "Issue asks to eliminate the numpy VisibleDeprecationWarning from the question-answering pipeline caused by ragged nested sequences.",
+      "question_answering.py: the p_mask np.asarray over spans of differing lengths (last span unpadded) is the ragged-array source; the patch replaces it with a plain list of lists, which removes the ragged ndarray creation.",
+      "Removing return_tensors=\"np\" is necessary so encoded_inputs[\"input_ids\"] etc. are lists rather than a ragged np array (tokenizer would otherwise build an object/ragged array); this is directly tied to the warning.",
+      "Removing the isinstance(submask, np.ndarray)/tolist() block and passing p_mask[span_idx] is a direct cleanup consequence of p_mask now being lists.",
+      "The cls_indices loop still works since it uses np.array on a single span's input_ids.",
+      "The added test test_preprocess_unpadded_overflow turns warnings into errors and checks unpadded/padded overflow spans and p_mask correctness; it is a supporting regression test for the issue."
+    ],
+    "limitations": [
+      "Runtime behavior not executed; the removal of return_tensors=\"np\" relies on the downstream torch.tensor/tf.constant conversion handling lists per span, which appears fine from the supplied code."
+    ]
+  },
+  "attempt": "attempts/P043/20261221-222729",
+  "recorded_at": "2026-12-21T19:27:33.364233+00:00"
+}

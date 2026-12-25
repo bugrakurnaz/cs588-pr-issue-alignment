@@ -1,0 +1,6 @@
+{
+  "title": "Support TensorFlow loading of sharded PyTorch checkpoints from the Hub",
+  "description": "Fall back to the PyTorch checkpoint index when from_pt=True and the unsharded Hub checkpoint is absent. Reuse existing shard resolution and conversion, preserve download options, and report missing PyTorch checkpoint/index files clearly. Replace the network-dependent local conversion test with a tiny local fixture and add mocked Hub fallback coverage comparing converted weights.",
+  "tests": "python -m pytest tests/test_modeling_tf_common.py -k 'checkpoint_sharding_local_from_pt or checkpoint_sharding_from_pt_hub_fallback' -q: 2 skipped, 10 deselected (TensorFlow unavailable). python -m compileall -q src/transformers/modeling_tf_utils.py tests/test_modeling_tf_common.py: passed. git diff --check: passed.",
+  "limitations": "TensorFlow is not installed, so conversion regression tests could not execute. Network access and pretrained weights are unavailable. Existing conversion combines checkpoint shards in memory; this change does not reduce conversion memory usage."
+}

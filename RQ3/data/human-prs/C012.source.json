@@ -1,0 +1,6 @@
+{
+  "url": "https://github.com/huggingface/transformers/pull/17306.diff",
+  "retrieved_at": "2026-12-21T19:16:52.725627+00:00",
+  "sha256": "c35e83c4b35f67ba09622de8a4c1a59b72879cb24b46558ce9dfce2219fe82a2",
+  "note": "Net PR diff, not concatenated individual commit mbox patches"
+}

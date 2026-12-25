@@ -1,0 +1,29 @@
+{
+  "packet_id": "P093",
+  "status": "labeled",
+  "assessment": {
+    "packet_id": "P093",
+    "assessable": true,
+    "label": "Exact",
+    "missing": false,
+    "tangling": false,
+    "evidence": [
+      "Issue requests restoring pre-4.32 inference speed after einsum was replaced by a Python channel loop, while staying tracing-compatible.",
+      "modeling_mask2former.py: the per-channel loop and torch.zeros allocation in Mask2FormerMaskPredictor.forward are replaced by one torch.bmm over flattened pixel embeddings plus reshape, which removes the slowdown and remains jit-friendly.",
+      "New tests/models/mask2former/test_mask_predictor.py verifies equivalence with einsum, gradients, and tracing for the changed function; these are supporting tests tied to the fix, not unrelated changes."
+    ],
+    "limitations": [
+      "Actual runtime speedup and tracing behavior were not executed; judged from the diff only.",
+      "Source is an excerpt, though it covers the changed hunk fully."
+    ]
+  },
+  "attempt": "attempts/P093/20261221-231722",
+  "recorded_at": "2026-12-21T20:17:31.157894+00:00",
+  "parsing": {
+    "policy": "last complete assessment JSON within the same single response",
+    "complete_assessment_objects": 2,
+    "selected_start": 1524,
+    "selected_end": 2379,
+    "raw_response_preserved": true
+  }
+}

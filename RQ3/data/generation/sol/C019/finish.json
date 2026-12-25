@@ -1,0 +1,6 @@
+{
+  "title": "Accelerate Mask2Former mask prediction with batched matrix multiplication",
+  "description": "Replace the per-channel mask accumulation loop with a single batched matrix multiplication, avoiding repeated large intermediate tensors while preserving tracing support. Add regression coverage for predictions, attention masks, gradients, dtype preservation, non-contiguous inputs, and tracing with changed dimensions.",
+  "tests": "Focused mask predictor tests: 2 passed. Existing Mask2Former model/head forward and training selection: 6 passed, 106 deselected. git diff --check passed. CPU contraction microbenchmark (2 batches, 100 queries, 256 channels, 40x40): loop 17.7 ms versus bmm 3.6 ms median.",
+  "limitations": "CPU-only environment: original CUDA/pretrained-model benchmark was not run. Full test suite was not run. Pytest emitted an existing unknown doctest_glob configuration warning; model tests also emitted a deepspeed deprecation warning."
+}

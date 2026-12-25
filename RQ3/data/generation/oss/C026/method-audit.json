@@ -1,0 +1,52 @@
+{
+  "checks": {
+    "frozen_system_exact": true,
+    "enriched_environment_in_actual_developer_context": true,
+    "preinference_container_write_probe_passed": true,
+    "original_issue_exact": true,
+    "forbidden_project_markers_absent": true,
+    "model_gpt_oss": true,
+    "effort_low": true,
+    "allowed_outer_and_nested_tools": true,
+    "tool_ledgers_match": true,
+    "command_count_matches": true,
+    "command_cap_respected": true,
+    "fresh_one_commit_source": true,
+    "network_disabled": true,
+    "no_host_bind_mounts": true,
+    "nonroot": true,
+    "case_resources_cleaned": true,
+    "cli_exit_or_recorded_time_limit": true
+  },
+  "errors": [],
+  "forbidden_markers_found": [],
+  "unexpected_tools": [],
+  "source_log_file": "rollout-2026-12-19T10-52-54-01a28d4a-1f2c-7211-99a4-0cd4c3b11aa6.jsonl",
+  "source_log_sha256": "8dfefb6c0aa8b8c5b0a5f86fcb5c5ccff73130d2c0b01d224556683d8cb9622d",
+  "context_metadata": [
+    {
+      "role": "developer",
+      "characters": 5297,
+      "sha256": "1824137ff59db1d687580414c6baa8d80b0946f62bb70955e92db2043afc4141"
+    },
+    {
+      "role": "user",
+      "characters": 556,
+      "sha256": "5793a40d66582cc3e61af72004edc3eaf2945b342d342dbd4fa0fdbb26608a9f"
+    },
+    {
+      "role": "user",
+      "characters": 4689,
+      "sha256": "6e7eef8cfa609e46322f7281c07dfd2cda361503be99c8cac1ed9b7d0e4136c0"
+    }
+  ],
+  "platform_token_counters": {
+    "input_tokens": 23564,
+    "cached_input_tokens": 16394,
+    "cache_write_input_tokens": 0,
+    "output_tokens": 467,
+    "reasoning_output_tokens": 0,
+    "total_tokens": 24031
+  },
+  "scope": "Method audit only. Submission, patch presence, tests and semantic success are separate outcomes. No assertion about pretraining exposure."
+}

@@ -1,0 +1,31 @@
+{
+  "case_id": "pair-078-pr-29000-issue-28999",
+  "dataset_index": 78,
+  "pr_id": 29000,
+  "issue_id": 28999,
+  "repository": "huggingface/transformers",
+  "metadata_status": "ready",
+  "development_candidate": false,
+  "base_commit": "3de6a6b4936229e3b4467dd7de1c24f2fae64528",
+  "base_commit_date": "2024-02-13T13:02:07.000Z",
+  "pr_opened_at": "2024-02-13T15:15:00Z",
+  "issue_created_at": "2024-02-13T13:17:55Z",
+  "eligible_for_generation": true,
+  "eligibility_reason": "ready",
+  "temporal_flags": {
+    "base_after_pr_open": false,
+    "archived_issue_body_asof_unverified": true,
+    "pre_pr_discussion_incomplete": false,
+    "excluded_later_edited_comments": [],
+    "archived_issue_body_references_human_pr": false
+  },
+  "agent_input": {
+    "issue_title": "Pytorch not detected in official \"editable\" nightly",
+    "issue_body": "### System Info\n\nPytorch is not detecting in the offical editable nighlty conda env:\r\nhttps://github.com/pytorch/pytorch/blob/main/CONTRIBUTING.md#nightly-checkout--pull\r\n```python\r\n  File \"/opt/conda/lib/python3.11/site-packages/transformers/utils/import_utils.py\", line 1325, in __getattribute__\r\n    requires_backends(cls, cls._backends)\r\n  File \"/opt/conda/lib/python3.11/site-packages/transformers/utils/import_utils.py\", line 1313, in requires_backends\r\n    raise ImportError(\"\".join(failed))\r\nImportError: \r\nBertForMaskedLM requires the PyTorch library but it was not found in your environment. Checkout the instructions on the\r\ninstallation page: https://pytorch.org/get-started/locally/ and follow the ones that match your environment.\r\nPlease note that you may need to restart your runtime after installation.\r\n```\n\n### Who can help?\n\n_No response_\n\n### Information\n\n- [ ] The official example scripts\n- [ ] My own modified scripts\n\n### Tasks\n\n- [ ] An officially supported task in the `examples` folder (such as GLUE/SQuAD, ...)\n- [ ] My own task or dataset (give details below)\n\n### Reproduction\n\nhttps://github.com/pytorch/pytorch/issues/119740#issuecomment-1941470322\n\n### Expected behavior\n\npytorch need to be detected also in this official dev-env",
+    "pre_pr_comments": []
+  },
+  "source_urls": {
+    "pull": "https://github.com/huggingface/transformers/pull/29000",
+    "issue": "https://github.com/huggingface/transformers/issues/28999"
+  }
+}

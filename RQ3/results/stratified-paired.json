@@ -1,0 +1,56 @@
+{
+  "n": 60,
+  "seed": 20261220,
+  "bootstrap_resamples": 10000,
+  "fixed_original_label_strata": true,
+  "stratum_sizes": [
+    41,
+    10,
+    8,
+    1
+  ],
+  "endpoints": [
+    {
+      "endpoint": "exact",
+      "n": 60,
+      "human_count": 41,
+      "ai_count": 48,
+      "difference_percentage_points": 11.666666666666666,
+      "bootstrap_95_ci_percentage_points": [
+        1.6666666666666667,
+        21.666666666666668
+      ],
+      "paired_table_rows_human_0_1_cols_ai_0_1": [
+        [
+          5,
+          14
+        ],
+        [
+          7,
+          34
+        ]
+      ]
+    },
+    {
+      "endpoint": "any_tangling",
+      "n": 60,
+      "human_count": 11,
+      "ai_count": 5,
+      "difference_percentage_points": -10.0,
+      "bootstrap_95_ci_percentage_points": [
+        -16.666666666666664,
+        -3.3333333333333335
+      ],
+      "paired_table_rows_human_0_1_cols_ai_0_1": [
+        [
+          44,
+          5
+        ],
+        [
+          11,
+          0
+        ]
+      ]
+    }
+  ]
+}

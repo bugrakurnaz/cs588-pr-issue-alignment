@@ -1,0 +1,25 @@
+{
+  "packet_id": "P052",
+  "status": "labeled",
+  "assessment": {
+    "packet_id": "P052",
+    "assessable": true,
+    "label": "Missing",
+    "missing": true,
+    "tangling": false,
+    "evidence": [
+      "Issue: STS-B (regression) yields NaN Pearson/Spearman because run_glue_no_trainer.py takes argmax of logits; maintainer says a special case for STS-B regression is missing in this script.",
+      "Patch changes the training-loop eval line to use outputs.logits.squeeze() when is_regression, which addresses the core cause.",
+      "The patch references `is_regression`, but the supplied historical excerpt (lines 364-443) shows no definition. The visible code only handles `args.task_name` for the metric. The variable may be defined in the omitted lines (unknown). If it is not, the patch raises NameError, and defining it would be part of the fix.",
+      "The mnli-mm final evaluation block has the same argmax line, but mnli is classification, so leaving it unchanged is fine.",
+      "No unrelated changes: the diff is a single-line edit in the eval loop."
+    ],
+    "limitations": [
+      "Lines 1-363 of the source are omitted, so I cannot confirm whether `is_regression` is already defined.",
+      "Because the variable's definition is unverified, the Missing label is tentative. If it is already defined earlier in the file, the patch would be Exact.",
+      "No runtime verification."
+    ]
+  },
+  "attempt": "attempts/P052/20261221-222826",
+  "recorded_at": "2026-12-21T19:28:31.420041+00:00"
+}

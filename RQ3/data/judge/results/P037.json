@@ -1,0 +1,22 @@
+{
+  "packet_id": "P037",
+  "status": "labeled",
+  "assessment": {
+    "packet_id": "P037",
+    "assessable": true,
+    "label": "Tangling",
+    "missing": false,
+    "tangling": true,
+    "evidence": [
+      "Issue: ONNX export of Helsinki-NLP/opus-mt-en-zh fails validation with max abs diff 2.8e-05 (above the default atol of 1e-5). The fix in configuration_marian.py adds MarianOnnxConfig.atol_for_validation = 1e-4, which covers the reported difference and resolves the failure.",
+      "The convert.py hunk changes the ValueError message in validate_model_outputs to include the mismatching values (ref_value[bad_indices] vs ort_value[bad_indices]). This is a debugging/diagnostic improvement that the issue does not request, so it is an unrelated addition.",
+      "The issue also mentions incorrect translation results from the custom export, but this is speculative and not clearly a separate requirement; the tolerance fix is the primary actionable item."
+    ],
+    "limitations": [
+      "Cannot run the export to confirm that 1e-4 is sufficient for all outputs (e.g. past key values) in the Marian model.",
+      "The error-message change could be considered a minor supporting aid, but it is not required by the issue."
+    ]
+  },
+  "attempt": "attempts/P037/20261221-222647",
+  "recorded_at": "2026-12-21T19:26:50.662292+00:00"
+}

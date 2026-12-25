@@ -1,0 +1,42 @@
+{
+  "agent_input": {
+    "issue_title": "Is there a no_trainer version for image pertaining ",
+    "issue_body": "### Feature request\n\nI wonder if there is a run_no_trainer code for image pertaining? @NielsRogge\n\n### Motivation\n\nI usually use no trainer in my code because the trainer cannot should much detail.\n\n### Your contribution\n\nNA",
+    "pre_pr_comments": [
+      {
+        "created_at": "2022-11-03T22:02:40Z",
+        "body": "@NielsRogge"
+      },
+      {
+        "created_at": "2022-11-04T07:16:39Z",
+        "body": "Not yet, but it would be straightforward to add.\r\n\r\nMarking this as a good first issue."
+      },
+      {
+        "created_at": "2022-11-04T19:17:37Z",
+        "body": "Hi @NielsRogge, I would like to try to add it."
+      },
+      {
+        "created_at": "2022-11-08T07:48:46Z",
+        "body": "Hi @atturaioe, awesome.\r\n\r\nSo in [this folder](https://github.com/huggingface/transformers/tree/main/examples/pytorch/image-pretraining), one could add a `run_mim_no_trainer.py` script, similar to the other `no_trainer.py` scripts in the examples folder."
+      },
+      {
+        "created_at": "2022-11-17T12:12:13Z",
+        "body": "Hi @atturaioe, are you still working on this? I would like to attempt this if you are not longer working on it."
+      },
+      {
+        "created_at": "2022-11-22T13:48:46Z",
+        "body": "Hi @Saad135, you can take this issues if you want, let me know.\r\n"
+      },
+      {
+        "created_at": "2022-11-23T10:27:33Z",
+        "body": "@atturaioe Sure, I will give it a go."
+      },
+      {
+        "created_at": "2023-04-30T05:07:05Z",
+        "body": "Is anyone still working on this? If not I'd quite like to pick it up. \r\n\r\nI see from the PR that most of the work has been done but there's not been any acitivity on it recently 🤔 "
+      }
+    ]
+  },
+  "guide": "Current directory /workspace. Source roots: src/transformers, tests, tests/models, docs, examples.\nPython 3.8, CPU PyTorch 2.2.2, pytest 7.4.4 and tokenizer 0.13.3 are installed. Other dependencies are listed by python -m pip list. PYTHONPATH prioritizes /workspace/src. Network is disabled; model weights and remote datasets are unavailable. Use small local fixtures and focused tests. Use python -m pytest for tests; inspect the historical layout before selecting paths. The apply_patch command accepts Begin Patch / Update File / Add File / Delete File patches with exact unique context. The source is writable when the task begins. The final PR description is recorded by finish, outside the repository.",
+  "input_sha256": "da1c6439d1fe66b8e9a0a687edc4f3d423241a7e48465d70dd745d78f224efe7"
+}

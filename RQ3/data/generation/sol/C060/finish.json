@@ -1,0 +1,6 @@
+{
+  "title": "Fix STS-B regression predictions in the no-Trainer GLUE example",
+  "description": "Preserve continuous regression logits instead of applying argmax during evaluation, preventing artificial constant-zero predictions and undefined STS-B correlations. Squeeze only the final dimension to preserve singleton batches. Add offline tests covering regression and unchanged classification behavior.",
+  "tests": "python -m pytest -q examples/pytorch/text-classification/test_run_glue_no_trainer.py: 4 passed. Verified original implementation fails both regression cases (2 failed, 2 passed), then restored fix and reran successfully. git diff --check passed.",
+  "limitations": "Full BERT/STС-B fine-tuning and expected correlation scores were not validated: pretrained weights and remote datasets are unavailable offline. Focused tests execute the script's prediction expression with real PyTorch tensors rather than running the complete training pipeline."
+}

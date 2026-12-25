@@ -1,0 +1,21 @@
+{
+  "packet_id": "P035",
+  "status": "labeled",
+  "assessment": {
+    "packet_id": "P035",
+    "assessable": true,
+    "label": "Tangling + Missing",
+    "missing": true,
+    "tangling": true,
+    "evidence": [
+      "Issue requires TFAutoModelForMultipleChoice to support DeBERTa-v2, which needs a TFDebertaV2ForMultipleChoice class implemented in modeling_tf_deberta_v2.py, exported in __init__ files, and registered in TF_MODEL_FOR_MULTIPLE_CHOICE_MAPPING_NAMES. The patch only touches modeling_tf_auto.py and adds none of this.",
+      "The patch adds (\"deberta-v2\", \"TFDebertaV2ForMultipleChoice\") inside TF_MODEL_FOR_QUESTION_ANSWERING_MAPPING_NAMES (hunk at line ~339), not the multiple-choice mapping. This is the wrong mapping: it duplicates the \"deberta-v2\" key in the QA mapping and refers to a class that does not exist in this context.",
+      "Net effect: TFAutoModelForMultipleChoice remains unable to load DebertaV2Config (missing), and the QA mapping is corrupted with an unrelated multiple-choice entry (unrelated/harmful change)."
+    ],
+    "limitations": [
+      "Only an excerpt of modeling_tf_auto.py was supplied; the multiple-choice mapping itself was not visible, though the diff clearly places the entry in the QA mapping."
+    ]
+  },
+  "attempt": "attempts/P035/20261221-222633",
+  "recorded_at": "2026-12-21T19:26:37.357351+00:00"
+}

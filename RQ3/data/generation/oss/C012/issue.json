@@ -1,0 +1,10 @@
+{
+  "issue_title": "-1e9 constants in T5 implementation",
+  "issue_body": "These -1e9 constants are too large for fp16 training\r\n\r\nhttps://github.com/huggingface/transformers/blob/df735d1317994e366ab0edff6c55930e18912b7c/src/transformers/models/t5/modeling_tf_t5.py#L728\r\nhttps://github.com/huggingface/transformers/blob/df735d1317994e366ab0edff6c55930e18912b7c/src/transformers/models/t5/modeling_tf_t5.py#L746\r\n\r\nMaybe they should be made configurable?",
+  "pre_pr_comments": [
+    {
+      "created_at": "2022-05-12T20:23:53Z",
+      "body": "Probably of interest to @ydshieh "
+    }
+  ]
+}

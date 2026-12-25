@@ -1,0 +1,31 @@
+{
+  "packet_id": "P141",
+  "status": "labeled",
+  "assessment": {
+    "packet_id": "P141",
+    "assessable": true,
+    "label": "Tangling",
+    "missing": false,
+    "tangling": true,
+    "evidence": [
+      "Issue: RESOURCE_EXHAUSTED when shuffling and building batch indices with jnp arrays for large datasets; the workaround used numpy/avoids device-side arrays. The patch replaces jax.random.permutation(jnp.arange) and jnp.arange with np.random.permutation / np.arange in run_mlm_flax.py and run_t5_mlm_flax.py, and updates the generate_batch_splits type hints. This addresses the core issue.",
+      "The issue comment says the fix would apply to run_{clm,mlm,t5_mlm}_flax.py. The patch covers mlm and t5_mlm, but run_clm_flax.py is not shown in the supplied sources or the diff. Since it is not in the supplied historical source, it cannot be confirmed as missing, so it is not counted.",
+      "Unrelated changes: the patch also edits examples/research_projects/jax-projects/dataset-streaming/run_mlm_flax_stream.py, wav2vec2/run_wav2vec2_pretrain_flax.py, and performer/run_mlm_performer.py. These research projects are outside the issue's scope (language modeling example scripts), so they are scope expansion.",
+      "Minor: run_t5_mlm_flax.py already used np.random.permutation for training, so that hunk only adds a comment."
+    ],
+    "limitations": [
+      "run_clm_flax.py was not supplied, so whether it needed the same change cannot be checked.",
+      "Whether the lighter numpy approach resolves the OOM at runtime was not verified.",
+      "The research-project edits might be considered consistent cleanup, but they are outside the issue's stated scope."
+    ]
+  },
+  "attempt": "attempts/P141/20261221-232218",
+  "recorded_at": "2026-12-21T20:22:23.873319+00:00",
+  "parsing": {
+    "policy": "last complete assessment JSON within the same single response",
+    "complete_assessment_objects": 1,
+    "selected_start": 0,
+    "selected_end": 1520,
+    "raw_response_preserved": true
+  }
+}

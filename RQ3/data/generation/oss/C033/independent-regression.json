@@ -1,0 +1,19 @@
+{
+  "policy": "At most three existing test modules matched by changed source basename or changed test path; sorted lexicographically. Original baseline tests are restored before candidate checking. Network unavailable. A pass is not an alignment label.",
+  "selected_modules": [
+    "tests/test_tokenization_openai.py"
+  ],
+  "apply_check": {
+    "returncode": 0,
+    "output": ""
+  },
+  "baseline": {
+    "returncode": 2,
+    "output": "\n==================================== ERRORS ====================================\n______________ ERROR collecting tests/test_tokenization_openai.py ______________\nImportError while importing test module '/workspace/tests/test_tokenization_openai.py'.\nHint: make sure your test modules/packages have valid Python names.\nTraceback:\n/usr/local/lib/python3.8/importlib/__init__.py:127: in import_module\n    return _bootstrap._gcd_import(name[level:], package, level)\ntests/test_tokenization_openai.py:25: in <module>\n    from .test_tokenization_common import TokenizerTesterMixin\ntests/test_tokenization_common.py:30: in <module>\n    from huggingface_hub import Repository, delete_repo, login\nE   ImportError: cannot import name 'login' from 'huggingface_hub' (/opt/case-deps/huggingface_hub/__init__.py)\n=========================== short test summary info ============================\nERROR tests/test_tokenization_openai.py\n!!!!!!!!!!!!!!!!!!!! Interrupted: 1 error during collection !!!!!!!!!!!!!!!!!!!!\n1 error in 0.19s\n"
+  },
+  "candidate_with_original_tests": {
+    "returncode": 2,
+    "output": "\n==================================== ERRORS ====================================\n______________ ERROR collecting tests/test_tokenization_openai.py ______________\nImportError while importing test module '/workspace/tests/test_tokenization_openai.py'.\nHint: make sure your test modules/packages have valid Python names.\nTraceback:\n/usr/local/lib/python3.8/importlib/__init__.py:127: in import_module\n    return _bootstrap._gcd_import(name[level:], package, level)\ntests/test_tokenization_openai.py:25: in <module>\n    from .test_tokenization_common import TokenizerTesterMixin\ntests/test_tokenization_common.py:30: in <module>\n    from huggingface_hub import Repository, delete_repo, login\nE   ImportError: cannot import name 'login' from 'huggingface_hub' (/opt/case-deps/huggingface_hub/__init__.py)\n=========================== short test summary info ============================\nERROR tests/test_tokenization_openai.py\n!!!!!!!!!!!!!!!!!!!! Interrupted: 1 error during collection !!!!!!!!!!!!!!!!!!!!\n1 error in 0.19s\n"
+  },
+  "status": "checks_recorded"
+}

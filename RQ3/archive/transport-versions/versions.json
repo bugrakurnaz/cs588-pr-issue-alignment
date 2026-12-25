@@ -1,0 +1,20 @@
+[
+  {
+    "filename": "transport-v1.py",
+    "source_commit": "279c6c1a79540ccb6cfd32125bbb70e527135378",
+    "source_path": "agent-environment/oss-codex-60-v1/transport.py",
+    "sha256": "c9c440a0c1ed72b5b887ac4e655733e057a80a97c0728a4d9c2f2e4ba0685364"
+  },
+  {
+    "filename": "transport-v1-error-capture.py",
+    "source_commit": "ccbc58885ae446f196cd47e7e06b50b30ecc8d40",
+    "source_path": "agent-environment/oss-codex-60-v1/transport.py",
+    "sha256": "83936aa201bcde2b8829b93c4ecef2f19c9f7ad002a3f217ab23dc6e1415940b"
+  },
+  {
+    "filename": "transport-v1.1-validation-feedback.py",
+    "source_commit": "973fb956bfdf96e3fb441831b86df28308c116c5",
+    "source_path": "agent-environment/oss-codex-60-v1/transport.py",
+    "sha256": "4aecf4d19dc0b7fbeb2839c55e2c0580d156928a8b377bd167fad90192ea2913"
+  }
+]

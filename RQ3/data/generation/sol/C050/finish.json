@@ -1,0 +1,6 @@
+{
+  "title": "Fix Ray Tune search-space documentation link",
+  "description": "Updated the Ray Tune object_parameter hyperlink in docs/source/en/hpo_train.md from the obsolete tune/api_docs/search_space.html path to tune/api/search_space.html. This historical repository uses .md rather than .mdx.",
+  "tests": "Passed git diff --check and local Python assertions confirming the replacement URL is present and the obsolete URL is absent.",
+  "limitations": "Network access is disabled, so the destination's live HTTP status could not be verified. No runtime tests were run for this documentation-only change."
+}

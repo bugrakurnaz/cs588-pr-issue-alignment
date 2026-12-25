@@ -1,0 +1,6 @@
+{
+  "title": "Avoid per-batch device index allocations in Flax language-modeling examples",
+  "description": "Keep batch indices on the host in CLM, MLM, and T5 MLM examples. Replace np.split with a reshaped NumPy view, preserving sample order and incomplete-batch dropping while avoiding allocations for every batch. Generate evaluation indices directly with NumPy. Add regression coverage for ordering, shared storage, empty datasets, and incomplete batches.",
+  "tests": "python -m pytest -q tests/test_flax_lm_batching.py: 14 passed. Initial run failed because ast.unparse is unavailable on Python 3.8; corrected the test loader to compile the AST directly. python -m py_compile on all three modified scripts passed. git diff --check passed.",
+  "limitations": "JAX and Flax are not installed, so accelerator memory behavior and end-to-end training on large datasets were not validated. Tests isolate the actual NumPy batching functions without importing the training stack. Training shuffling in CLM and MLM still creates one full JAX permutation before transferring indices to the host."
+}

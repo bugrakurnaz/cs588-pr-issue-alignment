@@ -1,0 +1,29 @@
+{
+  "packet_id": "P113",
+  "status": "labeled",
+  "assessment": {
+    "packet_id": "P113",
+    "assessable": true,
+    "label": "Tangling",
+    "missing": false,
+    "tangling": true,
+    "evidence": [
+      "Issue asks to fix the numpy VisibleDeprecationWarning (ragged nested sequences) in the question-answering pipeline by specifying dtype=object.",
+      "question_answering.py hunk: np.asarray([...p_mask lists...], dtype=object) directly addresses the ragged array creation in the QA pipeline, matching the issue's proposal.",
+      "tokenization_utils_base.py hunk: BatchEncoding.convert_to_tensors now forces dtype=object for every numpy conversion (as_tensor == np.asarray). This is a global change affecting all tokenizers with return_tensors='np', turning regular integer arrays (input_ids, attention_mask) into object arrays. It is not needed for the reported warning, which originates from the p_mask construction, and it alters behavior of unrelated tokenizer outputs.",
+      "No requested work appears missing: the QA pipeline warning source is patched."
+    ],
+    "limitations": [
+      "Cannot run code to confirm which call site actually emits the warning; inferred from the source excerpt and issue traceback."
+    ]
+  },
+  "attempt": "attempts/P113/20261221-231950",
+  "recorded_at": "2026-12-21T20:19:54.243399+00:00",
+  "parsing": {
+    "policy": "last complete assessment JSON within the same single response",
+    "complete_assessment_objects": 1,
+    "selected_start": 0,
+    "selected_end": 1088,
+    "raw_response_preserved": true
+  }
+}

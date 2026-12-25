@@ -1,0 +1,168 @@
+diff --git a/examples/flax/language-modeling/run_clm_flax.py b/examples/flax/language-modeling/run_clm_flax.py
+index 1bf088d..9753ed6 100755
+--- a/examples/flax/language-modeling/run_clm_flax.py
++++ b/examples/flax/language-modeling/run_clm_flax.py
+@@ -272,9 +272,11 @@ def data_loader(rng: jax.random.PRNGKey, dataset: Dataset, batch_size: int, shuf
+     steps_per_epoch = len(dataset) // batch_size
+ 
+     if shuffle:
+-        batch_idx = jax.random.permutation(rng, len(dataset))
++        # Transfer indices to the host once, rather than creating a device
++        # array for every batch while iterating over them.
++        batch_idx = np.asarray(jax.random.permutation(rng, len(dataset)))
+     else:
+-        batch_idx = jnp.arange(len(dataset))
++        batch_idx = np.arange(len(dataset))
+ 
+     batch_idx = batch_idx[: steps_per_epoch * batch_size]  # Skip incomplete batch.
+     batch_idx = batch_idx.reshape((steps_per_epoch, batch_size))
+diff --git a/examples/flax/language-modeling/run_mlm_flax.py b/examples/flax/language-modeling/run_mlm_flax.py
+index 3538ba2..8e9f8d4 100755
+--- a/examples/flax/language-modeling/run_mlm_flax.py
++++ b/examples/flax/language-modeling/run_mlm_flax.py
+@@ -326,15 +326,12 @@ class FlaxDataCollatorForLanguageModeling:
+         return inputs, labels
+ 
+ 
+-def generate_batch_splits(samples_idx: jnp.ndarray, batch_size: int) -> jnp.ndarray:
+-    num_samples = len(samples_idx)
+-    samples_to_remove = num_samples % batch_size
+-
+-    if samples_to_remove != 0:
+-        samples_idx = samples_idx[:-samples_to_remove]
+-    sections_split = num_samples // batch_size
+-    batch_idx = np.split(samples_idx, sections_split)
+-    return batch_idx
++def generate_batch_splits(samples_idx: np.ndarray, batch_size: int) -> np.ndarray:
++    # Keep indices on the host: splitting a JAX array creates a device array for
++    # every batch, which can exhaust device memory for large datasets.
++    samples_idx = np.asarray(samples_idx)
++    num_batches = len(samples_idx) // batch_size
++    return samples_idx[: num_batches * batch_size].reshape((num_batches, batch_size))
+ 
+ 
+ def write_train_metric(summary_writer, train_metrics, train_time, step):
+@@ -787,7 +784,7 @@ def main():
+             if cur_step % training_args.eval_steps == 0 and cur_step > 0:
+                 # ======================== Evaluating ==============================
+                 num_eval_samples = len(tokenized_datasets["validation"])
+-                eval_samples_idx = jnp.arange(num_eval_samples)
++                eval_samples_idx = np.arange(num_eval_samples)
+                 eval_batch_idx = generate_batch_splits(eval_samples_idx, eval_batch_size)
+ 
+                 eval_metrics = []
+@@ -825,7 +822,7 @@ def main():
+     # Eval after training
+     if training_args.do_eval:
+         num_eval_samples = len(tokenized_datasets["validation"])
+-        eval_samples_idx = jnp.arange(num_eval_samples)
++        eval_samples_idx = np.arange(num_eval_samples)
+         eval_batch_idx = generate_batch_splits(eval_samples_idx, eval_batch_size)
+ 
+         eval_metrics = []
+diff --git a/examples/flax/language-modeling/run_t5_mlm_flax.py b/examples/flax/language-modeling/run_t5_mlm_flax.py
+index 48a58b6..d1bed56 100755
+--- a/examples/flax/language-modeling/run_t5_mlm_flax.py
++++ b/examples/flax/language-modeling/run_t5_mlm_flax.py
+@@ -459,15 +459,12 @@ class FlaxDataCollatorForT5MLM:
+         return is_noise[:orig_length]
+ 
+ 
+-def generate_batch_splits(samples_idx: jnp.ndarray, batch_size: int) -> jnp.ndarray:
+-    num_samples = len(samples_idx)
+-    samples_to_remove = num_samples % batch_size
+-
+-    if samples_to_remove != 0:
+-        samples_idx = samples_idx[:-samples_to_remove]
+-    sections_split = num_samples // batch_size
+-    batch_idx = np.split(samples_idx, sections_split)
+-    return batch_idx
++def generate_batch_splits(samples_idx: np.ndarray, batch_size: int) -> np.ndarray:
++    # Keep indices on the host: splitting a JAX array creates a device array for
++    # every batch, which can exhaust device memory for large datasets.
++    samples_idx = np.asarray(samples_idx)
++    num_batches = len(samples_idx) // batch_size
++    return samples_idx[: num_batches * batch_size].reshape((num_batches, batch_size))
+ 
+ 
+ def write_train_metric(summary_writer, train_metrics, train_time, step):
+@@ -908,7 +905,7 @@ def main():
+             if cur_step % training_args.eval_steps == 0 and cur_step > 0:
+                 # ======================== Evaluating ==============================
+                 num_eval_samples = len(tokenized_datasets["validation"])
+-                eval_samples_idx = jnp.arange(num_eval_samples)
++                eval_samples_idx = np.arange(num_eval_samples)
+                 eval_batch_idx = generate_batch_splits(eval_samples_idx, eval_batch_size)
+ 
+                 eval_metrics = []
+@@ -944,7 +941,7 @@ def main():
+     # Eval after training
+     if training_args.do_eval:
+         num_eval_samples = len(tokenized_datasets["validation"])
+-        eval_samples_idx = jnp.arange(num_eval_samples)
++        eval_samples_idx = np.arange(num_eval_samples)
+         eval_batch_idx = generate_batch_splits(eval_samples_idx, eval_batch_size)
+ 
+         eval_metrics = []
+diff --git a/tests/test_flax_lm_batching.py b/tests/test_flax_lm_batching.py
+new file mode 100644
+index 0000000..e009e07
+--- /dev/null
++++ b/tests/test_flax_lm_batching.py
+@@ -0,0 +1,56 @@
++"""Dependency-free regression tests for the Flax examples' host-side batching."""
++
++import __future__
++import ast
++from pathlib import Path
++
++import numpy as np
++import pytest
++
++
++EXAMPLES = Path(__file__).resolve().parents[1] / "examples" / "flax" / "language-modeling"
++
++
++def load_batching_function(script, name):
++    # Isolate the actual helper so these NumPy-only checks do not import the
++    # training stack (Flax, datasets, model weights, etc.). No dependencies are
++    # mocked; annotations are postponed as they are irrelevant to batching.
++    tree = ast.parse((EXAMPLES / script).read_text())
++    function = next(node for node in tree.body if isinstance(node, ast.FunctionDef) and node.name == name)
++    module = ast.Module(body=[function], type_ignores=[])
++    namespace = {"np": np}
++    exec(compile(module, script, "exec", flags=__future__.annotations.compiler_flag), namespace)
++    return namespace[name]
++
++
++@pytest.mark.parametrize("script", ["run_mlm_flax.py", "run_t5_mlm_flax.py"])
++@pytest.mark.parametrize("size,batch_size", [(12, 4), (14, 4), (3, 4), (0, 4), (7, 1)])
++def test_batch_splits(script, size, batch_size):
++    split = load_batching_function(script, "generate_batch_splits")
++    indices = np.random.RandomState(0).permutation(size)
++    batches = split(indices, batch_size)
++    assert isinstance(batches, np.ndarray)
++    assert batches.shape == (size // batch_size, batch_size)
++    np.testing.assert_array_equal(batches.ravel(), indices[: size // batch_size * batch_size])
++    if batches.size:
++        # Batches must be views of one host array, not separately allocated
++        # arrays for every batch in the dataset.
++        assert np.shares_memory(batches, indices)
++
++
++@pytest.mark.parametrize("size,batch_size", [(12, 4), (14, 4), (3, 4), (0, 4)])
++def test_clm_sequential_batches(size, batch_size):
++    loader = load_batching_function("run_clm_flax.py", "data_loader")
++
++    class Dataset:
++        def __len__(self):
++            return size
++
++        def __getitem__(self, indices):
++            assert isinstance(indices, np.ndarray)
++            return {"input_ids": indices}
++
++    batches = list(loader(None, Dataset(), batch_size))
++    assert len(batches) == size // batch_size
++    for step, batch in enumerate(batches):
++        np.testing.assert_array_equal(batch["input_ids"], np.arange(step * batch_size, (step + 1) * batch_size))

@@ -1,0 +1,6 @@
+{
+  "title": "Support MBART in AutoModelForMaskedLM and fill-mask pipelines",
+  "description": "Add MBartConfig → MBartForConditionalGeneration to the masked-LM auto-model mapping, matching existing BART support. Add an offline regression test covering from_config, local checkpoint reloading, output dimensions, and fill-mask pipeline loading and predictions.",
+  "tests": "python -m pytest tests/test_modeling_auto.py -k 'mbart_for_masked_lm or parents_and_children' -q: 2 passed, 12 deselected. git diff --check: passed.",
+  "limitations": "Remote BARThez/MBART checkpoints were not tested because network access is disabled. Tests use a tiny random MBART model and local vocabulary; prediction quality is not evaluated. Full test suite not run."
+}

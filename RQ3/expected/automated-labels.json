@@ -1,0 +1,25 @@
+{
+  "records": 180,
+  "by_condition": {
+    "gpt-oss-20b-original": {
+      "no_generated_patch": 30,
+      "Exact": 4,
+      "Tangling + Missing": 20,
+      "Tangling": 2,
+      "Missing": 4
+    },
+    "human": {
+      "Exact": 26,
+      "Tangling + Missing": 4,
+      "Tangling": 20,
+      "Missing": 10
+    },
+    "gpt-6.1-sol": {
+      "Exact": 42,
+      "Tangling": 10,
+      "Tangling + Missing": 2,
+      "Missing": 6
+    }
+  },
+  "note": "Claude judgments only; no existing human or reference annotations used; empty outputs are generation failures, not alignment labels."
+}

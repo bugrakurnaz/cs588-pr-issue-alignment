@@ -1,0 +1,29 @@
+{
+  "packet_id": "P123",
+  "status": "labeled",
+  "assessment": {
+    "packet_id": "P123",
+    "assessable": true,
+    "label": "Tangling",
+    "missing": false,
+    "tangling": true,
+    "evidence": [
+      "Issue requires fixing the broken raytune 'object_parameter' hyperlink in docs/source/en/hpo_train.md.",
+      "Hunk 1 changes the URL from tune/api_docs/search_space.html to tune/api/search_space.html, which directly addresses the 404 report.",
+      "Hunk 2 only adds a trailing newline at end of file (the 'Hyperparameter search For DDP finetune' line); this is unrelated to the issue, though trivial whitespace cleanup."
+    ],
+    "limitations": [
+      "Cannot verify that the new Ray URL actually resolves; judged on plausibility.",
+      "The trailing-newline change is minor and could be seen as incidental, but it is still outside the issue's scope."
+    ]
+  },
+  "attempt": "attempts/P123/20261221-232041",
+  "recorded_at": "2026-12-21T20:20:44.276159+00:00",
+  "parsing": {
+    "policy": "last complete assessment JSON within the same single response",
+    "complete_assessment_objects": 1,
+    "selected_start": 0,
+    "selected_end": 724,
+    "raw_response_preserved": true
+  }
+}

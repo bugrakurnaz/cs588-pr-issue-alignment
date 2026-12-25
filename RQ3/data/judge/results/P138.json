@@ -1,0 +1,30 @@
+{
+  "packet_id": "P138",
+  "status": "labeled",
+  "assessment": {
+    "packet_id": "P138",
+    "assessable": true,
+    "label": "Exact",
+    "missing": false,
+    "tangling": false,
+    "evidence": [
+      "Issue requires OpenAIGPTTokenizer to work with spaCy 3.x, where `Defaults.create_tokenizer` no longer exists; the maintainer comment suggests replacing the line with `self.nlp = _nlp.tokenizer`.",
+      "The patch in src/transformers/models/openai/tokenization_openai.py (single hunk in __init__) replaces `_nlp.Defaults.create_tokenizer(_nlp)` with `_nlp.tokenizer`, which is exactly the suggested fix.",
+      "The only other additions are explanatory comments tied directly to the change; no unrelated code changes.",
+      "No tests were added, but the issue did not explicitly request them, and the fix covers the reported failure path."
+    ],
+    "limitations": [
+      "Claim in the added comment that `nlp.tokenizer` works identically in spaCy 2.x was not verified here.",
+      "Runtime behavior with spaCy 3.x was not executed."
+    ]
+  },
+  "attempt": "attempts/P138/20261221-232158",
+  "recorded_at": "2026-12-21T20:22:01.756328+00:00",
+  "parsing": {
+    "policy": "last complete assessment JSON within the same single response",
+    "complete_assessment_objects": 1,
+    "selected_start": 0,
+    "selected_end": 895,
+    "raw_response_preserved": true
+  }
+}

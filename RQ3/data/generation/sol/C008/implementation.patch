@@ -1,0 +1,300 @@
+diff --git a/src/transformers/models/albert/modeling_albert.py b/src/transformers/models/albert/modeling_albert.py
+index b33691d..ca41ec2 100755
+--- a/src/transformers/models/albert/modeling_albert.py
++++ b/src/transformers/models/albert/modeling_albert.py
+@@ -1037,7 +1037,10 @@ class AlbertForSequenceClassification(AlbertPreTrainedModel):
+ 
+             if self.config.problem_type == "regression":
+                 loss_fct = MSELoss()
+-                loss = loss_fct(logits.view(-1, self.num_labels), labels)
++                if self.num_labels == 1:
++                    loss = loss_fct(logits.squeeze(), labels.squeeze())
++                else:
++                    loss = loss_fct(logits, labels)
+             elif self.config.problem_type == "single_label_classification":
+                 loss_fct = CrossEntropyLoss()
+                 loss = loss_fct(logits.view(-1, self.num_labels), labels.view(-1))
+diff --git a/src/transformers/models/bert/modeling_bert.py b/src/transformers/models/bert/modeling_bert.py
+index 21a6eaa..75aadf2 100755
+--- a/src/transformers/models/bert/modeling_bert.py
++++ b/src/transformers/models/bert/modeling_bert.py
+@@ -1528,7 +1528,10 @@ class BertForSequenceClassification(BertPreTrainedModel):
+ 
+             if self.config.problem_type == "regression":
+                 loss_fct = MSELoss()
+-                loss = loss_fct(logits.view(-1, self.num_labels), labels)
++                if self.num_labels == 1:
++                    loss = loss_fct(logits.squeeze(), labels.squeeze())
++                else:
++                    loss = loss_fct(logits, labels)
+             elif self.config.problem_type == "single_label_classification":
+                 loss_fct = CrossEntropyLoss()
+                 loss = loss_fct(logits.view(-1, self.num_labels), labels.view(-1))
+diff --git a/src/transformers/models/big_bird/modeling_big_bird.py b/src/transformers/models/big_bird/modeling_big_bird.py
+index 45a4ad7..3d5e443 100755
+--- a/src/transformers/models/big_bird/modeling_big_bird.py
++++ b/src/transformers/models/big_bird/modeling_big_bird.py
+@@ -2671,7 +2671,10 @@ class BigBirdForSequenceClassification(BigBirdPreTrainedModel):
+ 
+             if self.config.problem_type == "regression":
+                 loss_fct = MSELoss()
+-                loss = loss_fct(logits.view(-1, self.num_labels), labels)
++                if self.num_labels == 1:
++                    loss = loss_fct(logits.squeeze(), labels.squeeze())
++                else:
++                    loss = loss_fct(logits, labels)
+             elif self.config.problem_type == "single_label_classification":
+                 loss_fct = CrossEntropyLoss()
+                 loss = loss_fct(logits.view(-1, self.num_labels), labels.view(-1))
+diff --git a/src/transformers/models/convbert/modeling_convbert.py b/src/transformers/models/convbert/modeling_convbert.py
+index f5b23e4..b6ac5ab 100755
+--- a/src/transformers/models/convbert/modeling_convbert.py
++++ b/src/transformers/models/convbert/modeling_convbert.py
+@@ -1023,7 +1023,10 @@ class ConvBertForSequenceClassification(ConvBertPreTrainedModel):
+ 
+             if self.config.problem_type == "regression":
+                 loss_fct = MSELoss()
+-                loss = loss_fct(logits.view(-1, self.num_labels), labels)
++                if self.num_labels == 1:
++                    loss = loss_fct(logits.squeeze(), labels.squeeze())
++                else:
++                    loss = loss_fct(logits, labels)
+             elif self.config.problem_type == "single_label_classification":
+                 loss_fct = CrossEntropyLoss()
+                 loss = loss_fct(logits.view(-1, self.num_labels), labels.view(-1))
+diff --git a/src/transformers/models/distilbert/modeling_distilbert.py b/src/transformers/models/distilbert/modeling_distilbert.py
+index b3cb1a9..3dc968c 100755
+--- a/src/transformers/models/distilbert/modeling_distilbert.py
++++ b/src/transformers/models/distilbert/modeling_distilbert.py
+@@ -642,7 +642,10 @@ class DistilBertForSequenceClassification(DistilBertPreTrainedModel):
+ 
+             if self.config.problem_type == "regression":
+                 loss_fct = MSELoss()
+-                loss = loss_fct(logits.view(-1, self.num_labels), labels)
++                if self.num_labels == 1:
++                    loss = loss_fct(logits.squeeze(), labels.squeeze())
++                else:
++                    loss = loss_fct(logits, labels)
+             elif self.config.problem_type == "single_label_classification":
+                 loss_fct = CrossEntropyLoss()
+                 loss = loss_fct(logits.view(-1, self.num_labels), labels.view(-1))
+diff --git a/src/transformers/models/electra/modeling_electra.py b/src/transformers/models/electra/modeling_electra.py
+index 5229054..4d84799 100644
+--- a/src/transformers/models/electra/modeling_electra.py
++++ b/src/transformers/models/electra/modeling_electra.py
+@@ -964,7 +964,10 @@ class ElectraForSequenceClassification(ElectraPreTrainedModel):
+ 
+             if self.config.problem_type == "regression":
+                 loss_fct = MSELoss()
+-                loss = loss_fct(logits.view(-1, self.num_labels), labels)
++                if self.num_labels == 1:
++                    loss = loss_fct(logits.squeeze(), labels.squeeze())
++                else:
++                    loss = loss_fct(logits, labels)
+             elif self.config.problem_type == "single_label_classification":
+                 loss_fct = CrossEntropyLoss()
+                 loss = loss_fct(logits.view(-1, self.num_labels), labels.view(-1))
+diff --git a/src/transformers/models/funnel/modeling_funnel.py b/src/transformers/models/funnel/modeling_funnel.py
+index 890a620..428ce54 100644
+--- a/src/transformers/models/funnel/modeling_funnel.py
++++ b/src/transformers/models/funnel/modeling_funnel.py
+@@ -1298,7 +1298,10 @@ class FunnelForSequenceClassification(FunnelPreTrainedModel):
+ 
+             if self.config.problem_type == "regression":
+                 loss_fct = MSELoss()
+-                loss = loss_fct(logits.view(-1, self.num_labels), labels)
++                if self.num_labels == 1:
++                    loss = loss_fct(logits.squeeze(), labels.squeeze())
++                else:
++                    loss = loss_fct(logits, labels)
+             elif self.config.problem_type == "single_label_classification":
+                 loss_fct = CrossEntropyLoss()
+                 loss = loss_fct(logits.view(-1, self.num_labels), labels.view(-1))
+diff --git a/src/transformers/models/longformer/modeling_longformer.py b/src/transformers/models/longformer/modeling_longformer.py
+index d1ab71b..4aa6f55 100755
+--- a/src/transformers/models/longformer/modeling_longformer.py
++++ b/src/transformers/models/longformer/modeling_longformer.py
+@@ -1872,7 +1872,10 @@ class LongformerForSequenceClassification(LongformerPreTrainedModel):
+ 
+             if self.config.problem_type == "regression":
+                 loss_fct = MSELoss()
+-                loss = loss_fct(logits.view(-1, self.num_labels), labels)
++                if self.num_labels == 1:
++                    loss = loss_fct(logits.squeeze(), labels.squeeze())
++                else:
++                    loss = loss_fct(logits, labels)
+             elif self.config.problem_type == "single_label_classification":
+                 loss_fct = CrossEntropyLoss()
+                 loss = loss_fct(logits.view(-1, self.num_labels), labels.view(-1))
+diff --git a/src/transformers/models/mobilebert/modeling_mobilebert.py b/src/transformers/models/mobilebert/modeling_mobilebert.py
+index 8f50c6d..a37f3e2 100644
+--- a/src/transformers/models/mobilebert/modeling_mobilebert.py
++++ b/src/transformers/models/mobilebert/modeling_mobilebert.py
+@@ -1279,7 +1279,10 @@ class MobileBertForSequenceClassification(MobileBertPreTrainedModel):
+ 
+             if self.config.problem_type == "regression":
+                 loss_fct = MSELoss()
+-                loss = loss_fct(logits.view(-1, self.num_labels), labels)
++                if self.num_labels == 1:
++                    loss = loss_fct(logits.squeeze(), labels.squeeze())
++                else:
++                    loss = loss_fct(logits, labels)
+             elif self.config.problem_type == "single_label_classification":
+                 loss_fct = CrossEntropyLoss()
+                 loss = loss_fct(logits.view(-1, self.num_labels), labels.view(-1))
+diff --git a/src/transformers/models/reformer/modeling_reformer.py b/src/transformers/models/reformer/modeling_reformer.py
+index 4beca11..c19ac52 100755
+--- a/src/transformers/models/reformer/modeling_reformer.py
++++ b/src/transformers/models/reformer/modeling_reformer.py
+@@ -2445,7 +2445,10 @@ class ReformerForSequenceClassification(ReformerPreTrainedModel):
+ 
+             if self.config.problem_type == "regression":
+                 loss_fct = MSELoss()
+-                loss = loss_fct(logits.view(-1, self.num_labels), labels)
++                if self.num_labels == 1:
++                    loss = loss_fct(logits.squeeze(), labels.squeeze())
++                else:
++                    loss = loss_fct(logits, labels)
+             elif self.config.problem_type == "single_label_classification":
+                 loss_fct = CrossEntropyLoss()
+                 loss = loss_fct(logits.view(-1, self.num_labels), labels.view(-1))
+diff --git a/src/transformers/models/roberta/modeling_roberta.py b/src/transformers/models/roberta/modeling_roberta.py
+index cf535a7..c3503c2 100644
+--- a/src/transformers/models/roberta/modeling_roberta.py
++++ b/src/transformers/models/roberta/modeling_roberta.py
+@@ -1178,7 +1178,10 @@ class RobertaForSequenceClassification(RobertaPreTrainedModel):
+ 
+             if self.config.problem_type == "regression":
+                 loss_fct = MSELoss()
+-                loss = loss_fct(logits.view(-1, self.num_labels), labels)
++                if self.num_labels == 1:
++                    loss = loss_fct(logits.squeeze(), labels.squeeze())
++                else:
++                    loss = loss_fct(logits, labels)
+             elif self.config.problem_type == "single_label_classification":
+                 loss_fct = CrossEntropyLoss()
+                 loss = loss_fct(logits.view(-1, self.num_labels), labels.view(-1))
+diff --git a/src/transformers/models/squeezebert/modeling_squeezebert.py b/src/transformers/models/squeezebert/modeling_squeezebert.py
+index 462c8fb..7fb76f0 100644
+--- a/src/transformers/models/squeezebert/modeling_squeezebert.py
++++ b/src/transformers/models/squeezebert/modeling_squeezebert.py
+@@ -798,7 +798,10 @@ class SqueezeBertForSequenceClassification(SqueezeBertPreTrainedModel):
+ 
+             if self.config.problem_type == "regression":
+                 loss_fct = MSELoss()
+-                loss = loss_fct(logits.view(-1, self.num_labels), labels)
++                if self.num_labels == 1:
++                    loss = loss_fct(logits.squeeze(), labels.squeeze())
++                else:
++                    loss = loss_fct(logits, labels)
+             elif self.config.problem_type == "single_label_classification":
+                 loss_fct = CrossEntropyLoss()
+                 loss = loss_fct(logits.view(-1, self.num_labels), labels.view(-1))
+diff --git a/src/transformers/models/xlm/modeling_xlm.py b/src/transformers/models/xlm/modeling_xlm.py
+index 8dc0d20..bcf08ae 100755
+--- a/src/transformers/models/xlm/modeling_xlm.py
++++ b/src/transformers/models/xlm/modeling_xlm.py
+@@ -847,7 +847,10 @@ class XLMForSequenceClassification(XLMPreTrainedModel):
+ 
+             if self.config.problem_type == "regression":
+                 loss_fct = MSELoss()
+-                loss = loss_fct(logits.view(-1, self.num_labels), labels)
++                if self.num_labels == 1:
++                    loss = loss_fct(logits.squeeze(), labels.squeeze())
++                else:
++                    loss = loss_fct(logits, labels)
+             elif self.config.problem_type == "single_label_classification":
+                 loss_fct = CrossEntropyLoss()
+                 loss = loss_fct(logits.view(-1, self.num_labels), labels.view(-1))
+diff --git a/src/transformers/models/xlnet/modeling_xlnet.py b/src/transformers/models/xlnet/modeling_xlnet.py
+index fa562c5..6f0eaa3 100755
+--- a/src/transformers/models/xlnet/modeling_xlnet.py
++++ b/src/transformers/models/xlnet/modeling_xlnet.py
+@@ -1562,7 +1562,10 @@ class XLNetForSequenceClassification(XLNetPreTrainedModel):
+ 
+             if self.config.problem_type == "regression":
+                 loss_fct = MSELoss()
+-                loss = loss_fct(logits.view(-1, self.num_labels), labels)
++                if self.num_labels == 1:
++                    loss = loss_fct(logits.squeeze(), labels.squeeze())
++                else:
++                    loss = loss_fct(logits, labels)
+             elif self.config.problem_type == "single_label_classification":
+                 loss_fct = CrossEntropyLoss()
+                 loss = loss_fct(logits.view(-1, self.num_labels), labels.view(-1))
+diff --git a/tests/test_modeling_bert.py b/tests/test_modeling_bert.py
+index c87c97a..f4aba30 100755
+--- a/tests/test_modeling_bert.py
++++ b/tests/test_modeling_bert.py
+@@ -15,6 +15,7 @@
+ 
+ 
+ import unittest
++import warnings
+ 
+ from transformers import is_torch_available
+ from transformers.models.auto import get_values
+@@ -467,6 +468,25 @@ class BertModelTest(ModelTesterMixin, GenerationTesterMixin, unittest.TestCase):
+         config_and_inputs = self.model_tester.prepare_config_and_inputs()
+         self.model_tester.create_and_check_model(*config_and_inputs)
+ 
++    def test_single_output_regression_label_shapes(self):
++        config, _ = self.model_tester.prepare_config_and_inputs_for_common()
++        config.num_labels = 1
++        model = BertForSequenceClassification(config).to(torch_device).eval()
++
++        for batch_size in (1, 3):
++            input_ids = ids_tensor([batch_size, 5], config.vocab_size)
++            labels = torch.arange(batch_size, dtype=torch.float, device=torch_device) + 0.5
++            for column_labels in (False, True):
++                with self.subTest(batch_size=batch_size, column_labels=column_labels):
++                    targets = labels.unsqueeze(-1) if column_labels else labels
++                    with warnings.catch_warnings():
++                        warnings.filterwarnings("error", message="Using a target size")
++                        outputs = model(input_ids, labels=targets)
++                    expected_loss = ((outputs.logits.view(-1) - labels) ** 2).mean()
++                    self.assertTrue(torch.allclose(outputs.loss, expected_loss))
++                    self.assertEqual(model.config.problem_type, "regression")
++                    outputs.loss.backward()
++
+     def test_model_various_embeddings(self):
+         config_and_inputs = self.model_tester.prepare_config_and_inputs()
+         for type in ["absolute", "relative_key", "relative_key_query"]:
+diff --git a/tests/test_modeling_common.py b/tests/test_modeling_common.py
+index 837e267..0f4fdf7 100755
+--- a/tests/test_modeling_common.py
++++ b/tests/test_modeling_common.py
+@@ -20,6 +20,7 @@ import os.path
+ import random
+ import tempfile
+ import unittest
++import warnings
+ from typing import List, Tuple
+ 
+ from huggingface_hub import HfApi
+@@ -1439,6 +1440,7 @@ class ModelTesterMixin:
+             {"title": "multi_label_classification", "num_labels": 2, "dtype": torch.float},
+             {"title": "single_label_classification", "num_labels": 1, "dtype": torch.long},
+             {"title": "regression", "num_labels": 1, "dtype": torch.float},
++            {"title": "regression", "num_labels": 2, "dtype": torch.float},
+         ]
+ 
+         for model_class in self.all_model_classes:
+@@ -1462,7 +1464,16 @@ class ModelTesterMixin:
+ 
+                     inputs["labels"] = inputs["labels"].to(problem_type["dtype"])
+ 
+-                    loss = model(**inputs).loss
++                    with warnings.catch_warnings():
++                        warnings.filterwarnings("error", message="Using a target size")
++                        outputs = model(**inputs)
++                    loss = outputs.loss
++                    if problem_type["title"] == "regression":
++                        expected_loss = torch.nn.functional.mse_loss(
++                            outputs.logits.squeeze() if config.num_labels == 1 else outputs.logits,
++                            inputs["labels"].squeeze() if config.num_labels == 1 else inputs["labels"],
++                        )
++                        self.assertTrue(torch.allclose(loss, expected_loss))
+                     loss.backward()
+ 
+ 

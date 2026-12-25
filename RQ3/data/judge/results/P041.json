@@ -1,0 +1,22 @@
+{
+  "packet_id": "P041",
+  "status": "labeled",
+  "assessment": {
+    "packet_id": "P041",
+    "assessable": true,
+    "label": "Tangling + Missing",
+    "missing": true,
+    "tangling": true,
+    "evidence": [
+      "The issue asks about setting bos_token_id=0 for a SentencePiece tokenizer and supporting language-pair codes (e.g. [tokens]+[<eos>, <lang_id>]) for MBART. The discussion points toward fairseq offsets as in Camembert/XLMRoberta, plus a language-aware batch preparation method.",
+      "The patch only edits src/transformers/file_utils.py, wrapping the boto3 and botocore imports in try/except with stub classes (_Boto3Stub, Config, ClientError).",
+      "No tokenizer code is touched: there is no id offset handling, no language code appending, and no prepare_language_pair_batch-style method. All requested work is left unaddressed.",
+      "The boto3/botocore stubbing has nothing to do with the issue. It is an environment workaround and so an unrelated change."
+    ],
+    "limitations": [
+      "The upstream fix is not visible, so the exact expected change is inferred from the issue discussion."
+    ]
+  },
+  "attempt": "attempts/P041/20261221-222715",
+  "recorded_at": "2026-12-21T19:27:18.642874+00:00"
+}

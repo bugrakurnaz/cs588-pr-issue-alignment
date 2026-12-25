@@ -1,0 +1,6 @@
+{
+  "title": "Respect saved preprocessing settings in image classification example",
+  "description": "Load the feature extractor before building image transforms and use its configured resolution, image mean, and standard deviation. Default image_size to None while preserving explicit --image_size overrides and matching saved preprocessing settings. Add local regression coverage for default and overridden sizes, normalization, and configuration round-tripping.",
+  "tests": "Passed: python -m pytest -q tests/test_feature_extraction_vit.py (9 tests); py_compile for both changed Python files; git diff --check. Attempted: python -m pytest -q examples/pytorch/image-classification/test_preprocessing.py (collection failed: torchvision is not installed).",
+  "limitations": "New transform regression tests could not run without torchvision. End-to-end training was not run; network access and remote model/dataset fixtures are unavailable."
+}

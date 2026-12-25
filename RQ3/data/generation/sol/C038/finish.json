@@ -1,0 +1,6 @@
+{
+  "title": "Fix TensorFlow whole-word masking for NumPy inputs",
+  "description": "Cast whole-word masking inputs to tf.int64 before TensorFlow masking, matching DataCollatorForLanguageModeling and avoiding int32/int64 tf.where mismatches. Add local-tokenizer regression coverage for NumPy int32/int64, dictionary and array inputs, and padded/unpadded batches, checking output shapes, dtypes, and padding labels.",
+  "tests": "python -m pytest tests/trainer/test_data_collator.py -q: 21 passed, 12 skipped. git diff --check: passed.",
+  "limitations": "TensorFlow is not installed, so TensorFlow tests, including the new regression test, were skipped; the reported TensorFlow failure and fix could not be exercised locally."
+}

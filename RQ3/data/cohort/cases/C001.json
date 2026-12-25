@@ -1,0 +1,40 @@
+{
+  "case_id": "pair-161-pr-6735-issue-6319",
+  "dataset_index": 161,
+  "pr_id": 6735,
+  "issue_id": 6319,
+  "repository": "huggingface/transformers",
+  "metadata_status": "ready",
+  "development_candidate": false,
+  "base_commit": "a32d85f0d405be53117b96075eef2875d2185892",
+  "base_commit_date": "2020-09-01T03:43:27.000-04:00",
+  "pr_opened_at": "2020-08-25T22:34:28Z",
+  "issue_created_at": "2020-08-07T07:27:08Z",
+  "eligible_for_generation": true,
+  "eligibility_reason": "ready",
+  "temporal_flags": {
+    "base_after_pr_open": true,
+    "archived_issue_body_asof_unverified": true,
+    "pre_pr_discussion_incomplete": false,
+    "excluded_later_edited_comments": [],
+    "archived_issue_body_references_human_pr": false
+  },
+  "agent_input": {
+    "issue_title": "num_beams error in GPT2DoubleHead model",
+    "issue_body": "## Environment info\r\n<!-- You can run the command `transformers-cli env` and copy-and-paste its output below.\r\n     Don't forget to fill out the missing fields in that output! -->\r\n     \r\n- `transformers` version: 2.9.1\r\n- Platform: Linux\r\n- Python version: 3.6\r\n- PyTorch version (GPU?): 1.5\r\n- Tensorflow version (GPU?):\r\n- Using GPU in script?: Yes\r\n- Using distributed or parallel set-up in script?: Yes\r\n\r\n### Who can help\r\n@LysandreJik @patil-suraj \r\n<!-- Your issue will be replied to more quickly if you can figure out the right person to tag with @\r\n If you know how to use git blame, that is the easiest way, otherwise, here is a rough guide of **who to tag**.\r\n Please tag fewer than 3 people.\r\n \r\n albert, bert, GPT2, XLM: @LysandreJik \r\n tokenizers: @mfuntowicz\r\n Trainer: @sgugger\r\n Speed and Memory Benchmarks: @patrickvonplaten\r\n Model Cards: @julien-c\r\n Translation: @sshleifer\r\n Summarization: @sshleifer\r\n TextGeneration: @TevenLeScao \r\n examples/distillation: @VictorSanh\r\n nlp datasets: [different repo](https://github.com/huggingface/nlp)\r\n rust tokenizers: [different repo](https://github.com/huggingface/tokenizers)\r\n Text Generation: @TevenLeScao\r\n blenderbot: @mariamabarham\r\n Bart: @sshleifer\r\n Marian: @sshleifer\r\n T5: @patrickvonplaten\r\n Longformer/Reformer: @patrickvonplaten\r\n TransfoXL/XLNet: @TevenLeScao \r\n examples/seq2seq: @sshleifer\r\n tensorflow: @jplu \r\ndocumentation: @sgugger\r\n -->\r\n\r\n## Information\r\n\r\nI am trying to use `model.generate()` for the GPT2DoubleHeadModel but the beam search is giving an error.\r\nSetting the `num_beams > 1` results in the following error:\r\n```\r\nTraceback (most recent call last):\r\n  File \"<stdin>\", line 1, in <module>\r\n  File \"/home/hdd1/vibhav/anaconda3/envs/vesnli/lib/python3.7/site-packages/torch/autograd/grad_mode.py\", line 15, in decorate_context\r\n    return func(*args, **kwargs)\r\n  File \"/home/hdd1/vibhav/anaconda3/envs/vesnli/lib/python3.7/site-packages/transformers/modeling_utils.py\", line 1125, in generate\r\n    model_specific_kwargs=model_specific_kwargs,\r\n  File \"/home/hdd1/vibhav/anaconda3/envs/vesnli/lib/python3.7/site-packages/transformers/modeling_utils.py\", line 1481, in _generate_beam_search\r\n    past = self._reorder_cache(past, beam_idx)\r\n  File \"/home/hdd1/vibhav/anaconda3/envs/vesnli/lib/python3.7/site-packages/transformers/modeling_utils.py\", line 1551, in _reorder_cache\r\n    return tuple(layer_past.index_select(1, beam_idx) for layer_past in past)\r\n  File \"/home/hdd1/vibhav/anaconda3/envs/vesnli/lib/python3.7/site-packages/transformers/modeling_utils.py\", line 1551, in <genexpr>\r\n    return tuple(layer_past.index_select(1, beam_idx) for layer_past in past)\r\nIndexError: Dimension out of range (expected to be in range of [-1, 0], but got 1)\r\n```\r\n\r\nHowever, things are working fine for `num_beams=1` and for GPT2LMHeadModel(both beam search and non beam search)\r\n",
+    "pre_pr_comments": [
+      {
+        "created_at": "2020-08-18T07:52:23Z",
+        "body": "encountered the same issue"
+      },
+      {
+        "created_at": "2020-08-18T11:49:48Z",
+        "body": "I think @patrickvonplaten  might have some ideas."
+      }
+    ]
+  },
+  "source_urls": {
+    "pull": "https://github.com/huggingface/transformers/pull/6735",
+    "issue": "https://github.com/huggingface/transformers/issues/6319"
+  }
+}

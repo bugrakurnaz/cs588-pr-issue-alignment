@@ -1,0 +1,31 @@
+{
+  "packet_id": "P162",
+  "status": "labeled",
+  "assessment": {
+    "packet_id": "P162",
+    "assessable": true,
+    "label": "Exact",
+    "missing": false,
+    "tangling": false,
+    "evidence": [
+      "Issue asks for a way to prevent splitting of special tokens in TFBertTokenizer; maintainer discussion converges on exposing TF Text options such as `preserve_unused_token` in the layer via a PR.",
+      "Patch adds `**tokenizer_kwargs` to `TFBertTokenizer.__init__` and forwards it to both `FastBertTokenizer` and `BertTokenizerLayer`, which exposes `preserve_unused_token` (and other options) without hardcoding a never_split param.",
+      "Docstring edit for `use_fast_bert_tokenizer` clarifies that BertTokenizer supports additional options; this is directly tied to the new kwargs and is not unrelated.",
+      "No unrelated files or behavior changes in the diff.",
+      "Possible nit: `from_tokenizer`/`from_pretrained` kwargs passthrough is not visible in the supplied excerpt, but kwargs on the constructor is sufficient to expose the option. No tests added, but the issue does not require them."
+    ],
+    "limitations": [
+      "Source excerpt does not show from_tokenizer/from_pretrained remainder, so kwarg propagation through those paths cannot be verified.",
+      "Whether FastBertTokenizer accepts preserve_unused_token is not verifiable from supplied context."
+    ]
+  },
+  "attempt": "attempts/P162/20261221-232438",
+  "recorded_at": "2026-12-21T20:24:44.745094+00:00",
+  "parsing": {
+    "policy": "last complete assessment JSON within the same single response",
+    "complete_assessment_objects": 1,
+    "selected_start": 0,
+    "selected_end": 1228,
+    "raw_response_preserved": true
+  }
+}

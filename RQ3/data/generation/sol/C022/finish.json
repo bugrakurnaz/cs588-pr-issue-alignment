@@ -1,0 +1,6 @@
+{
+  "title": "Fix BART MNLI label ordering in GlueDataset",
+  "description": "Use isinstance for the RoBERTa-family MNLI label-order adjustment so BART tokenizers inherit the correct contradiction/neutral/entailment mapping. Add offline regression tests for slow/fast BART and RoBERTa tokenizers, BERT controls, matched/mismatched MNLI, all splits, cache reloads, and non-MNLI behavior. Regenerate previously cached BART MNLI features with --overwrite_cache.",
+  "tests": "python -m pytest -q tests/test_dataset_glue.py: 35 passed. Regression verification against original source: 12 BART MNLI cases failed as expected; fixed source restored and suite rerun successfully. git diff --check: passed.",
+  "limitations": "Full pretrained checkpoint accuracy evaluation was not run because model weights and MNLI data are unavailable offline. Existing caches are not automatically invalidated. Tests emit existing pad_to_max_length deprecation warnings."
+}

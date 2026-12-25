@@ -1,0 +1,36 @@
+{
+  "case_id": "pair-067-pr-31082-issue-31077",
+  "dataset_index": 67,
+  "pr_id": 31082,
+  "issue_id": 31077,
+  "repository": "huggingface/transformers",
+  "metadata_status": "ready",
+  "development_candidate": false,
+  "base_commit": "9d35edbb30625489bf286a9b15aed0c5a3119c1c",
+  "base_commit_date": "2024-05-27T18:36:39.000+02:00",
+  "pr_opened_at": "2024-05-28T10:25:05Z",
+  "issue_created_at": "2024-05-28T07:06:14Z",
+  "eligible_for_generation": true,
+  "eligibility_reason": "ready",
+  "temporal_flags": {
+    "base_after_pr_open": false,
+    "archived_issue_body_asof_unverified": true,
+    "pre_pr_discussion_incomplete": false,
+    "excluded_later_edited_comments": [],
+    "archived_issue_body_references_human_pr": false
+  },
+  "agent_input": {
+    "issue_title": "Multi input of owlv2 cause RuntimeError: Boolean value of Tensor with more than one value is ambiguous",
+    "issue_body": "### System Info\r\n\r\n- `transformers` version: 4.41.1\r\n- Platform: Linux-6.5.0-26-generic-x86_64-with-glibc2.35\r\n- Python version: 3.10.12\r\n- Huggingface_hub version: 0.23.1\r\n- Safetensors version: 0.4.2\r\n- Accelerate version: not installed\r\n- Accelerate config: not found\r\n- PyTorch version (GPU?): 2.4.0.dev20240318+cu121 (True)\r\n- Tensorflow version (GPU?): not installed (NA)\r\n- Flax version (CPU?/GPU?/TPU?): not installed (NA)\r\n- Jax version: not installed\r\n- JaxLib version: not installed\r\n- Using GPU in script?: <fill in>\r\n- Using distributed or parallel set-up in script?: <fill in>\r\n\r\n### Who can help?\r\n\r\n@jla524 \r\n\r\n### Information\r\n\r\n- [ ] The official example scripts\r\n- [x] My own modified scripts\r\n\r\n### Tasks\r\n\r\n- [ ] An officially supported task in the `examples` folder (such as GLUE/SQuAD, ...)\r\n- [x] My own task or dataset (give details below)\r\n\r\n### Reproduction\r\n\r\n```\r\nimport requests\r\nfrom PIL import Image\r\nfrom io import BytesIO\r\nfrom transformers import AutoProcessor, Owlv2ForObjectDetection\r\n\r\nprocessor = AutoProcessor.from_pretrained('google/owlv2-base-patch16-ensemble')\r\nmodel = Owlv2ForObjectDetection.from_pretrained('google/owlv2-base-patch16-ensemble')\r\n\r\nurl = 'http://demandware.edgesuite.net/sits_pod41/dw/image/v2/AAJI_PRD/on/demandware.static/-/Sites-londondrugs-master/default/dw99e32df7/products/L8191009/large/L8191009.JPG?sw=556&amp;sh=680&amp;sm=fit'\r\nresponse = requests.get(url, timeout=2)\r\nimage = Image.open(BytesIO(response.content)).convert('RGB')\r\ntarget_sizes = [image.size, image.size]\r\ntexts = [\"human\"]\r\n\r\ninputs = processor(text=[texts, texts], images=[image,image], return_tensors=\"pt\")\r\noutputs = model(**inputs)\r\nresults = processor.post_process_object_detection(outputs=outputs, threshold=0.1, target_sizes=target_sizes)\r\n```\r\nIt error at\r\nhttps://github.com/huggingface/transformers/blob/9d35edbb30625489bf286a9b15aed0c5a3119c1c/src/transformers/models/owlv2/image_processing_owlv2.py#L531\r\n\r\n### Expected behavior\r\n\r\nTwo image and Text lists input, two results should output.",
+    "pre_pr_comments": [
+      {
+        "created_at": "2024-05-28T08:34:27Z",
+        "body": "cc @qubvel if you have bandwidth"
+      }
+    ]
+  },
+  "source_urls": {
+    "pull": "https://github.com/huggingface/transformers/pull/31082",
+    "issue": "https://github.com/huggingface/transformers/issues/31077"
+  }
+}

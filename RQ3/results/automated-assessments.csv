@@ -1,0 +1,181 @@
+case_id,packet_id,condition,label
+C001,P163,gpt-6.1-sol,Exact
+C001,P115,gpt-oss-20b-original,No generated patch
+C001,P086,human,Tangling
+C002,P011,gpt-6.1-sol,Exact
+C002,P016,gpt-oss-20b-original,No generated patch
+C002,P139,human,Exact
+C003,P135,gpt-6.1-sol,Exact
+C003,P050,gpt-oss-20b-original,Tangling + Missing
+C003,P156,human,Missing
+C004,P061,gpt-6.1-sol,Exact
+C004,P062,gpt-oss-20b-original,No generated patch
+C004,P088,human,Exact
+C005,P070,gpt-6.1-sol,Exact
+C005,P125,gpt-oss-20b-original,Tangling + Missing
+C005,P171,human,Exact
+C006,P012,gpt-6.1-sol,Tangling
+C006,P132,gpt-oss-20b-original,No generated patch
+C006,P049,human,Exact
+C007,P170,gpt-6.1-sol,Exact
+C007,P069,gpt-oss-20b-original,Tangling + Missing
+C007,P180,human,Tangling
+C008,P072,gpt-6.1-sol,Exact
+C008,P056,gpt-oss-20b-original,No generated patch
+C008,P176,human,Exact
+C009,P101,gpt-6.1-sol,Exact
+C009,P001,gpt-oss-20b-original,No generated patch
+C009,P150,human,Tangling
+C010,P023,gpt-6.1-sol,Missing
+C010,P114,gpt-oss-20b-original,No generated patch
+C010,P105,human,Missing
+C011,P085,gpt-6.1-sol,Exact
+C011,P151,gpt-oss-20b-original,Exact
+C011,P074,human,Tangling
+C012,P068,gpt-6.1-sol,Exact
+C012,P030,gpt-oss-20b-original,No generated patch
+C012,P003,human,Tangling + Missing
+C013,P155,gpt-6.1-sol,Tangling
+C013,P099,gpt-oss-20b-original,Tangling + Missing
+C013,P111,human,Tangling
+C014,P044,gpt-6.1-sol,Exact
+C014,P033,gpt-oss-20b-original,Tangling + Missing
+C014,P104,human,Exact
+C015,P140,gpt-6.1-sol,Missing
+C015,P136,gpt-oss-20b-original,No generated patch
+C015,P047,human,Missing
+C016,P080,gpt-6.1-sol,Exact
+C016,P131,gpt-oss-20b-original,Tangling + Missing
+C016,P178,human,Missing
+C017,P109,gpt-6.1-sol,Exact
+C017,P028,gpt-oss-20b-original,No generated patch
+C017,P172,human,Tangling
+C018,P130,gpt-6.1-sol,Tangling
+C018,P166,gpt-oss-20b-original,No generated patch
+C018,P107,human,Missing
+C019,P093,gpt-6.1-sol,Exact
+C019,P112,gpt-oss-20b-original,Missing
+C019,P042,human,Tangling
+C020,P117,gpt-6.1-sol,Exact
+C020,P018,gpt-oss-20b-original,No generated patch
+C020,P037,human,Tangling
+C021,P038,gpt-6.1-sol,Exact
+C021,P026,gpt-oss-20b-original,No generated patch
+C021,P014,human,Missing
+C022,P169,gpt-6.1-sol,Missing
+C022,P004,gpt-oss-20b-original,No generated patch
+C022,P102,human,Missing
+C023,P021,gpt-6.1-sol,Tangling
+C023,P007,gpt-oss-20b-original,Tangling + Missing
+C023,P116,human,Missing
+C024,P043,gpt-6.1-sol,Exact
+C024,P025,gpt-oss-20b-original,Missing
+C024,P113,human,Tangling
+C025,P143,gpt-6.1-sol,Tangling
+C025,P179,gpt-oss-20b-original,No generated patch
+C025,P002,human,Exact
+C026,P029,gpt-6.1-sol,Exact
+C026,P015,gpt-oss-20b-original,Tangling + Missing
+C026,P145,human,Exact
+C027,P046,gpt-6.1-sol,Exact
+C027,P175,gpt-oss-20b-original,No generated patch
+C027,P066,human,Exact
+C028,P168,gpt-6.1-sol,Exact
+C028,P089,gpt-oss-20b-original,Tangling + Missing
+C028,P065,human,Exact
+C029,P129,gpt-6.1-sol,Exact
+C029,P041,gpt-oss-20b-original,Tangling + Missing
+C029,P159,human,Tangling
+C030,P121,gpt-6.1-sol,Tangling
+C030,P067,gpt-oss-20b-original,Tangling + Missing
+C030,P009,human,Tangling
+C031,P127,gpt-6.1-sol,Exact
+C031,P148,gpt-oss-20b-original,No generated patch
+C031,P055,human,Exact
+C032,P095,gpt-6.1-sol,Exact
+C032,P077,gpt-oss-20b-original,Tangling + Missing
+C032,P008,human,Exact
+C033,P040,gpt-6.1-sol,Exact
+C033,P138,gpt-oss-20b-original,Exact
+C033,P024,human,Tangling
+C034,P092,gpt-6.1-sol,Exact
+C034,P071,gpt-oss-20b-original,No generated patch
+C034,P100,human,Exact
+C035,P019,gpt-6.1-sol,Exact
+C035,P005,gpt-oss-20b-original,Exact
+C035,P142,human,Exact
+C036,P059,gpt-6.1-sol,Exact
+C036,P010,gpt-oss-20b-original,Tangling
+C036,P177,human,Exact
+C037,P165,gpt-6.1-sol,Exact
+C037,P147,gpt-oss-20b-original,No generated patch
+C037,P122,human,Tangling
+C038,P053,gpt-6.1-sol,Exact
+C038,P020,gpt-oss-20b-original,No generated patch
+C038,P075,human,Exact
+C039,P157,gpt-6.1-sol,Exact
+C039,P035,gpt-oss-20b-original,Tangling + Missing
+C039,P027,human,Tangling
+C040,P036,gpt-6.1-sol,Exact
+C040,P048,gpt-oss-20b-original,Tangling + Missing
+C040,P110,human,Exact
+C041,P045,gpt-6.1-sol,Missing
+C041,P154,gpt-oss-20b-original,No generated patch
+C041,P152,human,Missing
+C042,P054,gpt-6.1-sol,Tangling
+C042,P022,gpt-oss-20b-original,Tangling + Missing
+C042,P141,human,Tangling
+C043,P076,gpt-6.1-sol,Exact
+C043,P013,gpt-oss-20b-original,No generated patch
+C043,P162,human,Exact
+C044,P120,gpt-6.1-sol,Missing
+C044,P039,gpt-oss-20b-original,Tangling + Missing
+C044,P087,human,Exact
+C045,P063,gpt-6.1-sol,Exact
+C045,P174,gpt-oss-20b-original,No generated patch
+C045,P064,human,Tangling
+C046,P081,gpt-6.1-sol,Exact
+C046,P098,gpt-oss-20b-original,No generated patch
+C046,P153,human,Exact
+C047,P060,gpt-6.1-sol,Tangling
+C047,P119,gpt-oss-20b-original,No generated patch
+C047,P106,human,Exact
+C048,P146,gpt-6.1-sol,Exact
+C048,P161,gpt-oss-20b-original,Tangling + Missing
+C048,P133,human,Tangling
+C049,P017,gpt-6.1-sol,Tangling + Missing
+C049,P128,gpt-oss-20b-original,No generated patch
+C049,P034,human,Tangling + Missing
+C050,P149,gpt-6.1-sol,Exact
+C050,P126,gpt-oss-20b-original,No generated patch
+C050,P123,human,Tangling
+C051,P118,gpt-6.1-sol,Exact
+C051,P096,gpt-oss-20b-original,Missing
+C051,P058,human,Exact
+C052,P144,gpt-6.1-sol,Exact
+C052,P173,gpt-oss-20b-original,Missing
+C052,P084,human,Tangling + Missing
+C053,P090,gpt-6.1-sol,Exact
+C053,P108,gpt-oss-20b-original,Tangling
+C053,P134,human,Tangling
+C054,P057,gpt-6.1-sol,Tangling
+C054,P091,gpt-oss-20b-original,No generated patch
+C054,P097,human,Exact
+C055,P082,gpt-6.1-sol,Tangling + Missing
+C055,P167,gpt-oss-20b-original,No generated patch
+C055,P079,human,Exact
+C056,P031,gpt-6.1-sol,Exact
+C056,P078,gpt-oss-20b-original,Exact
+C056,P073,human,Exact
+C057,P164,gpt-6.1-sol,Tangling
+C057,P137,gpt-oss-20b-original,Tangling + Missing
+C057,P103,human,Tangling + Missing
+C058,P160,gpt-6.1-sol,Missing
+C058,P083,gpt-oss-20b-original,Tangling + Missing
+C058,P032,human,Tangling
+C059,P006,gpt-6.1-sol,Exact
+C059,P094,gpt-oss-20b-original,Tangling + Missing
+C059,P124,human,Exact
+C060,P158,gpt-6.1-sol,Exact
+C060,P051,gpt-oss-20b-original,No generated patch
+C060,P052,human,Missing

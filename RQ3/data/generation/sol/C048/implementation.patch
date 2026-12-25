@@ -1,0 +1,146 @@
+diff --git a/examples/pytorch/image-classification/run_image_classification.py b/examples/pytorch/image-classification/run_image_classification.py
+index 7a3daf7..b14c038 100644
+--- a/examples/pytorch/image-classification/run_image_classification.py
++++ b/examples/pytorch/image-classification/run_image_classification.py
+@@ -102,7 +102,10 @@ class DataTrainingArguments:
+             "value if set."
+         },
+     )
+-    image_size: Optional[int] = field(default=224, metadata={"help": " The size (resolution) of each image."})
++    image_size: Optional[int] = field(
++        default=None,
++        metadata={"help": "The size (resolution) of each image. Defaults to the feature extractor's size."},
++    )
+ 
+     def __post_init__(self):
+         data_files = dict()
+@@ -153,6 +156,29 @@ def collate_fn(examples):
+     return {"pixel_values": pixel_values, "labels": labels}
+ 
+ 
++def build_transforms(feature_extractor):
++    # Define torchvision transforms to be applied to each image.
++    normalize = Normalize(mean=feature_extractor.image_mean, std=feature_extractor.image_std)
++    train_transforms = Compose(
++        [
++            RandomResizedCrop(feature_extractor.size),
++            RandomHorizontalFlip(),
++            ToTensor(),
++            normalize,
++        ]
++    )
++    val_transforms = Compose(
++        [
++            Resize(feature_extractor.size),
++            CenterCrop(feature_extractor.size),
++            ToTensor(),
++            normalize,
++        ]
++    )
++
++    return train_transforms, val_transforms
++
++
+ def main():
+     # See all possible arguments in src/transformers/training_args.py
+     # or by passing the --help flag to this script.
+@@ -210,25 +236,21 @@ def main():
+         task="image-classification",
+     )
+ 
+-    # Define torchvision transforms to be applied to each image.
+-    normalize = Normalize(mean=[0.5, 0.5, 0.5], std=[0.5, 0.5, 0.5])
+-    _train_transforms = Compose(
+-        [
+-            RandomResizedCrop(data_args.image_size),
+-            RandomHorizontalFlip(),
+-            ToTensor(),
+-            normalize,
+-        ]
+-    )
+-    _val_transforms = Compose(
+-        [
+-            Resize(data_args.image_size),
+-            CenterCrop(data_args.image_size),
+-            ToTensor(),
+-            normalize,
+-        ]
++    # Load preprocessing settings before constructing the custom transforms. Only override
++    # the saved resolution when the user explicitly requests a different image size.
++    feature_extractor_kwargs = {}
++    if data_args.image_size is not None:
++        feature_extractor_kwargs["size"] = data_args.image_size
++    feature_extractor = AutoFeatureExtractor.from_pretrained(
++        model_args.feature_extractor_name or model_args.model_name_or_path,
++        cache_dir=model_args.cache_dir,
++        revision=model_args.model_revision,
++        use_auth_token=True if model_args.use_auth_token else None,
++        **feature_extractor_kwargs,
+     )
+ 
++    _train_transforms, _val_transforms = build_transforms(feature_extractor)
++
+     def train_transforms(example_batch):
+         """Apply _train_transforms across a batch."""
+         example_batch["pixel_values"] = [_train_transforms(pil_loader(f)) for f in example_batch["image_file_path"]]
+@@ -281,19 +303,6 @@ def main():
+         revision=model_args.model_revision,
+         use_auth_token=True if model_args.use_auth_token else None,
+     )
+-    # NOTE - We aren't directly using this feature extractor since we defined custom transforms above.
+-    # We initialize this instance below and pass it to Trainer to ensure that the feature extraction
+-    # config, preprocessor_config.json, is included in output directories.
+-    # This way if we push a model to the hub, the inference widget will work.
+-    feature_extractor = AutoFeatureExtractor.from_pretrained(
+-        model_args.feature_extractor_name or model_args.model_name_or_path,
+-        cache_dir=model_args.cache_dir,
+-        revision=model_args.model_revision,
+-        use_auth_token=True if model_args.use_auth_token else None,
+-        size=data_args.image_size,
+-        image_mean=normalize.mean,
+-        image_std=normalize.std,
+-    )
+ 
+     if training_args.do_train:
+         if "train" not in ds:
+diff --git a/examples/pytorch/image-classification/test_preprocessing.py b/examples/pytorch/image-classification/test_preprocessing.py
+new file mode 100644
+index 0000000..c36c14e
+--- /dev/null
++++ b/examples/pytorch/image-classification/test_preprocessing.py
+@@ -0,0 +1,35 @@
++"""Local regression tests for the image classification example's preprocessing."""
++
++import numpy as np
++import pytest
++import torch
++from PIL import Image
++
++from transformers import AutoFeatureExtractor, HfArgumentParser, ViTFeatureExtractor
++
++from run_image_classification import DataTrainingArguments, build_transforms
++
++
++@pytest.mark.parametrize("image_size", [None, 18])
++def test_saved_preprocessing_settings(tmp_path, image_size):
++    ViTFeatureExtractor(size=30, image_mean=[0.1, 0.2, 0.3], image_std=[0.2, 0.3, 0.4]).save_pretrained(tmp_path)
++    argv = [] if image_size is None else ["--image_size", str(image_size)]
++    (args,) = HfArgumentParser(DataTrainingArguments).parse_args_into_dataclasses(argv)
++    assert args.image_size == image_size
++    kwargs = {} if args.image_size is None else {"size": args.image_size}
++    extractor = AutoFeatureExtractor.from_pretrained(tmp_path, **kwargs)
++    train_transform, val_transform = build_transforms(extractor)
++    image = Image.fromarray(np.full((40, 50, 3), 255, dtype=np.uint8))
++    expected_size = 30 if image_size is None else image_size
++    expected = torch.tensor(
++        [(1 - mean) / std for mean, std in zip(extractor.image_mean, extractor.image_std)]
++    )
++    for transform in (train_transform, val_transform):
++        pixels = transform(image)
++        assert pixels.shape == (3, expected_size, expected_size)
++        torch.testing.assert_close(pixels, expected[:, None, None].expand_as(pixels))
++    extractor.save_pretrained(tmp_path)
++    reloaded = AutoFeatureExtractor.from_pretrained(tmp_path)
++    assert reloaded.size == expected_size
++    assert reloaded.image_mean == [0.1, 0.2, 0.3]
++    assert reloaded.image_std == [0.2, 0.3, 0.4]

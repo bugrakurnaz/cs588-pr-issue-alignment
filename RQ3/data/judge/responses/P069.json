@@ -1,0 +1,69 @@
+{
+  "is_error": false,
+  "num_turns": 1,
+  "terminal_reason": "completed",
+  "result": "{\"packet_id\":\"P069\",\"assessable\":true,\"label\":\"Tangling + Missing\",\"missing\":true,\"tangling\":true,\"evidence\":[\"Issue requires resizing embeddings after the tokenizer is loaded and the model is created (model.resize_token_embeddings(len(tokenizer))). The patch inserts that call in run_summarization.py BEFORE the `model = AutoModelForSeq2SeqLM.from_pretrained(...)` line, so `model` is undefined at that point (NameError). The model is then created afterward without any resize, so the requested fix is effectively not applied.\",\"The patch changes the nltk punkt check in run_summarization.py to swallow all exceptions and drop the download/offline handling; unrelated to the embedding issue.\",\"Adds stub packages at the repo root: black/__init__.py, faiss/__init__.py, nltk/__init__.py, tensorboard/__init__.py, tensorboardX/__init__.py. These shadow real dependencies and are unrelated to the issue.\",\"Other example scripts that may have the same problem are not touched, though the main request concerned run_summarization.\"],\"limitations\":[\"Only an excerpt of run_summarization.py was supplied, but the changed region is fully visible.\"]}",
+  "usage": {
+    "input_tokens": 2,
+    "cache_creation_input_tokens": 6707,
+    "cache_read_input_tokens": 718,
+    "output_tokens": 409,
+    "output_tokens_details": {
+      "thinking_tokens": 0
+    },
+    "server_tool_use": {
+      "web_search_requests": 0,
+      "web_fetch_requests": 0
+    },
+    "service_tier": "standard",
+    "cache_creation": {
+      "ephemeral_1h_input_tokens": 6707,
+      "ephemeral_5m_input_tokens": 0
+    },
+    "inference_geo": "global",
+    "iterations": [],
+    "speed": "standard"
+  },
+  "modelUsage": {
+    "claude-sonnet-5-5": {
+      "inputTokens": 2,
+      "outputTokens": 409,
+      "cacheReadInputTokens": 718,
+      "cacheCreationInputTokens": 6707,
+      "webSearchRequests": 0,
+      "costUSD": 0.0310656,
+      "contextWindow": 1000000,
+      "maxOutputTokens": 64000,
+      "canonicalModel": "claude-sonnet-5",
+      "provider": "firstParty"
+    }
+  },
+  "total_cost_usd": 0.0310656,
+  "duration_ms": 3704,
+  "duration_api_ms": 3679,
+  "subagent_stats": {
+    "spawned": 0,
+    "requested": {
+      "background": 0,
+      "foreground": 0,
+      "unset": 0
+    },
+    "started_in_background": 0,
+    "max_depth": 0,
+    "spawned_by_subagents": 0,
+    "completed": 0,
+    "failed": 0,
+    "killed": {
+      "parent": 0,
+      "user": 0,
+      "system": 0
+    },
+    "refused": {
+      "depth_limit": 0,
+      "concurrency_limit": 0,
+      "budget": 0
+    },
+    "by_type": {}
+  },
+  "permission_denials": []
+}

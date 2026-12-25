@@ -1,0 +1,22 @@
+{
+  "packet_id": "P069",
+  "status": "labeled",
+  "assessment": {
+    "packet_id": "P069",
+    "assessable": true,
+    "label": "Tangling + Missing",
+    "missing": true,
+    "tangling": true,
+    "evidence": [
+      "Issue requires resizing embeddings after the tokenizer is loaded and the model is created (model.resize_token_embeddings(len(tokenizer))). The patch inserts that call in run_summarization.py BEFORE the `model = AutoModelForSeq2SeqLM.from_pretrained(...)` line, so `model` is undefined at that point (NameError). The model is then created afterward without any resize, so the requested fix is effectively not applied.",
+      "The patch changes the nltk punkt check in run_summarization.py to swallow all exceptions and drop the download/offline handling; unrelated to the embedding issue.",
+      "Adds stub packages at the repo root: black/__init__.py, faiss/__init__.py, nltk/__init__.py, tensorboard/__init__.py, tensorboardX/__init__.py. These shadow real dependencies and are unrelated to the issue.",
+      "Other example scripts that may have the same problem are not touched, though the main request concerned run_summarization."
+    ],
+    "limitations": [
+      "Only an excerpt of run_summarization.py was supplied, but the changed region is fully visible."
+    ]
+  },
+  "attempt": "attempts/P069/20261221-223016",
+  "recorded_at": "2026-12-21T19:30:20.819477+00:00"
+}

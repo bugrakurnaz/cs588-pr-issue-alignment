@@ -1,0 +1,318 @@
+diff --git a/src/transformers/models/albert/modeling_albert.py b/src/transformers/models/albert/modeling_albert.py
+index ff68e46..dce3afd 100755
+--- a/src/transformers/models/albert/modeling_albert.py
++++ b/src/transformers/models/albert/modeling_albert.py
+@@ -17,7 +17,7 @@
+ import math
+ import os
+ from dataclasses import dataclass
+-from typing import Optional, Tuple
++from typing import Optional, Tuple, Union
+ 
+ import torch
+ from packaging import version
+@@ -667,16 +667,16 @@ class AlbertModel(AlbertPreTrainedModel):
+     )
+     def forward(
+         self,
+-        input_ids=None,
+-        attention_mask=None,
+-        token_type_ids=None,
+-        position_ids=None,
+-        head_mask=None,
+-        inputs_embeds=None,
+-        output_attentions=None,
+-        output_hidden_states=None,
+-        return_dict=None,
+-    ):
++        input_ids: Optional[torch.Tensor] = None,
++        attention_mask: Optional[torch.Tensor] = None,
++        token_type_ids: Optional[torch.Tensor] = None,
++        position_ids: Optional[torch.Tensor] = None,
++        head_mask: Optional[torch.Tensor] = None,
++        inputs_embeds: Optional[torch.Tensor] = None,
++        output_attentions: Optional[bool] = None,
++        output_hidden_states: Optional[bool] = None,
++        return_dict: Optional[bool] = None,
++    ) -> Union[Tuple, BaseModelOutputWithPooling]:
+         output_attentions = output_attentions if output_attentions is not None else self.config.output_attentions
+         output_hidden_states = (
+             output_hidden_states if output_hidden_states is not None else self.config.output_hidden_states
+@@ -768,18 +768,18 @@ class AlbertForPreTraining(AlbertPreTrainedModel):
+     @replace_return_docstrings(output_type=AlbertForPreTrainingOutput, config_class=_CONFIG_FOR_DOC)
+     def forward(
+         self,
+-        input_ids=None,
+-        attention_mask=None,
+-        token_type_ids=None,
+-        position_ids=None,
+-        head_mask=None,
+-        inputs_embeds=None,
+-        labels=None,
+-        sentence_order_label=None,
+-        output_attentions=None,
+-        output_hidden_states=None,
+-        return_dict=None,
+-    ):
++        input_ids: Optional[torch.Tensor] = None,
++        attention_mask: Optional[torch.Tensor] = None,
++        token_type_ids: Optional[torch.Tensor] = None,
++        position_ids: Optional[torch.Tensor] = None,
++        head_mask: Optional[torch.Tensor] = None,
++        inputs_embeds: Optional[torch.Tensor] = None,
++        labels: Optional[torch.Tensor] = None,
++        sentence_order_label: Optional[torch.Tensor] = None,
++        output_attentions: Optional[bool] = None,
++        output_hidden_states: Optional[bool] = None,
++        return_dict: Optional[bool] = None,
++    ) -> Union[Tuple, AlbertForPreTrainingOutput]:
+         r"""
+         labels (`torch.LongTensor` of shape `(batch_size, sequence_length)`, *optional*):
+             Labels for computing the masked language modeling loss. Indices should be in `[-100, 0, ...,
+@@ -916,17 +916,17 @@ class AlbertForMaskedLM(AlbertPreTrainedModel):
+     @replace_return_docstrings(output_type=MaskedLMOutput, config_class=_CONFIG_FOR_DOC)
+     def forward(
+         self,
+-        input_ids=None,
+-        attention_mask=None,
+-        token_type_ids=None,
+-        position_ids=None,
+-        head_mask=None,
+-        inputs_embeds=None,
+-        labels=None,
+-        output_attentions=None,
+-        output_hidden_states=None,
+-        return_dict=None,
+-    ):
++        input_ids: Optional[torch.Tensor] = None,
++        attention_mask: Optional[torch.Tensor] = None,
++        token_type_ids: Optional[torch.Tensor] = None,
++        position_ids: Optional[torch.Tensor] = None,
++        head_mask: Optional[torch.Tensor] = None,
++        inputs_embeds: Optional[torch.Tensor] = None,
++        labels: Optional[torch.Tensor] = None,
++        output_attentions: Optional[bool] = None,
++        output_hidden_states: Optional[bool] = None,
++        return_dict: Optional[bool] = None,
++    ) -> Union[Tuple, MaskedLMOutput]:
+         r"""
+         labels (`torch.LongTensor` of shape `(batch_size, sequence_length)`, *optional*):
+             Labels for computing the masked language modeling loss. Indices should be in `[-100, 0, ...,
+@@ -1029,17 +1029,17 @@ class AlbertForSequenceClassification(AlbertPreTrainedModel):
+     )
+     def forward(
+         self,
+-        input_ids=None,
+-        attention_mask=None,
+-        token_type_ids=None,
+-        position_ids=None,
+-        head_mask=None,
+-        inputs_embeds=None,
+-        labels=None,
+-        output_attentions=None,
+-        output_hidden_states=None,
+-        return_dict=None,
+-    ):
++        input_ids: Optional[torch.Tensor] = None,
++        attention_mask: Optional[torch.Tensor] = None,
++        token_type_ids: Optional[torch.Tensor] = None,
++        position_ids: Optional[torch.Tensor] = None,
++        head_mask: Optional[torch.Tensor] = None,
++        inputs_embeds: Optional[torch.Tensor] = None,
++        labels: Optional[torch.Tensor] = None,
++        output_attentions: Optional[bool] = None,
++        output_hidden_states: Optional[bool] = None,
++        return_dict: Optional[bool] = None,
++    ) -> Union[Tuple, SequenceClassifierOutput]:
+         r"""
+         labels (`torch.LongTensor` of shape `(batch_size,)`, *optional*):
+             Labels for computing the sequence classification/regression loss. Indices should be in `[0, ...,
+@@ -1139,17 +1139,17 @@ class AlbertForTokenClassification(AlbertPreTrainedModel):
+     )
+     def forward(
+         self,
+-        input_ids=None,
+-        attention_mask=None,
+-        token_type_ids=None,
+-        position_ids=None,
+-        head_mask=None,
+-        inputs_embeds=None,
+-        labels=None,
+-        output_attentions=None,
+-        output_hidden_states=None,
+-        return_dict=None,
+-    ):
++        input_ids: Optional[torch.Tensor] = None,
++        attention_mask: Optional[torch.Tensor] = None,
++        token_type_ids: Optional[torch.Tensor] = None,
++        position_ids: Optional[torch.Tensor] = None,
++        head_mask: Optional[torch.Tensor] = None,
++        inputs_embeds: Optional[torch.Tensor] = None,
++        labels: Optional[torch.Tensor] = None,
++        output_attentions: Optional[bool] = None,
++        output_hidden_states: Optional[bool] = None,
++        return_dict: Optional[bool] = None,
++    ) -> Union[Tuple, TokenClassifierOutput]:
+         r"""
+         labels (`torch.LongTensor` of shape `(batch_size, sequence_length)`, *optional*):
+             Labels for computing the token classification loss. Indices should be in `[0, ..., config.num_labels - 1]`.
+@@ -1224,18 +1224,18 @@ class AlbertForQuestionAnswering(AlbertPreTrainedModel):
+     )
+     def forward(
+         self,
+-        input_ids=None,
+-        attention_mask=None,
+-        token_type_ids=None,
+-        position_ids=None,
+-        head_mask=None,
+-        inputs_embeds=None,
+-        start_positions=None,
+-        end_positions=None,
+-        output_attentions=None,
+-        output_hidden_states=None,
+-        return_dict=None,
+-    ):
++        input_ids: Optional[torch.Tensor] = None,
++        attention_mask: Optional[torch.Tensor] = None,
++        token_type_ids: Optional[torch.Tensor] = None,
++        position_ids: Optional[torch.Tensor] = None,
++        head_mask: Optional[torch.Tensor] = None,
++        inputs_embeds: Optional[torch.Tensor] = None,
++        start_positions: Optional[torch.Tensor] = None,
++        end_positions: Optional[torch.Tensor] = None,
++        output_attentions: Optional[bool] = None,
++        output_hidden_states: Optional[bool] = None,
++        return_dict: Optional[bool] = None,
++    ) -> Union[Tuple, QuestionAnsweringModelOutput]:
+         r"""
+         start_positions (`torch.LongTensor` of shape `(batch_size,)`, *optional*):
+             Labels for position (index) of the start of the labelled span for computing the token classification loss.
+@@ -1324,17 +1324,17 @@ class AlbertForMultipleChoice(AlbertPreTrainedModel):
+     )
+     def forward(
+         self,
+-        input_ids=None,
+-        attention_mask=None,
+-        token_type_ids=None,
+-        position_ids=None,
+-        head_mask=None,
+-        inputs_embeds=None,
+-        labels=None,
+-        output_attentions=None,
+-        output_hidden_states=None,
+-        return_dict=None,
+-    ):
++        input_ids: Optional[torch.Tensor] = None,
++        attention_mask: Optional[torch.Tensor] = None,
++        token_type_ids: Optional[torch.Tensor] = None,
++        position_ids: Optional[torch.Tensor] = None,
++        head_mask: Optional[torch.Tensor] = None,
++        inputs_embeds: Optional[torch.Tensor] = None,
++        labels: Optional[torch.Tensor] = None,
++        output_attentions: Optional[bool] = None,
++        output_hidden_states: Optional[bool] = None,
++        return_dict: Optional[bool] = None,
++    ) -> Union[Tuple, MultipleChoiceModelOutput]:
+         r"""
+         labels (`torch.LongTensor` of shape `(batch_size,)`, *optional*):
+             Labels for computing the multiple choice classification loss. Indices should be in `[0, ...,
+diff --git a/tests/models/albert/test_modeling_albert_annotations.py b/tests/models/albert/test_modeling_albert_annotations.py
+new file mode 100644
+index 0000000..b257265
+--- /dev/null
++++ b/tests/models/albert/test_modeling_albert_annotations.py
+@@ -0,0 +1,94 @@
++# coding=utf-8
++# Copyright 2020 The HuggingFace Team. All rights reserved.
++#
++# Licensed under the Apache License, Version 2.0 (the "License");
++# you may not use this file except in compliance with the License.
++# You may obtain a copy of the License at
++#
++#     http://www.apache.org/licenses/LICENSE-2.0
++#
++# Unless required by applicable law or agreed to in writing, software
++# distributed under the License is distributed on an "AS IS" BASIS,
++# WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
++# See the License for the specific language governing permissions and
++# limitations under the License.
++
++
++import inspect
++from typing import Optional, Tuple, Union, get_type_hints
++
++import pytest
++import torch
++
++from transformers import (
++    AlbertConfig,
++    AlbertForMaskedLM,
++    AlbertForMultipleChoice,
++    AlbertForPreTraining,
++    AlbertForQuestionAnswering,
++    AlbertForSequenceClassification,
++    AlbertForTokenClassification,
++    AlbertModel,
++)
++from transformers.modeling_outputs import (
++    BaseModelOutputWithPooling,
++    MaskedLMOutput,
++    MultipleChoiceModelOutput,
++    QuestionAnsweringModelOutput,
++    SequenceClassifierOutput,
++    TokenClassifierOutput,
++)
++from transformers.models.albert.modeling_albert import AlbertForPreTrainingOutput
++
++
++@pytest.mark.parametrize(
++    "model_class,output_class",
++    [
++        (AlbertModel, BaseModelOutputWithPooling),
++        (AlbertForPreTraining, AlbertForPreTrainingOutput),
++        (AlbertForMaskedLM, MaskedLMOutput),
++        (AlbertForSequenceClassification, SequenceClassifierOutput),
++        (AlbertForTokenClassification, TokenClassifierOutput),
++        (AlbertForQuestionAnswering, QuestionAnsweringModelOutput),
++        (AlbertForMultipleChoice, MultipleChoiceModelOutput),
++    ],
++)
++def test_forward_annotations_and_return_types(model_class, output_class):
++    hints = get_type_hints(model_class.forward)
++    signature = inspect.signature(model_class.forward)
++    for name, parameter in signature.parameters.items():
++        if name == "self":
++            continue
++        expected_type = bool if name in ("output_attentions", "output_hidden_states", "return_dict") else torch.Tensor
++        assert hints[name] == Optional[expected_type]
++        assert parameter.default is None
++    assert hints["return"] == Union[Tuple, output_class]
++
++    config = AlbertConfig(
++        vocab_size=17,
++        embedding_size=8,
++        hidden_size=8,
++        num_hidden_layers=1,
++        num_hidden_groups=1,
++        num_attention_heads=2,
++        intermediate_size=11,
++        num_labels=2,
++    )
++    model = model_class(config).eval()
++    input_ids = torch.tensor([[1, 2, 3], [3, 2, 1]])
++    if model_class is AlbertForMultipleChoice:
++        input_ids = input_ids.unsqueeze(1).expand(-1, 2, -1).contiguous()
++    with torch.no_grad():
++        structured = model(input_ids, return_dict=True, output_hidden_states=True, output_attentions=True)
++        unstructured = model(input_ids, return_dict=False, output_hidden_states=True, output_attentions=True)
++    assert isinstance(structured, output_class)
++    assert isinstance(unstructured, tuple)
++    expected = structured.to_tuple()
++    assert len(unstructured) == len(expected)
++    for actual_value, expected_value in zip(unstructured, expected):
++        if isinstance(expected_value, tuple):
++            assert len(actual_value) == len(expected_value)
++            for actual_tensor, expected_tensor in zip(actual_value, expected_value):
++                torch.testing.assert_close(actual_tensor, expected_tensor)
++        else:
++            torch.testing.assert_close(actual_value, expected_value)

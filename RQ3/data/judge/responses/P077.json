@@ -1,0 +1,69 @@
+{
+  "is_error": false,
+  "num_turns": 1,
+  "terminal_reason": "completed",
+  "result": "{\"packet_id\":\"P077\",\"assessable\":true,\"label\":\"Tangling + Missing\",\"missing\":true,\"tangling\":true,\"evidence\":[\"Issue: isinstance(eval_dataset, IterableDatasetShard) wrongly returns True for a custom IterableDataset with set_epoch (the Protocol-style runtime check), causing AttributeError on eval_dataset.num_examples. Expected: evaluation succeeds.\",\"Patch keeps `isinstance(eval_dataset, IterableDatasetShard)` as the first branch in trainer.py evaluation_loop. That is the exact check that misfires for CustomDataset, so the root cause is not fixed and the AttributeError at `eval_dataset.num_examples` still occurs for the issue's repro.\",\"The patch adds only comments and reorders the branches, so it does not protect against the false-positive isinstance.\",\"Behavior change: for a non-shard IterableDataset, the patch now prefers len(eval_dataset), falling back to observed_num_examples only on exception. Previously it always used observed_num_examples. This is unrelated to the issue and can give wrong truncation counts.\",\"The patch also adds a broad `except Exception` and a long comment claiming the shard is used by PyTorch DataLoader, which is inaccurate. This is extra unrequested change.\"],\"limitations\":[\"Whether isinstance actually misfires depends on the PyTorch version's typing behavior, which is not shown in the supplied source.\",\"The inference that the first branch still triggers is based on the issue's analysis.\"]}",
+  "usage": {
+    "input_tokens": 2,
+    "cache_creation_input_tokens": 5161,
+    "cache_read_input_tokens": 718,
+    "output_tokens": 511,
+    "output_tokens_details": {
+      "thinking_tokens": 0
+    },
+    "server_tool_use": {
+      "web_search_requests": 0,
+      "web_fetch_requests": 0
+    },
+    "service_tier": "standard",
+    "cache_creation": {
+      "ephemeral_1h_input_tokens": 5161,
+      "ephemeral_5m_input_tokens": 0
+    },
+    "inference_geo": "global",
+    "iterations": [],
+    "speed": "standard"
+  },
+  "modelUsage": {
+    "claude-sonnet-5-5": {
+      "inputTokens": 2,
+      "outputTokens": 511,
+      "cacheReadInputTokens": 718,
+      "cacheCreationInputTokens": 5161,
+      "webSearchRequests": 0,
+      "costUSD": 0.025901599999999997,
+      "contextWindow": 1000000,
+      "maxOutputTokens": 64000,
+      "canonicalModel": "claude-sonnet-5",
+      "provider": "firstParty"
+    }
+  },
+  "total_cost_usd": 0.025901599999999997,
+  "duration_ms": 4706,
+  "duration_api_ms": 4697,
+  "subagent_stats": {
+    "spawned": 0,
+    "requested": {
+      "background": 0,
+      "foreground": 0,
+      "unset": 0
+    },
+    "started_in_background": 0,
+    "max_depth": 0,
+    "spawned_by_subagents": 0,
+    "completed": 0,
+    "failed": 0,
+    "killed": {
+      "parent": 0,
+      "user": 0,
+      "system": 0
+    },
+    "refused": {
+      "depth_limit": 0,
+      "concurrency_limit": 0,
+      "budget": 0
+    },
+    "by_type": {}
+  },
+  "permission_denials": []
+}

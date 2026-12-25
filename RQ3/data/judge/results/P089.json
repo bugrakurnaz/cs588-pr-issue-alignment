@@ -1,0 +1,28 @@
+{
+  "packet_id": "P089",
+  "status": "labeled",
+  "assessment": {
+    "packet_id": "P089",
+    "assessable": true,
+    "label": "Tangling + Missing",
+    "missing": true,
+    "tangling": true,
+    "evidence": [
+      "The issue asks for a fix to Owlv2 post_process_object_detection (image_processing_owlv2.py ~L531) so that batched inputs with multiple images/texts yield one result per image instead of raising the ambiguous-Tensor-boolean RuntimeError. The patch does not touch image_processing_owlv2.py or any Owlv2 code.",
+      "The patch only adds new stub packages: evaluate/__init__.py, faiss/__init__.py, git/__init__.py, jax/__init__.py, tensorboard/__init__.py, tensorboardX/__init__.py. None of them relates to the Owlv2 batching bug.",
+      "These stubs shadow real third-party packages (e.g., jax, git, faiss, evaluate) and are unrelated additions to the issue."
+    ],
+    "limitations": [
+      "No historical source files were supplied, but the diff shows plainly that no Owlv2 code is modified."
+    ]
+  },
+  "attempt": "attempts/P089/20261221-231658",
+  "recorded_at": "2026-12-21T20:17:03.499767+00:00",
+  "parsing": {
+    "policy": "last complete assessment JSON within the same single response",
+    "complete_assessment_objects": 1,
+    "selected_start": 0,
+    "selected_end": 877,
+    "raw_response_preserved": true
+  }
+}

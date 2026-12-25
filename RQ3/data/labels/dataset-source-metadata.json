@@ -1,0 +1,410 @@
+{
+  "files": [
+    {
+      "id": 51036575,
+      "name": "analyze.ipynb",
+      "size": 13889,
+      "is_link_only": false,
+      "download_url": "https://ndownloader.figshare.com/files/51036575",
+      "supplied_md5": "03fe7ef0f5a1d4de13c4be418de3e073",
+      "computed_md5": "03fe7ef0f5a1d4de13c4be418de3e073",
+      "mimetype": "application/json"
+    },
+    {
+      "id": 51036569,
+      "name": "Azure_ML_lab.ipynb",
+      "size": 66047,
+      "is_link_only": false,
+      "download_url": "https://ndownloader.figshare.com/files/51036569",
+      "supplied_md5": "5e18824202d41862e3a0575969ce919b",
+      "computed_md5": "5e18824202d41862e3a0575969ce919b",
+      "mimetype": "undefined"
+    },
+    {
+      "id": 51036566,
+      "name": "Data_Scraper_Notebook.ipynb",
+      "size": 12033,
+      "is_link_only": false,
+      "download_url": "https://ndownloader.figshare.com/files/51036566",
+      "supplied_md5": "267a7ecbf5cc38ecedee294e0aa06c87",
+      "computed_md5": "267a7ecbf5cc38ecedee294e0aa06c87",
+      "mimetype": "application/json"
+    },
+    {
+      "id": 51036581,
+      "name": "prefetched_data.pkl.gz",
+      "size": 1188615,
+      "is_link_only": false,
+      "download_url": "https://ndownloader.figshare.com/files/51036581",
+      "supplied_md5": "10ec26ce0a2d00d000baaa49dba161a3",
+      "computed_md5": "10ec26ce0a2d00d000baaa49dba161a3",
+      "mimetype": "undefined"
+    },
+    {
+      "id": 51036572,
+      "name": "Transformer_Labels.xlsx",
+      "size": 55856,
+      "is_link_only": false,
+      "download_url": "https://ndownloader.figshare.com/files/51036572",
+      "supplied_md5": "2173b3e17571ef424aba16606d291e69",
+      "computed_md5": "2173b3e17571ef424aba16606d291e69",
+      "mimetype": "application/vnd.openxmlformats-officedocument.spreadsheetml.sheet"
+    },
+    {
+      "id": 51036578,
+      "name": "gpt4o-mini-responses-with-predictions.json",
+      "size": 1136887,
+      "is_link_only": false,
+      "download_url": "https://ndownloader.figshare.com/files/51036578",
+      "supplied_md5": "11af3484bdd0a95f62b3cd6ac122f8cc",
+      "computed_md5": "11af3484bdd0a95f62b3cd6ac122f8cc",
+      "mimetype": "text/plain"
+    },
+    {
+      "id": 51036584,
+      "name": "gpt4o-responses-with-predictions.json",
+      "size": 1121378,
+      "is_link_only": false,
+      "download_url": "https://ndownloader.figshare.com/files/51036584",
+      "supplied_md5": "7dc795523cc88e53f8d62c5f9ab189b6",
+      "computed_md5": "7dc795523cc88e53f8d62c5f9ab189b6",
+      "mimetype": "text/plain"
+    },
+    {
+      "id": 51036587,
+      "name": "Meta-Llama-405B-responses-with-predictions.json",
+      "size": 1361689,
+      "is_link_only": false,
+      "download_url": "https://ndownloader.figshare.com/files/51036587",
+      "supplied_md5": "2052f31cf5e466e4226828f834ccba52",
+      "computed_md5": "2052f31cf5e466e4226828f834ccba52",
+      "mimetype": "text/plain"
+    },
+    {
+      "id": 51036590,
+      "name": "Meta-Llama-70B-responses-with-predictions.json",
+      "size": 1303935,
+      "is_link_only": false,
+      "download_url": "https://ndownloader.figshare.com/files/51036590",
+      "supplied_md5": "3a02257d235b7a120e1bb361654f68c1",
+      "computed_md5": "3a02257d235b7a120e1bb361654f68c1",
+      "mimetype": "undefined"
+    },
+    {
+      "id": 51036593,
+      "name": "gpt4o-mini-responses-with-predictions-metrics.json",
+      "size": 4261,
+      "is_link_only": false,
+      "download_url": "https://ndownloader.figshare.com/files/51036593",
+      "supplied_md5": "90169b93398eb6fbbcb5b0eb42a29951",
+      "computed_md5": "90169b93398eb6fbbcb5b0eb42a29951",
+      "mimetype": "application/json"
+    },
+    {
+      "id": 51036596,
+      "name": "gpt4o-responses-with-predictions-metrics.json",
+      "size": 4203,
+      "is_link_only": false,
+      "download_url": "https://ndownloader.figshare.com/files/51036596",
+      "supplied_md5": "546b47dd0da39e283a9cd9c668fb8485",
+      "computed_md5": "546b47dd0da39e283a9cd9c668fb8485",
+      "mimetype": "undefined"
+    },
+    {
+      "id": 51036599,
+      "name": "Meta-Llama-405B-responses-with-predictions-metrics.json",
+      "size": 4264,
+      "is_link_only": false,
+      "download_url": "https://ndownloader.figshare.com/files/51036599",
+      "supplied_md5": "3f074e5f44f044a9e6fc074db1d2c3a4",
+      "computed_md5": "3f074e5f44f044a9e6fc074db1d2c3a4",
+      "mimetype": "undefined"
+    },
+    {
+      "id": 51036602,
+      "name": "Meta-Llama-70B-responses-with-predictions-metrics.json",
+      "size": 4195,
+      "is_link_only": false,
+      "download_url": "https://ndownloader.figshare.com/files/51036602",
+      "supplied_md5": "3db1f794ac76f14f9c5c4fdb701a166b",
+      "computed_md5": "3db1f794ac76f14f9c5c4fdb701a166b",
+      "mimetype": "application/json"
+    },
+    {
+      "id": 51036605,
+      "name": "gpt4o-mini_prompt_prompt1_confusion-matrix.png",
+      "size": 41741,
+      "is_link_only": false,
+      "download_url": "https://ndownloader.figshare.com/files/51036605",
+      "supplied_md5": "ca7e688074d5bba975fc1e5800cb3b9d",
+      "computed_md5": "ca7e688074d5bba975fc1e5800cb3b9d",
+      "mimetype": "image/png"
+    },
+    {
+      "id": 51036608,
+      "name": "gpt4o-mini_prompt_prompt2_confusion-matrix.png",
+      "size": 42085,
+      "is_link_only": false,
+      "download_url": "https://ndownloader.figshare.com/files/51036608",
+      "supplied_md5": "03f00ea66b33df42697024cb589e2ca6",
+      "computed_md5": "03f00ea66b33df42697024cb589e2ca6",
+      "mimetype": "image/png"
+    },
+    {
+      "id": 51036611,
+      "name": "gpt4o-mini_prompt_prompt3_confusion-matrix.png",
+      "size": 40426,
+      "is_link_only": false,
+      "download_url": "https://ndownloader.figshare.com/files/51036611",
+      "supplied_md5": "f8f03fbf9f4511ef9a789c5e8873a4cf",
+      "computed_md5": "f8f03fbf9f4511ef9a789c5e8873a4cf",
+      "mimetype": "image/png"
+    },
+    {
+      "id": 51036614,
+      "name": "gpt4o_prompt_prompt1_confusion-matrix.png",
+      "size": 42207,
+      "is_link_only": false,
+      "download_url": "https://ndownloader.figshare.com/files/51036614",
+      "supplied_md5": "7fae840bdf4a2dd00b260bc173857b40",
+      "computed_md5": "7fae840bdf4a2dd00b260bc173857b40",
+      "mimetype": "undefined"
+    },
+    {
+      "id": 51036617,
+      "name": "gpt4o_prompt_prompt2_confusion-matrix.png",
+      "size": 40462,
+      "is_link_only": false,
+      "download_url": "https://ndownloader.figshare.com/files/51036617",
+      "supplied_md5": "d284084dd973fc70d7a932b4d2008884",
+      "computed_md5": "d284084dd973fc70d7a932b4d2008884",
+      "mimetype": "image/png"
+    },
+    {
+      "id": 51036620,
+      "name": "gpt4o_prompt_prompt3_confusion-matrix.png",
+      "size": 40470,
+      "is_link_only": false,
+      "download_url": "https://ndownloader.figshare.com/files/51036620",
+      "supplied_md5": "d4cb9566afd4d619681998929a90c134",
+      "computed_md5": "d4cb9566afd4d619681998929a90c134",
+      "mimetype": "undefined"
+    },
+    {
+      "id": 51036623,
+      "name": "Meta-Llama-405B_prompt_prompt1_confusion-matrix.png",
+      "size": 43616,
+      "is_link_only": false,
+      "download_url": "https://ndownloader.figshare.com/files/51036623",
+      "supplied_md5": "9812976fa058e73fd0e5379ff0d66047",
+      "computed_md5": "9812976fa058e73fd0e5379ff0d66047",
+      "mimetype": "image/png"
+    },
+    {
+      "id": 51036626,
+      "name": "Meta-Llama-405B_prompt_prompt2_confusion-matrix.png",
+      "size": 43929,
+      "is_link_only": false,
+      "download_url": "https://ndownloader.figshare.com/files/51036626",
+      "supplied_md5": "1de19aea639398e00468b2f2c87b25f5",
+      "computed_md5": "1de19aea639398e00468b2f2c87b25f5",
+      "mimetype": "image/png"
+    },
+    {
+      "id": 51036629,
+      "name": "Meta-Llama-405B_prompt_prompt3_confusion-matrix.png",
+      "size": 42302,
+      "is_link_only": false,
+      "download_url": "https://ndownloader.figshare.com/files/51036629",
+      "supplied_md5": "4e2cc57ca6fe0d578c5427a887a122ed",
+      "computed_md5": "4e2cc57ca6fe0d578c5427a887a122ed",
+      "mimetype": "image/png"
+    },
+    {
+      "id": 51036632,
+      "name": "Meta-Llama-70B_prompt_prompt1_confusion-matrix.png",
+      "size": 42382,
+      "is_link_only": false,
+      "download_url": "https://ndownloader.figshare.com/files/51036632",
+      "supplied_md5": "0822b33444171608b26a8d0b7d453b50",
+      "computed_md5": "0822b33444171608b26a8d0b7d453b50",
+      "mimetype": "undefined"
+    },
+    {
+      "id": 51036635,
+      "name": "Meta-Llama-70B_prompt_prompt2_confusion-matrix.png",
+      "size": 42836,
+      "is_link_only": false,
+      "download_url": "https://ndownloader.figshare.com/files/51036635",
+      "supplied_md5": "78785363eff1337aa6758d434906be34",
+      "computed_md5": "78785363eff1337aa6758d434906be34",
+      "mimetype": "undefined"
+    },
+    {
+      "id": 51036638,
+      "name": "Meta-Llama-70B_prompt_prompt3_confusion-matrix.png",
+      "size": 42322,
+      "is_link_only": false,
+      "download_url": "https://ndownloader.figshare.com/files/51036638",
+      "supplied_md5": "b75cb2e5c8b5dd372dba30694b8d2e6e",
+      "computed_md5": "b75cb2e5c8b5dd372dba30694b8d2e6e",
+      "mimetype": "image/png"
+    },
+    {
+      "id": 51036641,
+      "name": "README.md",
+      "size": 5580,
+      "is_link_only": false,
+      "download_url": "https://ndownloader.figshare.com/files/51036641",
+      "supplied_md5": "0ac902bbda75b43c400cdc34f2ef06a0",
+      "computed_md5": "0ac902bbda75b43c400cdc34f2ef06a0",
+      "mimetype": "undefined"
+    }
+  ],
+  "folder_structure": {
+    "51036566": "final_rep_pack/notebooks and manually labeled data",
+    "51036569": "final_rep_pack/notebooks and manually labeled data",
+    "51036572": "final_rep_pack/notebooks and manually labeled data",
+    "51036581": "final_rep_pack/notebooks and manually labeled data",
+    "51036578": "final_rep_pack/model_outputs",
+    "51036584": "final_rep_pack/model_outputs",
+    "51036575": "final_rep_pack/notebooks and manually labeled data",
+    "51036587": "final_rep_pack/model_outputs",
+    "51036590": "final_rep_pack/model_outputs",
+    "51036593": "final_rep_pack/analysis/performance_metrics",
+    "51036596": "final_rep_pack/analysis/performance_metrics",
+    "51036599": "final_rep_pack/analysis/performance_metrics",
+    "51036602": "final_rep_pack/analysis/performance_metrics",
+    "51036605": "final_rep_pack/analysis/confusion_matrix",
+    "51036608": "final_rep_pack/analysis/confusion_matrix",
+    "51036611": "final_rep_pack/analysis/confusion_matrix",
+    "51036614": "final_rep_pack/analysis/confusion_matrix",
+    "51036617": "final_rep_pack/analysis/confusion_matrix",
+    "51036620": "final_rep_pack/analysis/confusion_matrix",
+    "51036623": "final_rep_pack/analysis/confusion_matrix",
+    "51036626": "final_rep_pack/analysis/confusion_matrix",
+    "51036629": "final_rep_pack/analysis/confusion_matrix",
+    "51036632": "final_rep_pack/analysis/confusion_matrix",
+    "51036635": "final_rep_pack/analysis/confusion_matrix",
+    "51036638": "final_rep_pack/analysis/confusion_matrix",
+    "51036641": ""
+  },
+  "authors": [
+    {
+      "id": 20318532,
+      "full_name": "Ali Tunahan Işık",
+      "first_name": "Ali Tunahan",
+      "last_name": "Işık",
+      "is_active": true,
+      "url_name": "Ali_Tunahan_I_k",
+      "orcid_id": "0009-0004-3958-8021"
+    },
+    {
+      "id": 20362704,
+      "full_name": "Hatice Kübra Çağlar",
+      "first_name": "Hatice Kübra",
+      "last_name": "Çağlar",
+      "is_active": false,
+      "url_name": "_",
+      "orcid_id": "0009-0007-3016-0549"
+    },
+    {
+      "id": 9882829,
+      "full_name": "Eray Tüzün",
+      "first_name": "Eray",
+      "last_name": "Tüzün",
+      "is_active": false,
+      "url_name": "_",
+      "orcid_id": ""
+    }
+  ],
+  "custom_fields": [],
+  "figshare_url": "https://figshare.com/articles/dataset/Enhancing_Pull_Request_Reviews_Leveraging_Large_Language_Models_to_Detect_Inconsistencies_Between_Issue_Descriptions_and_Code_Changes_Replication_Package/27896433",
+  "download_disabled": false,
+  "description": "<p dir=\"ltr\">Replication Package</p><p dir=\"ltr\">This replication package contains all the necessary files, data, and scripts to replicate the experiments and results presented in the study. Below is a detailed description of the folder structure and contents of the replication package.</p><p dir=\"ltr\">General Information</p><p dir=\"ltr\">3 Different prompts with different inputs have been used to evaluate each model.</p><ul><li>First prompt utilizes issue and PR texts.</li><li>Second prompt utilizes issue text and PR diff.</li><li>Third prompt utilizes issue text, PR text, and PR diff.</li></ul><p dir=\"ltr\">Each model has been ran 4 times with each prompt.</p><h2>Folder Structure</h2><p dir=\"ltr\">├── analysis │ ├── confusion_matrix │ ├── performance_metrics</p><p dir=\"ltr\">├── model_outputs</p><p dir=\"ltr\">├── notebooks_and_manually_labeled_data</p><h2><code>analysis</code></h2><p dir=\"ltr\">This folder contains outputs and metrics generated during the analysis of model performance.</p><h3><code>analysis/confusion_matrix</code></h3><p dir=\"ltr\">This subfolder contains confusion matrix visualizations for different models and prompts, providing a detailed comparison between predicted and true labels. These were generated using the <code>analysis.ipynb</code> notebook.</p><h4>Files</h4><ul><li><code>gpt4o-mini_prompt_prompt1_confusion-matrix.png</code>: Confusion matrix for GPT-4o-mini with Prompt 1.</li><li><code>gpt4o-mini_prompt_prompt2_confusion-matrix.png</code>: Confusion matrix for GPT-4o-mini with Prompt 2.</li><li><code>gpt4o-mini_prompt_prompt3_confusion-matrix.png</code>: Confusion matrix for GPT-4o-mini with Prompt 3.</li><li><code>gpt4o_prompt_prompt1_confusion-matrix.png</code>: Confusion matrix for GPT-4o with Prompt 1.</li><li><code>gpt4o_prompt_prompt2_confusion-matrix.png</code>: Confusion matrix for GPT-4o with Prompt 2.</li><li><code>gpt4o_prompt_prompt3_confusion-matrix.png</code>: Confusion matrix for GPT-4o with Prompt 3.</li><li><code>Meta-Llama-405B_prompt_prompt1_confusion-matrix.png</code>: Confusion matrix for Meta-Llama-405B with Prompt 1.</li><li><code>Meta-Llama-405B_prompt_prompt2_confusion-matrix.png</code>: Confusion matrix for Meta-Llama-405B with Prompt 2.</li><li><code>Meta-Llama-405B_prompt_prompt3_confusion-matrix.png</code>: Confusion matrix for Meta-Llama-405B with Prompt 3.</li><li><code>Meta-Llama-70B_prompt_prompt1_confusion-matrix.png</code>: Confusion matrix for Meta-Llama-70B with Prompt 1.</li><li><code>Meta-Llama-70B_prompt_prompt2_confusion-matrix.png</code>: Confusion matrix for Meta-Llama-70B with Prompt 2.</li><li><code>Meta-Llama-70B_prompt_prompt3_confusion-matrix.png</code>: Confusion matrix for Meta-Llama-70B with Prompt 3.</li></ul><h3><code>analysis/performance_metrics</code></h3><p dir=\"ltr\">This subfolder contains JSON files with performance metrics for different models and prompts, detailing evaluation results such as accuracy, F1 scores, precision, recall, and specificity. These metrics complement the confusion matrices.</p><h4>Files</h4><ul><li><code>gpt4o-mini-responses-with-predictions-metrics.json</code>: Metrics for GPT-4o-mini across different prompts.</li><li><code>gpt4o-responses-with-predictions-metrics.json</code>: Metrics for GPT-4o across different prompts.</li><li><code>Meta-Llama-405B-responses-with-predictions-metrics.json</code>: Metrics for Meta-Llama-405B across different prompts.</li><li><code>Meta-Llama-70B-responses-with-predictions-metrics.json</code>: Metrics for Meta-Llama-70B across different prompts.</li></ul><p dir=\"ltr\">Each JSON file includes:</p><ul><li><b>Accuracy</b>: Overall correctness of predictions.</li><li><b>F1 Scores (weighted, micro, macro)</b>: Evaluation of precision and recall balance.</li><li><b>Precision and Recall</b>: Measurement of positive case predictions.</li><li><b>Specificity</b>: False positive avoidance rate for each label.</li><li><b>Consistency</b>: Consistency of predictions between iterations.</li></ul><h2><code>model_outputs</code></h2><p dir=\"ltr\">This folder contains the raw outputs generated by each model for all iterations and prompts, as well as the final predictions obtained by selecting the most common label across iterations for each prompt/index.</p><h4>Files</h4><ul><li><code>gpt4o-mini-responses-with-predictions.json</code>: Raw outputs from GPT-4o-mini for all iterations and prompts, along with final predictions.</li><li><code>gpt4o-responses-with-predictions.json</code>: Raw outputs from GPT-4o for all iterations and prompts, along with final predictions.</li><li><code>Meta-Llama-70B-responses-with-predictions.json</code>: Raw outputs from Meta-Llama-70B for all iterations and prompts, along with final predictions.</li><li><code>Meta-Llama-405B-responses-with-predictions.json</code>: Raw outputs from Meta-Llama-405B for all iterations and prompts, along with final predictions.</li></ul><p dir=\"ltr\">Each file includes:</p><ul><li><b>Iteration Outputs</b>: The model responses for all iterations and prompts, capturing the diversity and variability in predictions.</li><li><b>Final Predictions</b>: Derived by aggregating the most common label across iterations for a specific prompt/index.</li></ul><h2><code>notebooks_and_manually_labeled_data</code></h2><p dir=\"ltr\">This folder contains Jupyter notebooks used for model interaction and analysis, manually labeled data, and pre-fetched data from GitHub for convenience.</p><h4>Files</h4><p dir=\"ltr\"><code><strong>Transformer_Labels.xlsx</strong></code></p><p dir=\"ltr\">Contains the manually labeled data for the study, including issue and PR pairs along with their respective labels.</p><p dir=\"ltr\">Serves as the ground truth for evaluating model performance.</p><p dir=\"ltr\"><code><strong>prefetched_data.pkl</strong></code></p><p dir=\"ltr\">A pre-fetched dataset containing GitHub pull requests (PRs) and associated issue data.</p><p dir=\"ltr\">Provides a convenient starting point for analyses without needing to fetch data from GitHub repeatedly.</p><p dir=\"ltr\"><code><strong>Azure_ML_lab.ipynb</strong></code></p><p dir=\"ltr\">Jupyter notebook used to interact with models on Azure Machine Learning (ML) service.</p><p dir=\"ltr\">Includes code for prompting the models, retrieving responses, and storing outputs for further analysis.</p><p dir=\"ltr\"><code><strong>analyze.ipynb</strong></code></p><p dir=\"ltr\">Jupyter notebook designed for analyzing the outputs generated by the models.</p><p dir=\"ltr\">Contains code for extracting insights, generating confusion matrices, and calculating performance metrics.</p><p dir=\"ltr\"><code><strong>Data_Scraper_Notebook.ipynb</strong></code></p><p dir=\"ltr\">This notebook contains the code used for scraping data from various sources, including setup and execution steps.</p>",
+  "funding": null,
+  "funding_list": [],
+  "version": 1,
+  "status": "public",
+  "size": 6787610,
+  "created_date": "2025-10-06T09:49:53Z",
+  "modified_date": "2025-10-06T09:49:53Z",
+  "is_public": true,
+  "is_confidential": false,
+  "is_metadata_record": false,
+  "confidential_reason": "",
+  "metadata_reason": "",
+  "license": {
+    "value": 1,
+    "name": "CC BY 4.0",
+    "url": "https://creativecommons.org/licenses/by/4.0/"
+  },
+  "tags": [
+    "Code review",
+    "issue",
+    "GPT-4",
+    "GPT-4o",
+    "Llama",
+    "Large Language Models",
+    "PR issue match",
+    "pull-request review"
+  ],
+  "keywords": [
+    "Code review",
+    "issue",
+    "GPT-4",
+    "GPT-4o",
+    "Llama",
+    "Large Language Models",
+    "PR issue match",
+    "pull-request review"
+  ],
+  "categories": [
+    {
+      "id": 28849,
+      "title": "Natural language processing",
+      "parent_id": 28825,
+      "path": "/28798/28825/28849",
+      "source_id": "460208",
+      "taxonomy_id": 100
+    },
+    {
+      "id": 29203,
+      "title": "Software engineering not elsewhere classified",
+      "parent_id": 29176,
+      "path": "/28798/29176/29203",
+      "source_id": "461299",
+      "taxonomy_id": 100
+    }
+  ],
+  "references": [],
+  "has_linked_file": false,
+  "citation": "Işık, Ali Tunahan; Çağlar, Hatice Kübra; Tüzün, Eray (2025). Enhancing Pull Request Reviews: Leveraging Large Language Models to Detect Inconsistencies Between Issue Descriptions and Code Changes Replication Package. figshare. Dataset. https://doi.org/10.6084/m9.figshare.27896433.v1",
+  "related_materials": [],
+  "is_embargoed": false,
+  "embargo_date": null,
+  "embargo_type": null,
+  "embargo_title": "",
+  "embargo_reason": "",
+  "embargo_options": [],
+  "id": 27896433,
+  "title": "Enhancing Pull Request Reviews: Leveraging Large Language Models to Detect Inconsistencies Between Issue Descriptions and Code Changes Replication Package",
+  "doi": "10.6084/m9.figshare.27896433.v1",
+  "handle": "",
+  "url": "https://api.figshare.com/v2/articles/27896433",
+  "published_date": "2025-10-06T09:49:52Z",
+  "thumb": "https://s3-eu-west-1.amazonaws.com/pfigshare-u-previews/51036638/thumb.png",
+  "defined_type": 3,
+  "defined_type_name": "dataset",
+  "group_id": null,
+  "url_private_api": "https://api.figshare.com/v2/account/articles/27896433",
+  "url_public_api": "https://api.figshare.com/v2/articles/27896433",
+  "url_private_html": "https://figshare.com/account/articles/27896433",
+  "url_public_html": "https://figshare.com/articles/dataset/Enhancing_Pull_Request_Reviews_Leveraging_Large_Language_Models_to_Detect_Inconsistencies_Between_Issue_Descriptions_and_Code_Changes_Replication_Package/27896433",
+  "timeline": {
+    "posted": "2025-10-06T09:49:52",
+    "firstOnline": "2025-10-06"
+  },
+  "resource_title": null,
+  "resource_doi": null
+}

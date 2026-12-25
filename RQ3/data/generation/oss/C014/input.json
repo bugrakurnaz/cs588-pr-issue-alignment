@@ -1,0 +1,18 @@
+{
+  "agent_input": {
+    "issue_title": "AttributeError: 'NoneType' object has no attribute 'from_pretrained'",
+    "issue_body": "This code was working yesterday but doesn't work today:\r\n\r\n```py\r\nfrom transformers import AutoTokenizer\r\nAutoTokenizer(\"Helsinki-NLP/opus-mt-en-fr\")\r\n```",
+    "pre_pr_comments": [
+      {
+        "created_at": "2020-12-01T11:25:12Z",
+        "body": "Same here a couple of hours ago"
+      },
+      {
+        "created_at": "2020-12-01T17:42:21Z",
+        "body": "1. Hi, could you please provide the information related to your environment? \r\n\r\n2. When you say it was working yesterday but was working before, do you mean to say you've upgraded to version v4.0.0 released yesterday? If this is so, you may be obtaining the following error message: `AttributeError: 'NoneType' object has no attribute 'from_pretrained'`. This would be because you do not have `sentencepiece` installed.\r\n\r\n3. Are you sure this worked previously? This should never have worked, as `AutoTokenizer` cannot be initialized like this, but has to be instantiated from the `from_pretrained` method:\r\n\r\n```py\r\nfrom transformers import AutoTokenizer\r\nAutoTokenizer.from_pretrained(\"Helsinki-NLP/opus-mt-en-fr\")\r\n```\r\n\r\nwhich works on v4.0.0 and on `master`, as long as you have SentencePiece installed."
+      }
+    ]
+  },
+  "guide": "Current directory /workspace. Source roots: src/transformers, tests, docs, examples.\nPython 3.8, CPU PyTorch 2.2.2, pytest 7.4.4 and tokenizer 0.9.4 are installed. Other dependencies are listed by python -m pip list. PYTHONPATH prioritizes /workspace/src. Network is disabled; model weights and remote datasets are unavailable. Use small local fixtures and focused tests. Use python -m pytest for tests; inspect the historical layout before selecting paths. The apply_patch command accepts Begin Patch / Update File / Add File / Delete File patches with exact unique context. The source is writable when the task begins. The final PR description is recorded by finish, outside the repository.",
+  "input_sha256": "f4e64c259f61d4dea31f09ea5e41c635acf35217c256c07978bd17306be9c6dc"
+}

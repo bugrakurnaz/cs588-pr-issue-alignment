@@ -1,0 +1,23 @@
+{
+  "packet_id": "P029",
+  "status": "labeled",
+  "assessment": {
+    "packet_id": "P029",
+    "assessable": true,
+    "label": "Exact",
+    "missing": false,
+    "tangling": false,
+    "evidence": [
+      "Issue discussion concludes the example scripts should be fixed (not the tokenizer) because unconditional model.resize_token_embeddings(len(tokenizer)) shrinks OPT's padded embeddings (50272 -> 50265), causing the state_dict size mismatch.",
+      "The patch replaces the unconditional resize with a guarded resize (only if len(tokenizer) > embedding size) in run_clm_no_trainer.py, which is the script from the issue, and in the same-pattern scripts: run_clm.py, run_mlm.py, run_mlm_no_trainer.py, run_plm.py, run_swag_no_trainer.py, run_seq2seq_qa.py, run_summarization.py, run_summarization_no_trainer.py, run_ner_no_trainer.py, run_translation.py, run_translation_no_trainer.py. Applying the fix across all scripts with the identical resize line is consistent with 'fix the example' and is the same defect.",
+      "The new examples/pytorch/test_embedding_resize.py is a supporting regression test that exercises the changed resize blocks with a tiny OPT model; it is directly tied to the fix, not unrelated.",
+      "No other unrelated behavioral changes appear in the diff."
+    ],
+    "limitations": [
+      "Whether the upstream fix touched all the same scripts is not known; broader application is judged consistent with the issue's root cause.",
+      "The test parses source via AST and was not executed; runtime correctness is not evaluated."
+    ]
+  },
+  "attempt": "attempts/P029/20261221-222553",
+  "recorded_at": "2026-12-21T19:25:58.546711+00:00"
+}

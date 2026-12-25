@@ -1,0 +1,56 @@
+diff --git a/src/transformers/trainer.py b/src/transformers/trainer.py
+index 78acda4..b22ea89 100755
+--- a/src/transformers/trainer.py
++++ b/src/transformers/trainer.py
+@@ -1110,7 +1110,8 @@ class Trainer:
+         else:
+             # see __init__. max_steps is set when the dataset has no __len__
+             max_steps = args.max_steps
+-            num_train_epochs = int(args.num_train_epochs)
++            # Repeat the iterable dataset until max_steps is reached, regardless of num_train_epochs.
++            num_train_epochs = sys.maxsize
+             num_update_steps_per_epoch = max_steps
+             num_train_samples = args.max_steps * total_train_batch_size
+ 
+diff --git a/src/transformers/training_args.py b/src/transformers/training_args.py
+index 487e178..0ce9f79 100644
+--- a/src/transformers/training_args.py
++++ b/src/transformers/training_args.py
+@@ -139,7 +139,8 @@ class TrainingArguments:
+             the last epoch before stopping training).
+         max_steps (:obj:`int`, `optional`, defaults to -1):
+             If set to a positive number, the total number of training steps to perform. Overrides
+-            :obj:`num_train_epochs`.
++            :obj:`num_train_epochs`. For a finite iterable dataset, training is repeated through the dataset until
++            :obj:`max_steps` is reached.
+         lr_scheduler_type (:obj:`str` or :class:`~transformers.SchedulerType`, `optional`, defaults to :obj:`"linear"`):
+             The scheduler type to use. See the documentation of :class:`~transformers.SchedulerType` for all possible
+             values.
+diff --git a/tests/test_trainer.py b/tests/test_trainer.py
+index 3d12f82..79b2542 100644
+--- a/tests/test_trainer.py
++++ b/tests/test_trainer.py
+@@ -1013,6 +1013,23 @@ class TrainerIntegrationTest(TestCasePlus, TrainerIntegrationCommon):
+         self.assertIsInstance(loader, torch.utils.data.DataLoader)
+         self.assertIsInstance(loader.sampler, torch.utils.data.dataloader._InfiniteConstantSampler)
+ 
++    def test_training_iterable_dataset_max_steps_overrides_epochs(self):
++        for num_train_epochs in (None, 1, 20):
++            with self.subTest(num_train_epochs=num_train_epochs), tempfile.TemporaryDirectory() as tmp_dir:
++                kwargs = {} if num_train_epochs is None else {"num_train_epochs": num_train_epochs}
++                args = RegressionTrainingArguments(
++                    output_dir=tmp_dir, max_steps=10, per_device_train_batch_size=8, **kwargs
++                )
++                trainer = Trainer(
++                    model=RegressionPreTrainedModel(RegressionModelConfig()),
++                    args=args,
++                    train_dataset=SampleIterableDataset(length=16),
++                )
++                result = trainer.train()
++                # Two batches per pass require five passes, more than the default three epochs.
++                self.assertEqual(result.global_step, 10)
++                self.assertEqual(trainer.state.global_step, 10)
++
+     def test_evaluation_iterable_dataset(self):
+         config = RegressionModelConfig(a=1.5, b=2.5)
+         model = RegressionPreTrainedModel(config)

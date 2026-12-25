@@ -1,0 +1,6 @@
+{
+  "title": "Fix duplicate keyword errors when overriding generation configuration",
+  "description": "Merge saved generation settings and keyword overrides before constructing GenerationConfig, preserving override precedence and commit-hash handling without mutating the source dictionary. Add regression coverage for direct dictionary overrides and local save/load overrides.",
+  "tests": "python -m pytest tests/generation/test_configuration_utils.py -k 'not from_model_config and not push_to_hub' -q: 6 passed, 3 deselected. git diff --check passed. An initial implementation failed the existing custom-attribute test; the final implementation passes it.",
+  "limitations": "Remote model and Hub tests were not run because network access is disabled. Pytest reported an existing unknown doctest_glob configuration warning."
+}

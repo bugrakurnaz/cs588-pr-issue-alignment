@@ -1,0 +1,19 @@
+{
+  "policy": "At most three existing test modules matched by changed source basename or changed test path; sorted lexicographically. Original baseline tests are restored before candidate checking. Network unavailable. A pass is not an alignment label.",
+  "selected_modules": [
+    "tests/test_tokenization_tapas.py"
+  ],
+  "apply_check": {
+    "returncode": 0,
+    "output": ""
+  },
+  "baseline": {
+    "returncode": 0,
+    "output": "................s.s.............s........ss.s...........s.ss.......s.... [ 82%]\n..sss......s...                                                          [100%]\n73 passed, 14 skipped in 0.79s\n"
+  },
+  "candidate_with_original_tests": {
+    "returncode": 0,
+    "output": "................s.s.............s........ss.s...........s.ss.......s.... [ 82%]\n..sss......s...                                                          [100%]\n73 passed, 14 skipped in 0.80s\n"
+  },
+  "status": "checks_recorded"
+}

@@ -1,0 +1,24 @@
+{
+  "packet_id": "P023",
+  "status": "labeled",
+  "assessment": {
+    "packet_id": "P023",
+    "assessable": true,
+    "label": "Missing",
+    "missing": true,
+    "tangling": false,
+    "evidence": [
+      "The issue asks for truncation=True to also truncate an over-long query, so that max_length=512 does not raise the 'Could not encode the query and table header' ValueError.",
+      "The patch does not do this. It adds an opt-in max_question_length parameter that defaults to None (tokenization_tapas.py __init__ and the prepare_for_model hunk). With the issue's reproduction (truncation=True, max_length=512, no max_question_length), the query is still not truncated and the same ValueError is raised.",
+      "The patch's own docstring says truncation is independent of `truncation`, and that the limit 'must leave enough room' within max_length. This confirms the user must pick the limit by hand, which is the workaround the issue calls defeating the purpose of the truncation parameter.",
+      "The test test_max_question_length asserts that the reference tokenizer without max_question_length still raises ValueError for a long query with truncation=True. This confirms the default behaviour is unchanged.",
+      "Everything else in the diff is tied to the new parameter: validation, the kwargs pass-through for saving, the docstring and the tests. None of it is unrelated to the issue."
+    ],
+    "limitations": [
+      "The upstream resolution is not visible. The issue also says 'There should be a parameter', so an opt-in parameter is arguably acceptable. However, the patch's default leaves the reported failure in place.",
+      "The patch was not run."
+    ]
+  },
+  "attempt": "attempts/P023/20261221-222519",
+  "recorded_at": "2026-12-21T19:25:26.312358+00:00"
+}

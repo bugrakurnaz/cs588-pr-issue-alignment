@@ -1,0 +1,108 @@
+diff --git a/src/transformers/pipelines/question_answering.py b/src/transformers/pipelines/question_answering.py
+index bbffa34..5bbb1c4 100644
+--- a/src/transformers/pipelines/question_answering.py
++++ b/src/transformers/pipelines/question_answering.py
+@@ -279,7 +279,6 @@ class QuestionAnsweringPipeline(ChunkPipeline):
+                 truncation="only_second" if question_first else "only_first",
+                 max_length=max_seq_len,
+                 stride=doc_stride,
+-                return_tensors="np",
+                 return_token_type_ids=True,
+                 return_overflowing_tokens=True,
+                 return_offsets_mapping=True,
+@@ -294,12 +293,11 @@ class QuestionAnsweringPipeline(ChunkPipeline):
+ 
+             # p_mask: mask with 1 for token than cannot be in the answer (0 for token which can be in an answer)
+             # We put 0 on the tokens from the context and 1 everywhere else (question and special tokens)
+-            p_mask = np.asarray(
+-                [
+-                    [tok != 1 if question_first else 0 for tok in encoded_inputs.sequence_ids(span_id)]
+-                    for span_id in range(num_spans)
+-                ]
+-            )
++            # Keep the spans as lists since the last span can be shorter than the others.
++            p_mask = [
++                [tok != 1 if question_first else 0 for tok in encoded_inputs.sequence_ids(span_id)]
++                for span_id in range(num_spans)
++            ]
+ 
+             features = []
+             for span_idx in range(num_spans):
+@@ -315,15 +313,12 @@ class QuestionAnsweringPipeline(ChunkPipeline):
+                     cls_indices = np.nonzero(np.array(input_ids_span_idx) == self.tokenizer.cls_token_id)[0]
+                     for cls_index in cls_indices:
+                         p_mask[span_idx][cls_index] = 0
+-                submask = p_mask[span_idx]
+-                if isinstance(submask, np.ndarray):
+-                    submask = submask.tolist()
+                 features.append(
+                     SquadFeatures(
+                         input_ids=input_ids_span_idx,
+                         attention_mask=attention_mask_span_idx,
+                         token_type_ids=token_type_ids_span_idx,
+-                        p_mask=submask,
++                        p_mask=p_mask[span_idx],
+                         encoding=encoded_inputs[span_idx],
+                         # We don't use the rest of the values - and actually
+                         # for Fast tokenizer we could totally avoid using SquadFeatures and SquadExample
+diff --git a/tests/pipelines/test_pipelines_question_answering.py b/tests/pipelines/test_pipelines_question_answering.py
+index 844ed0b..339137b 100644
+--- a/tests/pipelines/test_pipelines_question_answering.py
++++ b/tests/pipelines/test_pipelines_question_answering.py
+@@ -12,11 +12,17 @@
+ # See the License for the specific language governing permissions and
+ # limitations under the License.
+ 
++import os
++import tempfile
+ import unittest
++import warnings
+ 
+ from transformers import (
+     MODEL_FOR_QUESTION_ANSWERING_MAPPING,
+     TF_MODEL_FOR_QUESTION_ANSWERING_MAPPING,
++    BertConfig,
++    BertForQuestionAnswering,
++    BertTokenizerFast,
+     LxmertConfig,
+     QuestionAnsweringPipeline,
+ )
+@@ -118,6 +124,38 @@ class QAPipelineTests(unittest.TestCase, metaclass=PipelineTestCaseMeta):
+ 
+         self.assertEqual(nested_simplify(outputs), {"score": 0.01, "start": 0, "end": 11, "answer": "HuggingFace"})
+ 
++    @require_torch
++    def test_preprocess_unpadded_overflow(self):
++        with tempfile.TemporaryDirectory() as tmp_dir:
++            vocab_file = os.path.join(tmp_dir, "vocab.txt")
++            with open(vocab_file, "w", encoding="utf-8") as vocab:
++                vocab.write("[PAD]\n[UNK]\n[CLS]\n[SEP]\n[MASK]\nwhat\nword\n")
++            tokenizer = BertTokenizerFast(vocab_file=vocab_file)
++            model = BertForQuestionAnswering(
++                BertConfig(vocab_size=7, hidden_size=8, num_hidden_layers=1, num_attention_heads=2, intermediate_size=16)
++            )
++            question_answerer = QuestionAnsweringPipeline(model=model, tokenizer=tokenizer, framework="pt")
++            example = SquadExample(None, "what", " ".join(["word"] * 23), None, None, None)
++            for padding in ["do_not_pad", "max_length"]:
++                with self.subTest(padding=padding), warnings.catch_warnings():
++                    warnings.simplefilter("error")
++                    spans = list(
++                        question_answerer.preprocess(example, padding=padding, max_seq_len=12, doc_stride=2)
++                    )
++                self.assertGreater(len(spans), 1)
++                lengths = [span["input_ids"].shape[1] for span in spans]
++                if padding == "do_not_pad":
++                    self.assertLess(lengths[-1], lengths[0])
++                else:
++                    self.assertEqual(set(lengths), {12})
++                for span in spans:
++                    ids = span["input_ids"][0].tolist()
++                    mask = span["p_mask"][0].tolist()
++                    self.assertEqual(len(ids), len(mask))
++                    self.assertEqual(mask[ids.index(tokenizer.cls_token_id)], 0)
++                    self.assertEqual(mask[ids.index(tokenizer.convert_tokens_to_ids("what"))], 1)
++                    self.assertTrue(all(mask[i] == 0 for i, token in enumerate(ids) if token == 6))
++
+     @require_torch
+     def test_small_model_pt_softmax_trick(self):
+         question_answerer = pipeline(

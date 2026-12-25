@@ -1,0 +1,6 @@
+{
+  "title": "Add Accelerate-based no-Trainer SimMIM pretraining example",
+  "description": "Added run_mim_no_trainer.py with explicit PyTorch optimization, gradient accumulation, learning-rate scheduling, distributed evaluation, and final model/image processor saving. Supports dataset and local imagefolder inputs, scratch or pretrained initialization, configurable masks, and sample/step limits. Documented usage and updated example requirements. Added offline regression tests for masking, argument validation, tiny ViT training, update budgets, and save/reload.",
+  "tests": "11 passed: OMP_NUM_THREADS=1 MKL_NUM_THREADS=1 python -m pytest -q examples/pytorch/image-pretraining/test_run_mim_no_trainer.py. Also passed Python compilation, script --help, and git diff --check.",
+  "limitations": "Full image preprocessing/end-to-end execution could not be tested because torchvision is not installed. Distributed and mixed-precision execution were not tested. No downloads or package installations were attempted. Checkpoint resumption and Hub uploads are not implemented and are documented as unsupported."
+}

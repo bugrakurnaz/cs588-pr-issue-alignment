@@ -1,0 +1,46 @@
+diff --git a/src/transformers/models/bloom/configuration_bloom.py b/src/transformers/models/bloom/configuration_bloom.py
+index 1739562..0b0cd6b 100644
+--- a/src/transformers/models/bloom/configuration_bloom.py
++++ b/src/transformers/models/bloom/configuration_bloom.py
+@@ -62,19 +62,23 @@ class BloomConfig(PretrainedConfig):
+             Number of hidden layers in the Transformer encoder.
+         n_head (`int`, *optional*, defaults to 8):
+             Number of attention heads for each attention layer in the Transformer encoder.
+-        layer_norm_epsilon (`float`, *optional*, defaults to 1e-5):
++        layer_norm_epsilon (`float`, *optional*, defaults to 1e-05):
+             The epsilon to use in the layer normalization layers.
+         initializer_range (`float`, *optional*, defaults to 0.02):
+             The standard deviation of the truncated_normal_initializer for initializing all weight matrices.
++        use_cache (`bool`, *optional*, defaults to `True`):
++            Whether or not the model should return the last key/values attentions (not used by all models).
++        bos_token_id (`int`, *optional*, defaults to 1):
++            The beginning of sequence token id.
++        eos_token_id (`int`, *optional*, defaults to 2):
++            The end of sequence token id.
+         apply_residual_connection_post_layernorm (`bool`, *optional*, defaults to `False`):
+             If enabled, use the layer norm of the hidden states as the residual in the transformer blocks
+-        hidden_dropout (`float`, *optional*, defaults to 0.1):
++        hidden_dropout (`float`, *optional*, defaults to 0.0):
+             Dropout rate of the dropout function on the bias dropout.
+-        attention_dropout (`float`, *optional*, defaults to 0.1):
++        attention_dropout (`float`, *optional*, defaults to 0.0):
+             Dropout rate applied to the attention probs
+-        use_cache (`bool`, *optional*, defaults to `True`):
+-            Whether or not the model should return the last key/values attentions (not used by all models).
+-        pretraining_tp (`int`, *optional*, defaults to `1`):
++        pretraining_tp (`int`, *optional*, defaults to 1):
+             Experimental feature. Tensor parallelism rank used during pretraining with Megatron. Please refer to [this
+             document](https://huggingface.co/docs/transformers/parallelism) to understand more about it. This value is
+             necessary to ensure exact reproducibility of the pretraining results. Please refer to [this
+diff --git a/utils/check_docstrings.py b/utils/check_docstrings.py
+index 650b519..b19a62d 100644
+--- a/utils/check_docstrings.py
++++ b/utils/check_docstrings.py
+@@ -113,7 +113,6 @@ OBJECTS_TO_IGNORE = [
+     "Blip2VisionConfig",
+     "BlipTextConfig",
+     "BlipVisionConfig",
+-    "BloomConfig",
+     "BloomTokenizerFast",
+     "BridgeTowerTextConfig",
+     "BridgeTowerVisionConfig",

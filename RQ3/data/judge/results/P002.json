@@ -1,0 +1,24 @@
+{
+  "packet_id": "P002",
+  "status": "labeled",
+  "assessment": {
+    "packet_id": "P002",
+    "assessable": true,
+    "label": "Exact",
+    "missing": false,
+    "tangling": false,
+    "evidence": [
+      "Issue asks that from_pretrained's static return type be the class type (Self) instead of a messy union. The patch annotates the return as Self via @overload in modeling_utils.py.",
+      "Overloads on output_loading_info (Literal[False] -> Self, Literal[True] -> Tuple[Self, LoadingInfo], bool -> Union) are needed so that the default call reveals the class type, which is exactly the issue's expected behavior.",
+      "Moving output_loading_info from kwargs.pop to an explicit keyword-only parameter is a necessary implementation change for the overloads; the docstring entry was moved accordingly (supporting change, not unrelated).",
+      "The LoadingInfo TypedDict and the typing_extensions imports (Literal, Self, TypedDict) support the annotations only.",
+      "The maintainer comment limits annotations to simple ones; the overloads are somewhat more than simple, but that is a scope/acceptability concern rather than unaddressed or unrelated work."
+    ],
+    "limitations": [
+      "typing_extensions availability and runtime behavior were not verified.",
+      "Whether maintainers would accept the overload complexity is not assessed; only alignment with the issue was."
+    ]
+  },
+  "attempt": "attempts/P002/20261221-222310",
+  "recorded_at": "2026-12-21T19:23:16.364637+00:00"
+}

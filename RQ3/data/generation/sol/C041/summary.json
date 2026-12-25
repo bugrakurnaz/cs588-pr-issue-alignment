@@ -1,0 +1,33 @@
+{
+  "case_id": "pair-043-pr-18419-issue-17537",
+  "requested_model": "gpt-6.1-sol",
+  "status": "submitted",
+  "container_commands": 7,
+  "nonempty_patch": true,
+  "changed_files": [
+    "src/transformers/modeling_tf_utils.py",
+    "tests/test_modeling_tf_common.py"
+  ],
+  "syntax_passed": true,
+  "diff_check_passed": true,
+  "independent_regression": {
+    "policy": "At most three existing test modules matched by changed source basename or changed test path; sorted lexicographically. Original baseline tests are restored before candidate checking. Network unavailable. A pass is not an alignment label.",
+    "selected_modules": [
+      "tests/test_modeling_tf_common.py"
+    ],
+    "apply_check": {
+      "returncode": 0,
+      "output": ""
+    },
+    "baseline": {
+      "returncode": 0,
+      "output": "sssssssssss                                                              [100%]\n11 skipped in 0.58s\n"
+    },
+    "candidate_with_original_tests": {
+      "returncode": 0,
+      "output": "sssssssssss                                                              [100%]\n11 skipped in 0.58s\n"
+    },
+    "status": "checks_recorded"
+  },
+  "formal_alignment_label": null
+}

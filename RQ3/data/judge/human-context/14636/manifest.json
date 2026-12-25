@@ -1,0 +1,66 @@
+{
+  "pr": "14636",
+  "case": "pair-051-pr-14636-issue-13721",
+  "actual_diff_base": "4cdb67caba9abee8b5b94b4f88f55e95a3d1013f",
+  "ai_generation_base": "df085d8ea8b823b85ecfe2e1968b5741983f98f3",
+  "compare_url": "https://api.github.com/repos/huggingface/transformers/compare/4cdb67caba9abee8b5b94b4f88f55e95a3d1013f...dc90a1b22d144022b9b48e7fccac85d94de879ce",
+  "files": [
+    {
+      "path": "examples/flax/language-modeling/run_clm_flax.py",
+      "url": "https://raw.githubusercontent.com/huggingface/transformers/4cdb67caba9abee8b5b94b4f88f55e95a3d1013f/examples/flax/language-modeling/run_clm_flax.py",
+      "git_blob_sha1": "706970aaa46d17ee409d797055db7187f813fb30",
+      "diff_old_blob_prefix": "706970aaa46d",
+      "sha256": "c71a70d62315e5a4003c4d212853561a5d86d40e4c76c0e8e9ce1767f1cd8db6"
+    },
+    {
+      "path": "examples/flax/language-modeling/run_mlm_flax.py",
+      "url": "https://raw.githubusercontent.com/huggingface/transformers/4cdb67caba9abee8b5b94b4f88f55e95a3d1013f/examples/flax/language-modeling/run_mlm_flax.py",
+      "git_blob_sha1": "73457eb4f202e79530cfa9631a9aa55704cf8c0b",
+      "diff_old_blob_prefix": "73457eb4f202",
+      "sha256": "e7344ff6c187878c5f405a4425561a53c4588ded6f555c2d783ecb3cb79b9717"
+    },
+    {
+      "path": "examples/flax/language-modeling/run_t5_mlm_flax.py",
+      "url": "https://raw.githubusercontent.com/huggingface/transformers/4cdb67caba9abee8b5b94b4f88f55e95a3d1013f/examples/flax/language-modeling/run_t5_mlm_flax.py",
+      "git_blob_sha1": "b6b243f5cb5a3b1eaa944b4057f8a3d181b2acae",
+      "diff_old_blob_prefix": "b6b243f5cb5a",
+      "sha256": "457f98226a1b80c75c7832a78aae099596718726e5a41480a0675f622bc2eab8"
+    },
+    {
+      "path": "examples/flax/question-answering/run_qa.py",
+      "url": "https://raw.githubusercontent.com/huggingface/transformers/4cdb67caba9abee8b5b94b4f88f55e95a3d1013f/examples/flax/question-answering/run_qa.py",
+      "git_blob_sha1": "0e7f1ad26c6d990d2ca24abf66582391ee5e03c6",
+      "diff_old_blob_prefix": "0e7f1ad26c6d",
+      "sha256": "58ab8247c781cdcb01d14a5cb90e2b0082b3f74c99055528abb65d160e47c81a"
+    },
+    {
+      "path": "examples/flax/summarization/run_summarization_flax.py",
+      "url": "https://raw.githubusercontent.com/huggingface/transformers/4cdb67caba9abee8b5b94b4f88f55e95a3d1013f/examples/flax/summarization/run_summarization_flax.py",
+      "git_blob_sha1": "25bde389a88bf0a5c54f87493477419df54f95af",
+      "diff_old_blob_prefix": "25bde389a88b",
+      "sha256": "1f2dd15b1292f77b90632fda27b96d6949f81316b5a3a4bead311fecdb62575b"
+    },
+    {
+      "path": "examples/flax/test_examples.py",
+      "url": "https://raw.githubusercontent.com/huggingface/transformers/4cdb67caba9abee8b5b94b4f88f55e95a3d1013f/examples/flax/test_examples.py",
+      "git_blob_sha1": "2f6f83cc842a25ec97ab08307513467689b4259e",
+      "diff_old_blob_prefix": "2f6f83cc842a",
+      "sha256": "0219928afd79d363fba824fb231602d05e169845a9cd089615c48195d6d147ae"
+    },
+    {
+      "path": "examples/flax/token-classification/run_flax_ner.py",
+      "url": "https://raw.githubusercontent.com/huggingface/transformers/4cdb67caba9abee8b5b94b4f88f55e95a3d1013f/examples/flax/token-classification/run_flax_ner.py",
+      "git_blob_sha1": "9109c0469285925ebfbd01d72169b3246cce4821",
+      "diff_old_blob_prefix": "9109c0469285",
+      "sha256": "2b3a1e58fa3e42cb06730a78944d8802ccfbcf06abe2978d8ba6cd310fe73d70"
+    },
+    {
+      "path": "examples/flax/vision/run_image_classification.py",
+      "url": "https://raw.githubusercontent.com/huggingface/transformers/4cdb67caba9abee8b5b94b4f88f55e95a3d1013f/examples/flax/vision/run_image_classification.py",
+      "git_blob_sha1": "882d846b6f8a75088aa72ece8015e4e97cd35875",
+      "diff_old_blob_prefix": "882d846b6f8a",
+      "sha256": "116495a025cd23582a86d7bec9f15afa4b8537f76a8e33fe420bdefab4b2f8c0"
+    }
+  ],
+  "note": "Authentic human net diff context; no patch changed or fuzzy application allowed"
+}

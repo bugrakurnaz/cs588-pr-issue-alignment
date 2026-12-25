@@ -1,0 +1,21 @@
+{
+  "packet_id": "P019",
+  "status": "labeled",
+  "assessment": {
+    "packet_id": "P019",
+    "assessable": true,
+    "label": "Exact",
+    "missing": false,
+    "tangling": false,
+    "evidence": [
+      "Issue asks rewrite_logs() to map \"test_\"-prefixed keys to \"test/\"; the src/transformers/integrations.py hunk adds test_prefix/test_prefix_len and an elif branch producing \"test/\" + k[test_prefix_len:], matching the issue's proposed code exactly.",
+      "Other keys still fall through to \"train/\" and eval_ handling is unchanged, so no behavior beyond the request.",
+      "New tests/test_integrations.py only exercises rewrite_logs (test_ prefix, empty dict, leading-prefix-only matching); this is supporting test coverage directly for the requested change, not unrelated."
+    ],
+    "limitations": [
+      "Did not run the tests; the new test file's correctness is judged by reading only."
+    ]
+  },
+  "attempt": "attempts/P019/20261221-222458",
+  "recorded_at": "2026-12-21T19:25:01.124968+00:00"
+}

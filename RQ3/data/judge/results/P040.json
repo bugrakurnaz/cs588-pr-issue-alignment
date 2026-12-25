@@ -1,0 +1,22 @@
+{
+  "packet_id": "P040",
+  "status": "labeled",
+  "assessment": {
+    "packet_id": "P040",
+    "assessable": true,
+    "label": "Exact",
+    "missing": false,
+    "tangling": false,
+    "evidence": [
+      "Issue requires OpenAIGPTTokenizer to work with spacy 3.x, where `_nlp.Defaults.create_tokenizer(_nlp)` raises AttributeError.",
+      "The maintainer comment says the line should be replaced by `self.nlp = _nlp.tokenizer`.",
+      "The patch in src/transformers/models/openai/tokenization_openai.py changes exactly that one line to `self.nlp = _nlp.tokenizer`.",
+      "No other files or hunks are changed, so there are no unrelated additions."
+    ],
+    "limitations": [
+      "The patch does not add tests or check spacy 2.x compatibility. `English().tokenizer` also exists in spacy 2.x, so this is likely fine. The issue does not request tests."
+    ]
+  },
+  "attempt": "attempts/P040/20261221-222709",
+  "recorded_at": "2026-12-21T19:27:12.044268+00:00"
+}

@@ -1,0 +1,18 @@
+diff --git a/src/transformers/models/auto/modeling_auto.py b/src/transformers/models/auto/modeling_auto.py
+index 77422bc..97dc144 100644
+--- a/src/transformers/models/auto/modeling_auto.py
++++ b/src/transformers/models/auto/modeling_auto.py
+@@ -421,6 +421,13 @@ MODEL_FOR_MASKED_LM_MAPPING = OrderedDict(
+         (FlaubertConfig, FlaubertWithLMHeadModel),
+         (XLMConfig, XLMWithLMHeadModel),
+         (ElectraConfig, ElectraForMaskedLM),
++        # ``MBart`` is an encoder‑decoder model but historically shipped
++        # with a ``BartForConditionalGeneration`` configuration.  When
++        # loaded through ``AutoModelForMaskedLM`` this configuration
++        # would raise a ``ValueError``.  Mapping it here allows the
++        # auto‑loader to succeed and mirrors the behaviour of other
++        # seq‑2‑seq models such as ``MarianMT``.
++        (MBartConfig, BartForConditionalGeneration),
+         (ReformerConfig, ReformerForMaskedLM),
+         (FunnelConfig, FunnelForMaskedLM),
+         (MPNetConfig, MPNetForMaskedLM),

@@ -1,0 +1,31 @@
+{
+  "packet_id": "P122",
+  "status": "labeled",
+  "assessment": {
+    "packet_id": "P122",
+    "assessable": true,
+    "label": "Tangling",
+    "missing": false,
+    "tangling": true,
+    "evidence": [
+      "Issue: a user-supplied GenerationConfig (or kwargs) with unset special tokens (e.g. eos_token_id=None) overrides the model's own generation_config instead of falling back to it. The patch changes _tensor_or_none in _prepare_special_tokens to use token_kwargs if not None, else self.generation_config's token, for bos/eos/pad/decoder_start. This addresses the issue's core requirement.",
+      "The removal of _get_decoder_start_token_id and inlining of the BC fallback to bos_token_id is a necessary refactor, since the fallback is now handled in the same function.",
+      "The tests in test_framework_agnostic.py move eos_token_id=None from generate kwargs to model.generation_config.eos_token_id = None. This is a necessary adaptation, because passing None now means 'use the model default'.",
+      "Unrelated addition: a new warning_once block in utils.py that warns when pad_token equals eos_token and no attention mask was given ('The attention mask is not set and cannot be inferred from input because pad token is same as eos token'). This is not requested in the issue, which concerns the fallback to the model's config values.",
+      "The extra warning is a separate feature (an attention-mask warning) beyond the fallback fix, so it counts as tangled."
+    ],
+    "limitations": [
+      "Whether the warning was a deliberate part of the upstream fix is unknown. It is judged only against the issue text.",
+      "Runtime behavior was not verified."
+    ]
+  },
+  "attempt": "attempts/P122/20261221-232033",
+  "recorded_at": "2026-12-21T20:20:38.484740+00:00",
+  "parsing": {
+    "policy": "last complete assessment JSON within the same single response",
+    "complete_assessment_objects": 1,
+    "selected_start": 0,
+    "selected_end": 1512,
+    "raw_response_preserved": true
+  }
+}

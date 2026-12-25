@@ -1,0 +1,22 @@
+{
+  "packet_id": "P007",
+  "status": "labeled",
+  "assessment": {
+    "packet_id": "P007",
+    "assessable": true,
+    "label": "Tangling + Missing",
+    "missing": true,
+    "tangling": true,
+    "evidence": [
+      "The issue asks for GPT-2 batch generation with do_sample=True to respect attention masks and position_ids, so left-padded batches match single-prompt results.",
+      "The patch changes only src/transformers/convert_slow_tokenizer.py. It does not touch generation code, GPT-2 modeling, or position_ids handling, so the sampling/attention-mask bug is left unaddressed.",
+      "The one hunk wraps the `from tokenizers.models import BPE, Unigram, WordPiece` import in a try/except with fallbacks. That is an environment-compatibility change unrelated to the issue.",
+      "The patch adds no tests for batch generation."
+    ],
+    "limitations": [
+      "Only the supplied diff and a partial historical source excerpt were reviewed; the real fix location was not consulted."
+    ]
+  },
+  "attempt": "attempts/P007/20261221-222343",
+  "recorded_at": "2026-12-21T19:23:46.944964+00:00"
+}

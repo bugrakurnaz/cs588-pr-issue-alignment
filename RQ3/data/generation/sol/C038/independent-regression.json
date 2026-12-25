@@ -1,0 +1,19 @@
+{
+  "policy": "At most three existing test modules matched by changed source basename or changed test path; sorted lexicographically. Original baseline tests are restored before candidate checking. Network unavailable. A pass is not an alignment label.",
+  "selected_modules": [
+    "tests/trainer/test_data_collator.py"
+  ],
+  "apply_check": {
+    "returncode": 0,
+    "output": ""
+  },
+  "baseline": {
+    "returncode": 0,
+    "output": "...........sssssssssss..........                                         [100%]\n21 passed, 11 skipped in 0.21s\n"
+  },
+  "candidate_with_original_tests": {
+    "returncode": 0,
+    "output": "...........sssssssssss..........                                         [100%]\n21 passed, 11 skipped in 0.21s\n"
+  },
+  "status": "checks_recorded"
+}

@@ -1,0 +1,189 @@
+diff --git a/src/transformers/models/wav2vec2/modeling_wav2vec2.py b/src/transformers/models/wav2vec2/modeling_wav2vec2.py
+index e55e617..546094c 100755
+--- a/src/transformers/models/wav2vec2/modeling_wav2vec2.py
++++ b/src/transformers/models/wav2vec2/modeling_wav2vec2.py
+@@ -50,7 +50,8 @@ def _compute_mask_indices(
+     mask_length: int,
+     attention_mask: Optional[torch.Tensor] = None,
+     min_masks: int = 0,
+-) -> np.ndarray:
++    device: Optional[torch.device] = None,
++) -> torch.Tensor:
+     """
+     Computes random mask spans for a given shape
+ 
+@@ -63,53 +64,53 @@ def _compute_mask_indices(
+             however due to overlaps, the actual number will be smaller (unless no_overlap is True)
+         mask_length: size of the mask
+         min_masks: minimum number of masked spans
++        device: device on which to generate the mask. Defaults to the attention mask device, or CPU.
+ 
+     Adapted from `fairseq's data_utils.py
+     <https://github.com/pytorch/fairseq/blob/e0788f7007a8473a76db573985031f3c94201e79/fairseq/data/data_utils.py#L376>`__.
+     """
+     bsz, all_sz = shape
+-    mask = np.full((bsz, all_sz), False)
+-
+-    all_num_mask = int(
+-        # add a random number for probabilistic rounding
+-        mask_prob * all_sz / float(mask_length)
+-        + np.random.rand()
+-    )
+-
+-    all_num_mask = max(min_masks, all_num_mask)
+-
++    if mask_length < 1:
++        raise ValueError("`mask_length` has to be greater than 0.")
++
++    if device is None and attention_mask is not None:
++        device = attention_mask.device
++    mask = torch.zeros((bsz, all_sz), dtype=torch.bool, device=device)
++    if bsz == 0 or all_sz == 0:
++        return mask
++
++    # Add a random number for probabilistic rounding. The scalar is generated on
++    # CPU so that the unpadded case does not require a device synchronization.
++    all_num_mask = max(min_masks, int(mask_prob * all_sz / mask_length + torch.rand(()).item()))
+     mask_idcs = []
+     padding_mask = attention_mask.ne(1) if attention_mask is not None else None
++    offsets = torch.arange(mask_length, device=device)
++
+     for i in range(bsz):
+         if padding_mask is not None:
+             sz = all_sz - padding_mask[i].long().sum().item()
+-            num_mask = int(
+-                # add a random number for probabilistic rounding
+-                mask_prob * sz / float(mask_length)
+-                + np.random.rand()
+-            )
+-            num_mask = max(min_masks, num_mask)
++            num_mask = max(min_masks, int(mask_prob * sz / mask_length + torch.rand(()).item()))
+         else:
+             sz = all_sz
+             num_mask = all_num_mask
+ 
+-        lengths = np.full(num_mask, mask_length)
+-
+-        if sum(lengths) == 0:
+-            lengths[0] = min(mask_length, sz - 1)
+-
+-        min_len = min(lengths)
++        num_mask = min(num_mask, sz)
++        min_len = mask_length
+         if sz - min_len <= num_mask:
+             min_len = sz - num_mask - 1
+ 
+-        mask_idc = np.random.choice(sz - min_len, num_mask, replace=False)
+-        mask_idc = np.asarray([mask_idc[j] + offset for j in range(len(mask_idc)) for offset in range(lengths[j])])
+-        mask_idcs.append(np.unique(mask_idc[mask_idc < sz]))
++        # Sample span starts uniformly without replacement, then expand all
++        # spans at once instead of iterating over individual masked positions.
++        num_starts = min(sz, sz - min_len)
++        mask_idc = torch.randperm(num_starts, device=device)[:num_mask]
++        mask_idc = (mask_idc[:, None] + offsets[None, :]).reshape(-1)
++        mask_idcs.append(torch.unique(mask_idc[mask_idc < sz]))
+ 
+-    min_len = min([len(m) for m in mask_idcs])
++    # Keep the same number of masked positions for every example in the batch.
++    min_len = min(m.numel() for m in mask_idcs)
+     for i, mask_idc in enumerate(mask_idcs):
+-        if len(mask_idc) > min_len:
+-            mask_idc = np.random.choice(mask_idc, min_len, replace=False)
++        if mask_idc.numel() > min_len:
++            mask_idc = mask_idc[torch.randperm(mask_idc.numel(), device=device)[:min_len]]
+         mask[i, mask_idc] = True
+ 
+     return mask
+@@ -851,8 +852,9 @@ class Wav2Vec2Model(Wav2Vec2PreTrainedModel):
+                     self.config.mask_time_length,
+                     attention_mask=attention_mask,
+                     min_masks=2,
++                    device=hidden_states.device,
+                 )
+-                hidden_states[torch.from_numpy(mask_time_indices)] = self.masked_spec_embed.to(hidden_states.dtype)
++                hidden_states[mask_time_indices] = self.masked_spec_embed.to(hidden_states.dtype)
+ 
+             # apply SpecAugment along feature axis
+             if self.config.mask_feature_prob > 0:
+@@ -860,8 +862,8 @@ class Wav2Vec2Model(Wav2Vec2PreTrainedModel):
+                     (batch_size, hidden_size),
+                     self.config.mask_feature_prob,
+                     self.config.mask_feature_length,
++                    device=hidden_states.device,
+                 )
+-                mask_feature_indices = torch.from_numpy(mask_feature_indices).to(hidden_states.device)
+                 hidden_states[mask_feature_indices[:, None].expand(-1, sequence_length, -1)] = 0
+ 
+         encoder_outputs = self.encoder(
+diff --git a/tests/test_modeling_wav2vec2.py b/tests/test_modeling_wav2vec2.py
+index f2bb897..c503d0c 100644
+--- a/tests/test_modeling_wav2vec2.py
++++ b/tests/test_modeling_wav2vec2.py
+@@ -472,6 +472,67 @@ class Wav2Vec2RobustModelTest(ModelTesterMixin, unittest.TestCase):
+ 
+ @require_torch
+ class Wav2Vec2UtilsTest(unittest.TestCase):
++    def test_compute_mask_indices_tensor_device_and_seed(self):
++        device = torch.device(torch_device)
++        torch.manual_seed(0)
++        mask = _compute_mask_indices((4, 60), 0.5, 4, device=device)
++        self.assertEqual(mask.dtype, torch.bool)
++        self.assertEqual(mask.device, device)
++        self.assertEqual(mask.shape, (4, 60))
++        torch.manual_seed(0)
++        self.assertTrue(torch.equal(mask, _compute_mask_indices((4, 60), 0.5, 4, device=device)))
++        self.assertTrue(torch.all(mask.sum(-1) == mask.sum(-1)[0]))
++
++    def test_compute_mask_indices_padding(self):
++        attention_mask = torch.zeros((3, 60), dtype=torch.long, device=torch_device)
++        for i, length in enumerate((60, 40, 20)):
++            attention_mask[i, :length] = 1
++        mask = _compute_mask_indices((3, 60), 0.5, 4, attention_mask=attention_mask)
++        self.assertEqual(mask.device, attention_mask.device)
++        self.assertFalse(mask[attention_mask == 0].any())
++        self.assertTrue(torch.all(mask.sum(-1) == mask.sum(-1)[0]))
++        self.assertTrue(mask.any())
++
++    def test_compute_mask_indices_zero_and_min_masks(self):
++        mask = _compute_mask_indices((2, 20), 0.0, 2, device=torch_device)
++        self.assertFalse(mask.any())
++        mask = _compute_mask_indices((2, 20), 0.0, 1, min_masks=2, device=torch_device)
++        self.assertListEqual(mask.sum(-1).tolist(), [2, 2])
++        for shape in ((0, 20), (2, 0), (2, 1)):
++            mask = _compute_mask_indices(shape, 0.5, 4, min_masks=2, device=torch_device)
++            self.assertEqual(mask.shape, shape)
++        attention_mask = torch.zeros((2, 20), device=torch_device)
++        mask = _compute_mask_indices((2, 20), 0.5, 4, attention_mask=attention_mask, min_masks=2)
++        self.assertFalse(mask.any())
++        with self.assertRaises(ValueError):
++            _compute_mask_indices((2, 20), 0.5, 0)
++
++    def test_spec_augment_training(self):
++        config = Wav2Vec2Config(
++            hidden_size=8,
++            num_hidden_layers=1,
++            num_attention_heads=2,
++            intermediate_size=16,
++            conv_dim=(8,),
++            conv_stride=(2,),
++            conv_kernel=(3,),
++            num_conv_pos_embeddings=4,
++            num_conv_pos_embedding_groups=2,
++            mask_time_prob=0.5,
++            mask_time_length=2,
++            mask_feature_prob=0.5,
++            mask_feature_length=2,
++        )
++        model = Wav2Vec2Model(config).to(torch_device).train()
++        inputs = torch.randn((2, 40), device=torch_device)
++        attention_mask = torch.ones_like(inputs, dtype=torch.long)
++        attention_mask[1, 30:] = 0
++        for padding in (None, attention_mask):
++            outputs = model(inputs, attention_mask=padding).last_hidden_state
++            self.assertEqual(outputs.shape, (2, 19, 8))
++            self.assertTrue(torch.isfinite(outputs).all())
++            outputs.square().mean().backward()
++
+     def test_compute_mask_indices(self):
+         batch_size = 4
+         sequence_length = 60

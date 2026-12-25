@@ -1,0 +1,64 @@
+{
+  "case_id": "pair-024-pr-23156-issue-20053",
+  "dataset_index": 24,
+  "pr_id": 23156,
+  "issue_id": 20053,
+  "repository": "huggingface/transformers",
+  "metadata_status": "ready",
+  "development_candidate": false,
+  "base_commit": "01734dba842c29408c96caa5c345c9e415c7569b",
+  "base_commit_date": "2023-05-04T13:47:07.000-04:00",
+  "pr_opened_at": "2023-05-04T18:21:05Z",
+  "issue_created_at": "2022-11-03T22:01:59Z",
+  "eligible_for_generation": true,
+  "eligibility_reason": "ready",
+  "temporal_flags": {
+    "base_after_pr_open": false,
+    "archived_issue_body_asof_unverified": true,
+    "pre_pr_discussion_incomplete": false,
+    "excluded_later_edited_comments": [],
+    "archived_issue_body_references_human_pr": false
+  },
+  "agent_input": {
+    "issue_title": "Is there a no_trainer version for image pertaining ",
+    "issue_body": "### Feature request\n\nI wonder if there is a run_no_trainer code for image pertaining? @NielsRogge\n\n### Motivation\n\nI usually use no trainer in my code because the trainer cannot should much detail.\n\n### Your contribution\n\nNA",
+    "pre_pr_comments": [
+      {
+        "created_at": "2022-11-03T22:02:40Z",
+        "body": "@NielsRogge"
+      },
+      {
+        "created_at": "2022-11-04T07:16:39Z",
+        "body": "Not yet, but it would be straightforward to add.\r\n\r\nMarking this as a good first issue."
+      },
+      {
+        "created_at": "2022-11-04T19:17:37Z",
+        "body": "Hi @NielsRogge, I would like to try to add it."
+      },
+      {
+        "created_at": "2022-11-08T07:48:46Z",
+        "body": "Hi @atturaioe, awesome.\r\n\r\nSo in [this folder](https://github.com/huggingface/transformers/tree/main/examples/pytorch/image-pretraining), one could add a `run_mim_no_trainer.py` script, similar to the other `no_trainer.py` scripts in the examples folder."
+      },
+      {
+        "created_at": "2022-11-17T12:12:13Z",
+        "body": "Hi @atturaioe, are you still working on this? I would like to attempt this if you are not longer working on it."
+      },
+      {
+        "created_at": "2022-11-22T13:48:46Z",
+        "body": "Hi @Saad135, you can take this issues if you want, let me know.\r\n"
+      },
+      {
+        "created_at": "2022-11-23T10:27:33Z",
+        "body": "@atturaioe Sure, I will give it a go."
+      },
+      {
+        "created_at": "2023-04-30T05:07:05Z",
+        "body": "Is anyone still working on this? If not I'd quite like to pick it up. \r\n\r\nI see from the PR that most of the work has been done but there's not been any acitivity on it recently 🤔 "
+      }
+    ]
+  },
+  "source_urls": {
+    "pull": "https://github.com/huggingface/transformers/pull/23156",
+    "issue": "https://github.com/huggingface/transformers/issues/20053"
+  }
+}

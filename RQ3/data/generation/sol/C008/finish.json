@@ -1,0 +1,6 @@
+{
+  "title": "Fix single-output regression loss broadcasting across sequence classifiers",
+  "description": "Squeeze logits and labels for single-output regression in all 14 affected PyTorch model families, while preserving multi-output regression shapes. Extend shared problem-type tests to verify regression losses and reject broadcasting warnings. Add BERT coverage for flat and column-shaped labels with singleton and larger batches.",
+  "tests": "Focused pytest run across all 14 affected model test modules: 17 passed, 834 deselected. git diff --check passed. An initial new-test run failed because the historical tester lacks get_config; corrected to use prepare_config_and_inputs_for_common and reran successfully.",
+  "limitations": "Full test suite and pretrained STS-B training were not run; network access and remote weights/datasets are unavailable. Focused tests emitted one unrelated Reformer uint8-condition deprecation warning."
+}

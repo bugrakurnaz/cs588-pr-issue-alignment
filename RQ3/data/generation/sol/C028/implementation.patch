@@ -1,0 +1,79 @@
+diff --git a/src/transformers/models/owlv2/image_processing_owlv2.py b/src/transformers/models/owlv2/image_processing_owlv2.py
+index 2ba3772..b63abef 100644
+--- a/src/transformers/models/owlv2/image_processing_owlv2.py
++++ b/src/transformers/models/owlv2/image_processing_owlv2.py
+@@ -524,19 +524,10 @@ class Owlv2ImageProcessor(BaseImageProcessor):
+             else:
+                 img_h, img_w = target_sizes.unbind(1)
+ 
+-            # rescale coordinates
+-            width_ratio = 1
+-            height_ratio = 1
+-
+-            if img_w < img_h:
+-                width_ratio = img_w / img_h
+-            elif img_h < img_w:
+-                height_ratio = img_h / img_w
+-
+-            img_w = img_w / width_ratio
+-            img_h = img_h / height_ratio
+-
+-            scale_fct = torch.stack([img_w, img_h, img_w, img_h], dim=1).to(boxes.device)
++            # Images are padded to a square before resizing, so both coordinates
++            # must be scaled by the longest edge of each original image.
++            max_size = torch.maximum(img_h, img_w)
++            scale_fct = torch.stack([max_size, max_size, max_size, max_size], dim=1).to(boxes.device)
+             boxes = boxes * scale_fct[:, None, :]
+ 
+         results = []
+diff --git a/tests/models/owlv2/test_image_processor_owlv2.py b/tests/models/owlv2/test_image_processor_owlv2.py
+index 16b6b24..25eb6d9 100644
+--- a/tests/models/owlv2/test_image_processor_owlv2.py
++++ b/tests/models/owlv2/test_image_processor_owlv2.py
+@@ -15,6 +15,7 @@
+ 
+ 
+ import unittest
++from types import SimpleNamespace
+ 
+ from transformers.testing_utils import require_torch, require_vision, slow
+ from transformers.utils import is_torch_available, is_vision_available
+@@ -113,6 +114,38 @@ class Owlv2ImageProcessingTest(ImageProcessingTestMixin, unittest.TestCase):
+         )
+         self.assertEqual(image_processor.size, {"height": 42, "width": 42})
+ 
++    def test_post_process_object_detection_batched_target_sizes(self):
++        image_processor = self.image_processing_class(**self.image_processor_dict)
++        target_sizes = [(100, 200), (300, 100), (150, 150)]
++        outputs = SimpleNamespace(
++            logits=torch.tensor([[[0.0, 2.0], [-2.0, -1.0]]] * 3),
++            pred_boxes=torch.tensor([[[0.5, 0.5, 0.5, 0.5], [0.5, 0.5, 0.2, 0.2]]] * 3),
++        )
++
++        for sizes in (target_sizes, torch.tensor(target_sizes)):
++            with self.subTest(target_sizes=type(sizes)):
++                results = image_processor.post_process_object_detection(outputs, threshold=0.5, target_sizes=sizes)
++                self.assertEqual(len(results), 3)
++                for index, (result, size) in enumerate(zip(results, target_sizes)):
++                    torch.testing.assert_close(result["scores"], torch.tensor([2.0]).sigmoid())
++                    torch.testing.assert_close(result["labels"], torch.tensor([1]))
++                    expected_boxes = torch.tensor([[0.25, 0.25, 0.75, 0.75]]) * max(size)
++                    torch.testing.assert_close(result["boxes"], expected_boxes)
++
++                    # Batched scaling must agree with processing each image on its own.
++                    single_outputs = SimpleNamespace(
++                        logits=outputs.logits[index : index + 1],
++                        pred_boxes=outputs.pred_boxes[index : index + 1],
++                    )
++                    single_result = image_processor.post_process_object_detection(
++                        single_outputs, threshold=0.5, target_sizes=sizes[index : index + 1]
++                    )[0]
++                    torch.testing.assert_close(result["boxes"], single_result["boxes"])
++
++        results = image_processor.post_process_object_detection(outputs, threshold=0.5)
++        for result in results:
++            torch.testing.assert_close(result["boxes"], torch.tensor([[0.25, 0.25, 0.75, 0.75]]))
++
+     @slow
+     def test_image_processor_integration_test(self):
+         processor = Owlv2ImageProcessor()

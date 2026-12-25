@@ -1,0 +1,30 @@
+{
+  "packet_id": "P100",
+  "status": "labeled",
+  "assessment": {
+    "packet_id": "P100",
+    "assessable": true,
+    "label": "Exact",
+    "missing": false,
+    "tangling": false,
+    "evidence": [
+      "Issue asks that version.txt be created when the cache directory is newly created (empty or nonexistent), so the library does not treat it as an old cache version.",
+      "Original code placed the try/os.makedirs/write version.txt block inside `if cache_version < 1 and cache_is_not_empty:`, so it never ran for a fresh/empty cache.",
+      "Patch in hub.py de-indents that block under a new `if cache_version < 1:`, so version.txt is written for fresh caches too, while the migration/warning logic stays gated on cache_is_not_empty.",
+      "The change is minimal, with no unrelated edits; the existing write-failure warning handles read-only systems."
+    ],
+    "limitations": [
+      "Runtime behavior not executed; no tests were added, but none are strictly required.",
+      "Note that version.txt is written at import time only, so the issue's scenario is addressed on the next import after the cache is created."
+    ]
+  },
+  "attempt": "attempts/P100/20261221-231814",
+  "recorded_at": "2026-12-21T20:18:18.196072+00:00",
+  "parsing": {
+    "policy": "last complete assessment JSON within the same single response",
+    "complete_assessment_objects": 1,
+    "selected_start": 0,
+    "selected_end": 976,
+    "raw_response_preserved": true
+  }
+}

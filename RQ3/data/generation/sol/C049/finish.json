@@ -1,0 +1,6 @@
+{
+  "title": "Complete Accelerate gradient accumulation integration in no-Trainer examples",
+  "description": "The other eight requested scripts already use Accelerate accumulation in this snapshot. Update Wav2Vec2 pretraining to use accelerator.accumulate, delegate loss scaling and optimizer stepping, and prepare a batch-stepped scheduler with accumulation-adjusted horizons. Normalize masked-position gradients once per accumulation window and gate progress, temperature, logging, and saving on synchronized updates. Raise the speech example's Accelerate requirement and add offline regression coverage for all nine scripts.",
+  "tests": "python -m pytest -q examples/pytorch/test_no_trainer_gradient_accumulation.py --tb=short: 15 passed on the final run. git diff --check: passed. Compiled the updated training script and new test with Python compile(): passed. Initial test-authoring errors were corrected before the passing runs.",
+  "limitations": "No full dataset/model training, distributed execution, GPU, or mixed-precision testing was performed. Runtime regression tests execute the actual speech training batch loop with a small local PyTorch model and real Accelerate; the other eight scripts receive structural integration checks."
+}

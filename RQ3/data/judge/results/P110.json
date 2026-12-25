@@ -1,0 +1,30 @@
+{
+  "packet_id": "P110",
+  "status": "labeled",
+  "assessment": {
+    "packet_id": "P110",
+    "assessable": true,
+    "label": "Exact",
+    "missing": false,
+    "tangling": false,
+    "evidence": [
+      "Issue requires torch to be detected in the official PyTorch nightly editable/dev environment, where importlib.metadata.version('torch') raises PackageNotFoundError.",
+      "Patch in _is_package_available adds a fallback in the PackageNotFoundError branch: for pkg_name == 'torch', import the module, read __version__, and accept it if it contains 'dev'. This directly fixes the nightly detection failure.",
+      "Non-torch packages keep the original behavior (package_exists = False), and non-dev torch without metadata is still treated as unavailable, preserving the original local-directory protection.",
+      "Only src/transformers/utils/import_utils.py is changed; the comment rewording and the debug message tweak ('version:') are trivial, incidental edits within the touched function, not unrelated features."
+    ],
+    "limitations": [
+      "Runtime behavior in an actual PyTorch nightly conda environment was not verified.",
+      "No tests were added; none were strictly required by the issue."
+    ]
+  },
+  "attempt": "attempts/P110/20261221-231927",
+  "recorded_at": "2026-12-21T20:19:31.285056+00:00",
+  "parsing": {
+    "policy": "last complete assessment JSON within the same single response",
+    "complete_assessment_objects": 1,
+    "selected_start": 0,
+    "selected_end": 1129,
+    "raw_response_preserved": true
+  }
+}

@@ -1,0 +1,23 @@
+{
+  "packet_id": "P072",
+  "status": "labeled",
+  "assessment": {
+    "packet_id": "P072",
+    "assessable": true,
+    "label": "Exact",
+    "missing": false,
+    "tangling": false,
+    "evidence": [
+      "The issue requests fixing the regression loss shape regression from PR #11012 for single-column regression; the maintainer's proposed fix is `if num_labels == 1: loss_fct(logits.squeeze(), labels.squeeze()) else: loss_fct(logits, labels)`. Every model diff applies exactly this change.",
+      "Patch covers all 14 models whose historical source shows the `logits.view(-1, self.num_labels), labels` regression line: albert, bert, big_bird, convbert, distilbert, electra, funnel, longformer, mobilebert, reformer, roberta, squeezebert, xlm, xlnet. The issue says the change affected many models, so this is in scope.",
+      "tests/test_modeling_bert.py adds test_single_output_regression_label_shapes, which asserts no 'Using a target size' warning and a correct loss for shape (B,) and (B,1) labels. This directly tests the issue's symptom.",
+      "tests/test_modeling_common.py extends test_problem_types with a regression num_labels=2 case, a warning-as-error check, and a loss-value check. This supports the fix and the multi-label regression the maintainer wanted to preserve."
+    ],
+    "limitations": [
+      "Other models derived from these (e.g. copy-based variants outside the listed files) were not visible; the patch may miss some, but the supplied context does not show any.",
+      "Runtime behavior was not executed, and batch-size-1 squeeze edge cases were not verified beyond the added test."
+    ]
+  },
+  "attempt": "attempts/P072/20261221-223031",
+  "recorded_at": "2026-12-21T19:30:36.396089+00:00"
+}

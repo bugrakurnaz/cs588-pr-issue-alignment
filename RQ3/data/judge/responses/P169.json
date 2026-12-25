@@ -1,0 +1,69 @@
+{
+  "is_error": false,
+  "num_turns": 1,
+  "terminal_reason": "completed",
+  "result": "{\"packet_id\":\"P169\",\"assessable\":true,\"label\":\"Missing\",\"missing\":true,\"tangling\":false,\"evidence\":[\"Issue: bart-large-mnli gets random (~0.35) accuracy on MNLI via run_glue.py, caused by label order mismatch in GlueDataset.\",\"Patch glue.py hunk changes `tokenizer.__class__ in (Roberta...)` to `isinstance(tokenizer, (RobertaTokenizer, RobertaTokenizerFast, XLMRobertaTokenizer))`, intended to cover BART tokenizers via subclassing.\",\"Missing import problem: BartTokenizer subclasses RobertaTokenizer and BartTokenizerFast subclasses RobertaTokenizerFast, so isinstance covers them; this part addresses the issue.\",\"However, other label-processing paths are not touched: the glue.py hunk only covers GlueDataset; the patch does not update the legacy `glue_convert_examples_to_features`/ `run_glue` paths or the cache file name (cache key uses tokenizer class name so BART gets its own cache, fine).\",\"Risk: the patch only fixes the swap within GlueDataset and does not verify the swap is the right fix for the checkpoint (BART config id2label), nor adjust other scripts (e.g., examples using processors directly, such as run_pl_glue/ glue.py `mnli` label mapping in other tasks), so the fix may be incomplete.\",\"Tests in tests/test_dataset_glue.py directly test the label order for BART/Roberta/Bert, supporting the change and not unrelated.\"],\"limitations\":[\"Cannot verify the actual BART tokenizer inheritance from the supplied source; assumed Bart tokenizers subclass Roberta ones.\",\"Label Missing is tentative: if the isinstance change fully fixes the issue, the correct label would be Exact.\"]}",
+  "usage": {
+    "input_tokens": 2,
+    "cache_creation_input_tokens": 4803,
+    "cache_read_input_tokens": 718,
+    "output_tokens": 629,
+    "output_tokens_details": {
+      "thinking_tokens": 0
+    },
+    "server_tool_use": {
+      "web_search_requests": 0,
+      "web_fetch_requests": 0
+    },
+    "service_tier": "standard",
+    "cache_creation": {
+      "ephemeral_1h_input_tokens": 4803,
+      "ephemeral_5m_input_tokens": 0
+    },
+    "inference_geo": "global",
+    "iterations": [],
+    "speed": "standard"
+  },
+  "modelUsage": {
+    "claude-sonnet-5-5": {
+      "inputTokens": 2,
+      "outputTokens": 629,
+      "cacheReadInputTokens": 718,
+      "cacheCreationInputTokens": 4803,
+      "webSearchRequests": 0,
+      "costUSD": 0.0256496,
+      "contextWindow": 1000000,
+      "maxOutputTokens": 64000,
+      "canonicalModel": "claude-sonnet-5",
+      "provider": "firstParty"
+    }
+  },
+  "total_cost_usd": 0.0256496,
+  "duration_ms": 5206,
+  "duration_api_ms": 5180,
+  "subagent_stats": {
+    "spawned": 0,
+    "requested": {
+      "background": 0,
+      "foreground": 0,
+      "unset": 0
+    },
+    "started_in_background": 0,
+    "max_depth": 0,
+    "spawned_by_subagents": 0,
+    "completed": 0,
+    "failed": 0,
+    "killed": {
+      "parent": 0,
+      "user": 0,
+      "system": 0
+    },
+    "refused": {
+      "depth_limit": 0,
+      "concurrency_limit": 0,
+      "budget": 0
+    },
+    "by_type": {}
+  },
+  "permission_denials": []
+}

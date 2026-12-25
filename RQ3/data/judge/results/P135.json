@@ -1,0 +1,31 @@
+{
+  "packet_id": "P135",
+  "status": "labeled",
+  "assessment": {
+    "packet_id": "P135",
+    "assessable": true,
+    "label": "Exact",
+    "missing": false,
+    "tangling": false,
+    "evidence": [
+      "Issue: after run_clm.py calls resize_token_embeddings, the saved checkpoint has wte of 50257 but loading builds a model with config vocab_size 50400. Root cause: GPTJForCausalLM.get_output_embeddings returned None, so lm_head was not resized and the config was inconsistent.",
+      "modeling_gptj.py hunk: get_output_embeddings now returns self.lm_head and set_output_embeddings assigns it. This lets resize_token_embeddings resize lm_head together with wte, so the saved weights and config.vocab_size stay consistent.",
+      "configuration_gptj.py hunks: tie_word_embeddings=False is set explicitly, with docs. GPT-J's lm_head is a separate Linear with bias, and this prevents resize from tying it to wte now that get_output_embeddings is non-None. This is a necessary supporting change.",
+      "tests/test_modeling_gptj.py: the new test_resize_token_embeddings_save_load covers resizing, saving and reloading, which directly reproduces the issue scenario. The tempfile import is used by this test.",
+      "The patch does not shrink the hub embedding or edit config.json, as the discussion floated. The code fix alone resolves the reported mismatch, so no required work appears missing."
+    ],
+    "limitations": [
+      "Runtime behavior of resize_token_embeddings with the untied bias-bearing lm_head was not executed.",
+      "The full modeling file was not supplied, only an excerpt."
+    ]
+  },
+  "attempt": "attempts/P135/20261221-232143",
+  "recorded_at": "2026-12-21T20:21:48.828842+00:00",
+  "parsing": {
+    "policy": "last complete assessment JSON within the same single response",
+    "complete_assessment_objects": 1,
+    "selected_start": 0,
+    "selected_end": 1443,
+    "raw_response_preserved": true
+  }
+}

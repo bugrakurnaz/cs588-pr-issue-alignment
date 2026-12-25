@@ -1,0 +1,32 @@
+{
+  "packet_id": "P155",
+  "status": "labeled",
+  "assessment": {
+    "packet_id": "P155",
+    "assessable": true,
+    "label": "Tangling",
+    "missing": false,
+    "tangling": true,
+    "evidence": [
+      "Issue/discussion agreed outcome: make DebertaTokenizer inherit from GPT2Tokenizer so convert_ids_to_tokens returns readable BPE tokens. Patch changes `class DebertaTokenizer(GPT2Tokenizer)` and removes the custom wrapper GPT2Tokenizer, Encoder, download_asset, load_vocab, and the overridden _convert_id_to_token/convert_tokens_to_string in tokenization_deberta.py. This addresses the core request.",
+      "Discussion mentions removing download_asset and refactoring load_vocab; patch removes both, which is in scope.",
+      "Patch switches VOCAB_FILES_NAMES to vocab.json/merges.txt and builds PRETRAINED_VOCAB_FILES_MAP via a comprehension; this is a necessary part of GPT2 inheritance.",
+      "The legacy bpe_encoder.bin conversion path in __init__ (torch.load, temp dir writing vocab.json/merges.txt) is backward compatibility support, which is plausibly necessary because hub checkpoints only have bpe_encoder.bin.",
+      "Unrelated/extra changes: the patch adds kwargs.setdefault('bos_token', cls_token)/('eos_token', sep_token), a do_lower_case _tokenize override, and a new DebertaLocalTokenizationTest class with a custom synthetic vocab and save/reload tests. The extra tests are supporting, but bos/eos setdefaults and a legacy-migration design are scope expansions beyond the issue.",
+      "Doc changes (merges_file arg, do_lower_case default doc fix to False) are minor and mostly related."
+    ],
+    "limitations": [
+      "Cannot verify runtime behavior (e.g., whether the hub checkpoint ID mapping stays identical to the original DeBERTa IDs, or whether GPT2Tokenizer's add_prefix_space handling is correct).",
+      "The Tangling label is a judgment call: the legacy-conversion and bos/eos additions could be viewed as necessary for compatibility."
+    ]
+  },
+  "attempt": "attempts/P155/20261221-232340",
+  "recorded_at": "2026-12-21T20:23:47.249133+00:00",
+  "parsing": {
+    "policy": "last complete assessment JSON within the same single response",
+    "complete_assessment_objects": 1,
+    "selected_start": 0,
+    "selected_end": 1815,
+    "raw_response_preserved": true
+  }
+}

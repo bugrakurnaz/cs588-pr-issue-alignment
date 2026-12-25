@@ -1,0 +1,32 @@
+{
+  "packet_id": "P168",
+  "status": "labeled",
+  "assessment": {
+    "packet_id": "P168",
+    "assessable": true,
+    "label": "Exact",
+    "missing": false,
+    "tangling": false,
+    "evidence": [
+      "Issue: batched input with target_sizes of length 2 fails at image_processing_owlv2.py post_process_object_detection because `if img_w < img_h` is evaluated on multi-element tensors (ambiguous boolean). Expected: one result per image.",
+      "Patch replaces the scalar if/elif ratio logic with a vectorized `max_size = torch.maximum(img_h, img_w)` and scale_fct stacked from max_size. This removes the ambiguous-boolean error and handles per-image sizes.",
+      "Semantics preserved: old code produced scale of max(h,w) for both axes (w/(w/h)=h when w<h; h/(h/w)=w when h<w), so the new code is equivalent for the single-image case and correct for batches.",
+      "Both target_sizes forms (list of tuples and tensor) are covered; list path yields float tensors, and torch.maximum works on both.",
+      "Test added in test_image_processor_owlv2.py exercises batched target_sizes for list and tensor inputs, compares to single-image processing, and checks no-target_sizes behavior; this is directly supporting the fix, not unrelated.",
+      "The `SimpleNamespace` import is used only by the new test. No unrelated source changes."
+    ],
+    "limitations": [
+      "Patch changes only Owlv2 image processor; the '# Copied from' consistency for other models (OwlViT) is not visible, though the issue concerns only Owlv2.",
+      "Runtime behavior not executed."
+    ]
+  },
+  "attempt": "attempts/P168/20261221-232510",
+  "recorded_at": "2026-12-21T20:25:15.453963+00:00",
+  "parsing": {
+    "policy": "last complete assessment JSON within the same single response",
+    "complete_assessment_objects": 1,
+    "selected_start": 0,
+    "selected_end": 1404,
+    "raw_response_preserved": true
+  }
+}

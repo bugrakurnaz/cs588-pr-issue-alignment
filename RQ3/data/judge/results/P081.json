@@ -1,0 +1,30 @@
+{
+  "packet_id": "P081",
+  "status": "labeled",
+  "assessment": {
+    "packet_id": "P081",
+    "assessable": true,
+    "label": "Exact",
+    "missing": false,
+    "tangling": false,
+    "evidence": [
+      "Issue: Whisper pipeline with torch_dtype=bfloat16 on CPU fails because input (float32) mismatches bf16 weights. Cause in base.py _ensure_tensor_on_device: on CPU, float16/bfloat16 tensors are upcast with inputs.float().",
+      "Patch removes exactly that upcast in src/transformers/pipelines/base.py, so bf16 inputs stay bf16 and match model weights; this directly fixes the reported error.",
+      "Test file test_pipelines_cpu_dtype.py: test_device_transfer_preserves_dtype verifies the dtype-preservation change; test_whisper_bfloat16_cpu_forward reproduces the issue scenario with a tiny Whisper model in bf16 on CPU. Both are supporting tests tied to the issue.",
+      "No other source files changed; no unrelated additions."
+    ],
+    "limitations": [
+      "Not executed; the removal also affects other pipelines on CPU with fp16 inputs, which is an inherent consequence of the fix rather than unrelated work.",
+      "Whether the feature extractor output is cast to torch_dtype in ASR preprocess is not visible in the supplied excerpt; the test asserts it is, implying existing handling."
+    ]
+  },
+  "attempt": "attempts/P081/20261221-231551",
+  "recorded_at": "2026-12-21T20:15:57.864807+00:00",
+  "parsing": {
+    "policy": "last complete assessment JSON within the same single response",
+    "complete_assessment_objects": 1,
+    "selected_start": 0,
+    "selected_end": 1155,
+    "raw_response_preserved": true
+  }
+}

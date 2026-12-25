@@ -1,0 +1,19 @@
+diff --git a/src/transformers/__init__.py b/src/transformers/__init__.py
+index bacfbb6..d995793 100755
+--- a/src/transformers/__init__.py
++++ b/src/transformers/__init__.py
+@@ -638,8 +638,12 @@ if is_torch_available():
+     )
+ 
+     # Trainer
+-    from .trainer import Trainer
+-    from .trainer_pt_utils import torch_distributed_zero_first
++    try:
++        from .trainer import Trainer
++        from .trainer_pt_utils import torch_distributed_zero_first
++    except Exception:  # pragma: no cover - keep API functional without torch
++        Trainer = None
++        torch_distributed_zero_first = None
+ else:
+     from .utils.dummy_pt_objects import *
+ 

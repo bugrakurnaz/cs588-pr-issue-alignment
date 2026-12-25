@@ -1,0 +1,24 @@
+{
+  "packet_id": "P077",
+  "status": "labeled",
+  "assessment": {
+    "packet_id": "P077",
+    "assessable": true,
+    "label": "Tangling + Missing",
+    "missing": true,
+    "tangling": true,
+    "evidence": [
+      "Issue: isinstance(eval_dataset, IterableDatasetShard) wrongly returns True for a custom IterableDataset with set_epoch (the Protocol-style runtime check), causing AttributeError on eval_dataset.num_examples. Expected: evaluation succeeds.",
+      "Patch keeps `isinstance(eval_dataset, IterableDatasetShard)` as the first branch in trainer.py evaluation_loop. That is the exact check that misfires for CustomDataset, so the root cause is not fixed and the AttributeError at `eval_dataset.num_examples` still occurs for the issue's repro.",
+      "The patch adds only comments and reorders the branches, so it does not protect against the false-positive isinstance.",
+      "Behavior change: for a non-shard IterableDataset, the patch now prefers len(eval_dataset), falling back to observed_num_examples only on exception. Previously it always used observed_num_examples. This is unrelated to the issue and can give wrong truncation counts.",
+      "The patch also adds a broad `except Exception` and a long comment claiming the shard is used by PyTorch DataLoader, which is inaccurate. This is extra unrequested change."
+    ],
+    "limitations": [
+      "Whether isinstance actually misfires depends on the PyTorch version's typing behavior, which is not shown in the supplied source.",
+      "The inference that the first branch still triggers is based on the issue's analysis."
+    ]
+  },
+  "attempt": "attempts/P077/20261221-223108",
+  "recorded_at": "2026-12-21T19:31:13.059959+00:00"
+}

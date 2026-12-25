@@ -1,0 +1,73 @@
+diff --git a/src/transformers/trainer.py b/src/transformers/trainer.py
+index 78acda4..507cb9d 100755
+--- a/src/transformers/trainer.py
++++ b/src/transformers/trainer.py
+@@ -2245,7 +2245,9 @@ class Trainer:
+         # Number of samples
+         if not isinstance(eval_dataset, IterableDataset):
+             num_samples = len(eval_dataset)
+-        elif isinstance(eval_dataset, IterableDatasetShard):
++        # PyTorch 1.9 may report custom iterable datasets as instances of IterableDatasetShard
++        # through structural typing, even though they do not track the shard sample count.
++        elif isinstance(eval_dataset, IterableDatasetShard) and hasattr(eval_dataset, "num_examples"):
+             num_samples = eval_dataset.num_examples
+         else:
+             num_samples = observed_num_examples
+diff --git a/tests/test_trainer.py b/tests/test_trainer.py
+index 3d12f82..7c390cd 100644
+--- a/tests/test_trainer.py
++++ b/tests/test_trainer.py
+@@ -1040,6 +1040,53 @@ class TrainerIntegrationTest(TestCasePlus, TrainerIntegrationCommon):
+         expected_acc = AlmostAccuracy()((pred, y))["accuracy"]
+         self.assertAlmostEqual(results["eval_accuracy"], expected_acc)
+ 
++    def test_evaluation_iterable_dataset_with_set_epoch(self):
++        from unittest.mock import patch
++
++        from transformers.trainer_pt_utils import IterableDatasetShard
++
++        class CustomDataset(SampleIterableDataset):
++            def set_epoch(self, epoch):
++                self.epoch = epoch
++
++        class SizedCustomDataset(CustomDataset):
++            def __len__(self):
++                return len(self.dataset)
++
++        # Reproduce PyTorch 1.9's structural instance check on newer PyTorch versions too.
++        class StructuralShardMeta(type(IterableDatasetShard)):
++            def __instancecheck__(cls, instance):
++                return isinstance(instance, IterableDataset) and hasattr(instance, "set_epoch")
++
++        class StructuralShard(IterableDatasetShard, metaclass=StructuralShardMeta):
++            pass
++
++        with tempfile.TemporaryDirectory() as tmpdir:
++            trainer = Trainer(
++                model=RegressionPreTrainedModel(RegressionModelConfig(a=1.5, b=2.5)),
++                args=RegressionTrainingArguments(output_dir=tmpdir, per_device_eval_batch_size=8),
++            )
++            for dataset_class in (CustomDataset, SizedCustomDataset):
++                dataset = dataset_class(length=10)
++                for eval_dataset in (dataset, IterableDatasetShard(dataset, batch_size=8)):
++                    with self.subTest(dataset=dataset_class.__name__, sharded=eval_dataset is not dataset):
++                        with patch("transformers.trainer.IterableDatasetShard", StructuralShard):
++                            results = trainer.evaluate(eval_dataset)
++                            predictions = trainer.predict(eval_dataset)
++                        x, y = dataset.dataset.x, dataset.dataset.ys[0]
++                        expected = 1.5 * x + 2.5
++                        errors = (expected - y) ** 2
++                        if eval_dataset is not dataset:
++                            # Shards pad the last batch; loss is averaged before truncation.
++                            errors = np.concatenate([errors, errors[:6]])
++                        batch_losses = np.concatenate(
++                            [np.repeat(errors[i : i + 8].mean(), 8) for i in range(0, len(errors), 8)]
++                        )[:10]
++                        np.testing.assert_allclose(results["eval_loss"], batch_losses.mean(), rtol=1e-6)
++                        self.assertEqual(predictions.predictions.shape[0], 10)
++                        self.assertTrue(np.allclose(predictions.predictions, expected))
++                        self.assertTrue(np.array_equal(predictions.label_ids, y))
++
+     def test_predict_iterable_dataset(self):
+         config = RegressionModelConfig(a=1.5, b=2.5)
+         model = RegressionPreTrainedModel(config)

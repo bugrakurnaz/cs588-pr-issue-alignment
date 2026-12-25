@@ -1,0 +1,4 @@
+{
+  "returncode": 2,
+  "output": "tests/test_mask2former_inference.py:51: new blank line at EOF.\n"
+}

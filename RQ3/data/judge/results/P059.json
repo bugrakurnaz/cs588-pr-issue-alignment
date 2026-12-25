@@ -1,0 +1,25 @@
+{
+  "packet_id": "P059",
+  "status": "labeled",
+  "assessment": {
+    "packet_id": "P059",
+    "assessable": true,
+    "label": "Exact",
+    "missing": false,
+    "tangling": false,
+    "evidence": [
+      "The issue reports that version.parse(torch.__version__) fails in activations.py (MishActivation at line ~161) when torch.__version__ is a Version object rather than a string.",
+      "activations.py hunk 1 wraps torch.__version__ in str() in PytorchGELUTanh.__init__, the same pattern in the same file. That is a closely related fix and not unrelated.",
+      "activations.py hunk 2 wraps torch.__version__ in str() in MishActivation.__init__, the exact failing line from the traceback.",
+      "The issue suggests Version(torch.__version__) as the fix. The patch uses version.parse(str(...)), which resolves the TypeError for both str and Version inputs and is a reasonable alternative.",
+      "tests/utils/test_activations.py adds test_torch_version_checks, which patches torch.__version__ with both str and Version values and checks Mish and gelu_pytorch_tanh behavior. This directly tests the fix and is supporting work.",
+      "No other files or unrelated behavior changes appear in the diff."
+    ],
+    "limitations": [
+      "Other version.parse(torch.__version__) calls elsewhere in the repo are not visible. The issue only cites activations.py, so this is not counted as missing.",
+      "The test's equality assertion on bound methods (mish.act vs mish._mish_python) was not run."
+    ]
+  },
+  "attempt": "attempts/P059/20261221-222911",
+  "recorded_at": "2026-12-21T19:29:15.986971+00:00"
+}

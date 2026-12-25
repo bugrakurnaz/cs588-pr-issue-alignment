@@ -1,0 +1,33 @@
+{
+  "packet_id": "P140",
+  "status": "labeled",
+  "assessment": {
+    "packet_id": "P140",
+    "assessable": true,
+    "label": "Missing",
+    "missing": true,
+    "tangling": false,
+    "evidence": [
+      "Issue asks to fix the extra ':' in `use_cache:` so it renders on its own line, and the maintainer comment asks to check TF and FLAX as well.",
+      "generation_utils.py hunk (~line 1037) changes `use_cache:` to `use_cache` in GenerationMixin, which fixes the reported problem.",
+      "generation_tf_utils.py hunk (~line 478) makes the same fix for TFGenerationMixin, covering the TF request.",
+      "The supplied generation_utils.py context shows another identical typo, `renormalize_logits: (`bool`...` (the same extra-colon pattern), that the patch leaves unfixed. It sits in the same docstring and would likewise render incorrectly.",
+      "The patch does not touch any Flax generation file (e.g. generation_flax_utils.py), although the maintainer asked to check Flax for the same typo. Flax was not supplied, so whether it has the typo is unknown.",
+      "All changes are limited to docstring colon fixes, so there are no unrelated additions."
+    ],
+    "limitations": [
+      "The Flax source file was not supplied, so I cannot confirm whether the typo exists there.",
+      "The `renormalize_logits:` typo is not mentioned in the issue itself; I treat it as a same-class omission, which is a borderline requirement.",
+      "The TF excerpt may contain other similar typos outside the supplied lines."
+    ]
+  },
+  "attempt": "attempts/P140/20261221-232210",
+  "recorded_at": "2026-12-21T20:22:15.527644+00:00",
+  "parsing": {
+    "policy": "last complete assessment JSON within the same single response",
+    "complete_assessment_objects": 1,
+    "selected_start": 0,
+    "selected_end": 1348,
+    "raw_response_preserved": true
+  }
+}

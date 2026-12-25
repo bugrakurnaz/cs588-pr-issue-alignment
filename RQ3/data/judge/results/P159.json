@@ -1,0 +1,31 @@
+{
+  "packet_id": "P159",
+  "status": "labeled",
+  "assessment": {
+    "packet_id": "P159",
+    "assessable": true,
+    "label": "Tangling",
+    "missing": false,
+    "tangling": true,
+    "evidence": [
+      "Issue discussion converges on supporting MBART's tokenization format: <tokens> <eos> <lang_code>, with language-specific codes, via a method like prepare_language_pair_batch. The patch adds MBartTokenizer.lang_code_to_id, an overridden build_inputs_with_special_tokens appending [eos, cur_lang_code], and prepare_translation_batch(src_texts, src_lang, tgt_texts, tgt_lang) in tokenization_bart.py. This covers the language-pair codes and the removal of the extra BOS (the id offset was handled by the XLMRoberta base).",
+      "Tokenizer tests (test_enro_tokenizer_prepare_translation_batch, batch_encode_plus, truncation) directly support the new feature and are in scope.",
+      "In tests/test_modeling_bart.py, the model property is changed to a cached_property that calls model.half() on CUDA. This is unrelated to the issue (fp16 loading).",
+      "The test_enro_forward net_input is moved from setUpClass into the test method, and the class is renamed from BartTranslationTests to MBartIntegrationTests. MBartTokenizerTests inherits from MBartIntegrationTests, which re-runs the slow model tests. These are test refactors not required by the issue.",
+      "test_enro_generate drops num_beams=5 and now uses prepare_translation_batch. This is partly related, but it changes the generation settings."
+    ],
+    "limitations": [
+      "The original issue (setting bos_token_id=0) was resolved in discussion by pointing to offset handling; the patch addresses the later language-code requirement, which is a reasonable interpretation.",
+      "Runtime correctness was not verified; hard-coded lang code ids are assumed correct."
+    ]
+  },
+  "attempt": "attempts/P159/20261221-232416",
+  "recorded_at": "2026-12-21T20:24:21.942764+00:00",
+  "parsing": {
+    "policy": "last complete assessment JSON within the same single response",
+    "complete_assessment_objects": 1,
+    "selected_start": 0,
+    "selected_end": 1684,
+    "raw_response_preserved": true
+  }
+}

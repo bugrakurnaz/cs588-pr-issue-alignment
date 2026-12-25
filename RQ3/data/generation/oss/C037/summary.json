@@ -1,0 +1,14 @@
+{
+  "case_id": "pair-132-pr-31254-issue-31251",
+  "requested_model": "gpt-oss:20b",
+  "status": "submitted",
+  "container_commands": 8,
+  "nonempty_patch": false,
+  "changed_files": [],
+  "syntax_passed": true,
+  "diff_check_passed": true,
+  "independent_regression": {
+    "status": "empty_patch"
+  },
+  "formal_alignment_label": null
+}

@@ -1,0 +1,6 @@
+{
+  "title": "Make TensorFlow T5 attention masks safe for fp16",
+  "description": "Replace both -1e9 attention-mask constants with float16-representable -10000.0, consistent with TensorFlow BERT. Add mixed-precision regression coverage for 2D and 3D masks, finite outputs and gradients, padding masking, and causal masking; restore the original precision policy after testing.",
+  "tests": "Passed python -m py_compile for both modified files and git diff --check. Attempted python -m pytest tests/models/t5/test_modeling_tf_t5.py -k mixed_precision_attention_masks -q; collection failed because installed huggingface_hub does not export login.",
+  "limitations": "TensorFlow is not installed. The new runtime regression test could not be executed; pytest also encounters the huggingface_hub collection incompatibility."
+}

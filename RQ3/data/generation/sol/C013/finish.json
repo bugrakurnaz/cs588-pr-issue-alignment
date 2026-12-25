@@ -1,0 +1,6 @@
+{
+  "title": "Use shared GPT-2 byte-level tokenization for DeBERTa",
+  "description": "Refactor DebertaTokenizer to inherit GPT2Tokenizer, returning readable BPE tokens instead of numeric strings while preserving whitespace and DeBERTa sequence formatting. Replace duplicated tokenizer and download code with standard vocabulary/merges handling. Support direct construction from legacy vocabulary archives. Add offline regression tests for token conversion, model IDs, Unicode, prefix spaces, serialization, and legacy archive conversion.",
+  "tests": "Passed: python -m compileall -q src/transformers/models/deberta/tokenization_deberta.py tests/test_tokenization_deberta.py; git diff --check. Attempted: python -m pytest tests/test_tokenization_deberta.py -k DebertaLocalTokenizationTest -q; blocked before collection by packaging.version.InvalidVersion: '0.10.1,<0.11'.",
+  "limitations": "Regression tests could not execute because the repository dependency check fails with the installed packaging version. Network access is disabled, so published checkpoints and availability of the new vocab.json/merges.txt assets were not validated. Legacy archives are supported via direct construction; legacy-only saved directories require conversion."
+}

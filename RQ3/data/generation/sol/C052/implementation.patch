@@ -1,0 +1,116 @@
+diff --git a/src/transformers/modeling_utils.py b/src/transformers/modeling_utils.py
+index 2d1450b..66ca695 100644
+--- a/src/transformers/modeling_utils.py
++++ b/src/transformers/modeling_utils.py
+@@ -153,29 +153,27 @@ def get_first_parameter_dtype(parameter: Union[nn.Module, GenerationMixin, "Modu
+ def get_parameter_dtype(parameter: Union[nn.Module, GenerationMixin, "ModuleUtilsMixin"]):
+     """
+     Returns the first found floating dtype in parameters if there is one, otherwise returns the last dtype it found.
++    Falls back to tensor attributes if there are no parameters, and returns `None` if no tensors are found.
+     """
+-    try:
+-        for t in parameter.parameters():
+-            if t.is_floating_point():
+-                return t.dtype
+-        # if no floating dtype was found return whatever the first dtype is
+-        else:
+-            return t.dtype
++    last_dtype = None
++    for t in parameter.parameters():
++        last_dtype = t.dtype
++        if t.is_floating_point():
++            return last_dtype
+ 
+-    except StopIteration:
+-        # For nn.DataParallel compatibility in PyTorch 1.5
++    if last_dtype is not None:
++        return last_dtype
+ 
+-        def find_tensor_attributes(module: nn.Module) -> List[Tuple[str, Tensor]]:
+-            tuples = [(k, v) for k, v in module.__dict__.items() if torch.is_tensor(v)]
+-            return tuples
++    # For nn.DataParallel compatibility in PyTorch 1.5: replicas expose their
++    # parameters as tensor attributes rather than registered parameters.
++    def find_tensor_attributes(module: nn.Module) -> List[Tuple[str, Tensor]]:
++        return [(k, v) for k, v in module.__dict__.items() if torch.is_tensor(v)]
+ 
+-        gen = parameter._named_members(get_members_fn=find_tensor_attributes)
+-        for tuple in gen:
+-            if tuple[1].is_floating_point():
+-                return tuple[1].dtype
+-        # fallback to any dtype the model has even if not floating
+-        else:
+-            return tuple[1].dtype
++    for _, tensor in parameter._named_members(get_members_fn=find_tensor_attributes):
++        last_dtype = tensor.dtype
++        if tensor.is_floating_point():
++            return last_dtype
++    return last_dtype
+ 
+ 
+ def get_state_dict_float_dtype(state_dict):
+diff --git a/tests/test_modeling_utils.py b/tests/test_modeling_utils.py
+new file mode 100644
+index 0000000..b957f90
+--- /dev/null
++++ b/tests/test_modeling_utils.py
+@@ -0,0 +1,59 @@
++# coding=utf-8
++# Copyright 2019 HuggingFace Inc.
++#
++# Licensed under the Apache License, Version 2.0 (the "License");
++# you may not use this file except in compliance with the License.
++# You may obtain a copy of the License at
++#
++#     http://www.apache.org/licenses/LICENSE-2.0
++#
++# Unless required by applicable law or agreed to in writing, software
++# distributed under the License is distributed on an "AS IS" BASIS,
++# WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
++# See the License for the specific language governing permissions and
++# limitations under the License.
++
++import unittest
++
++from transformers import is_torch_available
++from transformers.testing_utils import require_torch
++
++
++if is_torch_available():
++    import torch
++    from torch import nn
++
++    from transformers.modeling_utils import get_parameter_dtype
++
++
++@require_torch
++class ParameterDtypeTest(unittest.TestCase):
++    def test_registered_parameters(self):
++        module = nn.Module()
++        module.register_parameter("integer", nn.Parameter(torch.ones(1, dtype=torch.int64), requires_grad=False))
++        module.register_parameter("floating", nn.Parameter(torch.ones(1, dtype=torch.float64)))
++        self.assertEqual(get_parameter_dtype(module), torch.float64)
++
++    def test_non_floating_parameters(self):
++        module = nn.Module()
++        module.register_parameter("integer", nn.Parameter(torch.ones(1, dtype=torch.int64), requires_grad=False))
++        module.register_parameter("boolean", nn.Parameter(torch.ones(1, dtype=torch.bool), requires_grad=False))
++        self.assertEqual(get_parameter_dtype(module), torch.bool)
++
++    def test_replica_tensor_attributes(self):
++        # DataParallel replicas have no registered parameters, including in children.
++        module = nn.Module()
++        module.integer = torch.ones(1, dtype=torch.int64)
++        module.child = nn.Module()
++        module.child.floating = torch.ones(1, dtype=torch.float64)
++        self.assertEqual(list(module.parameters()), [])
++        self.assertEqual(get_parameter_dtype(module), torch.float64)
++
++    def test_non_floating_tensor_attributes(self):
++        module = nn.Module()
++        module.integer = torch.ones(1, dtype=torch.int64)
++        module.boolean = torch.ones(1, dtype=torch.bool)
++        self.assertEqual(get_parameter_dtype(module), torch.bool)
++
++    def test_empty_module(self):
++        self.assertIsNone(get_parameter_dtype(nn.Module()))

@@ -1,0 +1,411 @@
+[
+  {
+    "at": 1797666991.048105,
+    "path": "/v1/responses",
+    "model": "gpt-oss:20b",
+    "reasoning": {
+      "effort": "low"
+    },
+    "request_sha256": "a780b165518518e3693086bb41fa92db74e2958030dd4e1c62bfb2b66f8cb086",
+    "tools": [
+      {
+        "type": "custom",
+        "name": "exec"
+      },
+      {
+        "type": "function",
+        "name": "wait"
+      }
+    ],
+    "input_messages": [
+      {
+        "type": "message",
+        "role": "developer",
+        "chars": 1536,
+        "sha256": "49103953a66fb409a3156b27411e317e9b5a85279ac271c697ee68e84fc8ce62"
+      },
+      {
+        "type": "message",
+        "role": "developer",
+        "chars": 5464,
+        "sha256": "f337ba60cbe9f54b7472bfd7d4dfabf26812a2d1a88950b9945676ade3bb0bcc"
+      },
+      {
+        "type": "message",
+        "role": "user",
+        "chars": 604,
+        "sha256": "a50b83a21cf170b157024b60ef83185f9676405a738f3e048242e17a71834184"
+      },
+      {
+        "type": "message",
+        "role": "user",
+        "chars": 3151,
+        "sha256": "5a52f29b23ccf1194f1fdb0acb602308e41a51080e695638d44f8ac03cb86009"
+      }
+    ],
+    "instructions_characters": 0,
+    "message_texts_preserved": true,
+    "role_mapping": "developer->system; ordered content unchanged",
+    "model_facing_tools": [
+      "bash",
+      "finish"
+    ],
+    "success": true,
+    "output_types": [
+      "custom_tool_call"
+    ],
+    "usage": {
+      "input_tokens": 2536,
+      "output_tokens": 46,
+      "total_tokens": 2582,
+      "input_tokens_details": {
+        "cached_tokens": 0
+      },
+      "output_tokens_details": {
+        "reasoning_tokens": 0
+      }
+    },
+    "ended_at": 1797666995.2439392
+  },
+  {
+    "at": 1797666995.518831,
+    "path": "/v1/responses",
+    "model": "gpt-oss:20b",
+    "reasoning": {
+      "effort": "low"
+    },
+    "request_sha256": "e89b2fb2b9f68bafd763a955b7879440b4e08b09d4209b36f5589a3febac7b5f",
+    "tools": [
+      {
+        "type": "custom",
+        "name": "exec"
+      },
+      {
+        "type": "function",
+        "name": "wait"
+      }
+    ],
+    "input_messages": [
+      {
+        "type": "message",
+        "role": "developer",
+        "chars": 1536,
+        "sha256": "49103953a66fb409a3156b27411e317e9b5a85279ac271c697ee68e84fc8ce62"
+      },
+      {
+        "type": "message",
+        "role": "developer",
+        "chars": 5464,
+        "sha256": "f337ba60cbe9f54b7472bfd7d4dfabf26812a2d1a88950b9945676ade3bb0bcc"
+      },
+      {
+        "type": "message",
+        "role": "user",
+        "chars": 604,
+        "sha256": "a50b83a21cf170b157024b60ef83185f9676405a738f3e048242e17a71834184"
+      },
+      {
+        "type": "message",
+        "role": "user",
+        "chars": 3151,
+        "sha256": "5a52f29b23ccf1194f1fdb0acb602308e41a51080e695638d44f8ac03cb86009"
+      }
+    ],
+    "instructions_characters": 0,
+    "message_texts_preserved": true,
+    "role_mapping": "developer->system; ordered content unchanged",
+    "model_facing_tools": [
+      "bash",
+      "finish"
+    ],
+    "success": true,
+    "output_types": [
+      "custom_tool_call"
+    ],
+    "usage": {
+      "input_tokens": 2635,
+      "output_tokens": 41,
+      "total_tokens": 2676,
+      "input_tokens_details": {
+        "cached_tokens": 2537
+      },
+      "output_tokens_details": {
+        "reasoning_tokens": 0
+      }
+    },
+    "ended_at": 1797666996.303956
+  },
+  {
+    "at": 1797667018.430443,
+    "path": "/v1/responses",
+    "model": "gpt-oss:20b",
+    "reasoning": {
+      "effort": "low"
+    },
+    "request_sha256": "e2c104cda90e8a745f7f1811a195dab35441a1651b857f6645b0f2d98688e943",
+    "tools": [
+      {
+        "type": "custom",
+        "name": "exec"
+      },
+      {
+        "type": "function",
+        "name": "wait"
+      }
+    ],
+    "input_messages": [
+      {
+        "type": "message",
+        "role": "developer",
+        "chars": 1536,
+        "sha256": "49103953a66fb409a3156b27411e317e9b5a85279ac271c697ee68e84fc8ce62"
+      },
+      {
+        "type": "message",
+        "role": "developer",
+        "chars": 5464,
+        "sha256": "f337ba60cbe9f54b7472bfd7d4dfabf26812a2d1a88950b9945676ade3bb0bcc"
+      },
+      {
+        "type": "message",
+        "role": "user",
+        "chars": 604,
+        "sha256": "a50b83a21cf170b157024b60ef83185f9676405a738f3e048242e17a71834184"
+      },
+      {
+        "type": "message",
+        "role": "user",
+        "chars": 3151,
+        "sha256": "5a52f29b23ccf1194f1fdb0acb602308e41a51080e695638d44f8ac03cb86009"
+      }
+    ],
+    "instructions_characters": 0,
+    "message_texts_preserved": true,
+    "role_mapping": "developer->system; ordered content unchanged",
+    "model_facing_tools": [
+      "bash",
+      "finish"
+    ],
+    "success": true,
+    "output_types": [
+      "custom_tool_call"
+    ],
+    "usage": {
+      "input_tokens": 5958,
+      "output_tokens": 79,
+      "total_tokens": 6037,
+      "input_tokens_details": {
+        "cached_tokens": 2636
+      },
+      "output_tokens_details": {
+        "reasoning_tokens": 0
+      }
+    },
+    "ended_at": 1797667022.176501
+  },
+  {
+    "at": 1797667022.338654,
+    "path": "/v1/responses",
+    "model": "gpt-oss:20b",
+    "reasoning": {
+      "effort": "low"
+    },
+    "request_sha256": "11cd4b6f631af4c5ecbabd83ab05bc7503cce3bece15b15777be251996bca791",
+    "tools": [
+      {
+        "type": "custom",
+        "name": "exec"
+      },
+      {
+        "type": "function",
+        "name": "wait"
+      }
+    ],
+    "input_messages": [
+      {
+        "type": "message",
+        "role": "developer",
+        "chars": 1536,
+        "sha256": "49103953a66fb409a3156b27411e317e9b5a85279ac271c697ee68e84fc8ce62"
+      },
+      {
+        "type": "message",
+        "role": "developer",
+        "chars": 5464,
+        "sha256": "f337ba60cbe9f54b7472bfd7d4dfabf26812a2d1a88950b9945676ade3bb0bcc"
+      },
+      {
+        "type": "message",
+        "role": "user",
+        "chars": 604,
+        "sha256": "a50b83a21cf170b157024b60ef83185f9676405a738f3e048242e17a71834184"
+      },
+      {
+        "type": "message",
+        "role": "user",
+        "chars": 3151,
+        "sha256": "5a52f29b23ccf1194f1fdb0acb602308e41a51080e695638d44f8ac03cb86009"
+      }
+    ],
+    "instructions_characters": 0,
+    "message_texts_preserved": true,
+    "role_mapping": "developer->system; ordered content unchanged",
+    "model_facing_tools": [
+      "bash",
+      "finish"
+    ],
+    "success": true,
+    "output_types": [
+      "message",
+      "custom_tool_call"
+    ],
+    "usage": {
+      "input_tokens": 6357,
+      "output_tokens": 268,
+      "total_tokens": 6625,
+      "input_tokens_details": {
+        "cached_tokens": 5959
+      },
+      "output_tokens_details": {
+        "reasoning_tokens": 0
+      }
+    },
+    "ended_at": 1797667027.062861
+  },
+  {
+    "at": 1797667027.288026,
+    "path": "/v1/responses",
+    "model": "gpt-oss:20b",
+    "reasoning": {
+      "effort": "low"
+    },
+    "request_sha256": "b2f72077074cc5e7e81feecb12389364dd51121670ff5920dc67ff7700d31c4b",
+    "tools": [
+      {
+        "type": "custom",
+        "name": "exec"
+      },
+      {
+        "type": "function",
+        "name": "wait"
+      }
+    ],
+    "input_messages": [
+      {
+        "type": "message",
+        "role": "developer",
+        "chars": 1536,
+        "sha256": "49103953a66fb409a3156b27411e317e9b5a85279ac271c697ee68e84fc8ce62"
+      },
+      {
+        "type": "message",
+        "role": "developer",
+        "chars": 5464,
+        "sha256": "f337ba60cbe9f54b7472bfd7d4dfabf26812a2d1a88950b9945676ade3bb0bcc"
+      },
+      {
+        "type": "message",
+        "role": "user",
+        "chars": 604,
+        "sha256": "a50b83a21cf170b157024b60ef83185f9676405a738f3e048242e17a71834184"
+      },
+      {
+        "type": "message",
+        "role": "user",
+        "chars": 3151,
+        "sha256": "5a52f29b23ccf1194f1fdb0acb602308e41a51080e695638d44f8ac03cb86009"
+      }
+    ],
+    "instructions_characters": 0,
+    "message_texts_preserved": true,
+    "role_mapping": "developer->system; ordered content unchanged",
+    "model_facing_tools": [
+      "bash",
+      "finish"
+    ],
+    "success": true,
+    "output_types": [
+      "custom_tool_call"
+    ],
+    "usage": {
+      "input_tokens": 6694,
+      "output_tokens": 42,
+      "total_tokens": 6736,
+      "input_tokens_details": {
+        "cached_tokens": 6358
+      },
+      "output_tokens_details": {
+        "reasoning_tokens": 0
+      }
+    },
+    "ended_at": 1797667028.307482
+  },
+  {
+    "at": 1797667029.9703512,
+    "path": "/v1/responses",
+    "model": "gpt-oss:20b",
+    "reasoning": {
+      "effort": "low"
+    },
+    "request_sha256": "b83666d7d280cd7f4bbb2f8a44f267a81d03ef6983466ac09a1edd8277f58585",
+    "tools": [
+      {
+        "type": "custom",
+        "name": "exec"
+      },
+      {
+        "type": "function",
+        "name": "wait"
+      }
+    ],
+    "input_messages": [
+      {
+        "type": "message",
+        "role": "developer",
+        "chars": 1536,
+        "sha256": "49103953a66fb409a3156b27411e317e9b5a85279ac271c697ee68e84fc8ce62"
+      },
+      {
+        "type": "message",
+        "role": "developer",
+        "chars": 5464,
+        "sha256": "f337ba60cbe9f54b7472bfd7d4dfabf26812a2d1a88950b9945676ade3bb0bcc"
+      },
+      {
+        "type": "message",
+        "role": "user",
+        "chars": 604,
+        "sha256": "a50b83a21cf170b157024b60ef83185f9676405a738f3e048242e17a71834184"
+      },
+      {
+        "type": "message",
+        "role": "user",
+        "chars": 3151,
+        "sha256": "5a52f29b23ccf1194f1fdb0acb602308e41a51080e695638d44f8ac03cb86009"
+      }
+    ],
+    "instructions_characters": 0,
+    "message_texts_preserved": true,
+    "role_mapping": "developer->system; ordered content unchanged",
+    "model_facing_tools": [
+      "bash",
+      "finish"
+    ],
+    "success": true,
+    "output_types": [
+      "message"
+    ],
+    "usage": {
+      "input_tokens": 7030,
+      "output_tokens": 154,
+      "total_tokens": 7184,
+      "input_tokens_details": {
+        "cached_tokens": 6735
+      },
+      "output_tokens_details": {
+        "reasoning_tokens": 0
+      }
+    },
+    "ended_at": 1797667032.834871
+  }
+]

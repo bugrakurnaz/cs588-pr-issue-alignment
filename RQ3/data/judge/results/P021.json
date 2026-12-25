@@ -1,0 +1,24 @@
+{
+  "packet_id": "P021",
+  "status": "labeled",
+  "assessment": {
+    "packet_id": "P021",
+    "assessable": true,
+    "label": "Tangling",
+    "missing": false,
+    "tangling": true,
+    "evidence": [
+      "Issue title/body: attention_mask (and position_ids) are ignored by generate() for GPT-2 in batch setting. The modeling_gpt2.py hunk adds attention_mask and on-the-fly position_ids (cumsum-based, with past handling) to GPT2DoubleHeadsModel.prepare_inputs_for_generation, which is the likely actual gap since the historical source shows that method lacking them. This addresses the core request.",
+      "Discussion: the maintainer points to existing batch generation; the user finds do_sample=False works while sampling differs. The patch's docs note explains that sampling differences from RNG consumption are expected, which responds to that discussion point.",
+      "Unrelated additions: docs/source/model_doc/gpt2.rst adds a new 'Batch generation' section with guidance on padding_side, pad_token and RNG behaviour; this is documentation beyond the code fix.",
+      "Unrelated additions: tests/test_modeling_gpt2.py adds a large new test (test_batch_generation_sampling_probabilities) that patches torch.multinomial and checks probabilities for LMHead and DoubleHeads. It is supporting a test, but it is elaborate and extends to a docs-oriented RNG claim, so it is tangential.",
+      "No requirement appears unaddressed: the fix is applied where it was missing (GPT2DoubleHeadsModel), and the issue does not demand identical sampled outputs, which the patch explains is not achievable."
+    ],
+    "limitations": [
+      "Only an excerpt of modeling_gpt2.py is shown; GPT2LMHeadModel's prepare_inputs_for_generation is not visible, so whether it already handled attention_mask is assumed.",
+      "Tangling judgement on docs and test is somewhat subjective; they could be considered supporting changes."
+    ]
+  },
+  "attempt": "attempts/P021/20261221-222504",
+  "recorded_at": "2026-12-21T19:25:10.156720+00:00"
+}

@@ -1,0 +1,105 @@
+diff --git a/src/transformers/generation/utils.py b/src/transformers/generation/utils.py
+index 84c9dd9..ad4d75a 100644
+--- a/src/transformers/generation/utils.py
++++ b/src/transformers/generation/utils.py
+@@ -1298,7 +1298,8 @@ class GenerationMixin:
+         # the parameterization in `fullgraph=False` so as to enable `fullgraph=True`.
+ 
+         # priority: `generation_config` argument > `model.generation_config` (the default generation config)
+-        if generation_config is None:
++        using_model_generation_config = generation_config is None
++        if using_model_generation_config:
+             # legacy: users may modify the model configuration to control generation. To trigger this legacy behavior,
+             # three conditions must be met
+             # 1) the generation config must have been created from the model config (`_from_model_config` field);
+@@ -1336,6 +1337,12 @@ class GenerationMixin:
+                 )
+         else:
+             generation_config = copy.deepcopy(generation_config)
++            if not using_model_generation_config:
++                # Unset special tokens in a user-provided config fall back to the model defaults.
++                # Do this before applying kwargs so explicit overrides (including None) take precedence.
++                for token in ("bos_token_id", "eos_token_id", "pad_token_id", "decoder_start_token_id"):
++                    if getattr(generation_config, token) is None:
++                        setattr(generation_config, token, copy.deepcopy(getattr(self.generation_config, token)))
+             model_kwargs = generation_config.update(**kwargs)
+ 
+         return generation_config, model_kwargs
+diff --git a/tests/generation/test_utils.py b/tests/generation/test_utils.py
+index 57b6c6d..c0c60f4 100644
+--- a/tests/generation/test_utils.py
++++ b/tests/generation/test_utils.py
+@@ -51,6 +51,7 @@ if is_torch_available():
+         BartForCausalLM,
+         BartForConditionalGeneration,
+         BartTokenizer,
++        GPT2Config,
+         GPT2LMHeadModel,
+         GPT2Tokenizer,
+         ImageGPTForCausalImageModeling,
+@@ -1899,6 +1900,65 @@ class GenerationTesterMixin:
+ 
+ @require_torch
+ class UtilsFunctionsTest(unittest.TestCase):
++    def test_prepare_generation_config_special_token_defaults(self):
++        model = GPT2LMHeadModel(GPT2Config(vocab_size=16, n_embd=8, n_layer=1, n_head=1))
++        # Use the model's generation config, not its underlying model config, as the fallback.
++        special_tokens = {
++            "bos_token_id": 1,
++            "eos_token_id": [2, 3],
++            "pad_token_id": 0,
++            "decoder_start_token_id": 4,
++        }
++        model.generation_config.update(**special_tokens)
++        model.generation_config.num_beams = 3
++        model_config_before = copy.deepcopy(model.generation_config)
++        generation_config = GenerationConfig(max_new_tokens=5)
++        config_before = copy.deepcopy(generation_config)
++
++        prepared, model_kwargs = model._prepare_generation_config(generation_config, use_cache=False)
++        for name, value in special_tokens.items():
++            self.assertEqual(getattr(prepared, name), value)
++        self.assertEqual(prepared.num_beams, 1)  # Other generation settings must not be inherited.
++        self.assertFalse(prepared.use_cache)
++        self.assertEqual(model_kwargs, {})
++        self.assertEqual(generation_config, config_before)
++        self.assertEqual(model.generation_config, model_config_before)
++
++        # Explicit settings in either the config or kwargs take precedence over model defaults.
++        overrides = {name: 5 for name in special_tokens}
++        prepared, _ = model._prepare_generation_config(GenerationConfig(**overrides))
++        for name in special_tokens:
++            self.assertEqual(getattr(prepared, name), 5)
++        prepared, _ = model._prepare_generation_config(generation_config, **overrides)
++        for name in special_tokens:
++            self.assertEqual(getattr(prepared, name), 5)
++
++        # Passing None as a kwarg can still explicitly disable EOS stopping.
++        prepared, _ = model._prepare_generation_config(generation_config, eos_token_id=None)
++        self.assertIsNone(prepared.eos_token_id)
++
++    def test_generate_with_generation_config_inherits_eos(self):
++        model = GPT2LMHeadModel(
++            GPT2Config(vocab_size=16, n_embd=8, n_layer=1, n_head=1, bos_token_id=1, eos_token_id=2, pad_token_id=0)
++        ).eval()
++        input_ids = torch.tensor([[1, 4]])
++        attention_mask = torch.ones_like(input_ids)
++        generation_config = GenerationConfig(do_sample=False, max_new_tokens=5, pad_token_id=0)
++        config_before = copy.deepcopy(generation_config)
++        model_config_before = copy.deepcopy(model.generation_config)
++        # Force an EOS token so the test does not depend on random model weights.
++        inputs = {
++            "input_ids": input_ids,
++            "attention_mask": attention_mask,
++            "prefix_allowed_tokens_fn": lambda batch_id, tokens: [2],
++        }
++        expected = model.generate(**inputs, do_sample=False, max_new_tokens=5, pad_token_id=0)
++        actual = model.generate(**inputs, generation_config=generation_config)
++        self.assertEqual(expected.tolist(), [[1, 4, 2]])
++        self.assertEqual(actual.tolist(), expected.tolist())
++        self.assertEqual(generation_config, config_before)
++        self.assertEqual(model.generation_config, model_config_before)
++
+     def test_speculative_sampling(self):
+         # assume vocab size 10, input length 5 + 3 generated candidates
+         candidate_input_ids = torch.tensor([[8, 0, 3, 9, 8, 1, 4, 5]])  # input tokens

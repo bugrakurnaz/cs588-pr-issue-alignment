@@ -1,0 +1,62 @@
+diff --git a/src/transformers/generation/configuration_utils.py b/src/transformers/generation/configuration_utils.py
+index 9f3bedc..9d4560b 100644
+--- a/src/transformers/generation/configuration_utils.py
++++ b/src/transformers/generation/configuration_utils.py
+@@ -569,9 +569,8 @@ class GenerationConfig(PushToHubMixin):
+         if "_commit_hash" in kwargs and "_commit_hash" in config_dict:
+             kwargs["_commit_hash"] = config_dict["_commit_hash"]
+ 
+-        # remove all the arguments that are in the config_dict
+-
+-        config = cls(**config_dict, **kwargs)
++        # Merge overrides before initialization to avoid passing duplicate keyword arguments.
++        config = cls(**{**config_dict, **kwargs})
+         unused_kwargs = config.update(**kwargs)
+ 
+         logger.info(f"Generate config {config}")
+diff --git a/tests/generation/test_configuration_utils.py b/tests/generation/test_configuration_utils.py
+index a12b359..776044d 100644
+--- a/tests/generation/test_configuration_utils.py
++++ b/tests/generation/test_configuration_utils.py
+@@ -49,6 +49,41 @@ class GenerationConfigTest(unittest.TestCase):
+         self.assertEqual(loaded_config.max_length, 20)
+         self.assertEqual(loaded_config.max_time, None)
+ 
++    def test_from_dict_overrides(self):
++        config_dict = {"num_beams": 2, "max_length": 32, "_commit_hash": "original"}
++        config_dict_copy = copy.deepcopy(config_dict)
++        config, unused_kwargs = GenerationConfig.from_dict(
++            config_dict,
++            num_beams=4,
++            max_length=64,
++            output_scores=True,
++            foo="bar",
++            _commit_hash="override",
++            _from_auto=True,
++            _from_pipeline="text-generation",
++            return_unused_kwargs=True,
++        )
++
++        self.assertEqual(config.num_beams, 4)
++        self.assertEqual(config.max_length, 64)
++        self.assertTrue(config.output_scores)
++        self.assertEqual(config._commit_hash, "original")
++        self.assertEqual(unused_kwargs, {})
++        self.assertEqual(config.foo, "bar")
++        self.assertEqual(config_dict, config_dict_copy)
++
++    def test_from_pretrained_overrides(self):
++        config = GenerationConfig(num_beams=2, max_length=32, pad_token_id=0)
++        with tempfile.TemporaryDirectory() as tmp_dir:
++            config.save_pretrained(tmp_dir)
++            loaded_config = GenerationConfig.from_pretrained(tmp_dir, num_beams=4, max_length=64)
++
++        self.assertEqual(loaded_config.num_beams, 4)
++        self.assertEqual(loaded_config.max_length, 64)
++        self.assertEqual(loaded_config.pad_token_id, 0)
++        self.assertEqual(config.num_beams, 2)
++        self.assertEqual(config.max_length, 32)
++
+     def test_from_model_config(self):
+         model_config = AutoConfig.from_pretrained("gpt2")
+         generation_config_from_model = GenerationConfig.from_model_config(model_config)

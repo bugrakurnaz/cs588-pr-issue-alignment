@@ -1,0 +1,30 @@
+{
+  "packet_id": "P116",
+  "status": "labeled",
+  "assessment": {
+    "packet_id": "P116",
+    "assessable": true,
+    "label": "Missing",
+    "missing": true,
+    "tangling": false,
+    "evidence": [
+      "The issue reports that batch generation with GPT-2 gives wrong results when do_sample=True, because attention masks and position_ids are ignored. Fixing this needs a change in source code, such as generation_utils.py or modeling_gpt2.py (e.g. prepare_inputs_for_generation deriving position_ids from the attention mask).",
+      "The patch changes only tests/test_modeling_gpt2.py. It removes one `torch.manual_seed(0)` line from the slow test_batch_generation. No library source file is modified.",
+      "Removing the seed does not make sampling with padding behave correctly, and it does not change how masks or position ids are used. The core request, a working batch generation fix, is left unaddressed.",
+      "The change is confined to the existing test for this behavior, so it is not an unrelated addition. It does not implement the requested work."
+    ],
+    "limitations": [
+      "The upstream fix is not visible. This judgment rests on the issue text and the diff alone.",
+      "Only a test excerpt was supplied, not the generation source files."
+    ]
+  },
+  "attempt": "attempts/P116/20261221-231957",
+  "recorded_at": "2026-12-21T20:20:00.905635+00:00",
+  "parsing": {
+    "policy": "last complete assessment JSON within the same single response",
+    "complete_assessment_objects": 1,
+    "selected_start": 0,
+    "selected_end": 1119,
+    "raw_response_preserved": true
+  }
+}

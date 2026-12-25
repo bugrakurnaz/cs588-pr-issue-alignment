@@ -1,0 +1,4 @@
+{
+  "returncode": 2,
+  "output": "black/__init__.py:8: new blank line at EOF.\nfaiss/__init__.py:13: new blank line at EOF.\nnltk/__init__.py:21: new blank line at EOF.\ntensorboard/__init__.py:20: new blank line at EOF.\ntensorboardX/__init__.py:18: new blank line at EOF.\n"
+}

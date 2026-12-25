@@ -1,0 +1,31 @@
+{
+  "packet_id": "P080",
+  "status": "labeled",
+  "assessment": {
+    "packet_id": "P080",
+    "assessable": true,
+    "label": "Exact",
+    "missing": false,
+    "tangling": false,
+    "evidence": [
+      "modeling_auto.py: QA mapping and docstrings switched to XLNet/XLM/Flaubert ForQuestionAnsweringSimple, fixing the pipeline 'not enough values to unpack (expected 2, got 1)' error identified in the discussion.",
+      "pipelines.rst: usage example and explanation of Simple vs beam-search heads directly answer the user's question about loading model and tokenizer for QA pipelines.",
+      "tests/test_modeling_auto.py: new test verifies the auto mapping returns the Simple classes and that they return start/end logits; it is a supporting test.",
+      "No clearly unrelated changes and no unaddressed requirement identified."
+    ],
+    "limitations": [
+      "Could not verify that the Simple classes exist and are exported in the source modules; only the diff and excerpts are visible.",
+      "The issue is partly a usage question, so required work is inferred from maintainer comments."
+    ]
+  },
+  "attempt": "attempts/P080/20261221-223129",
+  "recorded_at": "2026-12-21T20:15:51.178417+00:00",
+  "recovered_saved_response": true,
+  "parsing": {
+    "policy": "last complete assessment JSON within the same single response",
+    "complete_assessment_objects": 2,
+    "selected_start": 2096,
+    "selected_end": 3044,
+    "raw_response_preserved": true
+  }
+}

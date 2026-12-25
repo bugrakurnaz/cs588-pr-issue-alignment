@@ -1,0 +1,14 @@
+diff --git a/src/transformers/trainer.py b/src/transformers/trainer.py
+index 78acda4f15c9..d5f7657f7546 100755
+--- a/src/transformers/trainer.py
++++ b/src/transformers/trainer.py
+@@ -1110,7 +1110,8 @@ def train(
+         else:
+             # see __init__. max_steps is set when the dataset has no __len__
+             max_steps = args.max_steps
+-            num_train_epochs = int(args.num_train_epochs)
++            # Setting a very large number of epochs so we go as many times as necessary over the iterator.
++            num_train_epochs = sys.maxsize
+             num_update_steps_per_epoch = max_steps
+             num_train_samples = args.max_steps * total_train_batch_size
+ 

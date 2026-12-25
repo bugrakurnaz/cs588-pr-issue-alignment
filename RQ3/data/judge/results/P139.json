@@ -1,0 +1,29 @@
+{
+  "packet_id": "P139",
+  "status": "labeled",
+  "assessment": {
+    "packet_id": "P139",
+    "assessable": true,
+    "label": "Exact",
+    "missing": false,
+    "tangling": false,
+    "evidence": [
+      "Issue: in 2.5.0 `gelu = getattr(F, \"gelu\", _gelu_python)` uses F.gelu, which lacks a Half CUDA kernel on older PyTorch (1.2.0), breaking FP16 Apex training.",
+      "Patch in src/transformers/activations.py replaces this with a version check: `_gelu_python` for torch < 1.4.0, otherwise `F.gelu`. This restores the python erf implementation on old PyTorch, which supports Half, fixing the reported error.",
+      "The change is confined to the single line responsible; no unrelated edits or additions."
+    ],
+    "limitations": [
+      "String comparison of torch.__version__ is lexicographic and fragile (e.g., '1.10.0' < '1.4.0'), but this does not affect the alignment with the issue.",
+      "Not runtime verified; the exact version threshold at which F.gelu supports Half is assumed."
+    ]
+  },
+  "attempt": "attempts/P139/20261221-232204",
+  "recorded_at": "2026-12-21T20:22:07.840185+00:00",
+  "parsing": {
+    "policy": "last complete assessment JSON within the same single response",
+    "complete_assessment_objects": 1,
+    "selected_start": 0,
+    "selected_end": 855,
+    "raw_response_preserved": true
+  }
+}

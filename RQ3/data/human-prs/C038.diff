@@ -1,0 +1,86 @@
+diff --git a/src/transformers/data/data_collator.py b/src/transformers/data/data_collator.py
+index 587a4f4d0043..cd363588757b 100644
+--- a/src/transformers/data/data_collator.py
++++ b/src/transformers/data/data_collator.py
+@@ -883,6 +883,8 @@ def torch_call(self, examples: List[Union[List[int], Any, Dict[str, Any]]]) -> D
+         return {"input_ids": inputs, "labels": labels}
+ 
+     def tf_call(self, examples: List[Union[List[int], Any, Dict[str, Any]]]) -> Dict[str, Any]:
++        import tensorflow as tf
++
+         if isinstance(examples[0], Mapping):
+             input_ids = [e["input_ids"] for e in examples]
+         else:
+@@ -907,7 +909,7 @@ def tf_call(self, examples: List[Union[List[int], Any, Dict[str, Any]]]) -> Dict
+                         ref_tokens[i] = "##" + ref_tokens[i]
+             mask_labels.append(self._whole_word_mask(ref_tokens))
+         batch_mask = _tf_collate_batch(mask_labels, self.tokenizer, pad_to_multiple_of=self.pad_to_multiple_of)
+-        inputs, labels = self.tf_mask_tokens(batch_input, batch_mask)
++        inputs, labels = self.tf_mask_tokens(tf.cast(batch_input, tf.int64), batch_mask)
+         return {"input_ids": inputs, "labels": labels}
+ 
+     def numpy_call(self, examples: List[Union[List[int], Any, Dict[str, Any]]]) -> Dict[str, Any]:
+diff --git a/tests/trainer/test_data_collator.py b/tests/trainer/test_data_collator.py
+index 39277ca8cc18..f5104cd37507 100644
+--- a/tests/trainer/test_data_collator.py
++++ b/tests/trainer/test_data_collator.py
+@@ -271,12 +271,17 @@ def test_data_collator_for_language_modeling(self):
+         self._test_no_pad_and_pad(no_pad_features, pad_features)
+ 
+     def test_data_collator_for_whole_word_mask(self):
+-        features = [{"input_ids": list(range(10))}, {"input_ids": list(range(10))}]
+-
+         tokenizer = BertTokenizer(self.vocab_file)
+         data_collator = DataCollatorForWholeWordMask(tokenizer, return_tensors="pt")
++
++        features = [{"input_ids": list(range(10))}, {"input_ids": list(range(10))}]
+         batch = data_collator(features)
++        self.assertEqual(batch["input_ids"].shape, torch.Size((2, 10)))
++        self.assertEqual(batch["labels"].shape, torch.Size((2, 10)))
+ 
++        # Features can already be tensors
++        features = [{"input_ids": np.arange(10)}, {"input_ids": np.arange(10)}]
++        batch = data_collator(features)
+         self.assertEqual(batch["input_ids"].shape, torch.Size((2, 10)))
+         self.assertEqual(batch["labels"].shape, torch.Size((2, 10)))
+ 
+@@ -553,12 +558,17 @@ def test_data_collator_for_language_modeling(self):
+         self._test_no_pad_and_pad(no_pad_features, pad_features)
+ 
+     def test_data_collator_for_whole_word_mask(self):
+-        features = [{"input_ids": list(range(10))}, {"input_ids": list(range(10))}]
+-
+         tokenizer = BertTokenizer(self.vocab_file)
+         data_collator = DataCollatorForWholeWordMask(tokenizer, return_tensors="tf")
++
++        features = [{"input_ids": list(range(10))}, {"input_ids": list(range(10))}]
+         batch = data_collator(features)
++        self.assertEqual(batch["input_ids"].shape.as_list(), [2, 10])
++        self.assertEqual(batch["labels"].shape.as_list(), [2, 10])
+ 
++        # Features can already be tensors
++        features = [{"input_ids": np.arange(10)}, {"input_ids": np.arange(10)}]
++        batch = data_collator(features)
+         self.assertEqual(batch["input_ids"].shape.as_list(), [2, 10])
+         self.assertEqual(batch["labels"].shape.as_list(), [2, 10])
+ 
+@@ -825,12 +835,17 @@ def test_data_collator_for_language_modeling(self):
+         self._test_no_pad_and_pad(no_pad_features, pad_features)
+ 
+     def test_data_collator_for_whole_word_mask(self):
+-        features = [{"input_ids": list(range(10))}, {"input_ids": list(range(10))}]
+-
+         tokenizer = BertTokenizer(self.vocab_file)
+         data_collator = DataCollatorForWholeWordMask(tokenizer, return_tensors="np")
++
++        features = [{"input_ids": list(range(10))}, {"input_ids": list(range(10))}]
+         batch = data_collator(features)
++        self.assertEqual(batch["input_ids"].shape, (2, 10))
++        self.assertEqual(batch["labels"].shape, (2, 10))
+ 
++        # Features can already be tensors
++        features = [{"input_ids": np.arange(10)}, {"input_ids": np.arange(10)}]
++        batch = data_collator(features)
+         self.assertEqual(batch["input_ids"].shape, (2, 10))
+         self.assertEqual(batch["labels"].shape, (2, 10))
+ 

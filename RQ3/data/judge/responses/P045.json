@@ -1,0 +1,69 @@
+{
+  "is_error": false,
+  "num_turns": 1,
+  "terminal_reason": "completed",
+  "result": "{\"packet_id\":\"P045\",\"assessable\":true,\"label\":\"Missing\",\"missing\":true,\"tangling\":false,\"evidence\":[\"Issue requires TF from_pretrained(from_pt=True) to load sharded PyTorch checkpoints from the hub; the patch in modeling_tf_utils.py changes the EntryNotFoundError fallback to try WEIGHTS_INDEX_NAME when from_pt, and sets is_sharded=True, which addresses the hub fallback.\",\"The visible excerpt only shows the hub-resolution branch. The patch does not touch the later loading logic (the is_sharded path with from_pt), which in the historical code likely only handles TF2 shard files; the excerpt omits the loading code, so whether PT shards are correctly converted is unverified from the patch. The local-directory branch (lines before 2232) is also not modified, and it is unclear whether local dirs with a PT index were already handled (the existing local test suggests so).\",\"The patch fallback condition `filename in (TF2_WEIGHTS_NAME, WEIGHTS_NAME)` and the new from_pt error message are directly related to the issue.\",\"Tests (test_checkpoint_sharding_local_from_pt rewrite and new hub fallback test with mocks) support the fix and are related.\",\"The second error path: the other `else` branch now never triggers for WEIGHTS_NAME, fine. But the unchanged generic handlers still mention only TF2/WEIGHTS file names, minor.\"],\"limitations\":[\"Loading code for sharded PT checkpoints (after resolved_archive_file) is outside the supplied excerpt; cannot confirm the from_pt sharded loading branch exists and works.\",\"Missing label is moderate-confidence, based on possible incompleteness of the shard-loading path rather than a visible gap.\"]}",
+  "usage": {
+    "input_tokens": 2,
+    "cache_creation_input_tokens": 8945,
+    "cache_read_input_tokens": 718,
+    "output_tokens": 601,
+    "output_tokens_details": {
+      "thinking_tokens": 0
+    },
+    "server_tool_use": {
+      "web_search_requests": 0,
+      "web_fetch_requests": 0
+    },
+    "service_tier": "standard",
+    "cache_creation": {
+      "ephemeral_1h_input_tokens": 8945,
+      "ephemeral_5m_input_tokens": 0
+    },
+    "inference_geo": "global",
+    "iterations": [],
+    "speed": "standard"
+  },
+  "modelUsage": {
+    "claude-sonnet-5-5": {
+      "inputTokens": 2,
+      "outputTokens": 601,
+      "cacheReadInputTokens": 718,
+      "cacheCreationInputTokens": 8945,
+      "webSearchRequests": 0,
+      "costUSD": 0.0419376,
+      "contextWindow": 1000000,
+      "maxOutputTokens": 64000,
+      "canonicalModel": "claude-sonnet-5",
+      "provider": "firstParty"
+    }
+  },
+  "total_cost_usd": 0.0419376,
+  "duration_ms": 5089,
+  "duration_api_ms": 5063,
+  "subagent_stats": {
+    "spawned": 0,
+    "requested": {
+      "background": 0,
+      "foreground": 0,
+      "unset": 0
+    },
+    "started_in_background": 0,
+    "max_depth": 0,
+    "spawned_by_subagents": 0,
+    "completed": 0,
+    "failed": 0,
+    "killed": {
+      "parent": 0,
+      "user": 0,
+      "system": 0
+    },
+    "refused": {
+      "depth_limit": 0,
+      "concurrency_limit": 0,
+      "budget": 0
+    },
+    "by_type": {}
+  },
+  "permission_denials": []
+}

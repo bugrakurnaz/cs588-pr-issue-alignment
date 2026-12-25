@@ -1,0 +1,6 @@
+{
+  "title": "Fix XLNet documentation link in TrainingArguments past_index",
+  "description": "Add the missing colon to the XLNet Sphinx :doc: role in the past_index docstring so it renders as a documentation link rather than raw markup. No runtime behavior changes.",
+  "tests": "Passed git diff --check. Passed focused AST/docstring assertions verifying corrected XLNet role markup, absence of the malformed role in the parameter description, and existence of the linked documentation file.",
+  "limitations": "Full documentation build not run because Sphinx is not installed."
+}

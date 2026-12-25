@@ -1,0 +1,19 @@
+{
+  "policy": "At most three existing test modules matched by changed source basename or changed test path; sorted lexicographically. Original baseline tests are restored before candidate checking. Network unavailable. A pass is not an alignment label.",
+  "selected_modules": [
+    "tests/utils/test_activations.py"
+  ],
+  "apply_check": {
+    "returncode": 0,
+    "output": ""
+  },
+  "baseline": {
+    "returncode": 0,
+    "output": "....                                                                     [100%]\n=============================== warnings summary ===============================\n../usr/local/lib/python3.8/site-packages/_pytest/config/__init__.py:1373\n  /usr/local/lib/python3.8/site-packages/_pytest/config/__init__.py:1373: PytestConfigWarning: Unknown config option: doctest_glob\n  \n    self._warn_or_fail_if_strict(f\"Unknown config option: {key}\\n\")\n\n-- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html\n4 passed, 1 warning in 0.04s\n"
+  },
+  "candidate_with_original_tests": {
+    "returncode": 0,
+    "output": "....                                                                     [100%]\n=============================== warnings summary ===============================\n../usr/local/lib/python3.8/site-packages/_pytest/config/__init__.py:1373\n  /usr/local/lib/python3.8/site-packages/_pytest/config/__init__.py:1373: PytestConfigWarning: Unknown config option: doctest_glob\n  \n    self._warn_or_fail_if_strict(f\"Unknown config option: {key}\\n\")\n\n-- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html\n4 passed, 1 warning in 0.04s\n"
+  },
+  "status": "checks_recorded"
+}

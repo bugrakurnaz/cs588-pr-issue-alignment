@@ -1,0 +1,6 @@
+{
+  "title": "Preserve LLaVA cache device placement during Accelerate dispatch",
+  "description": "Add past_key_values to LLaVA's device-placement skip keys so Accelerate leaves each decoder layer's cache on its execution device. Add a CPU-compatible regression test exercising Accelerate's output hook with an off-device cache.",
+  "tests": "Focused pytest run (dispatch_preserves_cache_device, inputs_embeds, forward_signature): 3 passed. Regression test also verified to fail without the fix. git diff --check passed.",
+  "limitations": "Multi-GPU generation and pretrained-weight reproduction were not run: environment is CPU-only and offline. Regression uses meta tensors to detect unintended cache relocation."
+}

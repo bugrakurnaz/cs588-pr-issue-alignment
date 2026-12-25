@@ -1,0 +1,12 @@
+diff --git a/src/transformers/models/auto/modeling_tf_auto.py b/src/transformers/models/auto/modeling_tf_auto.py
+index ecf9b06..dc5d8a3 100644
+--- a/src/transformers/models/auto/modeling_tf_auto.py
++++ b/src/transformers/models/auto/modeling_tf_auto.py
+@@ -339,6 +339,7 @@ TF_MODEL_FOR_QUESTION_ANSWERING_MAPPING_NAMES = OrderedDict(
+         ("convbert", "TFConvBertForQuestionAnswering"),
+         ("deberta", "TFDebertaForQuestionAnswering"),
+         ("deberta-v2", "TFDebertaV2ForQuestionAnswering"),
++        ("deberta-v2", "TFDebertaV2ForMultipleChoice"),
+         ("distilbert", "TFDistilBertForQuestionAnswering"),
+         ("electra", "TFElectraForQuestionAnswering"),
+         ("flaubert", "TFFlaubertForQuestionAnsweringSimple"),

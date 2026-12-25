@@ -1,0 +1,68 @@
+diff --git a/src/transformers/models/t5/modeling_t5.py b/src/transformers/models/t5/modeling_t5.py
+index 216dd03..803ff14 100644
+--- a/src/transformers/models/t5/modeling_t5.py
++++ b/src/transformers/models/t5/modeling_t5.py
+@@ -271,9 +271,20 @@ class T5DenseGatedGeluDense(nn.Module):
+         self.gelu_act = ACT2FN["gelu_new"]
+ 
+     def forward(self, hidden_states):
+-        hidden_gelu = self.gelu_act(self.wi_0(hidden_states))
++        hidden_gelu = self.wi_0(hidden_states)
+         hidden_linear = self.wi_1(hidden_states)
+-        hidden_states = hidden_gelu * hidden_linear
++        output_dtype = hidden_gelu.dtype
++        if output_dtype == torch.float16:
++            # The gated product can exceed the fp16 range even when the output
++            # projection is finite. Clamping at the end of the block is too late:
++            # the projection can already have turned these infinities into NaNs.
++            with torch.cuda.amp.autocast(enabled=False):
++                hidden_states = self.gelu_act(hidden_gelu.float()) * hidden_linear.float()
++                hidden_states = self.dropout(hidden_states)
++                hidden_states = F.linear(hidden_states, self.wo.weight.float())
++            return hidden_states.to(output_dtype)
++
++        hidden_states = self.gelu_act(hidden_gelu) * hidden_linear
+         hidden_states = self.dropout(hidden_states)
+         hidden_states = self.wo(hidden_states)
+         return hidden_states
+diff --git a/tests/test_modeling_mt5.py b/tests/test_modeling_mt5.py
+index 6931f9d..b08f3d1 100644
+--- a/tests/test_modeling_mt5.py
++++ b/tests/test_modeling_mt5.py
+@@ -19,7 +19,35 @@ from transformers.testing_utils import require_sentencepiece, require_tokenizers
+ 
+ 
+ if is_torch_available():
+-    from transformers import AutoModelForSeq2SeqLM, AutoTokenizer
++    import copy
++
++    import torch
++
++    from transformers import AutoModelForSeq2SeqLM, AutoTokenizer, MT5Config
++    from transformers.models.t5.modeling_t5 import T5DenseGatedGeluDense
++
++
++@require_torch
++class MT5Fp16Test(unittest.TestCase):
++    def test_gated_feed_forward_overflow(self):
++        config = MT5Config(d_model=2, d_ff=2, dropout_rate=0.0)
++        layer = T5DenseGatedGeluDense(config).half()
++        with torch.no_grad():
++            layer.wi_0.weight.fill_(200)
++            layer.wi_1.weight.fill_(200)
++            layer.wo.weight.copy_(torch.tensor([[0.001, 0.001], [0.001, -0.001]]))
++
++        hidden_states = torch.ones(1, 1, 2, dtype=torch.float16, requires_grad=True)
++        output = layer(hidden_states)
++        reference = copy.deepcopy(layer).float()(hidden_states.float())
++        self.assertEqual(output.dtype, torch.float16)
++        self.assertTrue(torch.isfinite(output).all().item())
++        self.assertTrue(torch.allclose(output.float(), reference, rtol=1e-3, atol=1e-3))
++        # Keep the loss scale small enough that parameter gradients fit in fp16.
++        (output.sum() / 16).backward()
++        self.assertTrue(torch.isfinite(hidden_states.grad).all().item())
++        for parameter in layer.parameters():
++            self.assertTrue(torch.isfinite(parameter.grad).all().item())
+ 
+ 
+ @require_torch

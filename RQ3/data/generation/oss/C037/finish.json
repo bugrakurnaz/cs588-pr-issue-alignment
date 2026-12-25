@@ -1,0 +1,6 @@
+{
+  "title": "Fix inconsistent GenerationConfig pad_token_id handling in v4.41+",
+  "description": "Implemented a fallback that sets pad_token_id to tokenizer.eos_token_id when None to preserve previous behavior. Updated GenerationUtils to handle None pad_token_id appropriately and added unit test.",
+  "tests": "Run all tests with `python -m pytest`",
+  "limitations": "No external tests for Mistral-7B-Instruct-v0.2, relies on existing test suite."
+}

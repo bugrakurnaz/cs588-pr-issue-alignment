@@ -1,0 +1,766 @@
+{
+  "reviewers": {
+    "REVIEWER_A": [
+      {
+        "order": 1,
+        "case_id": "C001",
+        "title": "num_beams error in GPT2DoubleHead model",
+        "packet": "cases/C001.html"
+      },
+      {
+        "order": 2,
+        "case_id": "C012",
+        "title": "-1e9 constants in T5 implementation",
+        "packet": "cases/C012.html"
+      },
+      {
+        "order": 3,
+        "case_id": "C055",
+        "title": "mt5 getting nans with fp16",
+        "packet": "cases/C055.html"
+      },
+      {
+        "order": 4,
+        "case_id": "C049",
+        "title": "Update no_trainer scripts to include gradient accumulation",
+        "packet": "cases/C049.html"
+      },
+      {
+        "order": 5,
+        "case_id": "C057",
+        "title": "[Wav2Vec2] Improve SpecAugment function by converting numpy based function to pytorch based function",
+        "packet": "cases/C057.html"
+      },
+      {
+        "order": 6,
+        "case_id": "C003",
+        "title": "gpt-j input shape after finetuning",
+        "packet": "cases/C003.html"
+      },
+      {
+        "order": 7,
+        "case_id": "C040",
+        "title": "Pytorch not detected in official \"editable\" nightly",
+        "packet": "cases/C040.html"
+      },
+      {
+        "order": 8,
+        "case_id": "C018",
+        "title": "Inconsistent output of code example in Proprocessing Chapter in Docu",
+        "packet": "cases/C018.html"
+      },
+      {
+        "order": 9,
+        "case_id": "C041",
+        "title": "Loading sharded model in `tf` from pytorch checkpoints",
+        "packet": "cases/C041.html"
+      },
+      {
+        "order": 10,
+        "case_id": "C030",
+        "title": "Add missing type hints",
+        "packet": "cases/C030.html"
+      },
+      {
+        "order": 11,
+        "case_id": "C011",
+        "title": "Error when overriding generation config: GenerationConfig() got multiple values for keyword argument 'num_beams'",
+        "packet": "cases/C011.html"
+      },
+      {
+        "order": 12,
+        "case_id": "C058",
+        "title": "Uploading/Sharing large models to HuggingFace",
+        "packet": "cases/C058.html"
+      },
+      {
+        "order": 13,
+        "case_id": "C016",
+        "title": "Pipeline Loading Models and Tokenizers",
+        "packet": "cases/C016.html"
+      },
+      {
+        "order": 14,
+        "case_id": "C054",
+        "title": "token-classification example looses ner_tags labels in trained model",
+        "packet": "cases/C054.html"
+      },
+      {
+        "order": 15,
+        "case_id": "C019",
+        "title": "Mask2Former slowdown starting from version 4.32.0",
+        "packet": "cases/C019.html"
+      },
+      {
+        "order": 16,
+        "case_id": "C048",
+        "title": "Image classification script overrides preprocessing configuration with script defaults",
+        "packet": "cases/C048.html"
+      },
+      {
+        "order": 17,
+        "case_id": "C046",
+        "title": "Whisper Inference in BF16 precision.",
+        "packet": "cases/C046.html"
+      },
+      {
+        "order": 18,
+        "case_id": "C031",
+        "title": "[docs] XLnet reference link bug in description of past_index Parameter of TrainingArguments ",
+        "packet": "cases/C031.html"
+      },
+      {
+        "order": 19,
+        "case_id": "C008",
+        "title": "Unintentional(?) interface change on loss function in models didn't work well for single-column regression",
+        "packet": "cases/C008.html"
+      },
+      {
+        "order": 20,
+        "case_id": "C002",
+        "title": "BERT model breaks during FP16 Apex training on the latest update (2.5.0) - due to gelu function",
+        "packet": "cases/C002.html"
+      },
+      {
+        "order": 21,
+        "case_id": "C022",
+        "title": "`facebook/bart-large-mnli` - random accuracy on MNLI",
+        "packet": "cases/C022.html"
+      },
+      {
+        "order": 22,
+        "case_id": "C051",
+        "title": "trainer.create_model_card should be run by process 0 only in distributed training",
+        "packet": "cases/C051.html"
+      },
+      {
+        "order": 23,
+        "case_id": "C056",
+        "title": "Resuming training from a checkpoint on Windows does not resume at the correct global_step",
+        "packet": "cases/C056.html"
+      },
+      {
+        "order": 24,
+        "case_id": "C047",
+        "title": "Whisper model adds \"!\" char in the beginning of each predicted audio transcription",
+        "packet": "cases/C047.html"
+      },
+      {
+        "order": 25,
+        "case_id": "C043",
+        "title": "TFBertTokenizer - support for \"never_split\"",
+        "packet": "cases/C043.html"
+      },
+      {
+        "order": 26,
+        "case_id": "C017",
+        "title": "latest TPU VM dies on import of TrainingArguments?",
+        "packet": "cases/C017.html"
+      },
+      {
+        "order": 27,
+        "case_id": "C050",
+        "title": "Invalid hyperlink error 404 in Transformer Doc for RayTune",
+        "packet": "cases/C050.html"
+      },
+      {
+        "order": 28,
+        "case_id": "C026",
+        "title": "Training using accelerate and deepspeed with ZeRO results in model weights mismatch",
+        "packet": "cases/C026.html"
+      },
+      {
+        "order": 29,
+        "case_id": "C034",
+        "title": "Newly created cache directories does not include the version.txt file",
+        "packet": "cases/C034.html"
+      },
+      {
+        "order": 30,
+        "case_id": "C005",
+        "title": "AutoModelForMaskedLM not working when using MBartForConditionalGeneration architecture.",
+        "packet": "cases/C005.html"
+      }
+    ],
+    "REVIEWER_B": [
+      {
+        "order": 1,
+        "case_id": "C059",
+        "title": "LLava not working with accelerate dispatch: \"Expected all tensors to be on the same device\"",
+        "packet": "cases/C059.html"
+      },
+      {
+        "order": 2,
+        "case_id": "C030",
+        "title": "Add missing type hints",
+        "packet": "cases/C030.html"
+      },
+      {
+        "order": 3,
+        "case_id": "C015",
+        "title": "Small Typo in Docs GenerationMixin for use_cache parameter",
+        "packet": "cases/C015.html"
+      },
+      {
+        "order": 4,
+        "case_id": "C036",
+        "title": "version.parse(string) throws an error while comparing versions",
+        "packet": "cases/C036.html"
+      },
+      {
+        "order": 5,
+        "case_id": "C012",
+        "title": "-1e9 constants in T5 implementation",
+        "packet": "cases/C012.html"
+      },
+      {
+        "order": 6,
+        "case_id": "C007",
+        "title": "BART summarization, tokenizer not working",
+        "packet": "cases/C007.html"
+      },
+      {
+        "order": 7,
+        "case_id": "C027",
+        "title": "[Community Event] Docstring Sprint",
+        "packet": "cases/C027.html"
+      },
+      {
+        "order": 8,
+        "case_id": "C026",
+        "title": "Training using accelerate and deepspeed with ZeRO results in model weights mismatch",
+        "packet": "cases/C026.html"
+      },
+      {
+        "order": 9,
+        "case_id": "C025",
+        "title": "Improve PreTrainedModel.from_pretrained return type",
+        "packet": "cases/C025.html"
+      },
+      {
+        "order": 10,
+        "case_id": "C022",
+        "title": "`facebook/bart-large-mnli` - random accuracy on MNLI",
+        "packet": "cases/C022.html"
+      },
+      {
+        "order": 11,
+        "case_id": "C020",
+        "title": " python -m transformers.onnx --model=Helsinki-NLP/opus-mt-en-zh onnx/",
+        "packet": "cases/C020.html"
+      },
+      {
+        "order": 12,
+        "case_id": "C002",
+        "title": "BERT model breaks during FP16 Apex training on the latest update (2.5.0) - due to gelu function",
+        "packet": "cases/C002.html"
+      },
+      {
+        "order": 13,
+        "case_id": "C039",
+        "title": "ValueError: Unrecognized configuration class <class>",
+        "packet": "cases/C039.html"
+      },
+      {
+        "order": 14,
+        "case_id": "C060",
+        "title": "NaN Person/Spearman corr. when fine-tuning BERT with example code and commands",
+        "packet": "cases/C060.html"
+      },
+      {
+        "order": 15,
+        "case_id": "C047",
+        "title": "Whisper model adds \"!\" char in the beginning of each predicted audio transcription",
+        "packet": "cases/C047.html"
+      },
+      {
+        "order": 16,
+        "case_id": "C024",
+        "title": "fixing VisibleDeprecationWarning",
+        "packet": "cases/C024.html"
+      },
+      {
+        "order": 17,
+        "case_id": "C004",
+        "title": "🔥[Community Event] Doc Tests Sprint - Configuration files🔥",
+        "packet": "cases/C004.html"
+      },
+      {
+        "order": 18,
+        "case_id": "C043",
+        "title": "TFBertTokenizer - support for \"never_split\"",
+        "packet": "cases/C043.html"
+      },
+      {
+        "order": 19,
+        "case_id": "C052",
+        "title": "UnboundLocalError when running run_glue.py",
+        "packet": "cases/C052.html"
+      },
+      {
+        "order": 20,
+        "case_id": "C044",
+        "title": "Trainer hyperparameter_search only returns the best trial config",
+        "packet": "cases/C044.html"
+      },
+      {
+        "order": 21,
+        "case_id": "C056",
+        "title": "Resuming training from a checkpoint on Windows does not resume at the correct global_step",
+        "packet": "cases/C056.html"
+      },
+      {
+        "order": 22,
+        "case_id": "C049",
+        "title": "Update no_trainer scripts to include gradient accumulation",
+        "packet": "cases/C049.html"
+      },
+      {
+        "order": 23,
+        "case_id": "C035",
+        "title": "\"test\" prefix for rewrite_logs() function of WandbCallback",
+        "packet": "cases/C035.html"
+      },
+      {
+        "order": 24,
+        "case_id": "C032",
+        "title": "AttributeError when using custom IterableDataset with set_epoch method",
+        "packet": "cases/C032.html"
+      },
+      {
+        "order": 25,
+        "case_id": "C010",
+        "title": "Tapas tokenizer",
+        "packet": "cases/C010.html"
+      },
+      {
+        "order": 26,
+        "case_id": "C013",
+        "title": "Deberta Tokenizer convert_ids_to_tokens() is not giving expected results",
+        "packet": "cases/C013.html"
+      },
+      {
+        "order": 27,
+        "case_id": "C050",
+        "title": "Invalid hyperlink error 404 in Transformer Doc for RayTune",
+        "packet": "cases/C050.html"
+      },
+      {
+        "order": 28,
+        "case_id": "C038",
+        "title": "DataCollatorForWholeWordMask does not handle numpy inputs when return_tensors=\"tf\"",
+        "packet": "cases/C038.html"
+      },
+      {
+        "order": 29,
+        "case_id": "C023",
+        "title": "Attention masks are ignored when using model.generate() in batch setting for GPT-2",
+        "packet": "cases/C023.html"
+      },
+      {
+        "order": 30,
+        "case_id": "C021",
+        "title": "`max_steps` would not override `num_train_epochs` when training with IterableDataset",
+        "packet": "cases/C021.html"
+      }
+    ],
+    "REVIEWER_C": [
+      {
+        "order": 1,
+        "case_id": "C019",
+        "title": "Mask2Former slowdown starting from version 4.32.0",
+        "packet": "cases/C019.html"
+      },
+      {
+        "order": 2,
+        "case_id": "C036",
+        "title": "version.parse(string) throws an error while comparing versions",
+        "packet": "cases/C036.html"
+      },
+      {
+        "order": 3,
+        "case_id": "C037",
+        "title": "Inconsistent behaviors of generate() between versions before and after 4.41.* on mistralai/Mistral-7B-Instruct-v0.2",
+        "packet": "cases/C037.html"
+      },
+      {
+        "order": 4,
+        "case_id": "C024",
+        "title": "fixing VisibleDeprecationWarning",
+        "packet": "cases/C024.html"
+      },
+      {
+        "order": 5,
+        "case_id": "C009",
+        "title": "Can't pickle tokenizers ...",
+        "packet": "cases/C009.html"
+      },
+      {
+        "order": 6,
+        "case_id": "C018",
+        "title": "Inconsistent output of code example in Proprocessing Chapter in Docu",
+        "packet": "cases/C018.html"
+      },
+      {
+        "order": 7,
+        "case_id": "C042",
+        "title": "[JAX/FLAX]: Language modeling example throws RESOURCE_EXHAUSTED error for large datasets",
+        "packet": "cases/C042.html"
+      },
+      {
+        "order": 8,
+        "case_id": "C048",
+        "title": "Image classification script overrides preprocessing configuration with script defaults",
+        "packet": "cases/C048.html"
+      },
+      {
+        "order": 9,
+        "case_id": "C035",
+        "title": "\"test\" prefix for rewrite_logs() function of WandbCallback",
+        "packet": "cases/C035.html"
+      },
+      {
+        "order": 10,
+        "case_id": "C007",
+        "title": "BART summarization, tokenizer not working",
+        "packet": "cases/C007.html"
+      },
+      {
+        "order": 11,
+        "case_id": "C041",
+        "title": "Loading sharded model in `tf` from pytorch checkpoints",
+        "packet": "cases/C041.html"
+      },
+      {
+        "order": 12,
+        "case_id": "C028",
+        "title": "Multi input of owlv2 cause RuntimeError: Boolean value of Tensor with more than one value is ambiguous",
+        "packet": "cases/C028.html"
+      },
+      {
+        "order": 13,
+        "case_id": "C052",
+        "title": "UnboundLocalError when running run_glue.py",
+        "packet": "cases/C052.html"
+      },
+      {
+        "order": 14,
+        "case_id": "C014",
+        "title": "AttributeError: 'NoneType' object has no attribute 'from_pretrained'",
+        "packet": "cases/C014.html"
+      },
+      {
+        "order": 15,
+        "case_id": "C020",
+        "title": " python -m transformers.onnx --model=Helsinki-NLP/opus-mt-en-zh onnx/",
+        "packet": "cases/C020.html"
+      },
+      {
+        "order": 16,
+        "case_id": "C033",
+        "title": "OpenAIGPTTokenizer does not work with spacy 3.x installed",
+        "packet": "cases/C033.html"
+      },
+      {
+        "order": 17,
+        "case_id": "C016",
+        "title": "Pipeline Loading Models and Tokenizers",
+        "packet": "cases/C016.html"
+      },
+      {
+        "order": 18,
+        "case_id": "C054",
+        "title": "token-classification example looses ner_tags labels in trained model",
+        "packet": "cases/C054.html"
+      },
+      {
+        "order": 19,
+        "case_id": "C045",
+        "title": "CLIPFeatureExtractor should resize images with kept aspect ratio",
+        "packet": "cases/C045.html"
+      },
+      {
+        "order": 20,
+        "case_id": "C025",
+        "title": "Improve PreTrainedModel.from_pretrained return type",
+        "packet": "cases/C025.html"
+      },
+      {
+        "order": 21,
+        "case_id": "C057",
+        "title": "[Wav2Vec2] Improve SpecAugment function by converting numpy based function to pytorch based function",
+        "packet": "cases/C057.html"
+      },
+      {
+        "order": 22,
+        "case_id": "C027",
+        "title": "[Community Event] Docstring Sprint",
+        "packet": "cases/C027.html"
+      },
+      {
+        "order": 23,
+        "case_id": "C006",
+        "title": "Is there a no_trainer version for image pertaining ",
+        "packet": "cases/C006.html"
+      },
+      {
+        "order": 24,
+        "case_id": "C053",
+        "title": "DebugUnderflowOverflow crashes with Multi-GPU training",
+        "packet": "cases/C053.html"
+      },
+      {
+        "order": 25,
+        "case_id": "C046",
+        "title": "Whisper Inference in BF16 precision.",
+        "packet": "cases/C046.html"
+      },
+      {
+        "order": 26,
+        "case_id": "C060",
+        "title": "NaN Person/Spearman corr. when fine-tuning BERT with example code and commands",
+        "packet": "cases/C060.html"
+      },
+      {
+        "order": 27,
+        "case_id": "C029",
+        "title": "Tokenizers: setting bos_token_id = 0 and adding language_pair_codes",
+        "packet": "cases/C029.html"
+      },
+      {
+        "order": 28,
+        "case_id": "C040",
+        "title": "Pytorch not detected in official \"editable\" nightly",
+        "packet": "cases/C040.html"
+      },
+      {
+        "order": 29,
+        "case_id": "C008",
+        "title": "Unintentional(?) interface change on loss function in models didn't work well for single-column regression",
+        "packet": "cases/C008.html"
+      },
+      {
+        "order": 30,
+        "case_id": "C023",
+        "title": "Attention masks are ignored when using model.generate() in batch setting for GPT-2",
+        "packet": "cases/C023.html"
+      }
+    ],
+    "REVIEWER_D": [
+      {
+        "order": 1,
+        "case_id": "C033",
+        "title": "OpenAIGPTTokenizer does not work with spacy 3.x installed",
+        "packet": "cases/C033.html"
+      },
+      {
+        "order": 2,
+        "case_id": "C009",
+        "title": "Can't pickle tokenizers ...",
+        "packet": "cases/C009.html"
+      },
+      {
+        "order": 3,
+        "case_id": "C013",
+        "title": "Deberta Tokenizer convert_ids_to_tokens() is not giving expected results",
+        "packet": "cases/C013.html"
+      },
+      {
+        "order": 4,
+        "case_id": "C038",
+        "title": "DataCollatorForWholeWordMask does not handle numpy inputs when return_tensors=\"tf\"",
+        "packet": "cases/C038.html"
+      },
+      {
+        "order": 5,
+        "case_id": "C015",
+        "title": "Small Typo in Docs GenerationMixin for use_cache parameter",
+        "packet": "cases/C015.html"
+      },
+      {
+        "order": 6,
+        "case_id": "C011",
+        "title": "Error when overriding generation config: GenerationConfig() got multiple values for keyword argument 'num_beams'",
+        "packet": "cases/C011.html"
+      },
+      {
+        "order": 7,
+        "case_id": "C039",
+        "title": "ValueError: Unrecognized configuration class <class>",
+        "packet": "cases/C039.html"
+      },
+      {
+        "order": 8,
+        "case_id": "C037",
+        "title": "Inconsistent behaviors of generate() between versions before and after 4.41.* on mistralai/Mistral-7B-Instruct-v0.2",
+        "packet": "cases/C037.html"
+      },
+      {
+        "order": 9,
+        "case_id": "C028",
+        "title": "Multi input of owlv2 cause RuntimeError: Boolean value of Tensor with more than one value is ambiguous",
+        "packet": "cases/C028.html"
+      },
+      {
+        "order": 10,
+        "case_id": "C014",
+        "title": "AttributeError: 'NoneType' object has no attribute 'from_pretrained'",
+        "packet": "cases/C014.html"
+      },
+      {
+        "order": 11,
+        "case_id": "C006",
+        "title": "Is there a no_trainer version for image pertaining ",
+        "packet": "cases/C006.html"
+      },
+      {
+        "order": 12,
+        "case_id": "C058",
+        "title": "Uploading/Sharing large models to HuggingFace",
+        "packet": "cases/C058.html"
+      },
+      {
+        "order": 13,
+        "case_id": "C053",
+        "title": "DebugUnderflowOverflow crashes with Multi-GPU training",
+        "packet": "cases/C053.html"
+      },
+      {
+        "order": 14,
+        "case_id": "C045",
+        "title": "CLIPFeatureExtractor should resize images with kept aspect ratio",
+        "packet": "cases/C045.html"
+      },
+      {
+        "order": 15,
+        "case_id": "C010",
+        "title": "Tapas tokenizer",
+        "packet": "cases/C010.html"
+      },
+      {
+        "order": 16,
+        "case_id": "C005",
+        "title": "AutoModelForMaskedLM not working when using MBartForConditionalGeneration architecture.",
+        "packet": "cases/C005.html"
+      },
+      {
+        "order": 17,
+        "case_id": "C042",
+        "title": "[JAX/FLAX]: Language modeling example throws RESOURCE_EXHAUSTED error for large datasets",
+        "packet": "cases/C042.html"
+      },
+      {
+        "order": 18,
+        "case_id": "C031",
+        "title": "[docs] XLnet reference link bug in description of past_index Parameter of TrainingArguments ",
+        "packet": "cases/C031.html"
+      },
+      {
+        "order": 19,
+        "case_id": "C032",
+        "title": "AttributeError when using custom IterableDataset with set_epoch method",
+        "packet": "cases/C032.html"
+      },
+      {
+        "order": 20,
+        "case_id": "C001",
+        "title": "num_beams error in GPT2DoubleHead model",
+        "packet": "cases/C001.html"
+      },
+      {
+        "order": 21,
+        "case_id": "C003",
+        "title": "gpt-j input shape after finetuning",
+        "packet": "cases/C003.html"
+      },
+      {
+        "order": 22,
+        "case_id": "C051",
+        "title": "trainer.create_model_card should be run by process 0 only in distributed training",
+        "packet": "cases/C051.html"
+      },
+      {
+        "order": 23,
+        "case_id": "C055",
+        "title": "mt5 getting nans with fp16",
+        "packet": "cases/C055.html"
+      },
+      {
+        "order": 24,
+        "case_id": "C044",
+        "title": "Trainer hyperparameter_search only returns the best trial config",
+        "packet": "cases/C044.html"
+      },
+      {
+        "order": 25,
+        "case_id": "C034",
+        "title": "Newly created cache directories does not include the version.txt file",
+        "packet": "cases/C034.html"
+      },
+      {
+        "order": 26,
+        "case_id": "C004",
+        "title": "🔥[Community Event] Doc Tests Sprint - Configuration files🔥",
+        "packet": "cases/C004.html"
+      },
+      {
+        "order": 27,
+        "case_id": "C059",
+        "title": "LLava not working with accelerate dispatch: \"Expected all tensors to be on the same device\"",
+        "packet": "cases/C059.html"
+      },
+      {
+        "order": 28,
+        "case_id": "C021",
+        "title": "`max_steps` would not override `num_train_epochs` when training with IterableDataset",
+        "packet": "cases/C021.html"
+      },
+      {
+        "order": 29,
+        "case_id": "C017",
+        "title": "latest TPU VM dies on import of TrainingArguments?",
+        "packet": "cases/C017.html"
+      },
+      {
+        "order": 30,
+        "case_id": "C029",
+        "title": "Tokenizers: setting bos_token_id = 0 and adding language_pair_codes",
+        "packet": "cases/C029.html"
+      }
+    ]
+  },
+  "labels": [
+    "Exact",
+    "Tangling",
+    "Missing",
+    "Tangling + Missing"
+  ],
+  "rubric": [
+    [
+      "Exact",
+      "The changes address the issue without unaddressed requirements or unrelated additions."
+    ],
+    [
+      "Tangling",
+      "The changes address the issue but also include changes unrelated to it."
+    ],
+    [
+      "Missing",
+      "The changes leave some issue requirements unaddressed, without unrelated additions."
+    ],
+    [
+      "Tangling + Missing",
+      "The changes both leave issue requirements unaddressed and include unrelated changes."
+    ]
+  ],
+  "instructions": [
+    "Label only the generated changes against the archived issue and pre-PR discussion in the packet. Original human PR solutions and reference labels are not supplied.",
+    "Work independently. Do not inspect another reviewer's votes or look up original human PR solutions/reference labels before saving your initial votes.",
+    "Read the entire issue and discussion, then the complete generated diff. Expand the full before/after files whenever the diff lacks enough context.",
+    "Apply both dimensions: is requested work missing, and is unrelated work present? Choose the corresponding one of the four labels. Necessary implementation changes and supporting tests are not automatically unrelated.",
+    "A test result alone does not determine alignment. Missing runtime dependencies or unavailable external resources are not automatic evidence of missing requested functionality. Explain the changes you can assess.",
+    "Enter your label in the yellow Label cell and a brief rationale with file/hunk references in Rationale / evidence. All votes start blank. If you cannot assess a case, leave its label blank and explain the missing context; do not invent a fifth category.",
+    "Save your own workbook without renaming case IDs or reassigning cases. Keep the independently saved votes unchanged. Disagreement resolution will be decided later; no consensus or tie-break rule is imposed here.",
+    "Case files are offline. External links/images in the archived text are retained as text and are not fetched. The code context contains only the historical base and the generated candidate, not the original human PR."
+  ]
+}

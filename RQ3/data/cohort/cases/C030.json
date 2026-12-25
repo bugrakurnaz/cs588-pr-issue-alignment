@@ -1,0 +1,296 @@
+{
+  "case_id": "pair-023-pr-17064-issue-16059",
+  "dataset_index": 23,
+  "pr_id": 17064,
+  "issue_id": 16059,
+  "repository": "huggingface/transformers",
+  "metadata_status": "ready",
+  "development_candidate": false,
+  "base_commit": "39f8eafc1b6f00769240f714e2df5b2c5f111c32",
+  "base_commit_date": "2022-05-03T11:06:11.000-04:00",
+  "pr_opened_at": "2022-05-03T16:54:17Z",
+  "issue_created_at": "2022-03-10T19:06:15Z",
+  "eligible_for_generation": true,
+  "eligibility_reason": "ready",
+  "temporal_flags": {
+    "base_after_pr_open": false,
+    "archived_issue_body_asof_unverified": true,
+    "pre_pr_discussion_incomplete": false,
+    "excluded_later_edited_comments": [],
+    "archived_issue_body_references_human_pr": false
+  },
+  "agent_input": {
+    "issue_title": "Add missing type hints",
+    "issue_body": "### This issue is part of our **Great Code Cleanup 2022**. If you're interested in helping out, take a look at [this thread](https://twitter.com/carrigmat/status/1502319813510766599), or come [join us on Discord](https://t.co/kS42XBvpWH) and talk with other contributors!\r\n\r\n# 🚀 Add missing type hints\r\n\r\nType hints are used inconsistently in the `transformers` repo across both TF and PT models, and it'd be nice to make them a complete, consistent thing for the core models, especially because we want to develop features that depend on them!\r\n\r\n### Guide to contributing:\r\n\r\n1. Ensure you've read our contributing [guidelines](https://github.com/huggingface/transformers/blob/master/CONTRIBUTING.md) 📜 \r\n2. Claim your architecture(s) in this thread (ensure no one is working on it). It's 100% okay to only take the TensorFlow or PyTorch version of a model, if you're not familiar with both frameworks! It's also okay to claim multiple models and group those changes into a single PR! 🎯 \r\n3. Implement the changes as in https://github.com/huggingface/transformers/pull/16057 or https://github.com/huggingface/transformers/pull/16074 (see the diff on the model architectures for a few examples) 💪 \r\n4. Open the PR and tag me in it. You should run `make fixup` at the end to do a code quality check before your final commit!\r\n\r\n### Tips for making your PR\r\n\r\n1. The files you need to edit will be in `src/transformers/models/[model_name]/`\r\n2. For TensorFlow, you want the `modeling_tf_[model_name].py` file. For PyTorch, you want the `modeling_[model_name].py` file.\r\n3.  Remember, you **do not** have to cover every class in that file!. The main thing we want to cover is the `call` (for TF) or `forward` (for PT) method for user-facing classes like `TFRobertaForMaskedLM` or `RobertaForSequenceClassification`. It's not necessary to add type hints to layers or base classes like `RobertaModel` or `TFRobertaPreTrainedModel` - these are trickier to write, and generally people do not use those classes as standalone models.\r\n4. If you're unfamiliar with how type hints work, you can read the [Python library documentation on them](https://docs.python.org/3/library/typing.html), but it's probably even easier to just look at another PR that added them. Take a look at the list of changes in the pull requests linked above!\r\n5. The types will usually be obvious - most inputs are `Optional[Union[np.ndarray, tf.Tensor]]` for TF models and `Optional[torch.Tensor]` for PyTorch models, and boolean inputs are `Optional[bool]`. Pay attention to the first input of TF models, though, which is usually `TFModelInputType` - this is because Keras handles that first input in a special way! Other inputs to pay attention to are `past_key_values`, which can vary between models, and also the model output type. For the base model classes like `RobertaModel`, you may have to look at the corresponding `MainLayer` to figure out the right output type! Also, note that the output type may be a tuple if `return_dict` is False, in which case you should specify `Union[Tuple, ...]`. Finally, note that in TF models, `training` is never `None`, so it should be `training: bool` and not `training: Optional[bool]`.\r\n6. Note that some code is copied across our codebase. If you see a line like `# Copied from transformers.models.bert...`, this means that the code is copied from that source, and our scripts will automatically keep that in sync. If you see that, you should not edit the copied method! Instead, edit the original method it's copied from, and run `make fixup` to synchronize that across all the copies. Be sure you installed the development dependencies with `pip install -e \".[dev\"]`, as described in the contributor guidelines above, to ensure that the code quality tools in `make fixup` can run.\r\n\r\n### How can I find models that need type hints?\r\n\r\nI used to maintain a list here, but it got out of date, I'm sorry. Instead, you can use [this Colab notebook](https://colab.research.google.com/drive/1EvZTslb50yfRqIcXjCZFrbod4HrPdA0G?usp=sharing). If you run this, it will show you models in PyTorch or TF that are still missing type hints. Unlike my manually curated lists, it's guaranteed to be up to date - but do double-check that someone else in the thread hasn't claimed a model before you start, because the Colab code will only register type hints after the PR containing them is merged!",
+    "pre_pr_comments": [
+      {
+        "created_at": "2022-03-11T17:08:26Z",
+        "body": "I would love to work on PyTorch `Albert`🚀"
+      },
+      {
+        "created_at": "2022-03-11T17:11:06Z",
+        "body": "Hi, I would like to work on PyTorch `ImageGPT`"
+      },
+      {
+        "created_at": "2022-03-11T17:19:22Z",
+        "body": "Hi, I would like to work on `CamemBERT` for PT & TF.\r\n\r\nI will take a look at `LayoutLMv2` after the first one :smiley: \r\n\r\nEdit: Because CamemBert depends on `Roberta` I will take PyTorch `Roberta` :+1: "
+      },
+      {
+        "created_at": "2022-03-11T17:22:17Z",
+        "body": "Hello! \n\nI'd like to take `Hubert` & `Wav2Vec2` for Pytorch.\n\nCheers!"
+      },
+      {
+        "created_at": "2022-03-11T17:28:13Z",
+        "body": "I'll try PyTorch BERT to start!"
+      },
+      {
+        "created_at": "2022-03-11T17:29:52Z",
+        "body": "@johnryan465 I just did it as an example, I'm sorry! I'm marking off the completed models now.\r\n"
+      },
+      {
+        "created_at": "2022-03-11T17:32:17Z",
+        "body": "@Rocketknight1 no worries, will try and do DistillBert instead"
+      },
+      {
+        "created_at": "2022-03-11T17:32:44Z",
+        "body": "I'd like to work on GPT2 (TF)."
+      },
+      {
+        "created_at": "2022-03-11T17:33:01Z",
+        "body": "@Rocketknight1 I switch to Roberta PyTorch because CamemBERT depends on Roberta modeling "
+      },
+      {
+        "created_at": "2022-03-11T17:52:58Z",
+        "body": "Awesome! Hey @Rocketknight1 – I'd like to work on Longformer for both PyTorch & TF! "
+      },
+      {
+        "created_at": "2022-03-11T18:46:24Z",
+        "body": "I'd like to work on BigBird"
+      },
+      {
+        "created_at": "2022-03-11T19:07:26Z",
+        "body": "I would like to work on Clip for pytorch."
+      },
+      {
+        "created_at": "2022-03-11T19:08:33Z",
+        "body": "Also, will work on `BeiT`, `Deit` and `ViT` (Pytorch)"
+      },
+      {
+        "created_at": "2022-03-11T21:58:05Z",
+        "body": "I can work on ImageGPT. "
+      },
+      {
+        "created_at": "2022-03-11T22:44:15Z",
+        "body": "I can work on Swin (Pytorch)"
+      },
+      {
+        "created_at": "2022-03-11T23:03:23Z",
+        "body": "I'd like to work on XLM (Tensorflow)"
+      },
+      {
+        "created_at": "2022-03-11T23:43:12Z",
+        "body": "I'll take T5 (Tensorflow)!"
+      },
+      {
+        "created_at": "2022-03-12T00:40:50Z",
+        "body": "I'd like to claim GPT-2 (PyTorch)."
+      },
+      {
+        "created_at": "2022-03-12T03:08:11Z",
+        "body": "Hi @Rocketknight1,\n\nI would like to work on  BART of  both TF and PyTorch"
+      },
+      {
+        "created_at": "2022-03-12T06:22:02Z",
+        "body": "ELECTRA TF - https://github.com/huggingface/transformers/pull/16104 \r\nELECTRA PT - https://github.com/huggingface/transformers/pull/16103 \r\nDeBERTA PT - https://github.com/huggingface/transformers/pull/16105\r\n"
+      },
+      {
+        "created_at": "2022-03-12T07:06:13Z",
+        "body": "XLMRobertaXL (PyTorch)\r\n"
+      },
+      {
+        "created_at": "2022-03-12T08:19:22Z",
+        "body": "segformer pytorch"
+      },
+      {
+        "created_at": "2022-03-12T09:22:52Z",
+        "body": "I'll take OpenAIGPT!"
+      },
+      {
+        "created_at": "2022-03-12T12:48:58Z",
+        "body": "> Hi @Rocketknight1,\r\n> \r\n> I would like to work on BART of both TF and PyTorch\r\n\r\ncan you please confirm with emoji whether i am eligible to take these or not? @Rocketknight1 "
+      },
+      {
+        "created_at": "2022-03-12T13:50:38Z",
+        "body": "I will work on XLM (PyTorch)"
+      },
+      {
+        "created_at": "2022-03-12T14:53:36Z",
+        "body": "@robotjellyzone You can! Please note that we accepted a PR yesterday to add the TF decorator to BART, so make sure you're working on the most recent version of the library before you start your PR!"
+      },
+      {
+        "created_at": "2022-03-12T16:19:11Z",
+        "body": "I'll take Distilbert (TensorFlow)"
+      },
+      {
+        "created_at": "2022-03-12T17:26:34Z",
+        "body": "Happy to take T5 (PyTorch)\r\n\r\n@Rocketknight1 isn't the list missing ConvNext? If so, I'm happy to take care of that one too :ok_hand: "
+      },
+      {
+        "created_at": "2022-03-12T17:51:18Z",
+        "body": "I'll work on GPTJ"
+      },
+      {
+        "created_at": "2022-03-12T18:43:28Z",
+        "body": "> @robotjellyzone You can! Please note that we accepted a PR yesterday to add the TF decorator to BART, so make sure you're working on the most recent version of the library before you start your PR!\n\nOK sure! I will keep this in mind 😊👍... "
+      },
+      {
+        "created_at": "2022-03-12T19:20:20Z",
+        "body": "I'll take Splinter and ~~Segformer~~ Rembert for torch\r\nEdit: @p-mishra1 has Segformer. Taking Rembert instead"
+      },
+      {
+        "created_at": "2022-03-13T03:36:17Z",
+        "body": "Looks like ImageGPT was done. I can take Luke in PyTorch. "
+      },
+      {
+        "created_at": "2022-03-13T08:19:08Z",
+        "body": "I'd like to take PoolFormer"
+      },
+      {
+        "created_at": "2022-03-13T08:50:41Z",
+        "body": "I'm going for `FlauBERT` now !"
+      },
+      {
+        "created_at": "2022-03-13T15:41:08Z",
+        "body": "I'll work on FNet for PyTorch.\r\n\r\n"
+      },
+      {
+        "created_at": "2022-03-13T22:14:17Z",
+        "body": "Hello, I will work on SqueezeBERT for Pytorch!"
+      },
+      {
+        "created_at": "2022-03-13T23:04:59Z",
+        "body": "I will also work on GPTNeo for Pytorch"
+      },
+      {
+        "created_at": "2022-03-14T12:10:22Z",
+        "body": "I'd like to work on Perceiver for torch"
+      },
+      {
+        "created_at": "2022-03-14T13:49:35Z",
+        "body": "I will also work on Pegasus for pytorch"
+      },
+      {
+        "created_at": "2022-03-14T17:33:45Z",
+        "body": "I will work on XLMRoberta for TF"
+      },
+      {
+        "created_at": "2022-03-14T19:28:10Z",
+        "body": "I will work on YOSO for PT"
+      },
+      {
+        "created_at": "2022-03-15T09:16:07Z",
+        "body": "Hi, I'll take Marian (Pytorch)"
+      },
+      {
+        "created_at": "2022-03-15T11:15:55Z",
+        "body": "Hi, I will work on RAG(pytorch)."
+      },
+      {
+        "created_at": "2022-03-15T11:23:34Z",
+        "body": "Nevermind, XLMRoberta relies entirely on Roberta (for TF)\r\nI will work on Reformer instead!"
+      },
+      {
+        "created_at": "2022-03-15T15:05:12Z",
+        "body": "Hey, I would like to work on the BigBirdPegasus model of Pytorch."
+      },
+      {
+        "created_at": "2022-03-15T15:20:41Z",
+        "body": "Hey, I am looking into mBART model for TF and PyTorch implementations. If anyone, interested do let me know. "
+      },
+      {
+        "created_at": "2022-03-15T15:50:02Z",
+        "body": "I will work on XLNet for TF and PT"
+      },
+      {
+        "created_at": "2022-03-15T16:07:32Z",
+        "body": "Happy to take CTRL and MPNet for Tensorflow"
+      },
+      {
+        "created_at": "2022-03-15T16:30:41Z",
+        "body": "I'm working on MobileBert for both TensorFlow & PyTorch."
+      },
+      {
+        "created_at": "2022-03-15T19:14:00Z",
+        "body": "Hi, I'd like to take OpenAIGPT (PyTorch)."
+      },
+      {
+        "created_at": "2022-03-15T19:25:45Z",
+        "body": "Hi @DPT4, it has already been done here: https://github.com/huggingface/transformers/pull/16156"
+      },
+      {
+        "created_at": "2022-03-15T19:28:24Z",
+        "body": "Hi @TristanBilot thanks for informing me. Then, I'd like to take MegatronBert for PyTorch."
+      },
+      {
+        "created_at": "2022-03-15T21:48:44Z",
+        "body": "This is Awesome! Hey, @Rocketknight1 I'd like to work on ConvBERT for both PyTorch & TF 🤗"
+      },
+      {
+        "created_at": "2022-03-16T00:29:59Z",
+        "body": "I'd like to work on TransfoXL if available"
+      },
+      {
+        "created_at": "2022-03-16T05:35:26Z",
+        "body": "I'll take Vilt for PyTorch seems available."
+      },
+      {
+        "created_at": "2022-03-17T02:27:08Z",
+        "body": " I will work on XGLM for PT"
+      },
+      {
+        "created_at": "2022-03-18T14:49:22Z",
+        "body": "I would like to work on T5 (PyTorch)"
+      },
+      {
+        "created_at": "2022-03-18T18:47:05Z",
+        "body": "I will work on ProphetNet, UniSpeech and UnispeechSat "
+      },
+      {
+        "created_at": "2022-03-19T19:10:44Z",
+        "body": "I'll work on \r\nTF - Blenderbot \r\nPyTorch - Blenderbot and BlenderbotSmall"
+      },
+      {
+        "created_at": "2022-03-20T13:31:37Z",
+        "body": "I can take up \r\nPyTorch: PLBart and VisualBERT"
+      },
+      {
+        "created_at": "2022-03-22T01:22:13Z",
+        "body": "Hi, I'll take Funnel"
+      },
+      {
+        "created_at": "2022-03-24T11:12:18Z",
+        "body": "I will take IBert, Lxmert for PyTorch."
+      },
+      {
+        "created_at": "2022-03-24T20:35:19Z",
+        "body": "Hi all, with the end of the sprint I probably won't be actively maintaining this issue, but there are still models outstanding! If you're curious about what's left to do, I've added [this Colab notebook](https://colab.research.google.com/drive/1EvZTslb50yfRqIcXjCZFrbod4HrPdA0G?usp=sharing) that you can use to find model classes without type hints. We'd appreciate type hints for any and all of them! "
+      },
+      {
+        "created_at": "2022-03-24T22:40:09Z",
+        "body": "@Vaibhavs10 Are you still working on the Wav2Vec model? I'm working on UniSpeech and some ```make fixup``` tests fail because of inconsistencies with that model. I could take care of it if you want"
+      },
+      {
+        "created_at": "2022-03-28T13:41:51Z",
+        "body": "Hi, I'd like to work on Canine."
+      },
+      {
+        "created_at": "2022-03-28T16:02:58Z",
+        "body": "@hiromu166 I have already worked on that model in my PR #16425 "
+      }
+    ]
+  },
+  "source_urls": {
+    "pull": "https://github.com/huggingface/transformers/pull/17064",
+    "issue": "https://github.com/huggingface/transformers/issues/16059"
+  }
+}

@@ -1,0 +1,28 @@
+{
+  "packet_id": "P149",
+  "status": "labeled",
+  "assessment": {
+    "packet_id": "P149",
+    "assessable": true,
+    "label": "Exact",
+    "missing": false,
+    "tangling": false,
+    "evidence": [
+      "Issue requests fixing the broken raytune 'object_parameter' hyperlink in docs/source/en/hpo_train.md (the other backends' links work).",
+      "Patch changes only that one line in the raytune section, replacing https://docs.ray.io/en/latest/tune/api_docs/search_space.html with https://docs.ray.io/en/latest/tune/api/search_space.html.",
+      "No other files or lines are modified, so there are no unrelated additions."
+    ],
+    "limitations": [
+      "Cannot verify that the new URL resolves, as no browsing is allowed; it matches the plausible current Ray docs path."
+    ]
+  },
+  "attempt": "attempts/P149/20261221-232306",
+  "recorded_at": "2026-12-21T20:23:08.870220+00:00",
+  "parsing": {
+    "policy": "last complete assessment JSON within the same single response",
+    "complete_assessment_objects": 1,
+    "selected_start": 0,
+    "selected_end": 642,
+    "raw_response_preserved": true
+  }
+}

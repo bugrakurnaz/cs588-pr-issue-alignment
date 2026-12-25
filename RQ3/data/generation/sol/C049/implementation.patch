@@ -1,0 +1,318 @@
+diff --git a/examples/pytorch/speech-pretraining/requirements.txt b/examples/pytorch/speech-pretraining/requirements.txt
+index 64a48c3..6a886fd 100644
+--- a/examples/pytorch/speech-pretraining/requirements.txt
++++ b/examples/pytorch/speech-pretraining/requirements.txt
+@@ -1,5 +1,5 @@
+ datasets >= 1.12.0
+ torch >= 1.5
+ torchaudio
+-accelerate >= 0.5.0
++accelerate >= 0.12.0
+ librosa
+diff --git a/examples/pytorch/speech-pretraining/run_wav2vec2_pretraining_no_trainer.py b/examples/pytorch/speech-pretraining/run_wav2vec2_pretraining_no_trainer.py
+index a3db215..df170de 100755
+--- a/examples/pytorch/speech-pretraining/run_wav2vec2_pretraining_no_trainer.py
++++ b/examples/pytorch/speech-pretraining/run_wav2vec2_pretraining_no_trainer.py
+@@ -368,7 +368,7 @@ def main():
+     send_example_telemetry("run_wav2vec2_pretraining_no_trainer", args)
+ 
+     # Initialize the accelerator. We will let the accelerator handle device placement for us in this example.
+-    accelerator = Accelerator()
++    accelerator = Accelerator(gradient_accumulation_steps=args.gradient_accumulation_steps)
+     logger.info(accelerator.state, main_process_only=False)
+     if accelerator.is_local_main_process:
+         datasets.utils.logging.set_verbosity_warning()
+@@ -547,13 +547,16 @@ def main():
+     if args.max_train_steps is None:
+         args.max_train_steps = args.num_train_epochs * num_update_steps_per_epoch
+ 
++    # The scheduler advances on every batch, not just on optimization steps.
+     lr_scheduler = get_scheduler(
+         name=args.lr_scheduler_type,
+         optimizer=optimizer,
+-        num_warmup_steps=args.num_warmup_steps,
+-        num_training_steps=args.max_train_steps,
++        num_warmup_steps=args.num_warmup_steps * args.gradient_accumulation_steps,
++        num_training_steps=args.max_train_steps * args.gradient_accumulation_steps,
+     )
+ 
++    lr_scheduler = accelerator.prepare(lr_scheduler)
++
+     # Afterwards we recalculate our number of training epochs
+     args.num_train_epochs = math.ceil(args.max_train_steps / num_update_steps_per_epoch)
+ 
+@@ -576,6 +579,7 @@ def main():
+     starting_epoch = 0
+     for epoch in range(starting_epoch, args.num_train_epochs):
+         model.train()
++        accumulated_num_losses = 0
+         for step, batch in enumerate(train_dataloader):
+             # compute num of losses
+             num_losses = batch["mask_time_indices"].sum()
+@@ -585,48 +589,33 @@ def main():
+             )
+             percent_masked = num_losses / sub_attention_mask.sum()
+ 
+-            # forward
+-            outputs = model(**batch)
+-
+-            # divide loss by gradient accumulation steps since gradients
+-            # are accumulated for multiple backward passes in PyTorch
+-            loss = outputs.loss / args.gradient_accumulation_steps
+-            accelerator.backward(loss)
+-
+-            # make sure that `num_losses` is summed for distributed training
+-            # and average gradients over losses of all devices
+-            if accelerator.state.num_processes > 1:
+-                num_losses = accelerator.gather(num_losses).sum()
+-                gradient_multiplier = accelerator.state.num_processes / num_losses
+-                multiply_grads(model.module.parameters(), gradient_multiplier)
+-            else:
+-                multiply_grads(model.parameters(), 1 / num_losses)
+-
+-            # update step
+-            if (step + 1) % args.gradient_accumulation_steps == 0 or step == len(train_dataloader) - 1:
++            with accelerator.accumulate(model):
++                outputs = model(**batch)
++                loss = outputs.loss
++                accelerator.backward(loss)
++
++                # Normalize once per optimization step, using all masked positions in the
++                # accumulation window. Repeatedly scaling accumulated gradients would
++                # also rescale contributions from earlier batches. The multiplier undoes
++                # backward()'s accumulation scaling, including for a short final window.
++                accumulated_num_losses += accelerator.gather(num_losses).sum()
++                if accelerator.sync_gradients:
++                    gradient_multiplier = (
++                        accelerator.num_processes * args.gradient_accumulation_steps / accumulated_num_losses
++                    )
++                    multiply_grads(model.parameters(), gradient_multiplier)
++                    accumulated_num_losses = 0
+ 
+-                # compute grad norm for monitoring
+-                scale = (
+-                    accelerator.scaler._scale.item()
+-                    if hasattr(accelerator, "scaler") and accelerator.scaler is not None
+-                    else 1
+-                )
+-                if accelerator.state.num_processes > 1:
+-                    grad_norm = get_grad_norm(model.module.parameters(), scale)
+-                else:
++                    # compute grad norm for monitoring
++                    scale = accelerator.scaler.get_scale() if accelerator.scaler is not None else 1
+                     grad_norm = get_grad_norm(model.parameters(), scale)
+ 
+-                # update parameters
+                 optimizer.step()
++                lr_scheduler.step()
+                 optimizer.zero_grad()
+ 
+-                if not accelerator.optimizer_step_was_skipped:
+-                    lr_scheduler.step()
+-                elif accelerator.is_local_main_process:
+-                    progress_bar.write(
+-                        f"Gradients have overflown - skipping update step... Updating gradient scale to {scale}..."
+-                    )
+-
++            # Only advance the optimization-step counters and temperature after an update.
++            if accelerator.sync_gradients:
+                 # update gumbel temperature
+                 gumbel_temperature = max(
+                     args.max_gumbel_temperature * args.gumbel_temperature_decay**completed_steps,
+@@ -641,19 +630,20 @@ def main():
+                 completed_steps += 1
+ 
+             # 6. Log all results
+-            if (step + 1) % (args.gradient_accumulation_steps * args.logging_steps) == 0:
++            if accelerator.sync_gradients and completed_steps % args.logging_steps == 0:
+                 loss.detach()
+                 outputs.contrastive_loss.detach()
+                 outputs.diversity_loss.detach()
+ 
+                 if accelerator.state.num_processes > 1:
++                    num_losses = accelerator.gather(num_losses).sum()
+                     loss = accelerator.gather(loss).sum()
+                     outputs.contrastive_loss = accelerator.gather(outputs.contrastive_loss).sum()
+                     outputs.diversity_loss = accelerator.gather(outputs.diversity_loss).sum()
+                     percent_masked = accelerator.gather(percent_masked).sum()
+ 
+                 train_logs = {
+-                    "loss": (loss * args.gradient_accumulation_steps) / num_losses,
++                    "loss": loss / num_losses,
+                     "constrast_loss": outputs.contrastive_loss / num_losses,
+                     "div_loss": outputs.diversity_loss / num_losses,
+                     "%_mask_idx": percent_masked / accelerator.num_processes,
+@@ -672,7 +662,7 @@ def main():
+                         wandb.log(train_logs)
+ 
+             # save model every `args.saving_steps` steps
+-            if (step + 1) % (args.gradient_accumulation_steps * args.saving_steps) == 0:
++            if accelerator.sync_gradients and completed_steps % args.saving_steps == 0:
+                 if (args.push_to_hub and epoch < args.num_train_epochs - 1) or args.output_dir is not None:
+                     accelerator.wait_for_everyone()
+                     unwrapped_model = accelerator.unwrap_model(model)
+diff --git a/examples/pytorch/test_no_trainer_gradient_accumulation.py b/examples/pytorch/test_no_trainer_gradient_accumulation.py
+new file mode 100644
+index 0000000..b593ae7
+--- /dev/null
++++ b/examples/pytorch/test_no_trainer_gradient_accumulation.py
+@@ -0,0 +1,159 @@
++# Copyright 2022 The HuggingFace Inc. team. All rights reserved.
++#
++# Licensed under the Apache License, Version 2.0 (the "License");
++# you may not use this file except in compliance with the License.
++# You may obtain a copy of the License at
++#
++#     http://www.apache.org/licenses/LICENSE-2.0
++#
++# Unless required by applicable law or agreed to in writing, software
++# distributed under the License is distributed on an "AS IS" BASIS,
++# WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
++# See the License for the specific language governing permissions and
++# limitations under the License.
++
++"""Offline checks for the no-Trainer examples, without loading datasets or weights."""
++
++import ast
++import math
++from pathlib import Path
++from types import SimpleNamespace
++
++import pytest
++import torch
++from accelerate import Accelerator
++from torch.utils.data import DataLoader
++from tqdm.auto import tqdm
++
++
++EXAMPLES = Path(__file__).parent
++SCRIPTS = [
++    "image-classification/run_image_classification_no_trainer.py",
++    "language-modeling/run_clm_no_trainer.py",
++    "language-modeling/run_mlm_no_trainer.py",
++    "multiple-choice/run_swag_no_trainer.py",
++    "question-answering/run_qa_beam_search_no_trainer.py",
++    "question-answering/run_qa_no_trainer.py",
++    "semantic-segmentation/run_semantic_segmentation_no_trainer.py",
++    "speech-pretraining/run_wav2vec2_pretraining_no_trainer.py",
++    "summarization/run_summarization_no_trainer.py",
++]
++
++
++@pytest.mark.parametrize("script", SCRIPTS)
++def test_accumulation_is_delegated_to_accelerate(script):
++    tree = ast.parse((EXAMPLES / script).read_text())
++    calls = [node for node in ast.walk(tree) if isinstance(node, ast.Call)]
++    accelerator = next(node for node in calls if isinstance(node.func, ast.Name) and node.func.id == "Accelerator")
++    assert any(keyword.arg == "gradient_accumulation_steps" for keyword in accelerator.keywords)
++    assert any(isinstance(node.func, ast.Attribute) and node.func.attr == "accumulate" for node in calls)
++    scheduler = next(node for node in calls if isinstance(node.func, ast.Name) and node.func.id == "get_scheduler")
++    for argument in ("num_warmup_steps", "num_training_steps"):
++        value = next(keyword.value for keyword in scheduler.keywords if keyword.arg == argument)
++        assert isinstance(value, ast.BinOp) and isinstance(value.op, ast.Mult)
++        assert isinstance(value.right, ast.Attribute) and value.right.attr == "gradient_accumulation_steps"
++    # Accelerator.backward handles loss scaling, so it must not be done a second time.
++    accumulation = next(
++        node
++        for node in ast.walk(tree)
++        if isinstance(node, ast.With)
++        and isinstance(node.items[0].context_expr, ast.Call)
++        and isinstance(node.items[0].context_expr.func, ast.Attribute)
++        and node.items[0].context_expr.func.attr == "accumulate"
++    )
++    for node in ast.walk(accumulation):
++        if isinstance(node, ast.BinOp) and isinstance(node.op, ast.Div):
++            assert not (isinstance(node.right, ast.Attribute) and node.right.attr == "gradient_accumulation_steps")
++
++
++class MaskedLossModel(torch.nn.Module):
++    def __init__(self):
++        super().__init__()
++        self.weight = torch.nn.Parameter(torch.tensor(1.0))
++        self.temperatures = []
++
++    def forward(self, target, mask_time_indices):
++        return SimpleNamespace(loss=(((self.weight - target) ** 2) * mask_time_indices).sum())
++
++    def set_gumbel_temperature(self, temperature):
++        self.temperatures.append(temperature)
++
++
++@pytest.mark.parametrize("accumulation_steps", [1, 2, 4])
++@pytest.mark.parametrize("max_train_steps", [2, 10])
++def test_speech_training_loop(accumulation_steps, max_train_steps):
++    # Execute the actual example loop in isolation: its full main() requires remote audio
++    # data. All accumulation, backward, optimizer and scheduler operations here are real.
++    path = EXAMPLES / SCRIPTS[-2]
++    tree = ast.parse(path.read_text())
++    main = next(node for node in tree.body if isinstance(node, ast.FunctionDef) and node.name == "main")
++    epoch_loop = next(
++        node
++        for node in main.body
++        if isinstance(node, ast.For) and isinstance(node.target, ast.Name) and node.target.id == "epoch"
++    )
++    batch_loop = next(node for node in epoch_loop.body if isinstance(node, ast.For))
++    helpers = [
++        node
++        for node in tree.body
++        if isinstance(node, ast.FunctionDef) and node.name in ("multiply_grads", "get_grad_norm")
++    ]
++    code = compile(ast.Module(body=helpers + [batch_loop], type_ignores=[]), str(path), "exec")
++
++    batches = [
++        {"target": torch.tensor([float(i), -1.0]), "mask_time_indices": torch.tensor([1, i % 2])}
++        for i in range(5)
++    ]
++    accelerator = Accelerator(cpu=True, gradient_accumulation_steps=accumulation_steps)
++    model = MaskedLossModel()
++    optimizer = torch.optim.SGD(model.parameters(), lr=0.1)
++    model, optimizer, dataloader = accelerator.prepare(model, optimizer, DataLoader(batches, batch_size=1))
++    scheduler = torch.optim.lr_scheduler.LambdaLR(optimizer, lambda step: 1.0 - 0.01 * step)
++    scheduler = accelerator.prepare(scheduler)
++    args = SimpleNamespace(
++        gradient_accumulation_steps=accumulation_steps,
++        max_train_steps=max_train_steps,
++        max_gumbel_temperature=2.0,
++        min_gumbel_temperature=0.5,
++        gumbel_temperature_decay=0.9,
++        logging_steps=100,
++        saving_steps=100,
++    )
++    with tqdm(disable=True) as progress_bar:
++        namespace = dict(
++            torch=torch,
++            accelerator=accelerator,
++            model=model,
++            optimizer=optimizer,
++            lr_scheduler=scheduler,
++            train_dataloader=dataloader,
++            args=args,
++            completed_steps=0,
++            accumulated_num_losses=0,
++            progress_bar=progress_bar,
++        )
++        exec(code, namespace)
++
++    reference = MaskedLossModel()
++    reference_optimizer = torch.optim.SGD(reference.parameters(), lr=0.1)
++    consumed_batches = 0
++    for start in range(0, len(batches), accumulation_steps):
++        window = batches[start : start + accumulation_steps]
++        loss = sum(reference(**batch).loss for batch in window)
++        (loss / sum(batch["mask_time_indices"].sum() for batch in window)).backward()
++        # Scheduling advances on every batch, while parameter updates only happen
++        # at the end of a window (including the short final window).
++        reference_optimizer.param_groups[0]["lr"] = 0.1 * (1.0 - 0.01 * (consumed_batches + len(window) - 1))
++        reference_optimizer.step()
++        reference_optimizer.zero_grad()
++        consumed_batches += len(window)
++        if (start // accumulation_steps) + 1 >= max_train_steps:
++            break
++
++    updates = min(math.ceil(len(batches) / accumulation_steps), max_train_steps)
++    assert namespace["completed_steps"] == updates
++    assert len(model.temperatures) == updates
++    assert scheduler.scheduler.last_epoch == consumed_batches
++    assert namespace["accumulated_num_losses"] == 0
++    torch.testing.assert_close(model.weight, reference.weight)
++    assert model.weight.grad is None or torch.count_nonzero(model.weight.grad) == 0

@@ -1,0 +1,69 @@
+{
+  "is_error": false,
+  "num_turns": 1,
+  "terminal_reason": "completed",
+  "result": "{\"packet_id\":\"P063\",\"assessable\":true,\"label\":\"Exact\",\"missing\":false,\"tangling\":false,\"evidence\":[\"Issue asks CLIPFeatureExtractor to resize with kept aspect ratio (shorter edge matched to size, like torchvision Resize(int)). The patch adds default_to_square=False in CLIPFeatureExtractor.__call__ (feature_extraction_clip.py hunk), which makes the shorter edge equal to size.\",\"image_utils.py resize: new default_to_square param with default True preserves existing behavior for other callers; the non-square branch computes (size, int(size*h/w)) when width<=height and (int(size*w/h), size) otherwise, matching the torchvision semantics described in the issue comment.\",\"Tuple handling: the old code only treated tuples as sizes; the new code only handles int specially, so lists/tuples pass through. This is a small necessary change.\",\"The CLIPFeatureExtractor docstring for size is updated to describe the shorter-edge behavior, which is directly relevant. The resample docstring typo fix ('user' to 'use') is trivial.\",\"Tests added in test_feature_extraction_clip.py and test_image_utils.py check aspect-preserving resize, resize followed by center crop, and the default-square behavior. These are supporting tests for the change.\"],\"limitations\":[\"Exact numerical parity with the OpenAI CLIP output (e.g., rounding differences between int() and torchvision's rounding) was not verified.\",\"Other feature extractors that may share the resize mixin were not reviewed.\"]}",
+  "usage": {
+    "input_tokens": 2,
+    "cache_creation_input_tokens": 19084,
+    "cache_read_input_tokens": 718,
+    "output_tokens": 519,
+    "output_tokens_details": {
+      "thinking_tokens": 0
+    },
+    "server_tool_use": {
+      "web_search_requests": 0,
+      "web_fetch_requests": 0
+    },
+    "service_tier": "standard",
+    "cache_creation": {
+      "ephemeral_1h_input_tokens": 19084,
+      "ephemeral_5m_input_tokens": 0
+    },
+    "inference_geo": "global",
+    "iterations": [],
+    "speed": "standard"
+  },
+  "modelUsage": {
+    "claude-sonnet-5-5": {
+      "inputTokens": 2,
+      "outputTokens": 519,
+      "cacheReadInputTokens": 718,
+      "cacheCreationInputTokens": 19084,
+      "webSearchRequests": 0,
+      "costUSD": 0.0816736,
+      "contextWindow": 1000000,
+      "maxOutputTokens": 64000,
+      "canonicalModel": "claude-sonnet-5",
+      "provider": "firstParty"
+    }
+  },
+  "total_cost_usd": 0.0816736,
+  "duration_ms": 4311,
+  "duration_api_ms": 4285,
+  "subagent_stats": {
+    "spawned": 0,
+    "requested": {
+      "background": 0,
+      "foreground": 0,
+      "unset": 0
+    },
+    "started_in_background": 0,
+    "max_depth": 0,
+    "spawned_by_subagents": 0,
+    "completed": 0,
+    "failed": 0,
+    "killed": {
+      "parent": 0,
+      "user": 0,
+      "system": 0
+    },
+    "refused": {
+      "depth_limit": 0,
+      "concurrency_limit": 0,
+      "budget": 0
+    },
+    "by_type": {}
+  },
+  "permission_denials": []
+}

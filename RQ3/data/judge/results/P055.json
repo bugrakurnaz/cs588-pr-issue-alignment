@@ -1,0 +1,21 @@
+{
+  "packet_id": "P055",
+  "status": "labeled",
+  "assessment": {
+    "packet_id": "P055",
+    "assessable": true,
+    "label": "Exact",
+    "missing": false,
+    "tangling": false,
+    "evidence": [
+      "Issue: the XLNet reference in the past_index docstring is broken because the role is written as ':doc`XLNet ...' (missing colon).",
+      "Patch changes only that line in src/transformers/training_args.py, turning ':doc`XLNet <../model_doc/xlnet>`' into ':doc:`XLNet <../model_doc/xlnet>`', which fixes the malformed link.",
+      "The issue's 'expected' text shows plain 'XLNet', but a working link renders as XLNet, so the fix satisfies the intent. No other files or lines are touched."
+    ],
+    "limitations": [
+      "Rendered docs were not verified; the doc path '../model_doc/xlnet' is assumed valid."
+    ]
+  },
+  "attempt": "attempts/P055/20261221-222850",
+  "recorded_at": "2026-12-21T19:28:53.270810+00:00"
+}

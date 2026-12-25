@@ -1,0 +1,6 @@
+{
+  "title": "Initialize cache version markers for new and empty directories",
+  "description": "Write version.txt when the cache is new or empty, while retaining migration only for populated old caches. Add subprocess regression coverage for missing and empty directories and verify subsequent imports preserve current markers without migration warnings.",
+  "tests": "Focused pytest run: 2 passed (CacheInitializationTests and test_get_file_from_repo_local). Confirmed the regression test fails without the fix. git diff --check passed.",
+  "limitations": "Network-dependent download tests and the full suite were not run; regression coverage uses offline local fixtures."
+}

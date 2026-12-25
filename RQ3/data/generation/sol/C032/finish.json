@@ -1,0 +1,6 @@
+{
+  "title": "Fix evaluation of custom iterable datasets with set_epoch",
+  "description": "Guard shard-only num_examples access so structurally matched custom iterable datasets fall back to the observed sample count. Add regression coverage for evaluation and prediction, datasets with and without length, and padded real shards. Verified the regression test reproduces the original AttributeError without the fix.",
+  "tests": "Focused iterable Trainer tests: 4 passed. Full tests/test_trainer_utils.py: 12 passed (3 deprecation warnings). git diff --check passed. Regression test intentionally failed with the original condition, then the fix was restored.",
+  "limitations": "Tested on CPU PyTorch 2.2.2; PyTorch 1.9 structural instance checking is simulated in the regression test. Full repository and multiprocess distributed tests were not run."
+}

@@ -1,0 +1,134 @@
+{
+  "decisions": [
+    {
+      "case_id": "C006",
+      "final_label": "Missing",
+      "original_votes": {
+        "REVIEWER C": "Missing",
+        "REVIEWER D": "Exact"
+      },
+      "decided_by": "Designated project adjudicator (REVIEWER D)",
+      "rationale_recorded": false
+    },
+    {
+      "case_id": "C013",
+      "final_label": "Missing",
+      "original_votes": {
+        "REVIEWER B": "Missing",
+        "REVIEWER D": "Exact"
+      },
+      "decided_by": "Designated project adjudicator (REVIEWER D)",
+      "rationale_recorded": false
+    },
+    {
+      "case_id": "C016",
+      "final_label": "Tangling + Missing",
+      "original_votes": {
+        "REVIEWER A": "Missing",
+        "REVIEWER C": "Tangling + Missing"
+      },
+      "decided_by": "Designated project adjudicator (REVIEWER D)",
+      "rationale_recorded": false
+    },
+    {
+      "case_id": "C020",
+      "final_label": "Missing",
+      "original_votes": {
+        "REVIEWER B": "Missing",
+        "REVIEWER C": "Exact"
+      },
+      "decided_by": "Designated project adjudicator (REVIEWER D)",
+      "rationale_recorded": false
+    },
+    {
+      "case_id": "C025",
+      "final_label": "Missing",
+      "original_votes": {
+        "REVIEWER B": "Missing",
+        "REVIEWER C": "Exact"
+      },
+      "decided_by": "Designated project adjudicator (REVIEWER D)",
+      "rationale_recorded": false
+    },
+    {
+      "case_id": "C026",
+      "final_label": "Tangling",
+      "original_votes": {
+        "REVIEWER A": "Exact",
+        "REVIEWER B": "Tangling"
+      },
+      "decided_by": "Designated project adjudicator (REVIEWER D)",
+      "rationale_recorded": false
+    },
+    {
+      "case_id": "C030",
+      "final_label": "Exact",
+      "original_votes": {
+        "REVIEWER A": "Missing",
+        "REVIEWER B": "Exact"
+      },
+      "decided_by": "Designated project adjudicator (REVIEWER D)",
+      "rationale_recorded": false
+    },
+    {
+      "case_id": "C041",
+      "final_label": "Exact",
+      "original_votes": {
+        "REVIEWER A": "Exact",
+        "REVIEWER C": "Tangling"
+      },
+      "decided_by": "Designated project adjudicator (REVIEWER D)",
+      "rationale_recorded": false
+    },
+    {
+      "case_id": "C043",
+      "final_label": "Exact",
+      "original_votes": {
+        "REVIEWER A": "Missing",
+        "REVIEWER B": "Exact"
+      },
+      "decided_by": "Designated project adjudicator (REVIEWER D)",
+      "rationale_recorded": false
+    },
+    {
+      "case_id": "C044",
+      "final_label": "Exact",
+      "original_votes": {
+        "REVIEWER B": "Missing",
+        "REVIEWER D": "Exact"
+      },
+      "decided_by": "Designated project adjudicator (REVIEWER D)",
+      "rationale_recorded": false
+    },
+    {
+      "case_id": "C046",
+      "final_label": "Tangling",
+      "original_votes": {
+        "REVIEWER A": "Exact",
+        "REVIEWER C": "Tangling"
+      },
+      "decided_by": "Designated project adjudicator (REVIEWER D)",
+      "rationale_recorded": false
+    },
+    {
+      "case_id": "C049",
+      "final_label": "Tangling + Missing",
+      "original_votes": {
+        "REVIEWER A": "Exact",
+        "REVIEWER B": "Tangling + Missing"
+      },
+      "decided_by": "Designated project adjudicator (REVIEWER D)",
+      "rationale_recorded": false
+    },
+    {
+      "case_id": "C056",
+      "final_label": "Missing",
+      "original_votes": {
+        "REVIEWER A": "Exact",
+        "REVIEWER B": "Missing"
+      },
+      "decided_by": "Designated project adjudicator (REVIEWER D)",
+      "rationale_recorded": false
+    }
+  ]
+}

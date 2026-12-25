@@ -1,0 +1,6 @@
+{
+  "title": "Fix Trainer checkpoint global-step restoration on Windows",
+  "description": "Use os.sep instead of a hard-coded slash when parsing the checkpoint step. Add local training regression coverage for POSIX and Windows separators, trailing separators, correct skipped batches, and non-checkpoint paths.",
+  "tests": "python -m pytest -q tests/test_trainer_checkpoint.py: 1 passed (eight subcases). Confirmed the regression test fails with the original implementation. git diff --check passed.",
+  "limitations": "Existing tests/test_trainer.py could not collect because optional dependency nlp is unavailable. Windows paths were simulated by patching os.sep; no native Windows runtime was available."
+}

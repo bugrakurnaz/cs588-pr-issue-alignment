@@ -1,0 +1,18 @@
+{
+  "issue_title": "BART summarization, tokenizer not working",
+  "issue_body": "@patil-suraj \r\nWhen I am running pytorch/summarization, the logs are as below:\r\n```\r\nAdding AddedToken(content='<s>', single_word=False, lstrip=False, rstrip=False, normalized=True) to the vocabulary\r\nAdding AddedToken(content='</s>', single_word=False, lstrip=False, rstrip=False, normalized=True) to the vocabulary\r\nAdding AddedToken(content='<pad>', single_word=False, lstrip=False, rstrip=False, normalized=True) to the vocabulary\r\nAdding AddedToken(content='<mask>', single_word=False, lstrip=True, rstrip=False, normalized=True) to the vocabulary\r\nSpecial tokens have been added in the vocabulary, make sure the associated word embeddings are fine-tuned or trained.\r\nhttps://huggingface.co/facebook/bart-large-cnn/resolve/main/pytorch_model.bin not found in cache or force_download set to True, downloading to /home/sdiaoaa/.cache/huggingface/transformers/tmpama_iuh8\r\n```\r\nBut the embedding did not fit for the added tokens.\r\nThe embedding is still [50264] but the token_ides ranges from [0, 50269]",
+  "pre_pr_comments": [
+    {
+      "created_at": "2021-04-30T05:54:20Z",
+      "body": "Did you resize the embeddings after adding the new tokens ? To resize the embedding \r\n```python3\r\nmodel.resize_token_embeddings(len(tokenizer))\r\n```"
+    },
+    {
+      "created_at": "2021-04-30T09:47:13Z",
+      "body": "> Did you resize the embeddings after adding the new tokens ? To resize the embedding\r\n> \r\n> ```python\r\n> model.resize_token_embeddings(len(tokenizer))\r\n> ```\r\n\r\nThanks so much for your reply!\r\nThe issue has been solved by adding that line.\r\nJust curious, is it a common practice to add 'resize_token_emb' function?  because previously, I have not seen this happens and was wondering why it is not included in the official run_summarization code.\r\n\r\nThanks!"
+    },
+    {
+      "created_at": "2021-04-30T09:58:39Z",
+      "body": "Yes, the embeddings need to be resized after adding new tokens.\r\n\r\nAnd yes, you are right, the embedding should be resized in the example."
+    }
+  ]
+}

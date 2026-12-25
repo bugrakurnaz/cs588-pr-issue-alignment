@@ -1,0 +1,13 @@
+{
+  "reviewers": {
+    "A": 30,
+    "B": 30,
+    "C": 30,
+    "D": 30
+  },
+  "votes": 120,
+  "initial_agreements": 47,
+  "adjudicated_disagreements": 13,
+  "unresolved": 0,
+  "human_label_source": "Original study workbook: PR Issue Pairs / J: Final Label"
+}

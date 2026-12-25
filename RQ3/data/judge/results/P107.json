@@ -1,0 +1,29 @@
+{
+  "packet_id": "P107",
+  "status": "labeled",
+  "assessment": {
+    "packet_id": "P107",
+    "assessable": true,
+    "label": "Missing",
+    "missing": true,
+    "tangling": false,
+    "evidence": [
+      "Issue requires both the PyTorch and TensorFlow outputs to show applied padding/truncation and include all three sentences.",
+      "PyTorch hunk fixes the `batch` -> `batch_sentences` variable and replaces the output with 3-row, 15-column padded tensors, matching the earlier truncation section output.",
+      "TensorFlow hunk updates the array values to 3 rows x 15 columns, but leaves the header shapes as `shape=(2, 9)` for input_ids, token_type_ids and attention_mask. These are now inconsistent with the 3x15 data (should be shape=(3, 15)), so the TF example output is still wrong.",
+      "No unrelated changes: all edits are confined to the Build tensors section of docs/source/en/preprocessing.mdx."
+    ],
+    "limitations": [
+      "Judged only from the supplied excerpt and diff; tokenizer output not executed."
+    ]
+  },
+  "attempt": "attempts/P107/20261221-231907",
+  "recorded_at": "2026-12-21T20:19:10.973461+00:00",
+  "parsing": {
+    "policy": "last complete assessment JSON within the same single response",
+    "complete_assessment_objects": 1,
+    "selected_start": 0,
+    "selected_end": 887,
+    "raw_response_preserved": true
+  }
+}

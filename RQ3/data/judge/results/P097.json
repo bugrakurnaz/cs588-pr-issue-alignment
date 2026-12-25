@@ -1,0 +1,30 @@
+{
+  "packet_id": "P097",
+  "status": "labeled",
+  "assessment": {
+    "packet_id": "P097",
+    "assessable": true,
+    "label": "Exact",
+    "missing": false,
+    "tangling": false,
+    "evidence": [
+      "Issue: the saved model config lacks proper id2label/label2id from the dataset's ner_tags. The patch changes run_ner.py so that the final config assignment is model.config.label2id = {l: i for i, l in enumerate(label_list)} and id2label likewise. These use the actual label names, which fixes the issue.",
+      "In the old code, ClassLabel datasets had label_keys = range(n), so the config received integer keys. The patch sets label_to_id = {i: i ...} for int labels and keeps label_list as names for the config, which addresses the root cause.",
+      "When the model already has labels, the patch reorders label_list to match the model's id2label and recomputes label_to_id. This keeps the label ids used in preprocessing consistent with the model, and this is the 'works in all settings' complexity the maintainer mentioned.",
+      "The same fix is mirrored in run_ner_no_trainer.py. It has identical buggy logic and the same symptom, so this is a closely related change, not an unrelated one.",
+      "The patch removes the label_keys variable and the old else branch, which was necessary refactoring. It adds no unrelated changes such as version bumps; the issue's rough patch included a check_min_version change that the candidate does not carry over."
+    ],
+    "limitations": [
+      "Runtime behavior was not verified. A subtle case may exist: when labels_are_int and the model has labels, label_to_id maps dataset index to model id, while b_to_i_label is computed after label_list is reordered, so the indexing could be inconsistent."
+    ]
+  },
+  "attempt": "attempts/P097/20261221-231757",
+  "recorded_at": "2026-12-21T20:18:03.421251+00:00",
+  "parsing": {
+    "policy": "last complete assessment JSON within the same single response",
+    "complete_assessment_objects": 1,
+    "selected_start": 0,
+    "selected_end": 1603,
+    "raw_response_preserved": true
+  }
+}

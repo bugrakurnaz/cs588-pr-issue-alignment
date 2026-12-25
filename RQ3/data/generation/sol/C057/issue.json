@@ -1,0 +1,74 @@
+{
+  "issue_title": "[Wav2Vec2] Improve SpecAugment function by converting numpy based function to pytorch based function",
+  "issue_body": "# 🚀 Feature request\r\n\r\nAs can be seen here: https://github.com/huggingface/transformers/blob/11655fafdd42eb56ad94e09ecd84d4dc2d1041ae/src/transformers/models/wav2vec2/modeling_wav2vec2.py#L47,\r\n\r\nthe function `_compute_mask_indices` (responsible for spec augment) of Wav2Vec2 is written in numpy which means that the function is not GPU compatible. \r\nThe function could simply be rewritten in PyTorch, which should make training on GPU faster.\r\n\r\nThis \"Good First Issue\" is about converting `_compute_mask_indices` to PyTorch while keeping the same functionality. \r\n\r\n## Your contribution\r\n\r\nI'm happy to guide the contributor through the PR!\r\n",
+  "pre_pr_comments": [
+    {
+      "created_at": "2021-03-01T16:30:57Z",
+      "body": "@patrickvonplaten  You mean it function definition will become def _compute_mask_indices(\r\n    shape: Tuple[int, int],\r\n    mask_prob: float,\r\n    mask_length: int,\r\n    attention_mask: Optional[torch.Tensor] = None,\r\n    min_masks: int = 0,\r\n) -> torch.tensor:\r\n\r\n?? Of course internal working also needs to be changed according. Just trying to learn what need to be done"
+    },
+    {
+      "created_at": "2021-03-01T16:34:12Z",
+      "body": "essentially all `np....` operations should be replaced by `torch....` operations :-) "
+    },
+    {
+      "created_at": "2021-03-01T17:07:44Z",
+      "body": "```\r\ndef _compute_mask_indices(\r\n    shape: Tuple[int, int],\r\n    mask_prob: float,\r\n    mask_length: int,\r\n    attention_mask: Optional[torch.Tensor] = None,\r\n    min_masks: int = 0,\r\n) -> torch.tensor:\r\n\r\nbsz, all_sz = shape\r\n#mask = np.full((bsz, all_sz), False)\r\nmask = torch.Tensor(bsz, all_sz).fill_(False)\r\n\r\nall_num_mask = int(\r\n        # add a random number for probabilistic rounding\r\n        mask_prob * all_sz / float(mask_length)\r\n        + torch.rand()\r\n    )\r\nall_num_mask = max(min_masks, all_num_mask)\r\n\r\n    mask_idcs = []\r\n    padding_mask = attention_mask.ne(1) if attention_mask is not None else None\r\n\r\n    for i in range(bsz):\r\n            if padding_mask is not None:\r\n                sz = all_sz - padding_mask[i].long().sum().item()\r\n                num_mask = int(\r\n                    # add a random number for probabilistic rounding\r\n                    mask_prob * sz / float(mask_length)\r\n                    + torch.rand()\r\n                )\r\n                num_mask = max(min_masks, num_mask)\r\n            else:\r\n                sz = all_sz\r\n                num_mask = all_num_mask\r\n\r\n            lengths = torch.Tensor(num_mask).fill_(mask_length)\r\n\r\n            if sum(lengths) == 0:\r\n                lengths[0] = min(mask_length, sz - 1)\r\n\r\n            min_len = min(lengths)\r\n            if sz - min_len <= num_mask:\r\n                min_len = sz - num_mask - 1\r\n\r\n            #mask_idc = np.random.choice(sz - min_len, num_mask, replace=False)\r\n            mask_idc = torch.randperm(sz - min_len)[:num_mask]\r\n            #mask_idc = np.asarray([mask_idc[j] + offset for j in range(len(mask_idc)) for offset in range(lengths[j])])\r\n            mask_idc = torch.from_numpy(np.asarray([mask_idc[j] + offset for j in range(len(mask_idc)) for offset in range(lengths[j])]))\r\n            #mask_idcs.append(np.unique(mask_idc[mask_idc < sz]))\r\n            mask_idcs.append(torch.unique(mask_idc[mask_idc < sz]))\r\n\r\n        min_len = min([len(m) for m in mask_idcs])\r\n        for i, mask_idc in enumerate(mask_idcs):\r\n            if len(mask_idc) > min_len:\r\n                #mask_idc = np.random.choice(mask_idc, min_len, replace=False)\r\n                mask_idc = torch.randperm(mask_idc)[:min_len]\r\n            mask[i, mask_idc] = True\r\n\r\n        return mask\r\n\r\n```"
+    },
+    {
+      "created_at": "2021-03-01T17:08:06Z",
+      "body": "Can you guide me if I am doing anything wrong above ? "
+    },
+    {
+      "created_at": "2021-03-01T17:10:45Z",
+      "body": "This looks nice already - do you want to open a PR for this? \r\n\r\nIt would be ideal to replace the `for ....` loops with pure PyTorch vector operations as well"
+    },
+    {
+      "created_at": "2021-03-01T17:18:29Z",
+      "body": "yes sure. Let me try. I will send PR tomorrow. Bit late to work on it for now."
+    },
+    {
+      "created_at": "2021-03-03T06:14:06Z",
+      "body": "@patrickvonplaten  Can you please help pass all checks. I have ran \"make style\", \"make fixup\" and did respective changes. But make quality is failing on master itself. Do you  have any suggestion for code improvement ? "
+    },
+    {
+      "created_at": "2021-03-03T17:30:12Z",
+      "body": "@patrickvonplaten \r\nHello. I am Master 1student in japan.\r\nI want to fine tuning with local small data.\r\nShould I fix this your code???\r\nhttps://github.com/huggingface/transformers/blob/master/examples/research_projects/wav2vec2/run_asr.py\r\n\r\nSorry for low level question.\r\n\r\np.s.　Is it okay to ask such a question here?"
+    },
+    {
+      "created_at": "2021-03-09T20:52:09Z",
+      "body": "> @patrickvonplaten\r\n> Hello. I am Master 1student in japan.\r\n> I want to fine tuning with local small data.\r\n> Should I fix this your code???\r\n> https://github.com/huggingface/transformers/blob/master/examples/research_projects/wav2vec2/run_asr.py\r\n> \r\n> Sorry for low level question.\r\n> \r\n> p.s.　Is it okay to ask such a question here?\r\n\r\nI'll open-source an explicit notebook on how to fine-tune Wav2Vec2 in a ~1,2 weeks under the hugging face blog. If you haven't seen it by then, please ping me here again."
+    },
+    {
+      "created_at": "2021-03-27T20:20:41Z",
+      "body": "Hi @patrickvonplaten. I'd like to contribute to this issue. Is it still open?"
+    },
+    {
+      "created_at": "2021-03-28T13:21:41Z",
+      "body": "Hey @amalad,\r\n\r\nYes the PR is still open since the other PR mentioned here seems to be stuck - feel free to open a new one :-)"
+    },
+    {
+      "created_at": "2021-03-30T06:33:38Z",
+      "body": "Since Pytorch has no equivalent function to `np.random.choice`, there're only workarounds. Some [discussions](https://github.com/pytorch/pytorch/issues/16897) about this issue.\r\n\r\nAnyway here's my take.\r\n\r\n```python3\r\nimport torch\r\nfrom typing import Optional, Tuple\r\nimport random\r\n\r\ndef _compute_specaugment_mask_indices(\r\n    shape: Tuple[int, int],\r\n    mask_prob: float,\r\n    mask_length: int,\r\n    attention_mask: Optional[torch.Tensor] = None,\r\n    min_masks: int = 0,\r\n) -> torch.Tensor:\r\n    \"\"\"\r\n    Computes random mask spans for a given shape\r\n\r\n    Args:\r\n        shape: the the shape for which to compute masks.\r\n            should be of size 2 where first element is batch size and 2nd is timesteps\r\n        attention_mask: optional padding mask of the same size as shape, which will prevent masking padded elements\r\n        mask_prob: probability for each token to be chosen as start of the span to be masked. this will be multiplied by\r\n            number of timesteps divided by length of mask span to mask approximately this percentage of all elements.\r\n            however due to overlaps, the actual number will be smaller (unless no_overlap is True)\r\n        mask_length: size of the mask\r\n        min_masks: minimum number of masked spans\r\n\r\n    Adapted from `fairseq's data_utils.py\r\n    <https://github.com/pytorch/fairseq/blob/e0788f7007a8473a76db573985031f3c94201e79/fairseq/data/data_utils.py#L376>`__.\r\n    \"\"\"\r\n    bsz, all_sz = shape\r\n    mask = torch.full((bsz, all_sz), False)\r\n\r\n    all_num_mask = int(\r\n        # add a random number for probabilistic rounding\r\n        mask_prob * all_sz / float(mask_length)\r\n        + random.random()\r\n    )\r\n\r\n    all_num_mask = max(min_masks, all_num_mask)\r\n    if all_num_mask == 0:\r\n        return mask\r\n\r\n    mask_idcs = []\r\n    padding_mask = attention_mask.ne(1) if attention_mask is not None else None\r\n\r\n    for i in range(bsz):\r\n        if padding_mask is not None:\r\n            sz = all_sz - padding_mask[i].long().sum().item()\r\n            num_mask = int(\r\n                # add a random number for probabilistic rounding\r\n                mask_prob * sz / float(mask_length)\r\n                + random.random()\r\n            )\r\n            num_mask = max(min_masks, num_mask)\r\n        else:\r\n            sz = all_sz\r\n            num_mask = all_num_mask\r\n\r\n        lengths = torch.full([num_mask], mask_length)\r\n\r\n        if sum(lengths) == 0:\r\n            lengths[0] = min(mask_length, sz - 1)\r\n\r\n        min_len = int(min(lengths)) if not lengths.nelement() == 0 else 0\r\n        if sz - min_len <= num_mask:\r\n            min_len = sz - num_mask - 1\r\n\r\n        #mask_idc = torch.randint(sz - min_len, [num_mask]) # TODO: should sample w/o replacement\r\n        mask_idc = random.sample(range(sz - min_len), num_mask)\r\n        mask_idc = torch.Tensor([mask_idc[j] + offset for j in range(num_mask) for offset in range(lengths[j])])\r\n        mask_idcs.append(torch.unique(mask_idc[mask_idc < sz]))\r\n\r\n    min_len = min([len(m) for m in mask_idcs])\r\n    for i, mask_idc in enumerate(mask_idcs):\r\n        if len(mask_idc) > min_len:\r\n            mask_idc = mask_idc.gather(dim=0, index=torch.multinomial(mask_idc, min_len, replacement=False))\r\n        mask[i, mask_idc.long()] = True\r\n\r\n    return mask\r\n```"
+    },
+    {
+      "created_at": "2021-04-14T11:59:34Z",
+      "body": "Hey @chutaklee, \r\n\r\nThis looks nice! Could you maybe open a PR for it and measure the speed improvement when training on a GPU? :-)"
+    },
+    {
+      "created_at": "2021-04-28T18:26:03Z",
+      "body": "Hi, @patrickvonplaten can I still work on this issue? or Is @chutaklee working on it? Actually, I have been working with fairseq's wav2vec and would like to give this issue a go."
+    },
+    {
+      "created_at": "2021-04-29T04:21:39Z",
+      "body": "@01-vyom Hi Vyom, I'm stuck at vectorizing the mask generation. So feel free to try it."
+    },
+    {
+      "created_at": "2021-04-30T22:16:04Z",
+      "body": "Feel free to give it a go @01-vyom  :-)"
+    },
+    {
+      "created_at": "2021-05-03T16:50:54Z",
+      "body": "@patrickvonplaten Made a PR."
+    }
+  ]
+}

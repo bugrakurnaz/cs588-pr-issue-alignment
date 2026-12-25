@@ -1,0 +1,37 @@
+{
+  "container": null,
+  "volume": null,
+  "dependency_volume": "cs588-v2-deps-9f869ad7a476573e",
+  "image": "sha256:0954eb3d9712909cca07991adaec51b54879366f0a174e19f8d8e3d343b94390",
+  "writable": true,
+  "case_id": "pair-121-pr-21198-issue-21179",
+  "source": "${ORIGINAL_PROJECT_ROOT}/agent-environment/cache/campaign-v2-snapshots/1d33f55cb837549e7a7a500cab49032a5f8bbc17",
+  "snapshot": {
+    "base_sha": "1d33f55cb837549e7a7a500cab49032a5f8bbc17",
+    "archive_url": "https://codeload.github.com/huggingface/transformers/tar.gz/1d33f55cb837549e7a7a500cab49032a5f8bbc17",
+    "archive_sha256": "062e6c264dcd451781b8959fee1339b59169aba9604682bf58392f197bd01497",
+    "starting_commit": "66cce31f5e33555cd8c61c4808e0bad49a133724",
+    "starting_tree": "4d221c29397c99af3f9a4572a69a3efba82c621f",
+    "file_count": 2905,
+    "uncompressed_bytes": 52272118,
+    "original_git_history_included": false,
+    "remotes": []
+  },
+  "profile": {
+    "key": "9f869ad7a476573e",
+    "image_id": "sha256:0954eb3d9712909cca07991adaec51b54879366f0a174e19f8d8e3d343b94390",
+    "volume": "cs588-v2-deps-9f869ad7a476573e",
+    "tokenizers": "0.13.3",
+    "packages": [
+      "tokenizers==0.13.3"
+    ],
+    "tokenizer_constraint_undeclared": false,
+    "installation_log": "Collecting tokenizers==0.13.3\n  Downloading tokenizers-0.13.3-cp38-cp38-manylinux_2_17_x86_64.manylinux2014_x86_64.whl.metadata (6.7 kB)\nDownloading tokenizers-0.13.3-cp38-cp38-manylinux_2_17_x86_64.manylinux2014_x86_64.whl (7.8 MB)\n   ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 7.8/7.8 MB 6.5 MB/s eta 0:00:00\nInstalling collected packages: tokenizers\nSuccessfully installed tokenizers-0.13.3\nWARNING: Running pip as the 'root' user can result in broken permissions and conflicting behaviour with the system package manager, possibly rendering your system unusable.It is recommended to use a virtual environment instead: https://pip.pypa.io/warnings/venv. Use the --root-user-action option if you know what you are doing and want to suppress this warning.\n\n[notice] A new release of pip is available: 24.3.1 -> 25.0.1\n[notice] To update, run: pip install --upgrade pip\n",
+    "selection_policy": "Highest compatible pinned tokenizer candidate; release-family Hub, Accelerate and Datasets compatibility stack when its Hub satisfies source constraints; no Transformers distribution installed."
+  },
+  "commands": 1,
+  "started_at": 1797665647.864875,
+  "status": "agent_ended_without_finish",
+  "requested_model": "gpt-oss:20b",
+  "cleaned_up_at": 1797665690.4913971
+}

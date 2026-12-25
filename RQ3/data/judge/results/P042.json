@@ -1,0 +1,24 @@
+{
+  "packet_id": "P042",
+  "status": "labeled",
+  "assessment": {
+    "packet_id": "P042",
+    "assessable": true,
+    "label": "Tangling",
+    "missing": false,
+    "tangling": true,
+    "evidence": [
+      "Issue requests restoring Mask2Former inference speed lost when einsum was replaced by a per-channel Python loop (PRs #25297/#25741). The maintainer comment mentions re-enabling einsum as an option.",
+      "modeling_mask2former.py Mask2FormerMaskPredictor.forward: einsum('bqc, bchw -> bqhw') is restored for the non-tracing path, and the loop is kept only when tracing on torch < 2.1. This addresses the slowdown directly and preserves the tracing fix.",
+      "modeling_maskformer.py get_logits: the same loop-to-einsum change, with both the auxiliary-loss and non-auxiliary branches. MaskFormer is not named in the issue. The slow loop was introduced by the same PRs, so this is a plausible sibling fix, but it is outside the stated Mask2Former scope and counts as an unrelated addition.",
+      "The Mask2Former change is complete and covers the whole reported requirement, so nothing requested is left unaddressed."
+    ],
+    "limitations": [
+      "Whether the is_torch_greater_or_equal_than_2_1 symbol exists in pytorch_utils is not verifiable from the supplied context.",
+      "Whether the MaskFormer change is regarded as in scope is a judgement call. I treated it as outside the issue, which concerns only Mask2Former.",
+      "No performance measurements are available."
+    ]
+  },
+  "attempt": "attempts/P042/20261221-222721",
+  "recorded_at": "2026-12-21T19:27:26.170444+00:00"
+}

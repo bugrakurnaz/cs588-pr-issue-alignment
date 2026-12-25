@@ -1,0 +1,31 @@
+{
+  "case_id": "pair-040-pr-2955-issue-2940",
+  "dataset_index": 40,
+  "pr_id": 2955,
+  "issue_id": 2940,
+  "repository": "huggingface/transformers",
+  "metadata_status": "ready",
+  "development_candidate": false,
+  "base_commit": "3e98f27e4a9bb0ac3d0fe24b94d30da42cdae8a7",
+  "base_commit_date": "2020-02-21T08:54:41.000-05:00",
+  "pr_opened_at": "2020-02-21T21:01:01Z",
+  "issue_created_at": "2020-02-20T22:53:34Z",
+  "eligible_for_generation": true,
+  "eligibility_reason": "ready",
+  "temporal_flags": {
+    "base_after_pr_open": false,
+    "archived_issue_body_asof_unverified": true,
+    "pre_pr_discussion_incomplete": false,
+    "excluded_later_edited_comments": [],
+    "archived_issue_body_references_human_pr": false
+  },
+  "agent_input": {
+    "issue_title": "BERT model breaks during FP16 Apex training on the latest update (2.5.0) - due to gelu function",
+    "issue_body": "# 🐛 Bug\r\n\r\nBERT breaks during FP16 training due to the gelu function.\r\n\r\n```\r\nFile \"/home/user/miniconda/envs/py36/lib/python3.6/site-packages/transformers/modeling_bert.py\", line 407, in forward\r\n\r\nhidden_states, attention_mask, head_mask[i], encoder_hidden_states, encoder_attention_mask\r\n\r\nFile \"/home/user/miniconda/envs/py36/lib/python3.6/site-packages/torch/nn/modules/module.py\", line 547, in __call__\r\n\r\nresult = self.forward(*input, **kwargs)\r\n\r\nFile \"/home/user/miniconda/envs/py36/lib/python3.6/site-packages/transformers/modeling_bert.py\", line 379, in forward\r\n\r\nintermediate_output = self.intermediate(attention_output)\r\n\r\nFile \"/home/user/miniconda/envs/py36/lib/python3.6/site-packages/torch/nn/modules/module.py\", line 547, in __call__\r\n\r\nresult = self.forward(*input, **kwargs)\r\n\r\nFile \"/home/user/miniconda/envs/py36/lib/python3.6/site-packages/transformers/modeling_bert.py\", line 332, in forward\r\n\r\nhidden_states = self.intermediate_act_fn(hidden_states)\r\n\r\nFile \"/home/user/miniconda/envs/py36/lib/python3.6/site-packages/torch/nn/functional.py\", line 1125, in gelu\r\n\r\nreturn torch._C._nn.gelu(input)\r\n\r\nRuntimeError: \"GeluCUDAKernelImpl\" not implemented for 'Half'\r\n```\r\n\r\n## Information\r\n\r\nThe reason this is happening is because in `modeling_bert.py`, in 2.4.1 we had:\r\n```\r\ndef gelu(x):\r\n    \"\"\" Original Implementation of the gelu activation function in Google Bert repo when initially created.\r\n        For information: OpenAI GPT's gelu is slightly different (and gives slightly different results):\r\n        0.5 * x * (1 + torch.tanh(math.sqrt(2 / math.pi) * (x + 0.044715 * torch.pow(x, 3))))\r\n        Also see https://arxiv.org/abs/1606.08415\r\n    \"\"\"\r\n    return x * 0.5 * (1.0 + torch.erf(x / math.sqrt(2.0)))\r\n\r\n...\r\n\r\nACT2FN = {\"gelu\": gelu, \"relu\": torch.nn.functional.relu, \"swish\": swish, \"gelu_new\": gelu_new, \"mish\": mish}\r\n```\r\nwhereas in 2.5.0 we have:\r\n```\r\nACT2FN = {\"gelu\": gelu, \"relu\": torch.nn.functional.relu, \"swish\": swish, \"gelu_new\": gelu_new, \"mish\": mish}\r\n```\r\nwhere `gelu` now comes from `activations.py` as:\r\n`gelu = getattr(F, \"gelu\", _gelu_python)` on line 21.\r\n\r\n\r\n## Environment info\r\n<!-- You can run the command `python transformers-cli env` and copy-and-paste its output below.\r\n     Don't forget to fill out the missing fields in that output! -->\r\n     \r\n- `transformers` version:\r\n- Platform: Linux\r\n- Python version: 3.6\r\n- PyTorch version (GPU?): 1.2.0 CUDA 10.0\r\n- Tensorflow version (GPU?): 2.5.0\r\n- Using GPU in script?: V100\r\n- Using distributed or parallel set-up in script?: No, but using Apex FP16 training\r\n",
+    "pre_pr_comments": []
+  },
+  "source_urls": {
+    "pull": "https://github.com/huggingface/transformers/pull/2955",
+    "issue": "https://github.com/huggingface/transformers/issues/2940"
+  }
+}

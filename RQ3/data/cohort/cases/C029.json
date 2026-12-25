@@ -1,0 +1,52 @@
+{
+  "case_id": "pair-111-pr-3776-issue-3564",
+  "dataset_index": 111,
+  "pr_id": 3776,
+  "issue_id": 3564,
+  "repository": "huggingface/transformers",
+  "metadata_status": "ready",
+  "development_candidate": false,
+  "base_commit": "eaabaaf750613e00fdece7245ef04ca3d1a775a9",
+  "base_commit_date": "2020-03-24T17:56:40.000-04:00",
+  "pr_opened_at": "2020-04-13T18:04:54Z",
+  "issue_created_at": "2020-04-01T05:30:09Z",
+  "eligible_for_generation": true,
+  "eligibility_reason": "ready",
+  "temporal_flags": {
+    "base_after_pr_open": false,
+    "archived_issue_body_asof_unverified": true,
+    "pre_pr_discussion_incomplete": false,
+    "excluded_later_edited_comments": [],
+    "archived_issue_body_references_human_pr": false
+  },
+  "agent_input": {
+    "issue_title": "Tokenizers: setting bos_token_id = 0 and adding language_pair_codes",
+    "issue_body": "I am unable to set bos_token_id=0 for a new SentencePiece tokenizer (MBART).\r\nHere is what I'm doing?\r\n\r\n```bash\r\nwget https://s3.amazonaws.com/models.huggingface.co/bert/facebook/mbart-large-en-ro/sentence.bpe.model\r\n```\r\n\r\n```python\r\nfrom transformers import T5Tokenizer\r\nvocab_file = 'sentence.bpe.model'\r\nt2 = T5Tokenizer(vocab_file, bos_token='<s>', bos_token_id=0)\r\nt2.bos_token_id # => 1\r\n```\r\n\r\nThe following also returns 1\r\n```python\r\nt2 = T5Tokenizer(vocab_file, bos_token='<s>', bos_token_id=0,\r\n                 additional_special_tokens=['<s>'])\r\nt2.bos_token_id\r\n```\r\n\r\nHelp much appreciated!",
+    "pre_pr_comments": [
+      {
+        "created_at": "2020-04-01T08:00:14Z",
+        "body": "You can't set the ids, they are set automatically from the sentence piece model.\r\nBut (1) why are you using the T5Tokenizer for a Bart checkpoint and (2) why do you want to tweak the id?"
+      },
+      {
+        "created_at": "2020-04-01T18:16:16Z",
+        "body": "(1) I used the `T5Tokenizer` in order to make a runnable example that did not require checking out my `mbart` branch.\r\n\r\n(2) Fairseq's MBART logic is split into two stages:\r\n- use `spm_encode --model sentence.bpe.model` to preprocess. (this is like encode_as_pieces in python).\r\n- use a `vocab.json` style lookup to convert each token to an ID.\r\n\r\nI'm trying to do that in one step, using `sp_model.encode_as_ids`, but my ids are off by 1, because the special tokens (sp_model.bos_token, etc) are different than fairseq's dictionary object:\r\n\r\n\r\n![image](https://user-images.githubusercontent.com/6045025/78171826-0bde0b00-7423-11ea-80ee-8e8d84890f71.png)\r\n\r\nSo I need to either manipulate the sp_model, retrain it with correct control codes, or try a different approach.\r\n\r\n"
+      },
+      {
+        "created_at": "2020-04-01T18:41:46Z",
+        "body": "Yes you can check how we do these token index offset stuff (it’s specific to fairseq + sentencepiece) in Camembert and XLMRoberta tokenizers."
+      },
+      {
+        "created_at": "2020-04-01T19:58:15Z",
+        "body": "Extremely helpful! Mbart also adds a language code like en_XX and ro_RO to the end of the source and target sentences. So the sentences are like `[tokens]+[<eos>, <language_id>]`\r\n\r\nDo we have any tokenizers that do that? "
+      },
+      {
+        "created_at": "2020-04-03T05:29:44Z",
+        "body": "can't find an easy way to generate examples like\r\n```python\r\ninput_ids = [src_tokens]+[<eos>, <src_language_id>]\r\ndecoder_input_ids = [tgt_tokens]+[<eos>, <tgt_language_id>]\r\n```\r\nwhere the special tokens depend on the language.\r\n\r\nMy best idea is to add a method \r\n```python\r\ndef prepare_language_pair_batch(self, source_sentences, source_lang, target_sentences=None,  target_lang=None):\r\n\t# encode source sentence\r\n\t# if target_sentence is None ignore it else process it\r\n    return {input_ids=encoded_source_ids, attention_mask=attention_mask, decoder_input_ids=processed_target}\r\n```\r\n(Could also overwrite `prepare_inputs_for_model` and add arguments.)\r\n\r\n\r\nTwo other ideas that don't quite work:\r\n- Try to stuff the language codes into the string as text in `prepare_text_for_tokenization`. The problem is this would go before EOS.\r\n- Try to do the magic in `build_inputs_with_special_tokens`. the problem is that you still can't use `prepare_for_model` because it doesn't pass kwargs to  `build_inputs_with_special_tokens`.\r\n\r\nWe could also instantiate two tokenizers with different special tokens, but that feels wasteful.\r\n\r\n@LysandreJik @patrickvonplaten "
+      }
+    ]
+  },
+  "source_urls": {
+    "pull": "https://github.com/huggingface/transformers/pull/3776",
+    "issue": "https://github.com/huggingface/transformers/issues/3564"
+  }
+}

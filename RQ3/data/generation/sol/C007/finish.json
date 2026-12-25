@@ -1,0 +1,6 @@
+{
+  "title": "Resize model embeddings in the summarization example",
+  "description": "Call model.resize_token_embeddings(len(tokenizer)) immediately after loading the model in run_summarization.py so added tokenizer tokens have corresponding embeddings. This matches the existing no-Trainer example.",
+  "tests": "git diff --check passed. python -m pytest -q /tmp/test_summarization_resize.py: 2 passed. Temporary offline tests executed the example's model-initialization block using a tiny local BART checkpoint, with unchanged vocabulary and five added tokens; verified embedding/output dimensions and a finite forward-pass loss.",
+  "limitations": "Full summarization training was not run. Validation used local fixtures without downloading weights or datasets; the temporary test is not included in the repository."
+}

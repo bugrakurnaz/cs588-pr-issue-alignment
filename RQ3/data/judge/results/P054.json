@@ -1,0 +1,24 @@
+{
+  "packet_id": "P054",
+  "status": "labeled",
+  "assessment": {
+    "packet_id": "P054",
+    "assessable": true,
+    "label": "Tangling",
+    "missing": false,
+    "tangling": true,
+    "evidence": [
+      "Issue asks to fix RESOURCE_EXHAUSTED for large datasets in the Flax LM examples (clm, mlm, t5_mlm) by avoiding per-batch device arrays from the np.split of sample ids; maintainers/author agreed to patch run_{clm,mlm,t5_mlm}_flax.py.",
+      "run_mlm_flax.py and run_t5_mlm_flax.py: generate_batch_splits now uses np.asarray + reshape on host, producing views instead of thousands of split device arrays; this directly addresses the cause. The eval jnp.arange calls were replaced with np.arange so eval indices stay on host too (in-scope).",
+      "run_clm_flax.py data_loader: the permutation is converted to a host np array and np.arange replaces jnp.arange, so per-batch indexing no longer creates device arrays. This covers the clm script mentioned in the discussion.",
+      "Training loops remain compatible: batch_idx rows are numpy arrays and int(idx) works. The train sample permutation in run_mlm_flax.py is still jax.random.permutation, but generate_batch_splits converts it to host via np.asarray.",
+      "New tests/test_flax_lm_batching.py adds a regression test file that extracts functions via AST parsing and exec. The tests are supporting, but the ast/exec loading scaffolding in a new top-level test file is not requested by the issue and is extra, unrelated-ish baggage, making the change somewhat tangled."
+    ],
+    "limitations": [
+      "Runtime behavior on TPU/large datasets was not verified.",
+      "Whether the new test file counts as unrelated vs. supporting is a judgment call; the extraction harness is atypical for the repo."
+    ]
+  },
+  "attempt": "attempts/P054/20261221-222841",
+  "recorded_at": "2026-12-21T19:28:47.097758+00:00"
+}

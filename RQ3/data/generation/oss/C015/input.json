@@ -1,0 +1,14 @@
+{
+  "agent_input": {
+    "issue_title": "Small Typo in Docs GenerationMixin for use_cache parameter",
+    "issue_body": "### System Info\n\nIn the text_generation docs (https://huggingface.co/docs/transformers/main_classes/text_generation), `use_cache` does not show up as its own line in the list of parameters.\r\n\r\n<img width=\"973\" alt=\"Screen Shot 2022-09-16 at 6 09 30 PM\" src=\"https://user-images.githubusercontent.com/565363/190812185-35c6eb4d-fbbf-4d17-ad86-6c1d2083c0e0.png\">\r\n\r\nI think this is a small typo due to an extra `:` in the code. Happy to fix.\n\n### Who can help?\n\n@LysandreJik \n\n### Information\n\n- [ ] The official example scripts\n- [ ] My own modified scripts\n\n### Tasks\n\n- [ ] An officially supported task in the `examples` folder (such as GLUE/SQuAD, ...)\n- [ ] My own task or dataset (give details below)\n\n### Reproduction\n\nThe website link\n\n### Expected behavior\n\n`use_cache` should be on its own line",
+    "pre_pr_comments": [
+      {
+        "created_at": "2022-09-22T14:23:42Z",
+        "body": "@ankrgyl that's a good finding 👍 A PR contribution would be deeply appreciated (for TF and FLAX as well, if the typo also exists there), but I will pick it up otherwise :)"
+      }
+    ]
+  },
+  "guide": "Current directory /workspace. Source roots: src/transformers, tests, tests/models, docs, examples.\nPython 3.8, CPU PyTorch 2.2.2, pytest 7.4.4 and tokenizer 0.13.3 are installed. Other dependencies are listed by python -m pip list. PYTHONPATH prioritizes /workspace/src. Network is disabled; model weights and remote datasets are unavailable. Use small local fixtures and focused tests. Use python -m pytest for tests; inspect the historical layout before selecting paths. The apply_patch command accepts Begin Patch / Update File / Add File / Delete File patches with exact unique context. The source is writable when the task begins. The final PR description is recorded by finish, outside the repository.",
+  "input_sha256": "581fcbc6a991b007ed0cdfc2c38e535c867eada4bc762c79bada8e047951a00b"
+}

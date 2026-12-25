@@ -1,0 +1,6 @@
+{
+  "title": "Avoid ragged NumPy conversions in question-answering preprocessing",
+  "description": "Keep fast-tokenizer overflow spans and answer masks as lists until per-span tensor conversion, avoiding VisibleDeprecationWarning and newer NumPy errors for unequal-length spans. Add a fully local regression test covering padded and unpadded overflow, mask alignment, and CLS/question/context masking.",
+  "tests": "RUN_PIPELINE_TESTS=1 python -m pytest tests/pipelines/test_pipelines_question_answering.py -k 'test_preprocess_unpadded_overflow or Argument' -q --disable-warnings: 5 passed, 83 deselected. Regression test verified to fail against original source and pass with the fix. git diff --check passed.",
+  "limitations": "Full pretrained-model pipeline tests were not run because network access and remote model weights are unavailable. TensorFlow was not tested. Seven unrelated existing warnings were reported during test collection."
+}

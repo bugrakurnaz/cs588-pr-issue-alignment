@@ -1,0 +1,30 @@
+{
+  "packet_id": "P095",
+  "status": "labeled",
+  "assessment": {
+    "packet_id": "P095",
+    "assessable": true,
+    "label": "Exact",
+    "missing": false,
+    "tangling": false,
+    "evidence": [
+      "Issue: evaluation with a custom IterableDataset defining set_epoch raises AttributeError at `eval_dataset.num_examples` because PyTorch 1.9 structural isinstance reports it as an IterableDatasetShard.",
+      "trainer.py hunk: the branch now requires `isinstance(eval_dataset, IterableDatasetShard) and hasattr(eval_dataset, \"num_examples\")`, so such datasets fall through to `observed_num_examples`. This directly fixes the reported failure, and real shards (which have num_examples) still use it.",
+      "tests/test_trainer.py: the new test `test_evaluation_iterable_dataset_with_set_epoch` simulates the structural instance check, covers a custom dataset with set_epoch (with and without __len__), and also covers a real IterableDatasetShard. It exercises evaluate and predict, and it all relates to the issue.",
+      "The comment added in trainer.py explains the workaround and is not unrelated. No unrelated changes were found."
+    ],
+    "limitations": [
+      "The fix was not executed, and the test's metaclass simulation of PyTorch 1.9 behavior was not verified.",
+      "Datasets that are Sized (define __len__) still go through the iterable branch, which matches the pre-fix behavior."
+    ]
+  },
+  "attempt": "attempts/P095/20261221-231741",
+  "recorded_at": "2026-12-21T20:17:46.374105+00:00",
+  "parsing": {
+    "policy": "last complete assessment JSON within the same single response",
+    "complete_assessment_objects": 1,
+    "selected_start": 0,
+    "selected_end": 1257,
+    "raw_response_preserved": true
+  }
+}

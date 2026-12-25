@@ -1,0 +1,23 @@
+{
+  "packet_id": "P068",
+  "status": "labeled",
+  "assessment": {
+    "packet_id": "P068",
+    "assessable": true,
+    "label": "Exact",
+    "missing": false,
+    "tangling": false,
+    "evidence": [
+      "Issue: -1e9 constants at the two mask lines in modeling_tf_t5.py are too large for fp16; patch replaces both (extended_attention_mask and encoder_extended_attention_mask) with -10000.0, covering both cited locations.",
+      "The comment update in the first hunk (-1e9 -> -10000.0) and the added fp16 explanatory comment directly document the change.",
+      "The added test test_mixed_precision_attention_masks exercises mixed_float16 with 2D and 3D masks, checking finite outputs, attentions and gradients; it supports the fix and is on-topic.",
+      "The issue only suggests 'Maybe they should be made configurable?', which is optional; a finite constant resolves the problem without needing a config option."
+    ],
+    "limitations": [
+      "Runtime correctness not verified; the test was not executed.",
+      "Whether -10000.0 is the ideal value (vs. dtype-min based) is a design choice not specified by the issue."
+    ]
+  },
+  "attempt": "attempts/P068/20261221-223009",
+  "recorded_at": "2026-12-21T19:30:13.801772+00:00"
+}

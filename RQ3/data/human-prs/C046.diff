@@ -1,0 +1,13 @@
+diff --git a/src/transformers/pipelines/base.py b/src/transformers/pipelines/base.py
+index 758484107b76..f77597f8b5c3 100644
+--- a/src/transformers/pipelines/base.py
++++ b/src/transformers/pipelines/base.py
+@@ -1009,8 +1009,6 @@ def _ensure_tensor_on_device(self, inputs, device):
+         elif isinstance(inputs, tuple):
+             return tuple([self._ensure_tensor_on_device(item, device) for item in inputs])
+         elif isinstance(inputs, torch.Tensor):
+-            if device == torch.device("cpu") and inputs.dtype in {torch.float16, torch.bfloat16}:
+-                inputs = inputs.float()
+             return inputs.to(device)
+         else:
+             return inputs

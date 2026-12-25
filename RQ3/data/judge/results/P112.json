@@ -1,0 +1,30 @@
+{
+  "packet_id": "P112",
+  "status": "labeled",
+  "assessment": {
+    "packet_id": "P112",
+    "assessable": true,
+    "label": "Missing",
+    "missing": true,
+    "tangling": false,
+    "evidence": [
+      "The issue reports a Mask2Former forward-pass slowdown (~0.133s -> 0.405s/0.507s) introduced by the einsum-removal and memory-load PRs, and expects inference times to return to the earlier level.",
+      "The patch only adds tests/test_mask2former_inference.py. It makes no change to the Mask2Former modeling code (e.g., modeling_mask2former.py), so the slowdown is not fixed.",
+      "The added test is a CPU-only timing check with a loose 0.5s threshold. It is skipped on GPU, where the issue was reported, and it would not reliably detect or fix the regression.",
+      "The test is a supporting test for a fix that does not exist, and it is related to the issue, so there are no unrelated additions."
+    ],
+    "limitations": [
+      "The historical source is empty, so the modeling code could not be inspected.",
+      "The label rests on the patch containing no modeling-code change."
+    ]
+  },
+  "attempt": "attempts/P112/20261221-231943",
+  "recorded_at": "2026-12-21T20:19:47.511475+00:00",
+  "parsing": {
+    "policy": "last complete assessment JSON within the same single response",
+    "complete_assessment_objects": 1,
+    "selected_start": 0,
+    "selected_end": 947,
+    "raw_response_preserved": true
+  }
+}

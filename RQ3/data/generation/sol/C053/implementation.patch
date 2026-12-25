@@ -1,0 +1,77 @@
+diff --git a/docs/source/debugging.rst b/docs/source/debugging.rst
+index b13dc1a..bdaacce 100644
+--- a/docs/source/debugging.rst
++++ b/docs/source/debugging.rst
+@@ -39,6 +39,12 @@ If you're using :class:`~transformers.Trainer`, you just need to add:
+ to the normal command line arguments, or pass ``debug="underflow_overflow"`` when creating the
+ :class:`~transformers.TrainingArguments` object.
+ 
++.. note::
++
++   Underflow/overflow detection is not supported with multi-GPU ``nn.DataParallel`` (DP), which replicates
++   modules and their hooks. Use distributed data parallel (DDP), for example via ``torch.distributed.launch``,
++   or a single GPU instead.
++
+ If you're using your own training loop or another Trainer you can accomplish the same with:
+ 
+ .. code-block:: python
+diff --git a/src/transformers/debug_utils.py b/src/transformers/debug_utils.py
+index 4588ca5..715a733 100644
+--- a/src/transformers/debug_utils.py
++++ b/src/transformers/debug_utils.py
+@@ -30,6 +30,9 @@ class DebugUnderflowOverflow:
+     This debug class helps detect and understand where the model starts getting very large or very small, and more
+     importantly ``nan`` or ``inf`` weight and activation elements.
+ 
++    This feature is not supported with ``nn.DataParallel``, which replicates modules and their hooks.
++    Use ``nn.parallel.DistributedDataParallel`` (DDP) or a single GPU instead.
++
+     There are 2 working modes:
+ 
+     1. Underflow/overflow detection (default)
+diff --git a/src/transformers/trainer.py b/src/transformers/trainer.py
+index 2c70f1b..3a74ecf 100755
+--- a/src/transformers/trainer.py
++++ b/src/transformers/trainer.py
+@@ -1120,6 +1120,12 @@ class Trainer:
+             num_train_samples = args.max_steps * total_train_batch_size
+ 
+         if DebugOption.UNDERFLOW_OVERFLOW in self.args.debug:
++            if self.args.n_gpu > 1:
++                # DataParallel replicates modules, invalidating the debug hook's module-name lookup.
++                raise ValueError(
++                    "Currently --debug underflow_overflow is not supported under DP. Please use DDP "
++                    "(torch.distributed.launch) instead of DataParallel, or use a single GPU."
++                )
+             debug_overflow = DebugUnderflowOverflow(self.model)  # noqa
+ 
+         delay_optimizer_creation = self.sharded_ddp is not None and self.sharded_ddp != ShardedDDPOption.SIMPLE
+diff --git a/tests/test_trainer.py b/tests/test_trainer.py
+index c94b617..4f83b39 100644
+--- a/tests/test_trainer.py
++++ b/tests/test_trainer.py
+@@ -474,6 +474,24 @@ class TrainerIntegrationTest(TestCasePlus, TrainerIntegrationCommon):
+         self.n_epochs = args.num_train_epochs
+         self.batch_size = args.train_batch_size
+ 
++    def test_debug_underflow_overflow_data_parallel(self):
++        trainer = get_regression_trainer(
++            output_dir=self.get_auto_remove_tmp_dir(), debug="underflow_overflow", no_cuda=True
++        )
++        # Simulate DP on CPU so this regression test does not require multiple GPUs.
++        trainer.args._n_gpu = 2
++        with self.assertRaisesRegex(ValueError, "underflow_overflow.*DDP"):
++            trainer.train()
++        self.assertTrue(all(not module._forward_hooks for module in trainer.model.modules()))
++
++    def test_debug_underflow_overflow_single_device(self):
++        trainer = get_regression_trainer(
++            output_dir=self.get_auto_remove_tmp_dir(), debug="underflow_overflow", no_cuda=True, max_steps=1
++        )
++        trainer.train()
++        self.assertEqual(trainer.state.global_step, 1)
++        self.assertTrue(all(module._forward_hooks for module in trainer.model.modules()))
++
+     def test_trainer_works_with_dict(self):
+         # Edge case because Apex with mode O2 will change our models to return dicts. This test checks it doesn't break
+         # anything.

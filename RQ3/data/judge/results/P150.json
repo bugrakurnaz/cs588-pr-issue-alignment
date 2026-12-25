@@ -1,0 +1,30 @@
+{
+  "packet_id": "P150",
+  "status": "labeled",
+  "assessment": {
+    "packet_id": "P150",
+    "assessable": true,
+    "label": "Tangling",
+    "missing": false,
+    "tangling": true,
+    "evidence": [
+      "Issue: pickling tokenizers loses special tokens because of a bug in AddedToken in huggingface/tokenizers (maintainer comment). The fix is to bump the tokenizers dependency, which setup.py does (0.8.0-rc4 -> 0.8.1.rc1).",
+      "tests/test_tokenization_common.py adds test_pickle_added_tokens, which pickles an AddedToken and compares state; this directly covers the issue.",
+      "src/transformers/tokenization_bert.py changes the BertTokenizerFast default strip_accents=True -> None. This is a behavior change not described in the issue about pickling special tokens, so it is unrelated to the issue.",
+      "tests/test_tokenization_fast.py rewrites the expected offsets in assert_offsets_with_special_characters, enables the offset_mapping assertion, and removes the commented-out assert_empty_output_no_special_tokens TODO. These are unrelated to pickling and are not required by the issue (they only follow from the strip_accents change)."
+    ],
+    "limitations": [
+      "The dependency bump is assumed to carry the upstream AddedToken pickle fix; this cannot be verified from the supplied material.",
+      "The strip_accents change could have been a necessary adjustment for the new tokenizers version, but the issue does not say so."
+    ]
+  },
+  "attempt": "attempts/P150/20261221-232311",
+  "recorded_at": "2026-12-21T20:23:15.905376+00:00",
+  "parsing": {
+    "policy": "last complete assessment JSON within the same single response",
+    "complete_assessment_objects": 1,
+    "selected_start": 0,
+    "selected_end": 1303,
+    "raw_response_preserved": true
+  }
+}

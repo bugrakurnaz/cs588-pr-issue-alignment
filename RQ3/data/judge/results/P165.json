@@ -1,0 +1,30 @@
+{
+  "packet_id": "P165",
+  "status": "labeled",
+  "assessment": {
+    "packet_id": "P165",
+    "assessable": true,
+    "label": "Exact",
+    "missing": false,
+    "tangling": false,
+    "evidence": [
+      "Issue: passing a user GenerationConfig (without eos/pad tokens) to generate() ignores model defaults, so EOS isn't applied and generation runs on; passing kwargs works. Comment notes None in GenerationConfig is treated as 'set EOS to None'.",
+      "utils.py hunk in _prepare_generation_config: for a user-provided config, bos/eos/pad/decoder_start token ids that are None are filled from self.generation_config before applying kwargs. This directly restores the pre-4.41 behavior.",
+      "Explicit kwargs (including None) still override since update(**kwargs) runs after the fill; consistent with the issue's expectation.",
+      "Tests added in tests/generation/test_utils.py (special token defaults, generate with config inheriting EOS) and the GPT2Config import directly cover the fix; no unrelated changes."
+    ],
+    "limitations": [
+      "Runtime correctness not verified; the Mistral model was not run.",
+      "The fix covers only the four special-token fields, which matches the issue's reported symptom."
+    ]
+  },
+  "attempt": "attempts/P165/20261221-232503",
+  "recorded_at": "2026-12-21T20:25:07.443323+00:00",
+  "parsing": {
+    "policy": "last complete assessment JSON within the same single response",
+    "complete_assessment_objects": 1,
+    "selected_start": 0,
+    "selected_end": 1074,
+    "raw_response_preserved": true
+  }
+}

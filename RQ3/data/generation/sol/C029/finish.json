@@ -1,0 +1,6 @@
+{
+  "title": "Add MBART tokenizer with Fairseq IDs and language-pair batching",
+  "description": "Adds and exports MBartTokenizer, reusing SentencePiece tokenization with Fairseq special-token alignment (BOS ID 0), 25 language codes, and EOS/language suffixes. Adds translation and language-pair batch helpers with independent target padding/truncation and state restoration. Includes local-fixture regression tests and usage documentation. T5 token ID behavior remains unchanged.",
+  "tests": "Passed: Python compileall for the new tokenizer and tests; git diff --check. Inspected the local SentencePiece fixture directly. Attempted python -m pytest -q tests/test_tokenization_mbart.py: collection failed because boto3 is missing.",
+  "limitations": "Runtime regression tests remain unverified: importing transformers fails with ModuleNotFoundError: boto3. No dependencies installed or network resources accessed. Pretrained MBART checkpoint compatibility could not be exercised offline."
+}

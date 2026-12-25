@@ -1,0 +1,6 @@
+{
+  "title": "Clarify AutoTokenizer errors when SentencePiece is unavailable",
+  "description": "Replace the NoneType AttributeError with an actionable ValueError recommending SentencePiece installation when no tokenizer implementation is available. Add offline regression coverage for missing Marian tokenizers and preserve fast/slow selection and fallback behavior.",
+  "tests": "USE_TORCH=0 python -m pytest -q tests/test_tokenization_auto.py -k 'missing_sentencepiece or available_implementation_fallback or parents_and_children': 3 passed, 7 deselected. git diff --check passed.",
+  "limitations": "Default pytest invocation failed during import because the historical trainer imports SAVE_STATE_WARNING, which is absent from installed PyTorch 2.2.2. Focused tokenizer tests passed using the supported USE_TORCH=0 environment setting. Remote model loading and the full suite were not tested."
+}

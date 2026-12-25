@@ -1,0 +1,81 @@
+diff --git a/src/transformers/hf_api.py b/src/transformers/hf_api.py
+index c8a4def..3de8c85 100644
+--- a/src/transformers/hf_api.py
++++ b/src/transformers/hf_api.py
+@@ -26,6 +26,10 @@ import requests
+ 
+ ENDPOINT = "https://huggingface.co"
+ 
++# S3 only accepts up to 5 GiB in a single PUT request. Larger objects
++# require multipart uploads, which the current Hub presign API does not expose.
++S3_SINGLE_UPLOAD_LIMIT = 5 * 1024 ** 3
++
+ 
+ class S3Obj:
+     """
+@@ -151,7 +155,17 @@ class HfApi:
+         Get a presigned url, then upload file to S3.
+ 
+         Outputs: url: Read-only url for the stored file on S3.
++
++        Raises ValueError for files larger than 5 GiB, the S3 single-PUT limit.
+         """
++        if os.path.getsize(filepath) > S3_SINGLE_UPLOAD_LIMIT:
++            raise ValueError(
++                "Files larger than 5 GiB cannot be uploaded with this client: "
++                "the Hub upload API uses a single S3 PUT request. "
++                "Larger files require multipart upload support. Upload the file to "
++                "external storage (such as S3 or GCS) and ask the Hugging Face team "
++                "for help importing it instead. Do not truncate the model file."
++            )
+         urls = self.presign(token, filename=filename, organization=organization)
+         # streaming upload:
+         # https://2.python-requests.org/en/master/user/advanced/#streaming-uploads
+diff --git a/tests/test_hf_api.py b/tests/test_hf_api.py
+index a68023c..d68dba1 100644
+--- a/tests/test_hf_api.py
++++ b/tests/test_hf_api.py
+@@ -17,10 +17,11 @@
+ import os
+ import time
+ import unittest
++from unittest.mock import Mock, patch
+ 
+ import requests
+ from requests.exceptions import HTTPError
+-from transformers.hf_api import HfApi, HfFolder, ModelInfo, PresignedUrl, S3Obj
++from transformers.hf_api import HfApi, HfFolder, ModelInfo, PresignedUrl, S3Obj, S3_SINGLE_UPLOAD_LIMIT
+ 
+ 
+ USER = "__DUMMY_TRANSFORMERS_USER__"
+@@ -136,3 +137,30 @@ class HfFolderTest(unittest.TestCase):
+         # ^^ not an error, we test that the
+         # second call does not fail.
+         self.assertEqual(HfFolder.get_token(), None)
++
++
++class HfApiUploadSizeTest(unittest.TestCase):
++    def test_large_upload_fails_before_network_access(self):
++        api = HfApi()
++        with patch("transformers.hf_api.os.path.getsize", return_value=11 * 1024 ** 3), patch.object(
++            api, "presign"
++        ) as presign, patch("transformers.hf_api.requests.put") as put:
++            with self.assertRaisesRegex(ValueError, "5 GiB.*single S3 PUT"):
++                api.presign_and_upload("token", "model/pytorch_model.bin", "large-model.bin")
++            presign.assert_not_called()
++            put.assert_not_called()
++
++    def test_supported_upload_sizes(self):
++        # Mock only the reported size: no multi-gigabyte allocation is needed.
++        for size in (0, 1, S3_SINGLE_UPLOAD_LIMIT - 1, S3_SINGLE_UPLOAD_LIMIT):
++            with self.subTest(size=size):
++                api = HfApi()
++                urls = PresignedUrl(write="https://upload", access="https://model", type="text/plain")
++                with patch("transformers.hf_api.os.path.getsize", return_value=size), patch.object(
++                    api, "presign", return_value=urls
++                ) as presign, patch("transformers.hf_api.requests.put", return_value=Mock()) as put:
++                    result = api.presign_and_upload("token", "model/file.txt", FILES[0][1], "org")
++                self.assertEqual(result, urls.access)
++                presign.assert_called_once_with("token", filename="model/file.txt", organization="org")
++                self.assertEqual(put.call_args[0], (urls.write,))
++                put.return_value.raise_for_status.assert_called_once_with()

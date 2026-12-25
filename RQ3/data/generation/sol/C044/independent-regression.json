@@ -1,0 +1,20 @@
+{
+  "policy": "At most three existing test modules matched by changed source basename or changed test path; sorted lexicographically. Original baseline tests are restored before candidate checking. Network unavailable. A pass is not an alignment label.",
+  "selected_modules": [
+    "tests/trainer/test_trainer.py",
+    "tests/trainer/test_trainer_utils.py"
+  ],
+  "apply_check": {
+    "returncode": 0,
+    "output": ""
+  },
+  "baseline": {
+    "returncode": 2,
+    "output": "\n==================================== ERRORS ====================================\n________________ ERROR collecting tests/trainer/test_trainer.py ________________\nImportError while importing test module '/workspace/tests/trainer/test_trainer.py'.\nHint: make sure your test modules/packages have valid Python names.\nTraceback:\n/usr/local/lib/python3.8/importlib/__init__.py:127: in import_module\n    return _bootstrap._gcd_import(name[level:], package, level)\ntests/trainer/test_trainer.py:32: in <module>\n    from huggingface_hub import HfFolder, Repository, delete_repo, set_access_token\nE   ImportError: cannot import name 'set_access_token' from 'huggingface_hub' (/opt/case-deps/huggingface_hub/__init__.py)\n=========================== short test summary info ============================\nERROR tests/trainer/test_trainer.py\n!!!!!!!!!!!!!!!!!!!! Interrupted: 1 error during collection !!!!!!!!!!!!!!!!!!!!\n1 error in 0.22s\n"
+  },
+  "candidate_with_original_tests": {
+    "returncode": 2,
+    "output": "\n==================================== ERRORS ====================================\n________________ ERROR collecting tests/trainer/test_trainer.py ________________\nImportError while importing test module '/workspace/tests/trainer/test_trainer.py'.\nHint: make sure your test modules/packages have valid Python names.\nTraceback:\n/usr/local/lib/python3.8/importlib/__init__.py:127: in import_module\n    return _bootstrap._gcd_import(name[level:], package, level)\ntests/trainer/test_trainer.py:32: in <module>\n    from huggingface_hub import HfFolder, Repository, delete_repo, set_access_token\nE   ImportError: cannot import name 'set_access_token' from 'huggingface_hub' (/opt/case-deps/huggingface_hub/__init__.py)\n=========================== short test summary info ============================\nERROR tests/trainer/test_trainer.py\n!!!!!!!!!!!!!!!!!!!! Interrupted: 1 error during collection !!!!!!!!!!!!!!!!!!!!\n1 error in 0.21s\n"
+  },
+  "status": "checks_recorded"
+}

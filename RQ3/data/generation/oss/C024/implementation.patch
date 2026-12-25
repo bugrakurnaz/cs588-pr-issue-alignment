@@ -1,0 +1,22 @@
+diff --git a/src/transformers/pipelines/question_answering.py b/src/transformers/pipelines/question_answering.py
+index bbffa34..b8fc093 100644
+--- a/src/transformers/pipelines/question_answering.py
++++ b/src/transformers/pipelines/question_answering.py
+@@ -385,7 +385,16 @@ class QuestionAnsweringPipeline(ChunkPipeline):
+             example = output["example"]
+ 
+             # Ensure padded tokens & question tokens cannot belong to the set of candidate answers.
+-            undesired_tokens = np.abs(np.array(output["p_mask"]) - 1)
++            # ``p_mask`` is a list of lists with possibly different lengths
++            # depending on the number of tokens in each feature.  Converting
++            # it directly to a NumPy array triggers a
++            # ``VisibleDeprecationWarning`` on newer NumPy releases.
++            # To avoid this warning while keeping the semantics, we create
++            # the array with ``dtype=object`` and then work on the nested
++            # lists.  This mirrors the original behaviour because the
++            # subsequent operations only rely on element‑wise arithmetic.
++            p_mask_obj = np.array(output["p_mask"], dtype=object)
++            undesired_tokens = np.abs(p_mask_obj - 1)
+ 
+             if output.get("attention_mask", None) is not None:
+                 undesired_tokens = undesired_tokens & output["attention_mask"].numpy()

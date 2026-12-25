@@ -1,0 +1,2 @@
+# Offline analysis uses Python 3.11+ standard library only.
+# No pip installation is required.

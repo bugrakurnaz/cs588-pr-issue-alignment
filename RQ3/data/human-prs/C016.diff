@@ -1,0 +1,44 @@
+diff --git a/src/transformers/modeling_auto.py b/src/transformers/modeling_auto.py
+index 297886c1805a..c0f33b671c70 100644
+--- a/src/transformers/modeling_auto.py
++++ b/src/transformers/modeling_auto.py
+@@ -73,7 +73,7 @@
+ )
+ from .modeling_flaubert import (
+     FLAUBERT_PRETRAINED_MODEL_ARCHIVE_MAP,
+-    FlaubertForQuestionAnswering,
++    FlaubertForQuestionAnsweringSimple,
+     FlaubertForSequenceClassification,
+     FlaubertModel,
+     FlaubertWithLMHeadModel,
+@@ -92,7 +92,7 @@
+ from .modeling_transfo_xl import TRANSFO_XL_PRETRAINED_MODEL_ARCHIVE_MAP, TransfoXLLMHeadModel, TransfoXLModel
+ from .modeling_xlm import (
+     XLM_PRETRAINED_MODEL_ARCHIVE_MAP,
+-    XLMForQuestionAnswering,
++    XLMForQuestionAnsweringSimple,
+     XLMForSequenceClassification,
+     XLMModel,
+     XLMWithLMHeadModel,
+@@ -106,7 +106,7 @@
+ )
+ from .modeling_xlnet import (
+     XLNET_PRETRAINED_MODEL_ARCHIVE_MAP,
+-    XLNetForQuestionAnswering,
++    XLNetForQuestionAnsweringSimple,
+     XLNetForSequenceClassification,
+     XLNetForTokenClassification,
+     XLNetLMHeadModel,
+@@ -220,9 +220,9 @@
+         (AlbertConfig, AlbertForQuestionAnswering),
+         (RobertaConfig, RobertaForQuestionAnswering),
+         (BertConfig, BertForQuestionAnswering),
+-        (XLNetConfig, XLNetForQuestionAnswering),
+-        (FlaubertConfig, FlaubertForQuestionAnswering),
+-        (XLMConfig, XLMForQuestionAnswering),
++        (XLNetConfig, XLNetForQuestionAnsweringSimple),
++        (FlaubertConfig, FlaubertForQuestionAnsweringSimple),
++        (XLMConfig, XLMForQuestionAnsweringSimple),
+     ]
+ )
+ 

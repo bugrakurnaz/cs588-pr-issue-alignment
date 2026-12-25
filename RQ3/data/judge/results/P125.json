@@ -1,0 +1,30 @@
+{
+  "packet_id": "P125",
+  "status": "labeled",
+  "assessment": {
+    "packet_id": "P125",
+    "assessable": true,
+    "label": "Tangling + Missing",
+    "missing": true,
+    "tangling": true,
+    "evidence": [
+      "Maintainers (Patrick, Lysandre) said MBartForConditionalGeneration should NOT work with AutoModelForMaskedLM, only AutoModelForSeq2SeqLM; the patch does the opposite by adding (MBartConfig, BartForConditionalGeneration) to MODEL_FOR_MASKED_LM_MAPPING in modeling_auto.py.",
+      "The real remaining need (fill-mask pipeline / Inference API for moussaKam/barthez failing with AutoModelForMaskedLM) is addressed only by a hack that maps MBartConfig to the wrong class (BartForConditionalGeneration), which would load a Bart model with an MBart config rather than MBartForConditionalGeneration.",
+      "The agreed fix of making the model config/architecture use MBartForConditionalGeneration (Hub config change) and the pipeline/inference handling is not addressed; no MBartForConditionalGeneration is used.",
+      "The added mapping contradicts the maintainers' stated design and is an unrelated behavior change (making a seq2seq model a masked-LM auto class), plus a misleading comment claiming MarianMT behaves similarly (Marian is not in the masked LM mapping)."
+    ],
+    "limitations": [
+      "MBartConfig and BartForConditionalGeneration import availability in the file is assumed; only an excerpt was supplied.",
+      "The issue discussion has no explicit final fix specification, so the intended resolution is inferred from maintainer comments."
+    ]
+  },
+  "attempt": "attempts/P125/20261221-232054",
+  "recorded_at": "2026-12-21T20:20:58.934187+00:00",
+  "parsing": {
+    "policy": "last complete assessment JSON within the same single response",
+    "complete_assessment_objects": 1,
+    "selected_start": 0,
+    "selected_end": 1424,
+    "raw_response_preserved": true
+  }
+}

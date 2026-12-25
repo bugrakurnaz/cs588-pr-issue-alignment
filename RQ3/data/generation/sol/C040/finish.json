@@ -1,0 +1,6 @@
+{
+  "title": "Detect editable PyTorch nightly builds without distribution metadata",
+  "description": "Add a torch-only fallback to inspect __version__ when distribution metadata is missing. Accept development builds while continuing to reject ordinary metadata-less packages and local torch directories without a development version. Add regression coverage for metadata-based detection, nightly versions, missing modules, failed imports, and other packages.",
+  "tests": "python -m pytest -q tests/utils/test_import_utils.py tests/utils/test_versions_utils.py: 7 passed. Local randomly initialized tiny BertForMaskedLM forward pass: passed with torch 2.2.2+cpu. git diff --check: passed.",
+  "limitations": "The actual official editable nightly environment was unavailable offline; missing-metadata scenarios were tested with mocks. Pytest reported an existing unknown doctest_glob configuration warning. Full test suite not run."
+}

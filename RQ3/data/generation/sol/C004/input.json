@@ -1,0 +1,206 @@
+{
+  "agent_input": {
+    "issue_title": "🔥[Community Event] Doc Tests Sprint - Configuration files🔥",
+    "issue_body": "This sprint is similar to #16292 - but for model **configuration files**, i.e. `configuration_[model_name].py`.\r\nFor example, `src/transformers/models/bert/configuration_bert.py` \r\n\r\n# The expected changes\r\n\r\nThe changes we expect  could be find #19485:\r\n\r\n  1. **Change the import order of the model and configuration classes**\r\n  2. **Add `(with random weights)` in the  comment before model initialization line**\r\n  3. **Add `configuration_[model_name].py` to `utils/documentation_tests.txt`** (respecting the order)\r\n\r\nPlease do step 3. only after **Running the doctest and make sure all tests pass** (see below) 🙏 \r\n\r\n# How to run doctests\r\n\r\nSuppose you are working on `src/transformers/models/bert/configuration_bert.py`. The steps to run the test are:\r\n\r\n0. **Stage your changes**\r\n\r\n    ```bash\r\n    git add src/transformers/models/bert/configuration_bert.py\r\n    ```\r\n1. **Prepare the files to be tested**\r\n\r\n    ```python\r\n    python utils/prepare_for_doc_test.py src\r\n    ```\r\n    or if you prefer to be more specific \r\n    ```python\r\n    python utils/prepare_for_doc_test.py src/transformers/models/bert/configuration_bert.py\r\n    ```\r\n    This will change some files (doc-testing needs to add additional lines that we don't include in the doc source files).\r\n2. **Launch the test:**\r\n    ```python\r\n    python -m pytest --doctest-modules src/transformers/models/bert/configuration_bert.py -sv --doctest-continue-on-failure\r\n    ```\r\n3. **Cleanup git status**\r\n    ```bash\r\n    git checkout -- .\r\n    ```\r\n    to clean up the changes in step 1.\r\n\r\n# Ready (or not)?\r\n\r\nIf all tests pass, you can commit, push and open a PR 🔥 🚀 , otherwise iterate the above steps 💯 !\r\n",
+    "pre_pr_comments": [
+      {
+        "created_at": "2022-10-12T17:25:51Z",
+        "body": "I'd like to work on this; I'll start with YOLOS and open a PR :)"
+      },
+      {
+        "created_at": "2022-10-12T17:39:06Z",
+        "body": "I'll take on Whisper!"
+      },
+      {
+        "created_at": "2022-10-12T18:18:46Z",
+        "body": "I'll work on Beit!"
+      },
+      {
+        "created_at": "2022-10-12T18:25:06Z",
+        "body": "FYI Bart #19524 and Albert #19541 are already done :) "
+      },
+      {
+        "created_at": "2022-10-12T19:38:31Z",
+        "body": "I'll take on GPT2 next!"
+      },
+      {
+        "created_at": "2022-10-13T03:36:14Z",
+        "body": "I can take imageGPT "
+      },
+      {
+        "created_at": "2022-10-13T06:38:54Z",
+        "body": "i'll work on yoso\r\n"
+      },
+      {
+        "created_at": "2022-10-13T06:52:33Z",
+        "body": "I'll work on\r\n- RoBERTa\r\n- ViT\r\n- DeiT\r\n- Reformer\r\n\r\nand open up PR soon :)"
+      },
+      {
+        "created_at": "2022-10-13T07:15:17Z",
+        "body": "Also will raise for Transformer-XL !\r\n"
+      },
+      {
+        "created_at": "2022-10-13T07:29:06Z",
+        "body": "I'll work on bloom"
+      },
+      {
+        "created_at": "2022-10-13T10:43:30Z",
+        "body": "I'll work on ctrl"
+      },
+      {
+        "created_at": "2022-10-13T11:58:31Z",
+        "body": "Hi @ydshieh, I am new here and want to contribute to this issue. Can you please help me to find the remaining files? Thanks,"
+      },
+      {
+        "created_at": "2022-10-13T12:16:50Z",
+        "body": "> Hi @ydshieh, I am new here and want to contribute to this issue. Can you please help me to find the remaining files? Thanks,\r\n\r\nHi @SD-13 You can check the latest file \r\nhttps://github.com/IzicTemi/transformers/blob/main/utils/documentation_tests.txt\r\n\r\nAny configuration file that is not on that list (on `main` branch) **and [not claimed here yet, no PR opened yet]** are all welcome :-)\r\n"
+      },
+      {
+        "created_at": "2022-10-13T12:17:14Z",
+        "body": "Hey @ydshieh, could I fix multiple models in a single PR, or do I have to open a single PR for each fix?"
+      },
+      {
+        "created_at": "2022-10-13T12:59:45Z",
+        "body": "I will be taking blenderbots as well\r\n"
+      },
+      {
+        "created_at": "2022-10-13T13:06:40Z",
+        "body": "> Hey @ydshieh, could I fix multiple models in a single PR, or do I have to open a single PR for each fix?\r\n\r\n2 or 3 might be good. But don't take more in a single PR - the sprint is for everyone to contribute, so leave some to others :-)"
+      },
+      {
+        "created_at": "2022-10-13T13:18:05Z",
+        "body": "> > Hi @ydshieh, I am new here and want to contribute to this issue. Can you please help me to find the remaining files? Thanks,\r\n> \r\n> Hi @SD-13 You can check the latest file https://github.com/IzicTemi/transformers/blob/main/utils/documentation_tests.txt\r\n> \r\n> Any configuration file that is not on that list (on `main` branch) **and [not claimed here yet, no PR opened yet]** are all welcome :-)\r\n\r\nThanks @ydshieh , that was helpful. I can take `vision_text_dual_encoder.py`"
+      },
+      {
+        "created_at": "2022-10-13T14:17:33Z",
+        "body": "Hey @ydshieh, I am getting this error\r\n![Screenshot from 2022-10-13 19-44-43](https://user-images.githubusercontent.com/89520981/195621668-e2ba4aee-dee6-45a3-9699-b7b61482bfe6.png)\r\ncan you please help me to understand the reason and fix it? Thanks,"
+      },
+      {
+        "created_at": "2022-10-13T14:37:44Z",
+        "body": "@SD-13 Could you open a PR (even if it is not complete yet), and post the command you run and the complete error message in that PR? Using image is not very convivence to search and debug 🙏 "
+      },
+      {
+        "created_at": "2022-10-13T15:05:55Z",
+        "body": "> @SD-13 Could you open a PR (even if it is not complete yet), and post the command you run and the complete error message in that PR? Using image is not very convivence to search and debug pray\r\n\r\nYeah true. I created [this](https://github.com/huggingface/transformers/pull/19580) PR and let's leave those errors since all checks are passing. Thanks, "
+      },
+      {
+        "created_at": "2022-10-13T15:24:29Z",
+        "body": "I will also take `time_series_transformer.py`, `vision_encoder_decoder.py`, and `trajectory_transformer.py`. Thanks,"
+      },
+      {
+        "created_at": "2022-10-13T17:34:48Z",
+        "body": "took up blenderbot_small too.\r\n"
+      },
+      {
+        "created_at": "2022-10-13T20:17:41Z",
+        "body": "I'll take on\r\n- SEW\r\n- SEW-D\r\n- Swin\r\n- Swin V2\r\n- UniSpeech\r\n\r\nand will open up PR :)"
+      },
+      {
+        "created_at": "2022-10-14T05:18:22Z",
+        "body": "Hi @ydshieh , I want to contribute to this issue. Can you please help me to find the remaining files?"
+      },
+      {
+        "created_at": "2022-10-14T05:20:02Z",
+        "body": "> Hi @ydshieh , I want to contribute to this issue. Can you please help me to find the remaining files?\r\n\r\nHey @SaurabhBudhwani26 , please check [this](https://github.com/huggingface/transformers/issues/19487#issuecomment-1277518647). I hope it will be helpful. Thanks, "
+      },
+      {
+        "created_at": "2022-10-14T06:10:56Z",
+        "body": "I'll work on `configuration_visual_bert.py`"
+      },
+      {
+        "created_at": "2022-10-14T07:24:48Z",
+        "body": "I will work on:\r\n- `big_bird`\r\n- `bigbird_pegasus`"
+      },
+      {
+        "created_at": "2022-10-14T07:53:22Z",
+        "body": "I will work on\r\n- `configuration_xlm_roberta.py`\r\n- `configuration_xlm_roberta_xl.py`"
+      },
+      {
+        "created_at": "2022-10-14T09:09:41Z",
+        "body": "Can I work on this?\r\n@ydshieh "
+      },
+      {
+        "created_at": "2022-10-14T09:15:46Z",
+        "body": "I will work on **`flava`**"
+      },
+      {
+        "created_at": "2022-10-14T10:06:04Z",
+        "body": "Now, I will work on `Longformer`, `Pegasus` and `VisualBERT`."
+      },
+      {
+        "created_at": "2022-10-14T10:10:05Z",
+        "body": "@AShreyam You didn't open a PR, and you merged your branch into your own main branch."
+      },
+      {
+        "created_at": "2022-10-14T10:22:19Z",
+        "body": "I am really sorry for the inconvenience."
+      },
+      {
+        "created_at": "2022-10-14T10:30:59Z",
+        "body": "Here is the actual pull request. Thank You :)"
+      },
+      {
+        "created_at": "2022-10-14T12:44:53Z",
+        "body": "Work on `configuration_big_bird.py`"
+      },
+      {
+        "created_at": "2022-10-14T15:01:04Z",
+        "body": "I'll take on\r\n- LeViT\r\n- DistilBERT\r\n- ResNet\r\n\r\nand open up PR :)"
+      },
+      {
+        "created_at": "2022-10-15T00:39:48Z",
+        "body": "I'll take on CodeGen"
+      },
+      {
+        "created_at": "2022-10-15T03:14:30Z",
+        "body": "I'll take on Data2Vec ones :)"
+      },
+      {
+        "created_at": "2022-10-15T11:22:52Z",
+        "body": "I'll take on conditional_detr"
+      },
+      {
+        "created_at": "2022-10-15T11:31:09Z",
+        "body": "I'll take on realm\r\n"
+      },
+      {
+        "created_at": "2022-10-15T11:41:27Z",
+        "body": "I'll take on convbert"
+      },
+      {
+        "created_at": "2022-10-15T13:47:55Z",
+        "body": "I'll take on CLIP =)"
+      },
+      {
+        "created_at": "2022-10-15T15:27:15Z",
+        "body": "I'll take XLNet"
+      },
+      {
+        "created_at": "2022-10-17T17:14:06Z",
+        "body": "I can take the wav2vec2 ones if that is ok, is someone else working on those?"
+      },
+      {
+        "created_at": "2022-10-17T17:39:49Z",
+        "body": "I'll take XLM"
+      },
+      {
+        "created_at": "2022-10-17T19:25:48Z",
+        "body": "I'll take cvt"
+      },
+      {
+        "created_at": "2022-10-18T12:21:47Z",
+        "body": "I'll take `pegasus` and `pegasus_x`"
+      },
+      {
+        "created_at": "2022-10-18T12:22:20Z",
+        "body": "I will take `fnet` and `flava`."
+      },
+      {
+        "created_at": "2022-10-18T12:37:45Z",
+        "body": "@ydshieh Added config files for convnext"
+      }
+    ]
+  },
+  "guide": "Current directory /workspace. Source roots: src/transformers, tests, tests/models, docs, examples.\nPython 3.8, CPU PyTorch 2.2.2, pytest 7.4.4 and tokenizer 0.13.3 are installed. Other dependencies are listed by python -m pip list. PYTHONPATH prioritizes /workspace/src. Network is disabled; model weights and remote datasets are unavailable. Use small local fixtures and focused tests. Use python -m pytest for tests; inspect the historical layout before selecting paths. The apply_patch command accepts Begin Patch / Update File / Add File / Delete File patches with exact unique context. The source is writable when the task begins. The final PR description is recorded by finish, outside the repository.",
+  "input_sha256": "479c0df1ab1c14d1dec9a4a127e329196acaf82e3165717f8f918bc0f6e9f20f"
+}

@@ -1,0 +1,24 @@
+{
+  "packet_id": "P065",
+  "status": "labeled",
+  "assessment": {
+    "packet_id": "P065",
+    "assessable": true,
+    "label": "Exact",
+    "missing": false,
+    "tangling": false,
+    "evidence": [
+      "Issue: batched input to Owlv2 post_process_object_detection fails with 'Boolean value of Tensor with more than one value is ambiguous' at the `if img_w < img_h` check, which compares tensors for the whole batch.",
+      "Patch in image_processing_owlv2.py removes the scalar if/elif ratio logic and replaces it with a vectorized `size = torch.max(img_h, img_w)` and `scale_fct = torch.stack([size]*4, dim=1)`. This works per image for batches and keeps the previous behavior for a single image: the image is padded to a square, so boxes are scaled by the max side. This gives one result per image as expected.",
+      "The tests change only the existing slow integration test in test_image_processor_owlv2.py. It still checks a single image and now adds a batch of two images. That is directly relevant to the issue and is not unrelated.",
+      "The patch touches only the Owlv2 post-processing function and its test, so it contains no unrelated changes."
+    ],
+    "limitations": [
+      "The patch cannot be run here, and the slow test needs model weights.",
+      "The `# Copied from` annotation on the function in the source may conflict with OwlViT consistency checks. The excerpt does not show whether the annotation is present on this function.",
+      "post_process_image_guided_detection is not changed; the issue does not ask for it."
+    ]
+  },
+  "attempt": "attempts/P065/20261221-222948",
+  "recorded_at": "2026-12-21T19:29:53.494699+00:00"
+}

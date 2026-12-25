@@ -1,0 +1,21 @@
+{
+  "packet_id": "P022",
+  "status": "labeled",
+  "assessment": {
+    "packet_id": "P022",
+    "assessable": true,
+    "label": "Tangling + Missing",
+    "missing": true,
+    "tangling": true,
+    "evidence": [
+      "The issue asks to fix RESOURCE_EXHAUSTED in the Flax language modeling example scripts (run_{clm,mlm,t5_mlm}_flax.py) by avoiding the np.split-based generate_batch_splits batching on large datasets, e.g. by iterating over the permuted indices in batch-size steps.",
+      "The patch only adds tests/conftest.py. It does not modify any example script, and it does not replace generate_batch_splits or change the batch loop, so the requested fix is entirely absent.",
+      "The conftest.py hunk adds a pytest_collection_modifyitems hook that skips every test whose nodeid starts with 'examples' or 'templates'. This is unrelated to the OOM issue and would suppress existing example tests."
+    ],
+    "limitations": [
+      "No source files were supplied (historical_source is empty), so the assessment rests on the diff and the issue text alone."
+    ]
+  },
+  "attempt": "attempts/P022/20261221-222513",
+  "recorded_at": "2026-12-21T19:25:16.520799+00:00"
+}

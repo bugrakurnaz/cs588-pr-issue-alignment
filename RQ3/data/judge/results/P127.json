@@ -1,0 +1,29 @@
+{
+  "packet_id": "P127",
+  "status": "labeled",
+  "assessment": {
+    "packet_id": "P127",
+    "assessable": true,
+    "label": "Exact",
+    "missing": false,
+    "tangling": false,
+    "evidence": [
+      "Issue: the past_index docstring renders ':doc`XLNet <../model_doc/xlnet>`' literally because the role is malformed (missing colon after ':doc').",
+      "Diff in src/transformers/training_args.py changes ':doc`XLNet ...`' to ':doc:`XLNet <../model_doc/xlnet>`', which fixes the broken reference syntax in that one line.",
+      "The issue's 'expected description' shows plain 'XLNet', but a correctly formed doc link renders as the text 'XLNet'. This resolves the bug and matches the expected output.",
+      "Only one line changed, and it is the one the issue describes. There are no unrelated edits."
+    ],
+    "limitations": [
+      "Docs rendering was not verified; the judgment rests on the standard Sphinx :doc: role syntax."
+    ]
+  },
+  "attempt": "attempts/P127/20261221-232101",
+  "recorded_at": "2026-12-21T20:21:05.106515+00:00",
+  "parsing": {
+    "policy": "last complete assessment JSON within the same single response",
+    "complete_assessment_objects": 1,
+    "selected_start": 0,
+    "selected_end": 795,
+    "raw_response_preserved": true
+  }
+}

@@ -1,0 +1,6 @@
+{
+  "title": "Prevent fp16 overflow in mT5 gated feed-forward intermediates",
+  "description": "Compute half-precision gated GELU activation, product, and output projection in float32 before restoring the output dtype. This prevents overflowing intermediate products from producing NaNs before block-level clamping. Add a deterministic local regression covering finite outputs, float32 agreement, and gradients.",
+  "tests": "git diff --check passed. Source-extracted CPU unittest regression passed (1 test), using a local configuration fixture. python -m pytest tests/test_modeling_mt5.py -k gated_feed_forward_overflow -q failed before collection because historical dependency version parsing rejects '0.10.1,<0.11'.",
+  "limitations": "Full pytest execution is blocked by the dependency parser/environment incompatibility. No CUDA or pretrained translation training was tested; this addresses a reproducible gated-feed-forward overflow path, not all possible fp16 overflow. Float32 intermediates increase feed-forward memory and compute."
+}

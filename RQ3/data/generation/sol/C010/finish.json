@@ -1,0 +1,6 @@
+{
+  "title": "Add optional query truncation to TapasTokenizer",
+  "description": "Introduce a documented max_question_length constructor option that truncates query tokens before table row truncation and feature construction. Preserve unlimited queries by default, validate the setting, and persist it in tokenizer configuration. Add local regression coverage for long and short queries, batches, empty and populated tables, subword tokens, special-token handling, invalid limits, and save/load.",
+  "tests": "Focused pytest selection in tests/test_tokenization_tapas.py: 9 passed, 1 existing slow test skipped, 79 deselected. New tests initially passed; an expanded test exposed a test-variable reuse error, which was corrected before the successful reruns. git diff --check passed.",
+  "limitations": "Full suite and remote pretrained-model integration tests were not run in the offline environment. Query limits must leave room for special tokens and table headers; impossible max_length budgets still raise ValueError."
+}

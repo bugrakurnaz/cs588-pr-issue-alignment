@@ -1,0 +1,34 @@
+{
+  "agent_input": {
+    "issue_title": "Loading sharded model in `tf` from pytorch checkpoints",
+    "issue_body": "### System Info\n\n```shell\n- `transformers` version: 4.20.0.dev0\r\n- Platform: macOS-12.4-arm64-arm-64bit\r\n- Python version: 3.9.12\r\n- Huggingface_hub version: 0.6.0\r\n- PyTorch version (GPU?): 1.13.0.dev20220521 (False)\r\n- Tensorflow version (GPU?): 2.9.0 (True)\r\n- Flax version (CPU?/GPU?/TPU?): 0.4.2 (cpu)\r\n- Jax version: 0.3.6\r\n- JaxLib version: 0.3.5\n```\n\n\n### Who can help?\n\n@LysandreJik I am not sure who to ping on that 😅 \r\n\r\nLoading a big model from the hub in tensorflow is impossible if the model is sharded. \r\n\r\n\r\n\n\n### Information\n\n- [ ] The official example scripts\n- [ ] My own modified scripts\n\n### Tasks\n\n- [ ] An officially supported task in the `examples` folder (such as GLUE/SQuAD, ...)\n- [ ] My own task or dataset (give details below)\n\n### Reproduction\n\n\r\n\r\n```python\r\n>>> tf_model = TFOPTModel.from_pretrained(\"facebook/opt-13b\",from_pt = True)\r\n```\r\n```python \r\nTraceback (most recent call last):\r\n  File \"/home/arthur_huggingface_co/transformers/src/transformers/modeling_tf_utils.py\", line 1789, in from_pretrained\r\n    resolved_archive_file = cached_path(\r\n  File \"/home/arthur_huggingface_co/transformers/src/transformers/utils/hub.py\", line 282, in cached_path\r\n    output_path = get_from_cache(\r\n  File \"/home/arthur_huggingface_co/transformers/src/transformers/utils/hub.py\", line 486, in get_from_cache\r\n    _raise_for_status(r)\r\n  File \"/home/arthur_huggingface_co/transformers/src/transformers/utils/hub.py\", line 409, in _raise_for_status\r\n    raise EntryNotFoundError(f\"404 Client Error: Entry Not Found for url: {request.url}\")\r\ntransformers.utils.hub.EntryNotFoundError: 404 Client Error: Entry Not Found for url: https://huggingface.co/facebook/opt-13b/resolve/main/pytorch_model.bin\r\n\r\nDuring handling of the above exception, another exception occurred:\r\n\r\nTraceback (most recent call last):\r\n  File \"<stdin>\", line 1, in <module>\r\n  File \"/home/arthur_huggingface_co/transformers/src/transformers/modeling_tf_utils.py\", line 1833, in from_pretrained\r\n    raise EnvironmentError(\r\nOSError: facebook/opt-13b does not appear to have a file named pytorch_model.bin.\r\n```\r\n\r\nThe following script has to be used in order to convert the weights: \r\n```python \r\npath = \"facebook/opt-13b\"\r\npt_model = OPTModel.from_pretrained(path)\r\npt_model.save_pretrained(path,max_shard_size = \"1000GB\")\r\ntf_model = TFOPTModel.from_pretrained(path,from_pt = True)\r\ntf_model.save_pretrained(path,save_config=False)\r\n``` \n\n### Expected behavior\n\n```shell\nAutomatically do this in background?\n```\n",
+    "pre_pr_comments": [
+      {
+        "created_at": "2022-06-03T13:13:33Z",
+        "body": "Indeed, nice catch! Putting @sgugger in the loop"
+      },
+      {
+        "created_at": "2022-06-03T13:13:55Z",
+        "body": "Simple reproducer:\r\n```py\r\nfrom transformers import TFBertModel\r\n\r\nmodel = TFBertModel.from_pretrained(\"sgugger/bert-sharded\")\r\n```"
+      },
+      {
+        "created_at": "2022-06-03T13:51:30Z",
+        "body": "Putting it on my TODO (might take a few weeks as I have more urgent items, and we don't have a good solution on the TF side for large models right now anyway)."
+      },
+      {
+        "created_at": "2022-07-03T15:01:39Z",
+        "body": "This issue has been automatically marked as stale because it has not had recent activity. If you think this still needs to be addressed please comment on this thread.\n\nPlease note that issues that do not follow the [contributing guidelines](https://github.com/huggingface/transformers/blob/main/CONTRIBUTING.md) are likely to be ignored."
+      },
+      {
+        "created_at": "2022-07-05T13:27:09Z",
+        "body": "Fixing this 😄 "
+      },
+      {
+        "created_at": "2022-07-31T15:02:02Z",
+        "body": "This issue has been automatically marked as stale because it has not had recent activity. If you think this still needs to be addressed please comment on this thread.\n\nPlease note that issues that do not follow the [contributing guidelines](https://github.com/huggingface/transformers/blob/main/CONTRIBUTING.md) are likely to be ignored."
+      }
+    ]
+  },
+  "guide": "Current directory /workspace. Source roots: src/transformers, tests, tests/models, docs, examples.\nPython 3.8, CPU PyTorch 2.2.2, pytest 7.4.4 and tokenizer 0.12.1 are installed. Other dependencies are listed by python -m pip list. PYTHONPATH prioritizes /workspace/src. Network is disabled; model weights and remote datasets are unavailable. Use small local fixtures and focused tests. Use python -m pytest for tests; inspect the historical layout before selecting paths. The apply_patch command accepts Begin Patch / Update File / Add File / Delete File patches with exact unique context. The source is writable when the task begins. The final PR description is recorded by finish, outside the repository.",
+  "input_sha256": "53cbac6da9754477c84b6cd8a7276e0c4204f04befcd3f2b7df0fc843eb69b13"
+}

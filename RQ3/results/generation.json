@@ -1,0 +1,39 @@
+{
+  "sol": {
+    "tasks": 60,
+    "nonempty_patches": 60,
+    "no_patch": 0,
+    "explicit_submissions": 60,
+    "syntax_passed": 60,
+    "diff_check_passed": 60,
+    "core_import_failures": 8,
+    "method_audits_passed": 60,
+    "interrupted_attempts": 0,
+    "test_statuses": {
+      "checks_recorded": 39,
+      "no_matching_existing_tests": 21
+    },
+    "commands_total": 389,
+    "commands_median": 6.0,
+    "elapsed_seconds_total": 4151.016242265701
+  },
+  "oss": {
+    "tasks": 60,
+    "nonempty_patches": 30,
+    "no_patch": 30,
+    "explicit_submissions": 7,
+    "syntax_passed": 60,
+    "diff_check_passed": 50,
+    "core_import_failures": 8,
+    "method_audits_passed": 58,
+    "interrupted_attempts": 2,
+    "test_statuses": {
+      "empty_patch": 30,
+      "no_matching_existing_tests": 21,
+      "checks_recorded": 9
+    },
+    "commands_total": 414,
+    "commands_median": 7.0,
+    "elapsed_seconds_total": 2616.953620672226
+  }
+}

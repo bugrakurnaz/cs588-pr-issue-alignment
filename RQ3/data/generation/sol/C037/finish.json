@@ -1,0 +1,6 @@
+{
+  "title": "Restore model special-token defaults for explicit generation configurations",
+  "description": "Fix generate() ignoring model EOS and other special-token defaults when a standalone GenerationConfig leaves them unset. Fall back to model.generation_config for BOS, EOS, PAD and decoder-start tokens, preserving explicit config values and keyword overrides without mutating either original configuration. Add local regression tests for EOS stopping, precedence, defaults and configuration immutability.",
+  "tests": "New regression tests failed before the fix (2 failures). After the fix: generation utility/configuration selection passed (11 passed, 3 deselected); GPT2 generation selection passed (26 passed, 6 skipped, 138 deselected). git diff --check passed.",
+  "limitations": "Mistral-7B pretrained reproduction was not run because weights/network are unavailable. Tests use a tiny local GPT2 model. Existing torch.compile configuration handling remains unchanged and was not tested. Broader model suite was not run; selected GPT2 tests included 6 existing skips."
+}

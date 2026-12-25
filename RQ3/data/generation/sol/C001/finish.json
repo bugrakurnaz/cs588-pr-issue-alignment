@@ -1,0 +1,6 @@
+{
+  "title": "Fix cached beam generation for GPT2DoubleHeadsModel",
+  "description": "Add a generation cache-extraction hook so GPT2DoubleHeadsModel uses attention cache rather than multiple-choice logits, without changing forward output ordering. Prepare cached generation inputs using only the next token. Enable common generation tests for the double-head model and add batched regression coverage for greedy/beam decoding, cache on/off, and tuple/dictionary outputs.",
+  "tests": "Regression test reproduced the original IndexError against unmodified source. With the fix: python -m pytest tests/test_modeling_gpt2.py -q -rs: 29 passed, 4 skipped. git diff --check passed.",
+  "limitations": "Three pretrained slow tests and one multi-GPU test were skipped by existing test requirements. Validation used local randomly initialized models on CPU; no pretrained downloads or GPU/distributed checks were performed."
+}

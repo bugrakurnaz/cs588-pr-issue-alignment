@@ -1,0 +1,99 @@
+{
+  "n": 60,
+  "input_file": "../human-vs-ai-final.json",
+  "input_sha256": "1653a2827d2f21250242a19e8842e905be1acc751c8cd35bd5ec1c3a81c36e14",
+  "script_sha256": "e438ff767b2c56436bb682d0982734cafb68a8f39ec7eea237c4cdb2c91639a3",
+  "python_version": "3.14.5",
+  "difference_direction": "AI minus human",
+  "bootstrap": {
+    "seed": 20261220,
+    "resamples": 10000,
+    "resampling_unit": "issue pair",
+    "method": "percentile, linear quantiles",
+    "confidence_level": 0.95,
+    "same_resample_indices_for_endpoints": true,
+    "simultaneous_intervals": false,
+    "original_strata_fixed": false
+  },
+  "testing": {
+    "primary_alternative": "two-sided",
+    "method": "exact binomial McNemar",
+    "correction": "Holm across Exact and any-tangling endpoints only",
+    "family_size": 2,
+    "alpha": 0.05
+  },
+  "endpoints": [
+    {
+      "endpoint": "exact",
+      "n": 60,
+      "human_count": 41,
+      "ai_count": 48,
+      "human_percentage": 68.33333333333333,
+      "ai_percentage": 80.0,
+      "difference_percentage_points": 11.666666666666666,
+      "bootstrap_95_ci_percentage_points": [
+        -3.3333333333333335,
+        26.666666666666668
+      ],
+      "paired_table_rows_human_0_1_cols_ai_0_1": [
+        [
+          5,
+          14
+        ],
+        [
+          7,
+          34
+        ]
+      ],
+      "both_positive": 34,
+      "neither_positive": 5,
+      "human_only_positive": 7,
+      "ai_only_positive": 14,
+      "discordant_pairs": 21,
+      "mcnemar_two_sided_p": 0.18924713134765625,
+      "mcnemar_two_sided_p_exact_fraction": "24805/131072",
+      "mcnemar_holm_adjusted_p": 0.3784942626953125,
+      "reject_at_0_05_after_holm": false
+    },
+    {
+      "endpoint": "any_tangling",
+      "n": 60,
+      "human_count": 11,
+      "ai_count": 5,
+      "human_percentage": 18.333333333333332,
+      "ai_percentage": 8.333333333333334,
+      "difference_percentage_points": -10.0,
+      "bootstrap_95_ci_percentage_points": [
+        -23.333333333333332,
+        3.3333333333333335
+      ],
+      "paired_table_rows_human_0_1_cols_ai_0_1": [
+        [
+          44,
+          5
+        ],
+        [
+          11,
+          0
+        ]
+      ],
+      "both_positive": 0,
+      "neither_positive": 44,
+      "human_only_positive": 11,
+      "ai_only_positive": 5,
+      "discordant_pairs": 16,
+      "mcnemar_two_sided_p": 0.210113525390625,
+      "mcnemar_two_sided_p_exact_fraction": "6885/32768",
+      "mcnemar_holm_adjusted_p": 0.3784942626953125,
+      "reject_at_0_05_after_holm": false
+    }
+  ],
+  "secondary_H3_directional_test": {
+    "alternative": "AI any-tangling rate greater than human",
+    "p_value": 0.9615936279296875,
+    "exact_fraction": "63019/65536",
+    "primary": false,
+    "included_in_holm_family": false
+  },
+  "qualification": "Observed selected-sample alignment under different human annotation procedures; approximate inference, not functional correctness, equivalence or causality. Analysis plan was specified after descriptive labels were known."
+}

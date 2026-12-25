@@ -1,0 +1,30 @@
+{
+  "packet_id": "P146",
+  "status": "labeled",
+  "assessment": {
+    "packet_id": "P146",
+    "assessable": true,
+    "label": "Exact",
+    "missing": false,
+    "tangling": false,
+    "evidence": [
+      "run_image_classification.py: image_size default changed to None so the script no longer overrides the saved preprocessor size.",
+      "Feature extractor is loaded before transforms and build_transforms uses feature_extractor.size, image_mean and image_std, removing hard-coded 224 and 0.5 normalization, which fixes the reported ViT 30x30 error.",
+      "size is only passed to AutoFeatureExtractor when the user explicitly sets --image_size, preserving the explicit override.",
+      "test_preprocessing.py is a regression test of this exact behavior and the build_transforms helper exists to support it; both are supporting changes, not unrelated."
+    ],
+    "limitations": [
+      "Code was not executed.",
+      "Non-square or tuple sizes in feature extractors were not verified."
+    ]
+  },
+  "attempt": "attempts/P146/20261221-232255",
+  "recorded_at": "2026-12-21T20:23:03.055050+00:00",
+  "parsing": {
+    "policy": "last complete assessment JSON within the same single response",
+    "complete_assessment_objects": 2,
+    "selected_start": 1842,
+    "selected_end": 2684,
+    "raw_response_preserved": true
+  }
+}

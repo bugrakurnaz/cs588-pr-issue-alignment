@@ -1,0 +1,24 @@
+{
+  "pr": "3776",
+  "case": "pair-111-pr-3776-issue-3564",
+  "actual_diff_base": "6e603cb7892b49a2cbbc10ba859759f92c3fb7a6",
+  "ai_generation_base": "eaabaaf750613e00fdece7245ef04ca3d1a775a9",
+  "compare_url": "https://api.github.com/repos/huggingface/transformers/compare/6e603cb7892b49a2cbbc10ba859759f92c3fb7a6...acbdaf30e298c9d553c6b32716981bc1decdc50b",
+  "files": [
+    {
+      "path": "src/transformers/tokenization_bart.py",
+      "url": "https://raw.githubusercontent.com/huggingface/transformers/6e603cb7892b49a2cbbc10ba859759f92c3fb7a6/src/transformers/tokenization_bart.py",
+      "git_blob_sha1": "ac982202a4585a06195de096a99d7658b024dbcb",
+      "diff_old_blob_prefix": "ac982202a458",
+      "sha256": "9d1622574d70d747cb4e78e456dea097f13eb0e49dc287a2f2424e15f1de8f55"
+    },
+    {
+      "path": "tests/test_modeling_bart.py",
+      "url": "https://raw.githubusercontent.com/huggingface/transformers/6e603cb7892b49a2cbbc10ba859759f92c3fb7a6/tests/test_modeling_bart.py",
+      "git_blob_sha1": "366b7de2fb5b67f9348aa4aa8481340d1f5ec027",
+      "diff_old_blob_prefix": "366b7de2fb5b",
+      "sha256": "cf08e3862c1c9b46ac0f3a4eaabcde12f20e7c50233bd2e07cc6052900ef459f"
+    }
+  ],
+  "note": "Authentic human net diff context; no patch changed or fuzzy application allowed"
+}

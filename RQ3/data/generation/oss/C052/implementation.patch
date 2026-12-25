@@ -1,0 +1,35 @@
+diff --git a/src/transformers/modeling_utils.py b/src/transformers/modeling_utils.py
+index 2d1450b..74130bd 100644
+--- a/src/transformers/modeling_utils.py
++++ b/src/transformers/modeling_utils.py
+@@ -154,13 +154,28 @@ def get_parameter_dtype(parameter: Union[nn.Module, GenerationMixin, "ModuleUtil
+     """
+     Returns the first found floating dtype in parameters if there is one, otherwise returns the last dtype it found.
+     """
++    # NOTE: ``parameter.parameters()`` may be empty or may contain only
++    # non‑floating point tensors. The original implementation used a
++    # ``for … else`` construct that returned ``t.dtype`` in the ``else``
++    # clause. However ``t`` is only defined inside the loop body, so when
++    # the loop never executes (e.g. no parameters) ``t`` is undefined
++    # leading to an ``UnboundLocalError``.  To make the function robust we
++    # first try to find a floating‑point parameter.  If that fails we fall
++    # back to the first available parameter's dtype.  If the model has
++    # no parameters at all we default to ``torch.float32`` which is the
++    # most common dtype used by HuggingFace models.
+     try:
+         for t in parameter.parameters():
+             if t.is_floating_point():
+                 return t.dtype
+-        # if no floating dtype was found return whatever the first dtype is
+-        else:
++        # No floating dtype found: fall back to the first dtype we see.
++        for t in parameter.parameters():
+             return t.dtype
++    except Exception:
++        # In the unlikely event that ``parameters`` raises an error or
++        # returns nothing, default to ``torch.float32``.
++        import torch
++        return torch.float32
+ 
+     except StopIteration:
+         # For nn.DataParallel compatibility in PyTorch 1.5

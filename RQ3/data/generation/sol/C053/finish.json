@@ -1,0 +1,6 @@
+{
+  "title": "Reject unsupported underflow/overflow debugging with DataParallel",
+  "description": "Prevent Trainer from installing underflow/overflow hooks when multi-GPU DataParallel would invalidate module-name lookups. Raise an actionable ValueError recommending DDP or a single GPU instead of crashing during forward. Document the limitation and add CPU regression tests for early rejection and successful single-device debugging.",
+  "tests": "python -m pytest -q tests/test_trainer.py -k 'test_debug_underflow_overflow': 2 passed, 40 deselected. git diff --check: passed.",
+  "limitations": "Actual multi-GPU and DDP execution were not tested in this CPU-only environment. DataParallel debugging remains unsupported; direct DebugUnderflowOverflow use outside Trainer is documented but not guarded."
+}

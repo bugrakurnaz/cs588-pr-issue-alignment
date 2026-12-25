@@ -1,0 +1,69 @@
+{
+  "is_error": false,
+  "num_turns": 1,
+  "terminal_reason": "completed",
+  "result": "{\"packet_id\":\"P086\",\"assessable\":true,\"label\":\"Tangling\",\"missing\":false,\"tangling\":true,\"evidence\":[\"Issue: GPT2DoubleHeadsModel.generate() with num_beams>1 fails in _reorder_cache (IndexError). Root cause: no prepare_inputs_for_generation, so default passes only input_ids and past handling is wrong.\",\"modeling_gpt2.py adds GPT2DoubleHeadsModel.prepare_inputs_for_generation (past -> past_key_values, last-token slicing, use_cache) and renames output fields lm_loss/lm_logits to loss/logits so generate() can read outputs.logits. This addresses the issue.\",\"tests/test_modeling_gpt2.py adds GPT2DoubleHeadsModel to all_generative_model_classes, a supporting test for the fix.\",\"generation_utils.py refactor (return_dict=True, model_kwargs, removal of _use_cache, encoder_outputs as ModelOutput) is a necessary enabler for the logits/past approach, though large.\",\"Unrelated: modeling_encoder_decoder.py adds new docstrings, return_dict support and Seq2SeqLMOutput; docs/source/model_doc/encoderdecoder.rst rewritten; test_bert2bert_summarization slow test added.\",\"Unrelated or at best broader: the T5/BART/TF T5 renames decoder_past_key_values to past_key_values, with deprecation shims. Partly needed for generation refactor consistency, but sweeping. TransfoXL logits property and OpenAI GPT field renames are also broader.\"],\"limitations\":[\"Cannot run code; the generation refactor's necessity for T5/BART/EncoderDecoder is inferred, so some changes are borderline.\",\"TF GPT2/OpenAI renames of lm_logits->logits are consistency changes, not required by the issue.\"]}",
+  "usage": {
+    "input_tokens": 2,
+    "cache_creation_input_tokens": 164328,
+    "cache_read_input_tokens": 718,
+    "output_tokens": 636,
+    "output_tokens_details": {
+      "thinking_tokens": 0
+    },
+    "server_tool_use": {
+      "web_search_requests": 0,
+      "web_fetch_requests": 0
+    },
+    "service_tier": "standard",
+    "cache_creation": {
+      "ephemeral_1h_input_tokens": 164328,
+      "ephemeral_5m_input_tokens": 0
+    },
+    "inference_geo": "global",
+    "iterations": [],
+    "speed": "standard"
+  },
+  "modelUsage": {
+    "claude-sonnet-5-5": {
+      "inputTokens": 2,
+      "outputTokens": 636,
+      "cacheReadInputTokens": 718,
+      "cacheCreationInputTokens": 164328,
+      "webSearchRequests": 0,
+      "costUSD": 0.6638196,
+      "contextWindow": 1000000,
+      "maxOutputTokens": 64000,
+      "canonicalModel": "claude-sonnet-5",
+      "provider": "firstParty"
+    }
+  },
+  "total_cost_usd": 0.6638196,
+  "duration_ms": 7347,
+  "duration_api_ms": 7317,
+  "subagent_stats": {
+    "spawned": 0,
+    "requested": {
+      "background": 0,
+      "foreground": 0,
+      "unset": 0
+    },
+    "started_in_background": 0,
+    "max_depth": 0,
+    "spawned_by_subagents": 0,
+    "completed": 0,
+    "failed": 0,
+    "killed": {
+      "parent": 0,
+      "user": 0,
+      "system": 0
+    },
+    "refused": {
+      "depth_limit": 0,
+      "concurrency_limit": 0,
+      "budget": 0
+    },
+    "by_type": {}
+  },
+  "permission_denials": []
+}

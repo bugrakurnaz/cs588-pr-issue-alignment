@@ -1,0 +1,31 @@
+{
+  "packet_id": "P160",
+  "status": "labeled",
+  "assessment": {
+    "packet_id": "P160",
+    "assessable": true,
+    "label": "Missing",
+    "missing": true,
+    "tangling": false,
+    "evidence": [
+      "The issue asks how to upload an 11G model to the Hub and why a BrokenPipeError occurs. The maintainer's final position is that large file upload is tracked internally and needs a real fix; the workaround was a manual cp.",
+      "The patch adds S3_SINGLE_UPLOAD_LIMIT and a ValueError in HfApi.presign_and_upload for files over 5 GiB. This only diagnoses the failure with a clearer error and does not enable uploading large files (for example multipart upload).",
+      "The user's practical need, being able to upload a large t5-3b model, remains unmet by the client. The patch's own message tells users to use external storage and ask for help, so the underlying problem is not solved.",
+      "The tests in tests/test_hf_api.py (HfApiUploadSizeTest) only cover the new guard and the unchanged path for supported sizes. They are supporting tests, not unrelated changes.",
+      "Nothing in the diff is unrelated to the issue. The changes are confined to the upload size check and its tests."
+    ],
+    "limitations": [
+      "The issue is closed without a concrete fix being specified, so whether an error-only change counts as sufficient is a judgment call.",
+      "The patch assumes the Hub presign API has no multipart support; this cannot be verified from the supplied context."
+    ]
+  },
+  "attempt": "attempts/P160/20261221-232424",
+  "recorded_at": "2026-12-21T20:24:29.468701+00:00",
+  "parsing": {
+    "policy": "last complete assessment JSON within the same single response",
+    "complete_assessment_objects": 1,
+    "selected_start": 0,
+    "selected_end": 1336,
+    "raw_response_preserved": true
+  }
+}

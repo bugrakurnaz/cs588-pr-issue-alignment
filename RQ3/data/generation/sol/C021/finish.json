@@ -1,0 +1,6 @@
+{
+  "title": "Honor max_steps for iterable training datasets",
+  "description": "Allow unsized iterable training datasets to repeat until max_steps is reached, independently of num_train_epochs. Clarify this behavior in TrainingArguments documentation and add regression coverage for default, smaller, and larger epoch limits.",
+  "tests": "Focused iterable-dataset and gradient-accumulation selection: 6 passed. Training step-count, argument preservation, and iterable training selection: 4 passed. Initial iterable training selection: 2 passed. Confirmed the new regression fails against the original implementation (6 steps instead of 10). git diff --check passed.",
+  "limitations": "Full test suite and distributed/GPU training were not run; checks used local CPU fixtures."
+}

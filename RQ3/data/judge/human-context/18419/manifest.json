@@ -1,0 +1,31 @@
+{
+  "pr": "18419",
+  "case": "pair-043-pr-18419-issue-17537",
+  "actual_diff_base": "05d3a43c59dadf815fe46df8fed8cc8e816c8588",
+  "ai_generation_base": "f0982682bd6fd0b438dda79ec45f3a8fac83a985",
+  "compare_url": "https://api.github.com/repos/huggingface/transformers/compare/05d3a43c59dadf815fe46df8fed8cc8e816c8588...a43af40611c4d8a05c1a65e70a1d3ee0c5aca00a",
+  "files": [
+    {
+      "path": "src/transformers/modeling_flax_pytorch_utils.py",
+      "url": "https://raw.githubusercontent.com/huggingface/transformers/05d3a43c59dadf815fe46df8fed8cc8e816c8588/src/transformers/modeling_flax_pytorch_utils.py",
+      "git_blob_sha1": "a91d41b9d6d91baa8a909ad24b9c2fb3c3c33ce5",
+      "diff_old_blob_prefix": "a91d41b9d6d9",
+      "sha256": "18953e914afc8d8e99658ef8971f0ba3dffc5170b3774d0fb926b9be9ce44ecb"
+    },
+    {
+      "path": "src/transformers/modeling_flax_utils.py",
+      "url": "https://raw.githubusercontent.com/huggingface/transformers/05d3a43c59dadf815fe46df8fed8cc8e816c8588/src/transformers/modeling_flax_utils.py",
+      "git_blob_sha1": "683e25631c0f4463f64c8921fcdc22bcc565c33c",
+      "diff_old_blob_prefix": "683e25631c0f",
+      "sha256": "ee8a51462a85164c25d55b9b925a039a9cf762da1f8e46f2c7b2649b0803ad02"
+    },
+    {
+      "path": "tests/test_modeling_flax_common.py",
+      "url": "https://raw.githubusercontent.com/huggingface/transformers/05d3a43c59dadf815fe46df8fed8cc8e816c8588/tests/test_modeling_flax_common.py",
+      "git_blob_sha1": "e22c7e6705b3bd09af5d86825c455e188187d07e",
+      "diff_old_blob_prefix": "e22c7e6705b3",
+      "sha256": "8139f43481eaf532d884d16af0c397ebff2ddccb19c583b6355be2e301344e3e"
+    }
+  ],
+  "note": "Authentic human net diff context; no patch changed or fuzzy application allowed"
+}

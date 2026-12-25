@@ -1,0 +1,69 @@
+{
+  "is_error": false,
+  "num_turns": 1,
+  "terminal_reason": "completed",
+  "result": "{\"packet_id\":\"P081\",\"assessable\":true,\"label\":\"Exact\",\"missing\":false,\"tangling\":false,\"evidence\":[\"Issue: Whisper pipeline with torch_dtype=bfloat16 on CPU fails because input (float32) mismatches bf16 weights. Cause in base.py _ensure_tensor_on_device: on CPU, float16/bfloat16 tensors are upcast with inputs.float().\",\"Patch removes exactly that upcast in src/transformers/pipelines/base.py, so bf16 inputs stay bf16 and match model weights; this directly fixes the reported error.\",\"Test file test_pipelines_cpu_dtype.py: test_device_transfer_preserves_dtype verifies the dtype-preservation change; test_whisper_bfloat16_cpu_forward reproduces the issue scenario with a tiny Whisper model in bf16 on CPU. Both are supporting tests tied to the issue.\",\"No other source files changed; no unrelated additions.\"],\"limitations\":[\"Not executed; the removal also affects other pipelines on CPU with fp16 inputs, which is an inherent consequence of the fix rather than unrelated work.\",\"Whether the feature extractor output is cast to torch_dtype in ASR preprocess is not visible in the supplied excerpt; the test asserts it is, implying existing handling.\"]}",
+  "usage": {
+    "input_tokens": 2,
+    "cache_creation_input_tokens": 4469,
+    "cache_read_input_tokens": 718,
+    "output_tokens": 448,
+    "output_tokens_details": {
+      "thinking_tokens": 0
+    },
+    "server_tool_use": {
+      "web_search_requests": 0,
+      "web_fetch_requests": 0
+    },
+    "service_tier": "standard",
+    "cache_creation": {
+      "ephemeral_1h_input_tokens": 4469,
+      "ephemeral_5m_input_tokens": 0
+    },
+    "inference_geo": "global",
+    "iterations": [],
+    "speed": "standard"
+  },
+  "modelUsage": {
+    "claude-sonnet-5-5": {
+      "inputTokens": 2,
+      "outputTokens": 448,
+      "cacheReadInputTokens": 718,
+      "cacheCreationInputTokens": 4469,
+      "webSearchRequests": 0,
+      "costUSD": 0.0225036,
+      "contextWindow": 1000000,
+      "maxOutputTokens": 64000,
+      "canonicalModel": "claude-sonnet-5",
+      "provider": "firstParty"
+    }
+  },
+  "total_cost_usd": 0.0225036,
+  "duration_ms": 5818,
+  "duration_api_ms": 5786,
+  "subagent_stats": {
+    "spawned": 0,
+    "requested": {
+      "background": 0,
+      "foreground": 0,
+      "unset": 0
+    },
+    "started_in_background": 0,
+    "max_depth": 0,
+    "spawned_by_subagents": 0,
+    "completed": 0,
+    "failed": 0,
+    "killed": {
+      "parent": 0,
+      "user": 0,
+      "system": 0
+    },
+    "refused": {
+      "depth_limit": 0,
+      "concurrency_limit": 0,
+      "budget": 0
+    },
+    "by_type": {}
+  },
+  "permission_denials": []
+}

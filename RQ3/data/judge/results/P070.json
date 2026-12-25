@@ -1,0 +1,23 @@
+{
+  "packet_id": "P070",
+  "status": "labeled",
+  "assessment": {
+    "packet_id": "P070",
+    "assessable": true,
+    "label": "Exact",
+    "missing": false,
+    "tangling": false,
+    "evidence": [
+      "Issue: AutoModelForMaskedLM and the fill-mask pipeline raise ValueError for MBartConfig (BARThez). The maintainers then agreed to make the Inference API and pipeline work. The patch adds (MBartConfig, MBartForConditionalGeneration) to MODEL_FOR_MASKED_LM_MAPPING in modeling_auto.py, which resolves this.",
+      "The mapping entry mirrors the existing (BartConfig, BartForConditionalGeneration) entry, so it follows the established pattern for the fill-mask use case.",
+      "Tests: test_mbart_for_masked_lm in tests/test_modeling_auto.py covers AutoModelForMaskedLM.from_config, from_pretrained, the fill-mask pipeline, and the logits shape. The tests directly exercise the reported failures. The added imports (tempfile, BertTokenizer, pipeline, MBartConfig) all serve this test.",
+      "The maintainers' remark about the config's architectures field is a hub config change, not a code change, so its absence from the patch is not missing work."
+    ],
+    "limitations": [
+      "Runtime correctness of fill-mask with real BARThez weights and tokenizer was not verified.",
+      "The MBartConfig import in modeling_auto.py is assumed to exist, since MBartConfig is already used in the seq2seq mapping."
+    ]
+  },
+  "attempt": "attempts/P070/20261221-223023",
+  "recorded_at": "2026-12-21T19:30:28.126761+00:00"
+}

@@ -1,0 +1,6 @@
+{
+  "title": "Clarify GPT-2 batch sampling and preserve double-head generation masks",
+  "description": "Document left-padding and attention-mask requirements and explain why seeded sampling differs between batch sizes. Forward attention masks and mask-derived position IDs during GPT2DoubleHeadsModel generation, matching GPT2LMHeadModel. Add local sampling-distribution regression coverage for both heads, with and without cache and multiple return sequences.",
+  "tests": "git diff --check passed. Python compilation of modeling_gpt2.py and test_modeling_gpt2.py passed. Focused pytest and collection attempted; both failed during import because installed tokenizers.models lacks Unigram.",
+  "limitations": "Runtime regression tests could not execute due to the incompatible installed tokenizer dependency. No packages installed or network resources used. Sampling regression uses a deterministic multinomial replacement to compare distributions rather than claiming identical random draws."
+}

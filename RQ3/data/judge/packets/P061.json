@@ -1,0 +1,211 @@
+{
+  "packet_id": "P061",
+  "issue": {
+    "issue_title": "🔥[Community Event] Doc Tests Sprint - Configuration files🔥",
+    "issue_body": "This sprint is similar to #16292 - but for model **configuration files**, i.e. `configuration_[model_name].py`.\r\nFor example, `src/transformers/models/bert/configuration_bert.py` \r\n\r\n# The expected changes\r\n\r\nThe changes we expect  could be find #19485:\r\n\r\n  1. **Change the import order of the model and configuration classes**\r\n  2. **Add `(with random weights)` in the  comment before model initialization line**\r\n  3. **Add `configuration_[model_name].py` to `utils/documentation_tests.txt`** (respecting the order)\r\n\r\nPlease do step 3. only after **Running the doctest and make sure all tests pass** (see below) 🙏 \r\n\r\n# How to run doctests\r\n\r\nSuppose you are working on `src/transformers/models/bert/configuration_bert.py`. The steps to run the test are:\r\n\r\n0. **Stage your changes**\r\n\r\n    ```bash\r\n    git add src/transformers/models/bert/configuration_bert.py\r\n    ```\r\n1. **Prepare the files to be tested**\r\n\r\n    ```python\r\n    python utils/prepare_for_doc_test.py src\r\n    ```\r\n    or if you prefer to be more specific \r\n    ```python\r\n    python utils/prepare_for_doc_test.py src/transformers/models/bert/configuration_bert.py\r\n    ```\r\n    This will change some files (doc-testing needs to add additional lines that we don't include in the doc source files).\r\n2. **Launch the test:**\r\n    ```python\r\n    python -m pytest --doctest-modules src/transformers/models/bert/configuration_bert.py -sv --doctest-continue-on-failure\r\n    ```\r\n3. **Cleanup git status**\r\n    ```bash\r\n    git checkout -- .\r\n    ```\r\n    to clean up the changes in step 1.\r\n\r\n# Ready (or not)?\r\n\r\nIf all tests pass, you can commit, push and open a PR 🔥 🚀 , otherwise iterate the above steps 💯 !\r\n",
+    "pre_pr_comments": [
+      {
+        "created_at": "2022-10-12T17:25:51Z",
+        "body": "I'd like to work on this; I'll start with YOLOS and open a PR :)"
+      },
+      {
+        "created_at": "2022-10-12T17:39:06Z",
+        "body": "I'll take on Whisper!"
+      },
+      {
+        "created_at": "2022-10-12T18:18:46Z",
+        "body": "I'll work on Beit!"
+      },
+      {
+        "created_at": "2022-10-12T18:25:06Z",
+        "body": "FYI Bart #19524 and Albert #19541 are already done :) "
+      },
+      {
+        "created_at": "2022-10-12T19:38:31Z",
+        "body": "I'll take on GPT2 next!"
+      },
+      {
+        "created_at": "2022-10-13T03:36:14Z",
+        "body": "I can take imageGPT "
+      },
+      {
+        "created_at": "2022-10-13T06:38:54Z",
+        "body": "i'll work on yoso\r\n"
+      },
+      {
+        "created_at": "2022-10-13T06:52:33Z",
+        "body": "I'll work on\r\n- RoBERTa\r\n- ViT\r\n- DeiT\r\n- Reformer\r\n\r\nand open up PR soon :)"
+      },
+      {
+        "created_at": "2022-10-13T07:15:17Z",
+        "body": "Also will raise for Transformer-XL !\r\n"
+      },
+      {
+        "created_at": "2022-10-13T07:29:06Z",
+        "body": "I'll work on bloom"
+      },
+      {
+        "created_at": "2022-10-13T10:43:30Z",
+        "body": "I'll work on ctrl"
+      },
+      {
+        "created_at": "2022-10-13T11:58:31Z",
+        "body": "Hi @ydshieh, I am new here and want to contribute to this issue. Can you please help me to find the remaining files? Thanks,"
+      },
+      {
+        "created_at": "2022-10-13T12:16:50Z",
+        "body": "> Hi @ydshieh, I am new here and want to contribute to this issue. Can you please help me to find the remaining files? Thanks,\r\n\r\nHi @SD-13 You can check the latest file \r\nhttps://github.com/IzicTemi/transformers/blob/main/utils/documentation_tests.txt\r\n\r\nAny configuration file that is not on that list (on `main` branch) **and [not claimed here yet, no PR opened yet]** are all welcome :-)\r\n"
+      },
+      {
+        "created_at": "2022-10-13T12:17:14Z",
+        "body": "Hey @ydshieh, could I fix multiple models in a single PR, or do I have to open a single PR for each fix?"
+      },
+      {
+        "created_at": "2022-10-13T12:59:45Z",
+        "body": "I will be taking blenderbots as well\r\n"
+      },
+      {
+        "created_at": "2022-10-13T13:06:40Z",
+        "body": "> Hey @ydshieh, could I fix multiple models in a single PR, or do I have to open a single PR for each fix?\r\n\r\n2 or 3 might be good. But don't take more in a single PR - the sprint is for everyone to contribute, so leave some to others :-)"
+      },
+      {
+        "created_at": "2022-10-13T13:18:05Z",
+        "body": "> > Hi @ydshieh, I am new here and want to contribute to this issue. Can you please help me to find the remaining files? Thanks,\r\n> \r\n> Hi @SD-13 You can check the latest file https://github.com/IzicTemi/transformers/blob/main/utils/documentation_tests.txt\r\n> \r\n> Any configuration file that is not on that list (on `main` branch) **and [not claimed here yet, no PR opened yet]** are all welcome :-)\r\n\r\nThanks @ydshieh , that was helpful. I can take `vision_text_dual_encoder.py`"
+      },
+      {
+        "created_at": "2022-10-13T14:17:33Z",
+        "body": "Hey @ydshieh, I am getting this error\r\n![Screenshot from 2022-10-13 19-44-43](https://user-images.githubusercontent.com/89520981/195621668-e2ba4aee-dee6-45a3-9699-b7b61482bfe6.png)\r\ncan you please help me to understand the reason and fix it? Thanks,"
+      },
+      {
+        "created_at": "2022-10-13T14:37:44Z",
+        "body": "@SD-13 Could you open a PR (even if it is not complete yet), and post the command you run and the complete error message in that PR? Using image is not very convivence to search and debug 🙏 "
+      },
+      {
+        "created_at": "2022-10-13T15:05:55Z",
+        "body": "> @SD-13 Could you open a PR (even if it is not complete yet), and post the command you run and the complete error message in that PR? Using image is not very convivence to search and debug pray\r\n\r\nYeah true. I created [this](https://github.com/huggingface/transformers/pull/19580) PR and let's leave those errors since all checks are passing. Thanks, "
+      },
+      {
+        "created_at": "2022-10-13T15:24:29Z",
+        "body": "I will also take `time_series_transformer.py`, `vision_encoder_decoder.py`, and `trajectory_transformer.py`. Thanks,"
+      },
+      {
+        "created_at": "2022-10-13T17:34:48Z",
+        "body": "took up blenderbot_small too.\r\n"
+      },
+      {
+        "created_at": "2022-10-13T20:17:41Z",
+        "body": "I'll take on\r\n- SEW\r\n- SEW-D\r\n- Swin\r\n- Swin V2\r\n- UniSpeech\r\n\r\nand will open up PR :)"
+      },
+      {
+        "created_at": "2022-10-14T05:18:22Z",
+        "body": "Hi @ydshieh , I want to contribute to this issue. Can you please help me to find the remaining files?"
+      },
+      {
+        "created_at": "2022-10-14T05:20:02Z",
+        "body": "> Hi @ydshieh , I want to contribute to this issue. Can you please help me to find the remaining files?\r\n\r\nHey @SaurabhBudhwani26 , please check [this](https://github.com/huggingface/transformers/issues/19487#issuecomment-1277518647). I hope it will be helpful. Thanks, "
+      },
+      {
+        "created_at": "2022-10-14T06:10:56Z",
+        "body": "I'll work on `configuration_visual_bert.py`"
+      },
+      {
+        "created_at": "2022-10-14T07:24:48Z",
+        "body": "I will work on:\r\n- `big_bird`\r\n- `bigbird_pegasus`"
+      },
+      {
+        "created_at": "2022-10-14T07:53:22Z",
+        "body": "I will work on\r\n- `configuration_xlm_roberta.py`\r\n- `configuration_xlm_roberta_xl.py`"
+      },
+      {
+        "created_at": "2022-10-14T09:09:41Z",
+        "body": "Can I work on this?\r\n@ydshieh "
+      },
+      {
+        "created_at": "2022-10-14T09:15:46Z",
+        "body": "I will work on **`flava`**"
+      },
+      {
+        "created_at": "2022-10-14T10:06:04Z",
+        "body": "Now, I will work on `Longformer`, `Pegasus` and `VisualBERT`."
+      },
+      {
+        "created_at": "2022-10-14T10:10:05Z",
+        "body": "@AShreyam You didn't open a PR, and you merged your branch into your own main branch."
+      },
+      {
+        "created_at": "2022-10-14T10:22:19Z",
+        "body": "I am really sorry for the inconvenience."
+      },
+      {
+        "created_at": "2022-10-14T10:30:59Z",
+        "body": "Here is the actual pull request. Thank You :)"
+      },
+      {
+        "created_at": "2022-10-14T12:44:53Z",
+        "body": "Work on `configuration_big_bird.py`"
+      },
+      {
+        "created_at": "2022-10-14T15:01:04Z",
+        "body": "I'll take on\r\n- LeViT\r\n- DistilBERT\r\n- ResNet\r\n\r\nand open up PR :)"
+      },
+      {
+        "created_at": "2022-10-15T00:39:48Z",
+        "body": "I'll take on CodeGen"
+      },
+      {
+        "created_at": "2022-10-15T03:14:30Z",
+        "body": "I'll take on Data2Vec ones :)"
+      },
+      {
+        "created_at": "2022-10-15T11:22:52Z",
+        "body": "I'll take on conditional_detr"
+      },
+      {
+        "created_at": "2022-10-15T11:31:09Z",
+        "body": "I'll take on realm\r\n"
+      },
+      {
+        "created_at": "2022-10-15T11:41:27Z",
+        "body": "I'll take on convbert"
+      },
+      {
+        "created_at": "2022-10-15T13:47:55Z",
+        "body": "I'll take on CLIP =)"
+      },
+      {
+        "created_at": "2022-10-15T15:27:15Z",
+        "body": "I'll take XLNet"
+      },
+      {
+        "created_at": "2022-10-17T17:14:06Z",
+        "body": "I can take the wav2vec2 ones if that is ok, is someone else working on those?"
+      },
+      {
+        "created_at": "2022-10-17T17:39:49Z",
+        "body": "I'll take XLM"
+      },
+      {
+        "created_at": "2022-10-17T19:25:48Z",
+        "body": "I'll take cvt"
+      },
+      {
+        "created_at": "2022-10-18T12:21:47Z",
+        "body": "I'll take `pegasus` and `pegasus_x`"
+      },
+      {
+        "created_at": "2022-10-18T12:22:20Z",
+        "body": "I will take `fnet` and `flava`."
+      },
+      {
+        "created_at": "2022-10-18T12:37:45Z",
+        "body": "@ydshieh Added config files for convnext"
+      }
+    ]
+  },
+  "patch": "diff --git a/src/transformers/models/poolformer/configuration_poolformer.py b/src/transformers/models/poolformer/configuration_poolformer.py\nindex d5cb07b..12f0cce 100644\n--- a/src/transformers/models/poolformer/configuration_poolformer.py\n+++ b/src/transformers/models/poolformer/configuration_poolformer.py\n@@ -74,12 +74,12 @@ class PoolFormerConfig(PretrainedConfig):\n     Example:\n \n     ```python\n-    >>> from transformers import PoolFormerModel, PoolFormerConfig\n+    >>> from transformers import PoolFormerConfig, PoolFormerModel\n \n     >>> # Initializing a PoolFormer sail/poolformer_s12 style configuration\n     >>> configuration = PoolFormerConfig()\n \n-    >>> # Initializing a model from the sail/poolformer_s12 style configuration\n+    >>> # Initializing a model (with random weights) from the sail/poolformer_s12 style configuration\n     >>> model = PoolFormerModel(configuration)\n \n     >>> # Accessing the model configuration\ndiff --git a/src/transformers/models/regnet/configuration_regnet.py b/src/transformers/models/regnet/configuration_regnet.py\nindex 13b61c2..e37e72f 100644\n--- a/src/transformers/models/regnet/configuration_regnet.py\n+++ b/src/transformers/models/regnet/configuration_regnet.py\n@@ -60,7 +60,7 @@ class RegNetConfig(PretrainedConfig):\n \n     >>> # Initializing a RegNet regnet-y-40 style configuration\n     >>> configuration = RegNetConfig()\n-    >>> # Initializing a model from the regnet-y-40 style configuration\n+    >>> # Initializing a model (with random weights) from the regnet-y-40 style configuration\n     >>> model = RegNetModel(configuration)\n     >>> # Accessing the model configuration\n     >>> configuration = model.config\ndiff --git a/utils/documentation_tests.txt b/utils/documentation_tests.txt\nindex df7f01f..516837c 100644\n--- a/utils/documentation_tests.txt\n+++ b/utils/documentation_tests.txt\n@@ -93,10 +93,12 @@ src/transformers/models/pegasus/configuration_pegasus.py\n src/transformers/models/pegasus/modeling_pegasus.py\n src/transformers/models/perceiver/modeling_perceiver.py\n src/transformers/models/plbart/modeling_plbart.py\n+src/transformers/models/poolformer/configuration_poolformer.py\n src/transformers/models/poolformer/modeling_poolformer.py\n src/transformers/models/realm/configuration_realm.py\n src/transformers/models/reformer/configuration_reformer.py\n src/transformers/models/reformer/modeling_reformer.py\n+src/transformers/models/regnet/configuration_regnet.py\n src/transformers/models/regnet/modeling_regnet.py\n src/transformers/models/regnet/modeling_tf_regnet.py\n src/transformers/models/resnet/configuration_resnet.py\n",
+  "historical_source": {
+    "src/transformers/models/poolformer/configuration_poolformer.py": "# coding=utf-8\n# Copyright 2022 Sea AI Labs and The HuggingFace Inc. team. All rights reserved.\n#\n# Licensed under the Apache License, Version 2.0 (the \"License\");\n# you may not use this file except in compliance with the License.\n# You may obtain a copy of the License at\n#\n#     http://www.apache.org/licenses/LICENSE-2.0\n#\n# Unless required by applicable law or agreed to in writing, software\n# distributed under the License is distributed on an \"AS IS\" BASIS,\n# WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.\n# See the License for the specific language governing permissions and\n# limitations under the License.\n\"\"\" PoolFormer model configuration\"\"\"\n\nfrom ...configuration_utils import PretrainedConfig\nfrom ...utils import logging\n\n\nlogger = logging.get_logger(__name__)\n\nPOOLFORMER_PRETRAINED_CONFIG_ARCHIVE_MAP = {\n    \"sail/poolformer_s12\": \"https://huggingface.co/sail/poolformer_s12/resolve/main/config.json\",\n    # See all PoolFormer models at https://huggingface.co/models?filter=poolformer\n}\n\n\nclass PoolFormerConfig(PretrainedConfig):\n    r\"\"\"\n    This is the configuration class to store the configuration of [`PoolFormerModel`]. It is used to instantiate a\n    PoolFormer model according to the specified arguments, defining the model architecture. Instantiating a\n    configuration with the defaults will yield a similar configuration to that of the PoolFormer\n    [sail/poolformer_s12](https://huggingface.co/sail/poolformer_s12) architecture.\n\n    Configuration objects inherit from [`PretrainedConfig`] and can be used to control the model outputs. Read the\n    documentation from [`PretrainedConfig`] for more information.\n\n\n    Args:\n        num_channels (`int`, *optional*, defaults to 3):\n            The number of channels in the input image.\n        patch_size (`int`, *optional*, defaults to 16):\n            The size of the input patch.\n        stride (`int`, *optional*, defaults to 16):\n            The stride of the input patch.\n        pool_size (`int`, *optional*, defaults to 3):\n            The size of the pooling window.\n        mlp_ratio (`float`, *optional*, defaults to 4.0):\n            The ratio of the number of channels in the output of the MLP to the number of channels in the input.\n        depths (`list`, *optional*, defaults to `[2, 2, 6, 2]`):\n            The depth of each encoder block.\n        hidden_sizes (`list`, *optional*, defaults to `[64, 128, 320, 512]`):\n            The hidden sizes of each encoder block.\n        patch_sizes (`list`, *optional*, defaults to `[7, 3, 3, 3]`):\n            The size of the input patch for each encoder block.\n        strides (`list`, *optional*, defaults to `[4, 2, 2, 2]`):\n            The stride of the input patch for each encoder block.\n        padding (`list`, *optional*, defaults to `[2, 1, 1, 1]`):\n            The padding of the input patch for each encoder block.\n        num_encoder_blocks (`int`, *optional*, defaults to 4):\n            The number of encoder blocks.\n        drop_path_rate (`float`, *optional*, defaults to 0.0):\n            The dropout rate for the dropout layers.\n        hidden_act (`str`, *optional*, defaults to `\"gelu\"`):\n            The activation function for the hidden layers.\n        use_layer_scale (`bool`, *optional*, defaults to `True`):\n            Whether to use layer scale.\n        layer_scale_init_value (`float`, *optional*, defaults to 1e-5):\n            The initial value for the layer scale.\n        initializer_range (`float`, *optional*, defaults to 0.02):\n            The initializer range for the weights.\n\n    Example:\n\n    ```python\n    >>> from transformers import PoolFormerModel, PoolFormerConfig\n\n    >>> # Initializing a PoolFormer sail/poolformer_s12 style configuration\n    >>> configuration = PoolFormerConfig()\n\n    >>> # Initializing a model from the sail/poolformer_s12 style configuration\n    >>> model = PoolFormerModel(configuration)\n\n    >>> # Accessing the model configuration\n    >>> configuration = model.config\n    ```\n    \"\"\"\n    model_type = \"poolformer\"\n\n    def __init__(\n        self,\n        num_channels=3,\n        patch_size=16,\n        stride=16,\n        pool_size=3,\n        mlp_ratio=4.0,\n        depths=[2, 2, 6, 2],\n        hidden_sizes=[64, 128, 320, 512],\n        patch_sizes=[7, 3, 3, 3],\n        strides=[4, 2, 2, 2],\n        padding=[2, 1, 1, 1],\n        num_encoder_blocks=4,\n        drop_path_rate=0.0,\n        hidden_act=\"gelu\",\n        use_layer_scale=True,\n        layer_scale_init_value=1e-5,\n        initializer_range=0.02,\n        **kwargs\n    ):\n        self.num_channels = num_channels\n        self.patch_size = patch_size\n        self.stride = stride\n        self.padding = padding\n        self.pool_size = pool_size\n        self.hidden_sizes = hidden_sizes\n        self.mlp_ratio = mlp_ratio\n        self.depths = depths\n        self.patch_sizes = patch_sizes\n        self.strides = strides\n        self.num_encoder_blocks = num_encoder_blocks\n        self.drop_path_rate = drop_path_rate\n        self.hidden_act = hidden_act\n        self.use_layer_scale = use_layer_scale\n        self.layer_scale_init_value = layer_scale_init_value\n        self.initializer_range = initializer_range\n        super().__init__(**kwargs)\n",
+    "src/transformers/models/regnet/configuration_regnet.py": "# coding=utf-8\n# Copyright 2022 Meta Platforms, Inc. and The HuggingFace Inc. team. All rights reserved.\n#\n# Licensed under the Apache License, Version 2.0 (the \"License\");\n# you may not use this file except in compliance with the License.\n# You may obtain a copy of the License at\n#\n#     http://www.apache.org/licenses/LICENSE-2.0\n#\n# Unless required by applicable law or agreed to in writing, software\n# distributed under the License is distributed on an \"AS IS\" BASIS,\n# WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.\n# See the License for the specific language governing permissions and\n# limitations under the License.\n\"\"\" RegNet model configuration\"\"\"\n\nfrom ...configuration_utils import PretrainedConfig\nfrom ...utils import logging\n\n\nlogger = logging.get_logger(__name__)\n\nREGNET_PRETRAINED_CONFIG_ARCHIVE_MAP = {\n    \"facebook/regnet-y-040\": \"https://huggingface.co/facebook/regnet-y-040/blob/main/config.json\",\n}\n\n\nclass RegNetConfig(PretrainedConfig):\n    r\"\"\"\n    This is the configuration class to store the configuration of a [`RegNetModel`]. It is used to instantiate a RegNet\n    model according to the specified arguments, defining the model architecture. Instantiating a configuration with the\n    defaults will yield a similar configuration to that of the RegNet\n    [facebook/regnet-y-040](https://huggingface.co/facebook/regnet-y-040) architecture.\n\n    Configuration objects inherit from [`PretrainedConfig`] and can be used to control the model outputs. Read the\n    documentation from [`PretrainedConfig`] for more information.\n\n    Args:\n        num_channels (`int`, *optional*, defaults to 3):\n            The number of input channels.\n        embedding_size (`int`, *optional*, defaults to 64):\n            Dimensionality (hidden size) for the embedding layer.\n        hidden_sizes (`List[int]`, *optional*, defaults to `[256, 512, 1024, 2048]`):\n            Dimensionality (hidden size) at each stage.\n        depths (`List[int]`, *optional*, defaults to `[3, 4, 6, 3]`):\n            Depth (number of layers) for each stage.\n        layer_type (`str`, *optional*, defaults to `\"y\"`):\n            The layer to use, it can be either `\"x\" or `\"y\"`. An `x` layer is a ResNet's BottleNeck layer with\n            `reduction` fixed to `1`. While a `y` layer is a `x` but with squeeze and excitation. Please refer to the\n            paper for a detailed explanation of how these layers were constructed.\n        hidden_act (`str`, *optional*, defaults to `\"relu\"`):\n            The non-linear activation function in each block. If string, `\"gelu\"`, `\"relu\"`, `\"selu\"` and `\"gelu_new\"`\n            are supported.\n        downsample_in_first_stage (`bool`, *optional*, defaults to `False`):\n            If `True`, the first stage will downsample the inputs using a `stride` of 2.\n\n    Example:\n    ```python\n    >>> from transformers import RegNetConfig, RegNetModel\n\n    >>> # Initializing a RegNet regnet-y-40 style configuration\n    >>> configuration = RegNetConfig()\n    >>> # Initializing a model from the regnet-y-40 style configuration\n    >>> model = RegNetModel(configuration)\n    >>> # Accessing the model configuration\n    >>> configuration = model.config\n    ```\n    \"\"\"\n    model_type = \"regnet\"\n    layer_types = [\"x\", \"y\"]\n\n    def __init__(\n        self,\n        num_channels=3,\n        embedding_size=32,\n        hidden_sizes=[128, 192, 512, 1088],\n        depths=[2, 6, 12, 2],\n        groups_width=64,\n        layer_type=\"y\",\n        hidden_act=\"relu\",\n        **kwargs\n    ):\n        super().__init__(**kwargs)\n        if layer_type not in self.layer_types:\n            raise ValueError(f\"layer_type={layer_type} is not one of {','.join(self.layer_types)}\")\n        self.num_channels = num_channels\n        self.embedding_size = embedding_size\n        self.hidden_sizes = hidden_sizes\n        self.depths = depths\n        self.groups_width = groups_width\n        self.layer_type = layer_type\n        self.hidden_act = hidden_act\n        # always downsample in the first stage\n        self.downsample_in_first_stage = True\n",
+    "utils/documentation_tests.txt": "docs/source/en/quicktour.mdx\ndocs/source/es/quicktour.mdx\ndocs/source/en/pipeline_tutorial.mdx\ndocs/source/en/autoclass_tutorial.mdx\ndocs/source/en/task_summary.mdx\ndocs/source/en/model_doc/markuplm.mdx\ndocs/source/en/model_doc/speech_to_text.mdx\ndocs/source/en/model_doc/t5.mdx\ndocs/source/en/model_doc/t5v1.1.mdx\ndocs/source/en/model_doc/byt5.mdx\ndocs/source/en/model_doc/tapex.mdx\ndocs/source/en/model_doc/donut.mdx\ndocs/source/en/model_doc/encoder-decoder.mdx\nsrc/transformers/generation_utils.py\nsrc/transformers/models/albert/configuration_albert.py\nsrc/transformers/models/albert/modeling_albert.py\nsrc/transformers/models/albert/modeling_tf_albert.py\nsrc/transformers/models/bart/configuration_bart.py\nsrc/transformers/models/bart/modeling_bart.py\nsrc/transformers/models/beit/configuration_beit.py\nsrc/transformers/models/beit/modeling_beit.py\nsrc/transformers/models/bert/configuration_bert.py\nsrc/transformers/models/bert/modeling_bert.py\nsrc/transformers/models/bert/modeling_tf_bert.py\nsrc/transformers/models/bert_generation/configuration_bert_generation.py\nsrc/transformers/models/bigbird_pegasus/configuration_bigbird_pegasus.py\nsrc/transformers/models/bigbird_pegasus/modeling_bigbird_pegasus.py\nsrc/transformers/models/big_bird/configuration_big_bird.py\nsrc/transformers/models/big_bird/modeling_big_bird.py\nsrc/transformers/models/blenderbot/configuration_blenderbot.py\nsrc/transformers/models/blenderbot/modeling_blenderbot.py\nsrc/transformers/models/blenderbot_small/configuration_blenderbot_small.py\nsrc/transformers/models/blenderbot_small/modeling_blenderbot_small.py\nsrc/transformers/models/bloom/configuration_bloom.py\nsrc/transformers/models/canine/configuration_canine.py\nsrc/transformers/models/codegen/configuration_codegen.py\nsrc/transformers/models/conditional_detr/configuration_conditional_detr.py\nsrc/transformers/models/conditional_detr/modeling_conditional_detr.py\nsrc/transformers/models/convbert/configuration_convbert.py\nsrc/transformers/models/convnext/modeling_convnext.py\nsrc/transformers/models/ctrl/configuration_ctrl.py\nsrc/transformers/models/ctrl/modeling_ctrl.py\nsrc/transformers/models/cvt/configuration_cvt.py\nsrc/transformers/models/cvt/modeling_cvt.py\nsrc/transformers/models/data2vec/configuration_data2vec_audio.py\nsrc/transformers/models/data2vec/configuration_data2vec_text.py\nsrc/transformers/models/data2vec/configuration_data2vec_vision.py\nsrc/transformers/models/data2vec/modeling_data2vec_audio.py\nsrc/transformers/models/data2vec/modeling_data2vec_vision.py\nsrc/transformers/models/deberta/modeling_deberta.py\nsrc/transformers/models/deberta_v2/modeling_deberta_v2.py\nsrc/transformers/models/deformable_detr/modeling_deformable_detr.py\nsrc/transformers/models/deit/configuration_deit.py\nsrc/transformers/models/deit/modeling_deit.py\nsrc/transformers/models/deit/modeling_tf_deit.py\nsrc/transformers/models/detr/modeling_detr.py\nsrc/transformers/models/distilbert/configuration_distilbert.py\nsrc/transformers/models/dpt/modeling_dpt.py\nsrc/transformers/models/electra/modeling_electra.py\nsrc/transformers/models/electra/modeling_tf_electra.py\nsrc/transformers/models/ernie/configuration_ernie.py\nsrc/transformers/models/glpn/modeling_glpn.py\nsrc/transformers/models/gpt2/configuration_gpt2.py\nsrc/transformers/models/gpt2/modeling_gpt2.py\nsrc/transformers/models/gptj/modeling_gptj.py\nsrc/transformers/models/groupvit/modeling_groupvit.py\nsrc/transformers/models/groupvit/modeling_tf_groupvit.py\nsrc/transformers/models/hubert/modeling_hubert.py\nsrc/transformers/models/imagegpt/configuration_imagegpt.py\nsrc/transformers/models/layoutlm/modeling_layoutlm.py\nsrc/transformers/models/layoutlm/modeling_tf_layoutlm.py\nsrc/transformers/models/layoutlmv2/modeling_layoutlmv2.py\nsrc/transformers/models/layoutlmv3/modeling_layoutlmv3.py\nsrc/transformers/models/layoutlmv3/modeling_tf_layoutlmv3.py\nsrc/transformers/models/levit/configuration_levit.py\nsrc/transformers/models/lilt/modeling_lilt.py\nsrc/transformers/models/longformer/modeling_longformer.py\nsrc/transformers/models/longformer/modeling_tf_longformer.py\nsrc/transformers/models/longt5/modeling_longt5.py\nsrc/transformers/models/marian/modeling_marian.py\nsrc/transformers/models/markuplm/modeling_markuplm.py\nsrc/transformers/models/mbart/modeling_mbart.py\nsrc/transformers/models/megatron_bert/configuration_megatron_bert.py \nsrc/transformers/models/mobilebert/configuration_mobilebert.py\nsrc/transformers/models/mobilebert/modeling_mobilebert.py\nsrc/transformers/models/mobilebert/modeling_tf_mobilebert.py\nsrc/transformers/models/mobilevit/modeling_mobilevit.py\nsrc/transformers/models/mobilevit/modeling_tf_mobilevit.py\nsrc/transformers/models/opt/modeling_opt.py\nsrc/transformers/models/opt/modeling_tf_opt.py\nsrc/transformers/models/owlvit/modeling_owlvit.py\nsrc/transformers/models/pegasus/configuration_pegasus.py\nsrc/transformers/models/pegasus/modeling_pegasus.py\nsrc/transformers/models/perceiver/modeling_perceiver.py\nsrc/transformers/models/plbart/modeling_plbart.py\nsrc/transformers/models/poolformer/modeling_poolformer.py\nsrc/transformers/models/realm/configuration_realm.py\nsrc/transformers/models/reformer/configuration_reformer.py\nsrc/transformers/models/reformer/modeling_reformer.py\nsrc/transformers/models/regnet/modeling_regnet.py\nsrc/transformers/models/regnet/modeling_tf_regnet.py\nsrc/transformers/models/resnet/configuration_resnet.py\nsrc/transformers/models/resnet/modeling_resnet.py\nsrc/transformers/models/resnet/modeling_tf_resnet.py\nsrc/transformers/models/roberta/configuration_roberta.py\nsrc/transformers/models/roberta/modeling_roberta.py\nsrc/transformers/models/roberta/modeling_tf_roberta.py\nsrc/transformers/models/segformer/modeling_segformer.py\nsrc/transformers/models/sew/configuration_sew.py\nsrc/transformers/models/sew/modeling_sew.py\nsrc/transformers/models/sew_d/configuration_sew_d.py\nsrc/transformers/models/sew_d/modeling_sew_d.py\nsrc/transformers/models/speech_encoder_decoder/modeling_speech_encoder_decoder.py\nsrc/transformers/models/speech_to_text/modeling_speech_to_text.py\nsrc/transformers/models/speech_to_text_2/modeling_speech_to_text_2.py\nsrc/transformers/models/segformer/modeling_tf_segformer.py\nsrc/transformers/models/swin/configuration_swin.py\nsrc/transformers/models/swin/modeling_swin.py\nsrc/transformers/models/swinv2/configuration_swinv2.py\nsrc/transformers/models/table_transformer/modeling_table_transformer.py\nsrc/transformers/models/time_series_transformer/configuration_time_series_transformer.py\nsrc/transformers/models/time_series_transformer/modeling_time_series_transformer.py\nsrc/transformers/models/trajectory_transformer/configuration_trajectory_transformer.py\nsrc/transformers/models/transfo_xl/configuration_transfo_xl.py\nsrc/transformers/models/trocr/configuration_trocr.py\nsrc/transformers/models/trocr/modeling_trocr.py\nsrc/transformers/models/unispeech/configuration_unispeech.py\nsrc/transformers/models/unispeech/modeling_unispeech.py\nsrc/transformers/models/unispeech_sat/modeling_unispeech_sat.py\nsrc/transformers/models/van/modeling_van.py\nsrc/transformers/models/videomae/modeling_videomae.py\nsrc/transformers/models/vilt/modeling_vilt.py\nsrc/transformers/models/vision_encoder_decoder/configuration_vision_encoder_decoder.py\nsrc/transformers/models/vision_encoder_decoder/modeling_vision_encoder_decoder.py\nsrc/transformers/models/vision_text_dual_encoder/configuration_vision_text_dual_encoder.py\nsrc/transformers/models/vit/configuration_vit.py\nsrc/transformers/models/vit/modeling_vit.py\nsrc/transformers/models/vit/modeling_tf_vit.py\nsrc/transformers/models/vit_mae/modeling_vit_mae.py\nsrc/transformers/models/vit_mae/configuration_vit_mae.py\nsrc/transformers/models/vit_msn/modeling_vit_msn.py\nsrc/transformers/models/visual_bert/configuration_visual_bert.py\nsrc/transformers/models/wav2vec2/configuration_wav2vec2.py\nsrc/transformers/models/wav2vec2/modeling_wav2vec2.py\nsrc/transformers/models/wav2vec2/tokenization_wav2vec2.py\nsrc/transformers/models/wav2vec2_conformer/modeling_wav2vec2_conformer.py\nsrc/transformers/models/wav2vec2_with_lm/processing_wav2vec2_with_lm.py\nsrc/transformers/models/wavlm/modeling_wavlm.py\nsrc/transformers/models/whisper/configuration_whisper.py\nsrc/transformers/models/whisper/modeling_whisper.py\nsrc/transformers/models/whisper/modeling_tf_whisper.py\nsrc/transformers/models/xlm_roberta/configuration_xlm_roberta.py\nsrc/transformers/models/xlm_roberta_xl/configuration_xlm_roberta_xl.py\nsrc/transformers/models/xlnet/configuration_xlnet.py\nsrc/transformers/models/yolos/configuration_yolos.py\nsrc/transformers/models/yolos/modeling_yolos.py\nsrc/transformers/models/x_clip/modeling_x_clip.py\nsrc/transformers/models/yoso/configuration_yoso.py\n"
+  }
+}

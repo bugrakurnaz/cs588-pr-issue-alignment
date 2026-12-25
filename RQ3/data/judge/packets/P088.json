@@ -1,0 +1,210 @@
+{
+  "packet_id": "P088",
+  "issue": {
+    "issue_title": "🔥[Community Event] Doc Tests Sprint - Configuration files🔥",
+    "issue_body": "This sprint is similar to #16292 - but for model **configuration files**, i.e. `configuration_[model_name].py`.\r\nFor example, `src/transformers/models/bert/configuration_bert.py` \r\n\r\n# The expected changes\r\n\r\nThe changes we expect  could be find #19485:\r\n\r\n  1. **Change the import order of the model and configuration classes**\r\n  2. **Add `(with random weights)` in the  comment before model initialization line**\r\n  3. **Add `configuration_[model_name].py` to `utils/documentation_tests.txt`** (respecting the order)\r\n\r\nPlease do step 3. only after **Running the doctest and make sure all tests pass** (see below) 🙏 \r\n\r\n# How to run doctests\r\n\r\nSuppose you are working on `src/transformers/models/bert/configuration_bert.py`. The steps to run the test are:\r\n\r\n0. **Stage your changes**\r\n\r\n    ```bash\r\n    git add src/transformers/models/bert/configuration_bert.py\r\n    ```\r\n1. **Prepare the files to be tested**\r\n\r\n    ```python\r\n    python utils/prepare_for_doc_test.py src\r\n    ```\r\n    or if you prefer to be more specific \r\n    ```python\r\n    python utils/prepare_for_doc_test.py src/transformers/models/bert/configuration_bert.py\r\n    ```\r\n    This will change some files (doc-testing needs to add additional lines that we don't include in the doc source files).\r\n2. **Launch the test:**\r\n    ```python\r\n    python -m pytest --doctest-modules src/transformers/models/bert/configuration_bert.py -sv --doctest-continue-on-failure\r\n    ```\r\n3. **Cleanup git status**\r\n    ```bash\r\n    git checkout -- .\r\n    ```\r\n    to clean up the changes in step 1.\r\n\r\n# Ready (or not)?\r\n\r\nIf all tests pass, you can commit, push and open a PR 🔥 🚀 , otherwise iterate the above steps 💯 !\r\n",
+    "pre_pr_comments": [
+      {
+        "created_at": "2022-10-12T17:25:51Z",
+        "body": "I'd like to work on this; I'll start with YOLOS and open a PR :)"
+      },
+      {
+        "created_at": "2022-10-12T17:39:06Z",
+        "body": "I'll take on Whisper!"
+      },
+      {
+        "created_at": "2022-10-12T18:18:46Z",
+        "body": "I'll work on Beit!"
+      },
+      {
+        "created_at": "2022-10-12T18:25:06Z",
+        "body": "FYI Bart #19524 and Albert #19541 are already done :) "
+      },
+      {
+        "created_at": "2022-10-12T19:38:31Z",
+        "body": "I'll take on GPT2 next!"
+      },
+      {
+        "created_at": "2022-10-13T03:36:14Z",
+        "body": "I can take imageGPT "
+      },
+      {
+        "created_at": "2022-10-13T06:38:54Z",
+        "body": "i'll work on yoso\r\n"
+      },
+      {
+        "created_at": "2022-10-13T06:52:33Z",
+        "body": "I'll work on\r\n- RoBERTa\r\n- ViT\r\n- DeiT\r\n- Reformer\r\n\r\nand open up PR soon :)"
+      },
+      {
+        "created_at": "2022-10-13T07:15:17Z",
+        "body": "Also will raise for Transformer-XL !\r\n"
+      },
+      {
+        "created_at": "2022-10-13T07:29:06Z",
+        "body": "I'll work on bloom"
+      },
+      {
+        "created_at": "2022-10-13T10:43:30Z",
+        "body": "I'll work on ctrl"
+      },
+      {
+        "created_at": "2022-10-13T11:58:31Z",
+        "body": "Hi @ydshieh, I am new here and want to contribute to this issue. Can you please help me to find the remaining files? Thanks,"
+      },
+      {
+        "created_at": "2022-10-13T12:16:50Z",
+        "body": "> Hi @ydshieh, I am new here and want to contribute to this issue. Can you please help me to find the remaining files? Thanks,\r\n\r\nHi @SD-13 You can check the latest file \r\nhttps://github.com/IzicTemi/transformers/blob/main/utils/documentation_tests.txt\r\n\r\nAny configuration file that is not on that list (on `main` branch) **and [not claimed here yet, no PR opened yet]** are all welcome :-)\r\n"
+      },
+      {
+        "created_at": "2022-10-13T12:17:14Z",
+        "body": "Hey @ydshieh, could I fix multiple models in a single PR, or do I have to open a single PR for each fix?"
+      },
+      {
+        "created_at": "2022-10-13T12:59:45Z",
+        "body": "I will be taking blenderbots as well\r\n"
+      },
+      {
+        "created_at": "2022-10-13T13:06:40Z",
+        "body": "> Hey @ydshieh, could I fix multiple models in a single PR, or do I have to open a single PR for each fix?\r\n\r\n2 or 3 might be good. But don't take more in a single PR - the sprint is for everyone to contribute, so leave some to others :-)"
+      },
+      {
+        "created_at": "2022-10-13T13:18:05Z",
+        "body": "> > Hi @ydshieh, I am new here and want to contribute to this issue. Can you please help me to find the remaining files? Thanks,\r\n> \r\n> Hi @SD-13 You can check the latest file https://github.com/IzicTemi/transformers/blob/main/utils/documentation_tests.txt\r\n> \r\n> Any configuration file that is not on that list (on `main` branch) **and [not claimed here yet, no PR opened yet]** are all welcome :-)\r\n\r\nThanks @ydshieh , that was helpful. I can take `vision_text_dual_encoder.py`"
+      },
+      {
+        "created_at": "2022-10-13T14:17:33Z",
+        "body": "Hey @ydshieh, I am getting this error\r\n![Screenshot from 2022-10-13 19-44-43](https://user-images.githubusercontent.com/89520981/195621668-e2ba4aee-dee6-45a3-9699-b7b61482bfe6.png)\r\ncan you please help me to understand the reason and fix it? Thanks,"
+      },
+      {
+        "created_at": "2022-10-13T14:37:44Z",
+        "body": "@SD-13 Could you open a PR (even if it is not complete yet), and post the command you run and the complete error message in that PR? Using image is not very convivence to search and debug 🙏 "
+      },
+      {
+        "created_at": "2022-10-13T15:05:55Z",
+        "body": "> @SD-13 Could you open a PR (even if it is not complete yet), and post the command you run and the complete error message in that PR? Using image is not very convivence to search and debug pray\r\n\r\nYeah true. I created [this](https://github.com/huggingface/transformers/pull/19580) PR and let's leave those errors since all checks are passing. Thanks, "
+      },
+      {
+        "created_at": "2022-10-13T15:24:29Z",
+        "body": "I will also take `time_series_transformer.py`, `vision_encoder_decoder.py`, and `trajectory_transformer.py`. Thanks,"
+      },
+      {
+        "created_at": "2022-10-13T17:34:48Z",
+        "body": "took up blenderbot_small too.\r\n"
+      },
+      {
+        "created_at": "2022-10-13T20:17:41Z",
+        "body": "I'll take on\r\n- SEW\r\n- SEW-D\r\n- Swin\r\n- Swin V2\r\n- UniSpeech\r\n\r\nand will open up PR :)"
+      },
+      {
+        "created_at": "2022-10-14T05:18:22Z",
+        "body": "Hi @ydshieh , I want to contribute to this issue. Can you please help me to find the remaining files?"
+      },
+      {
+        "created_at": "2022-10-14T05:20:02Z",
+        "body": "> Hi @ydshieh , I want to contribute to this issue. Can you please help me to find the remaining files?\r\n\r\nHey @SaurabhBudhwani26 , please check [this](https://github.com/huggingface/transformers/issues/19487#issuecomment-1277518647). I hope it will be helpful. Thanks, "
+      },
+      {
+        "created_at": "2022-10-14T06:10:56Z",
+        "body": "I'll work on `configuration_visual_bert.py`"
+      },
+      {
+        "created_at": "2022-10-14T07:24:48Z",
+        "body": "I will work on:\r\n- `big_bird`\r\n- `bigbird_pegasus`"
+      },
+      {
+        "created_at": "2022-10-14T07:53:22Z",
+        "body": "I will work on\r\n- `configuration_xlm_roberta.py`\r\n- `configuration_xlm_roberta_xl.py`"
+      },
+      {
+        "created_at": "2022-10-14T09:09:41Z",
+        "body": "Can I work on this?\r\n@ydshieh "
+      },
+      {
+        "created_at": "2022-10-14T09:15:46Z",
+        "body": "I will work on **`flava`**"
+      },
+      {
+        "created_at": "2022-10-14T10:06:04Z",
+        "body": "Now, I will work on `Longformer`, `Pegasus` and `VisualBERT`."
+      },
+      {
+        "created_at": "2022-10-14T10:10:05Z",
+        "body": "@AShreyam You didn't open a PR, and you merged your branch into your own main branch."
+      },
+      {
+        "created_at": "2022-10-14T10:22:19Z",
+        "body": "I am really sorry for the inconvenience."
+      },
+      {
+        "created_at": "2022-10-14T10:30:59Z",
+        "body": "Here is the actual pull request. Thank You :)"
+      },
+      {
+        "created_at": "2022-10-14T12:44:53Z",
+        "body": "Work on `configuration_big_bird.py`"
+      },
+      {
+        "created_at": "2022-10-14T15:01:04Z",
+        "body": "I'll take on\r\n- LeViT\r\n- DistilBERT\r\n- ResNet\r\n\r\nand open up PR :)"
+      },
+      {
+        "created_at": "2022-10-15T00:39:48Z",
+        "body": "I'll take on CodeGen"
+      },
+      {
+        "created_at": "2022-10-15T03:14:30Z",
+        "body": "I'll take on Data2Vec ones :)"
+      },
+      {
+        "created_at": "2022-10-15T11:22:52Z",
+        "body": "I'll take on conditional_detr"
+      },
+      {
+        "created_at": "2022-10-15T11:31:09Z",
+        "body": "I'll take on realm\r\n"
+      },
+      {
+        "created_at": "2022-10-15T11:41:27Z",
+        "body": "I'll take on convbert"
+      },
+      {
+        "created_at": "2022-10-15T13:47:55Z",
+        "body": "I'll take on CLIP =)"
+      },
+      {
+        "created_at": "2022-10-15T15:27:15Z",
+        "body": "I'll take XLNet"
+      },
+      {
+        "created_at": "2022-10-17T17:14:06Z",
+        "body": "I can take the wav2vec2 ones if that is ok, is someone else working on those?"
+      },
+      {
+        "created_at": "2022-10-17T17:39:49Z",
+        "body": "I'll take XLM"
+      },
+      {
+        "created_at": "2022-10-17T19:25:48Z",
+        "body": "I'll take cvt"
+      },
+      {
+        "created_at": "2022-10-18T12:21:47Z",
+        "body": "I'll take `pegasus` and `pegasus_x`"
+      },
+      {
+        "created_at": "2022-10-18T12:22:20Z",
+        "body": "I will take `fnet` and `flava`."
+      },
+      {
+        "created_at": "2022-10-18T12:37:45Z",
+        "body": "@ydshieh Added config files for convnext"
+      }
+    ]
+  },
+  "patch": "diff --git a/src/transformers/models/pegasus_x/configuration_pegasus_x.py b/src/transformers/models/pegasus_x/configuration_pegasus_x.py\nindex f5e72d2..4263f15 100644\n--- a/src/transformers/models/pegasus_x/configuration_pegasus_x.py\n+++ b/src/transformers/models/pegasus_x/configuration_pegasus_x.py\n@@ -94,12 +94,12 @@ class PegasusXConfig(PretrainedConfig):\n     Example:\n \n     ```python\n-    >>> from transformers import PegasusXModel, PegasusXConfig\n+    >>> from transformers import PegasusXConfig, PegasusXModel\n \n     >>> # Initializing a PEGASUS google/pegasus-x-large style configuration\n     >>> configuration = PegasusXConfig()\n \n-    >>> # Initializing a model from the google/pegasus-x-large style configuration\n+    >>> # Initializing a model (with random weights) from the google/pegasus-x-large style configuration\n     >>> model = PegasusXModel(configuration)\n \n     >>> # Accessing the model configuration\ndiff --git a/utils/documentation_tests.txt b/utils/documentation_tests.txt\nindex df7f01f..db66cfa 100644\n--- a/utils/documentation_tests.txt\n+++ b/utils/documentation_tests.txt\n@@ -91,6 +91,7 @@ src/transformers/models/opt/modeling_tf_opt.py\n src/transformers/models/owlvit/modeling_owlvit.py\n src/transformers/models/pegasus/configuration_pegasus.py\n src/transformers/models/pegasus/modeling_pegasus.py\n+src/transformers/models/pegasus_x/configuration_pegasus_x.py\n src/transformers/models/perceiver/modeling_perceiver.py\n src/transformers/models/plbart/modeling_plbart.py\n src/transformers/models/poolformer/modeling_poolformer.py\n",
+  "historical_source": {
+    "src/transformers/models/pegasus_x/configuration_pegasus_x.py": "# coding=utf-8\n# Copyright 2022, Google and The HuggingFace Inc. team. All rights reserved.\n#\n# Licensed under the Apache License, Version 2.0 (the \"License\");\n# you may not use this file except in compliance with the License.\n# You may obtain a copy of the License at\n#\n#     http://www.apache.org/licenses/LICENSE-2.0\n#\n# Unless required by applicable law or agreed to in writing, software\n# distributed under the License is distributed on an \"AS IS\" BASIS,\n# WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.\n# See the License for the specific language governing permissions and\n# limitations under the License.\n\"\"\" PEGASUS-X model configuration\"\"\"\n\nfrom ...configuration_utils import PretrainedConfig\nfrom ...utils import logging\n\n\nlogger = logging.get_logger(__name__)\n\nPEGASUS_X_PRETRAINED_CONFIG_ARCHIVE_MAP = {\n    \"google/pegasus-x-base\": \"https://huggingface.co/google/pegasus-x-base/resolve/main/config.json\",\n    \"google/pegasus-x-large\": \"https://huggingface.co/google/pegasus-x-large/resolve/main/config.json\",\n    # See all PEGASUS-X models at https://huggingface.co/models?filter=pegasus-x\n}\n\n\nclass PegasusXConfig(PretrainedConfig):\n    r\"\"\"\n    This is the configuration class to store the configuration of a [`PegasusXModel`]. It is used to instantiate a\n    PEGASUS-X model according to the specified arguments, defining the model architecture. Instantiating a\n    configuration with the defaults will yield a similar configuration to that of the PEGASUS-X\n    [google/pegasus-x-large](https://huggingface.co/google/pegasus-x-large) architecture.\n\n    Configuration objects inherit from [`PretrainedConfig`] and can be used to control the model outputs. Read the\n    documentation from [`PretrainedConfig`] for more information.\n\n\n    Args:\n        vocab_size (`int`, *optional*, defaults to 96103):\n            Vocabulary size of the PEGASUS-X model. Defines the number of different tokens that can be represented by\n            the `inputs_ids` passed when calling [`PegasusXModel`].\n        d_model (`int`, *optional*, defaults to 1024):\n            Dimension of the layers and the pooler layer.\n        encoder_layers (`int`, *optional*, defaults to 16):\n            Number of encoder layers.\n        decoder_layers (`int`, *optional*, defaults to 16):\n            Number of decoder layers.\n        encoder_attention_heads (`int`, *optional*, defaults to 16):\n            Number of attention heads for each attention layer in the Transformer encoder.\n        decoder_attention_heads (`int`, *optional*, defaults to 16):\n            Number of attention heads for each attention layer in the Transformer decoder.\n        decoder_ffn_dim (`int`, *optional*, defaults to 4096):\n            Dimension of the \"intermediate\" (often named feed-forward) layer in decoder.\n        encoder_ffn_dim (`int`, *optional*, defaults to 4096):\n            Dimension of the \"intermediate\" (often named feed-forward) layer in decoder.\n        activation_function (`str` or `function`, *optional*, defaults to `\"gelu\"`):\n            The non-linear activation function (function or string) in the encoder and pooler. If string, `\"gelu\"`,\n            `\"relu\"`, `\"silu\"` and `\"gelu_new\"` are supported.\n        dropout (`float`, *optional*, defaults to 0.1):\n            The dropout probability for all fully connected layers in the embeddings, encoder, and pooler.\n        attention_dropout (`float`, *optional*, defaults to 0.0):\n            The dropout ratio for the attention probabilities.\n        activation_dropout (`float`, *optional*, defaults to 0.0):\n            The dropout ratio for activations inside the fully connected layer.\n        classifier_dropout (`float`, *optional*, defaults to 0.0):\n            The dropout ratio for classifier.\n        max_position_embeddings (`int`, *optional*, defaults to 16384):\n            The maximum sequence length that this model might ever be used with. Typically set this to something large\n            just in case (e.g., 512 or 1024 or 2048).\n        init_std (`float`, *optional*, defaults to 0.02):\n            The standard deviation of the truncated_normal_initializer for initializing all weight matrices.\n        encoder_layerdrop: (`float`, *optional*, defaults to 0.0):\n            The LayerDrop probability for the encoder. See the [LayerDrop paper](see https://arxiv.org/abs/1909.11556)\n            for more details.\n        decoder_layerdrop: (`float`, *optional*, defaults to 0.0):\n            The LayerDrop probability for the decoder. See the [LayerDrop paper](see https://arxiv.org/abs/1909.11556)\n            for more details.\n        use_cache (`bool`, *optional*, defaults to `True`):\n            Whether or not the model should return the last key/values attentions (not used by all models)\n        forced_eos_token_id (`int`, *optional*, defaults to 1):\n            The id of the token to force as the last generated token when `max_length` is reached. Usually set to\n            `eos_token_id`.\n        num_global_tokens (`int`, *optional*, defaults to 128):\n            Number of global tokens to use for the encoder\n        block_size (`int`, *optional*, defaults to 512):\n            Block size for encoder local attention. Sequence length should be an exact multiple of block size.\n            block_size must be a multiple of 2 if stagger_local_block is True\n        stagger_local_block (`bool`, *optional*, defaults to `True`):\n            Whether to stagger every other local attention by half a block\n\n    Example:\n\n    ```python\n    >>> from transformers import PegasusXModel, PegasusXConfig\n\n    >>> # Initializing a PEGASUS google/pegasus-x-large style configuration\n    >>> configuration = PegasusXConfig()\n\n    >>> # Initializing a model from the google/pegasus-x-large style configuration\n    >>> model = PegasusXModel(configuration)\n\n    >>> # Accessing the model configuration\n    >>> configuration = model.config\n    ```\"\"\"\n    model_type = \"pegasus_x\"\n    keys_to_ignore_at_inference = [\"past_key_values\"]\n    attribute_map = {\"num_attention_heads\": \"encoder_attention_heads\", \"hidden_size\": \"d_model\"}\n\n    def __init__(\n        self,\n        vocab_size=96103,\n        max_position_embeddings=16384,\n        encoder_layers=16,\n        encoder_ffn_dim=4096,\n        encoder_attention_heads=16,\n        decoder_layers=16,\n        decoder_ffn_dim=4096,\n        decoder_attention_heads=16,\n        encoder_layerdrop=0.0,\n        decoder_layerdrop=0.0,\n        use_cache=True,\n        is_encoder_decoder=True,\n        activation_function=\"gelu\",\n        d_model=1024,\n        dropout=0.1,\n        attention_dropout=0.0,\n        activation_dropout=0.0,\n        init_std=0.02,\n        decoder_start_token_id=0,\n        classifier_dropout=0.0,\n        scale_embedding=True,\n        pad_token_id=0,\n        eos_token_id=1,\n        forced_eos_token_id=1,\n        num_global_tokens=32,\n        block_size=512,\n        stagger_local_blocks=True,\n        **kwargs\n    ):\n        self.vocab_size = vocab_size\n        self.max_position_embeddings = max_position_embeddings\n        self.d_model = d_model\n        self.encoder_ffn_dim = encoder_ffn_dim\n        self.encoder_layers = encoder_layers\n        self.encoder_attention_heads = encoder_attention_heads\n        self.decoder_ffn_dim = decoder_ffn_dim\n        self.decoder_layers = decoder_layers\n        self.decoder_attention_heads = decoder_attention_heads\n        self.dropout = dropout\n        self.attention_dropout = attention_dropout\n        self.activation_dropout = activation_dropout\n        self.activation_function = activation_function\n        self.init_std = init_std\n        self.encoder_layerdrop = encoder_layerdrop\n        self.decoder_layerdrop = decoder_layerdrop\n        self.classifier_dropout = classifier_dropout\n        self.use_cache = use_cache\n        self.num_hidden_layers = encoder_layers\n        self.scale_embedding = scale_embedding  # scale factor will be sqrt(d_model) if True\n\n        self.num_global_tokens = num_global_tokens\n        self.block_size = block_size\n        self.stagger_local_blocks = stagger_local_blocks\n\n        super().__init__(\n            pad_token_id=pad_token_id,\n            eos_token_id=eos_token_id,\n            is_encoder_decoder=is_encoder_decoder,\n            decoder_start_token_id=decoder_start_token_id,\n            forced_eos_token_id=forced_eos_token_id,\n            **kwargs,\n        )\n\n    @property\n    def num_attention_heads(self) -> int:\n        return self.encoder_attention_heads\n\n    @property\n    def hidden_size(self) -> int:\n        return self.d_model\n",
+    "utils/documentation_tests.txt": "docs/source/en/quicktour.mdx\ndocs/source/es/quicktour.mdx\ndocs/source/en/pipeline_tutorial.mdx\ndocs/source/en/autoclass_tutorial.mdx\ndocs/source/en/task_summary.mdx\ndocs/source/en/model_doc/markuplm.mdx\ndocs/source/en/model_doc/speech_to_text.mdx\ndocs/source/en/model_doc/t5.mdx\ndocs/source/en/model_doc/t5v1.1.mdx\ndocs/source/en/model_doc/byt5.mdx\ndocs/source/en/model_doc/tapex.mdx\ndocs/source/en/model_doc/donut.mdx\ndocs/source/en/model_doc/encoder-decoder.mdx\nsrc/transformers/generation_utils.py\nsrc/transformers/models/albert/configuration_albert.py\nsrc/transformers/models/albert/modeling_albert.py\nsrc/transformers/models/albert/modeling_tf_albert.py\nsrc/transformers/models/bart/configuration_bart.py\nsrc/transformers/models/bart/modeling_bart.py\nsrc/transformers/models/beit/configuration_beit.py\nsrc/transformers/models/beit/modeling_beit.py\nsrc/transformers/models/bert/configuration_bert.py\nsrc/transformers/models/bert/modeling_bert.py\nsrc/transformers/models/bert/modeling_tf_bert.py\nsrc/transformers/models/bert_generation/configuration_bert_generation.py\nsrc/transformers/models/bigbird_pegasus/configuration_bigbird_pegasus.py\nsrc/transformers/models/bigbird_pegasus/modeling_bigbird_pegasus.py\nsrc/transformers/models/big_bird/configuration_big_bird.py\nsrc/transformers/models/big_bird/modeling_big_bird.py\nsrc/transformers/models/blenderbot/configuration_blenderbot.py\nsrc/transformers/models/blenderbot/modeling_blenderbot.py\nsrc/transformers/models/blenderbot_small/configuration_blenderbot_small.py\nsrc/transformers/models/blenderbot_small/modeling_blenderbot_small.py\nsrc/transformers/models/bloom/configuration_bloom.py\nsrc/transformers/models/canine/configuration_canine.py\nsrc/transformers/models/codegen/configuration_codegen.py\nsrc/transformers/models/conditional_detr/configuration_conditional_detr.py\nsrc/transformers/models/conditional_detr/modeling_conditional_detr.py\nsrc/transformers/models/convbert/configuration_convbert.py\nsrc/transformers/models/convnext/modeling_convnext.py\nsrc/transformers/models/ctrl/configuration_ctrl.py\nsrc/transformers/models/ctrl/modeling_ctrl.py\nsrc/transformers/models/cvt/configuration_cvt.py\nsrc/transformers/models/cvt/modeling_cvt.py\nsrc/transformers/models/data2vec/configuration_data2vec_audio.py\nsrc/transformers/models/data2vec/configuration_data2vec_text.py\nsrc/transformers/models/data2vec/configuration_data2vec_vision.py\nsrc/transformers/models/data2vec/modeling_data2vec_audio.py\nsrc/transformers/models/data2vec/modeling_data2vec_vision.py\nsrc/transformers/models/deberta/modeling_deberta.py\nsrc/transformers/models/deberta_v2/modeling_deberta_v2.py\nsrc/transformers/models/deformable_detr/modeling_deformable_detr.py\nsrc/transformers/models/deit/configuration_deit.py\nsrc/transformers/models/deit/modeling_deit.py\nsrc/transformers/models/deit/modeling_tf_deit.py\nsrc/transformers/models/detr/modeling_detr.py\nsrc/transformers/models/distilbert/configuration_distilbert.py\nsrc/transformers/models/dpt/modeling_dpt.py\nsrc/transformers/models/electra/modeling_electra.py\nsrc/transformers/models/electra/modeling_tf_electra.py\nsrc/transformers/models/ernie/configuration_ernie.py\nsrc/transformers/models/glpn/modeling_glpn.py\nsrc/transformers/models/gpt2/configuration_gpt2.py\nsrc/transformers/models/gpt2/modeling_gpt2.py\nsrc/transformers/models/gptj/modeling_gptj.py\nsrc/transformers/models/groupvit/modeling_groupvit.py\nsrc/transformers/models/groupvit/modeling_tf_groupvit.py\nsrc/transformers/models/hubert/modeling_hubert.py\nsrc/transformers/models/imagegpt/configuration_imagegpt.py\nsrc/transformers/models/layoutlm/modeling_layoutlm.py\nsrc/transformers/models/layoutlm/modeling_tf_layoutlm.py\nsrc/transformers/models/layoutlmv2/modeling_layoutlmv2.py\nsrc/transformers/models/layoutlmv3/modeling_layoutlmv3.py\nsrc/transformers/models/layoutlmv3/modeling_tf_layoutlmv3.py\nsrc/transformers/models/levit/configuration_levit.py\nsrc/transformers/models/lilt/modeling_lilt.py\nsrc/transformers/models/longformer/modeling_longformer.py\nsrc/transformers/models/longformer/modeling_tf_longformer.py\nsrc/transformers/models/longt5/modeling_longt5.py\nsrc/transformers/models/marian/modeling_marian.py\nsrc/transformers/models/markuplm/modeling_markuplm.py\nsrc/transformers/models/mbart/modeling_mbart.py\nsrc/transformers/models/megatron_bert/configuration_megatron_bert.py \nsrc/transformers/models/mobilebert/configuration_mobilebert.py\nsrc/transformers/models/mobilebert/modeling_mobilebert.py\nsrc/transformers/models/mobilebert/modeling_tf_mobilebert.py\nsrc/transformers/models/mobilevit/modeling_mobilevit.py\nsrc/transformers/models/mobilevit/modeling_tf_mobilevit.py\nsrc/transformers/models/opt/modeling_opt.py\nsrc/transformers/models/opt/modeling_tf_opt.py\nsrc/transformers/models/owlvit/modeling_owlvit.py\nsrc/transformers/models/pegasus/configuration_pegasus.py\nsrc/transformers/models/pegasus/modeling_pegasus.py\nsrc/transformers/models/perceiver/modeling_perceiver.py\nsrc/transformers/models/plbart/modeling_plbart.py\nsrc/transformers/models/poolformer/modeling_poolformer.py\nsrc/transformers/models/realm/configuration_realm.py\nsrc/transformers/models/reformer/configuration_reformer.py\nsrc/transformers/models/reformer/modeling_reformer.py\nsrc/transformers/models/regnet/modeling_regnet.py\nsrc/transformers/models/regnet/modeling_tf_regnet.py\nsrc/transformers/models/resnet/configuration_resnet.py\nsrc/transformers/models/resnet/modeling_resnet.py\nsrc/transformers/models/resnet/modeling_tf_resnet.py\nsrc/transformers/models/roberta/configuration_roberta.py\nsrc/transformers/models/roberta/modeling_roberta.py\nsrc/transformers/models/roberta/modeling_tf_roberta.py\nsrc/transformers/models/segformer/modeling_segformer.py\nsrc/transformers/models/sew/configuration_sew.py\nsrc/transformers/models/sew/modeling_sew.py\nsrc/transformers/models/sew_d/configuration_sew_d.py\nsrc/transformers/models/sew_d/modeling_sew_d.py\nsrc/transformers/models/speech_encoder_decoder/modeling_speech_encoder_decoder.py\nsrc/transformers/models/speech_to_text/modeling_speech_to_text.py\nsrc/transformers/models/speech_to_text_2/modeling_speech_to_text_2.py\nsrc/transformers/models/segformer/modeling_tf_segformer.py\nsrc/transformers/models/swin/configuration_swin.py\nsrc/transformers/models/swin/modeling_swin.py\nsrc/transformers/models/swinv2/configuration_swinv2.py\nsrc/transformers/models/table_transformer/modeling_table_transformer.py\nsrc/transformers/models/time_series_transformer/configuration_time_series_transformer.py\nsrc/transformers/models/time_series_transformer/modeling_time_series_transformer.py\nsrc/transformers/models/trajectory_transformer/configuration_trajectory_transformer.py\nsrc/transformers/models/transfo_xl/configuration_transfo_xl.py\nsrc/transformers/models/trocr/configuration_trocr.py\nsrc/transformers/models/trocr/modeling_trocr.py\nsrc/transformers/models/unispeech/configuration_unispeech.py\nsrc/transformers/models/unispeech/modeling_unispeech.py\nsrc/transformers/models/unispeech_sat/modeling_unispeech_sat.py\nsrc/transformers/models/van/modeling_van.py\nsrc/transformers/models/videomae/modeling_videomae.py\nsrc/transformers/models/vilt/modeling_vilt.py\nsrc/transformers/models/vision_encoder_decoder/configuration_vision_encoder_decoder.py\nsrc/transformers/models/vision_encoder_decoder/modeling_vision_encoder_decoder.py\nsrc/transformers/models/vision_text_dual_encoder/configuration_vision_text_dual_encoder.py\nsrc/transformers/models/vit/configuration_vit.py\nsrc/transformers/models/vit/modeling_vit.py\nsrc/transformers/models/vit/modeling_tf_vit.py\nsrc/transformers/models/vit_mae/modeling_vit_mae.py\nsrc/transformers/models/vit_mae/configuration_vit_mae.py\nsrc/transformers/models/vit_msn/modeling_vit_msn.py\nsrc/transformers/models/visual_bert/configuration_visual_bert.py\nsrc/transformers/models/wav2vec2/configuration_wav2vec2.py\nsrc/transformers/models/wav2vec2/modeling_wav2vec2.py\nsrc/transformers/models/wav2vec2/tokenization_wav2vec2.py\nsrc/transformers/models/wav2vec2_conformer/modeling_wav2vec2_conformer.py\nsrc/transformers/models/wav2vec2_with_lm/processing_wav2vec2_with_lm.py\nsrc/transformers/models/wavlm/modeling_wavlm.py\nsrc/transformers/models/whisper/configuration_whisper.py\nsrc/transformers/models/whisper/modeling_whisper.py\nsrc/transformers/models/whisper/modeling_tf_whisper.py\nsrc/transformers/models/xlm_roberta/configuration_xlm_roberta.py\nsrc/transformers/models/xlm_roberta_xl/configuration_xlm_roberta_xl.py\nsrc/transformers/models/xlnet/configuration_xlnet.py\nsrc/transformers/models/yolos/configuration_yolos.py\nsrc/transformers/models/yolos/modeling_yolos.py\nsrc/transformers/models/x_clip/modeling_x_clip.py\nsrc/transformers/models/yoso/configuration_yoso.py\n"
+  }
+}

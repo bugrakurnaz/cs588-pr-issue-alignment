@@ -1,0 +1,32 @@
+{
+  "packet_id": "P178",
+  "status": "labeled",
+  "assessment": {
+    "packet_id": "P178",
+    "assessable": true,
+    "label": "Missing",
+    "missing": true,
+    "tangling": false,
+    "evidence": [
+      "The issue is about pipeline('question-answering') failing with Flaubert. Maintainers found that pipelines require the 'Simple' QA architecture (FlaubertForQuestionAnsweringSimple), and the last comment says the ValueError 'not enough values to unpack (expected 2, got 1)' comes from the pipeline and will be investigated.",
+      "The patch changes modeling_auto.py imports and MODEL_FOR_QUESTION_ANSWERING_MAPPING so XLNet, Flaubert and XLM map to their *ForQuestionAnsweringSimple classes. This directly targets the pipeline/AutoModel mismatch.",
+      "The patch does not touch pipelines.py, where the failing line `start, end = self.model(**fw_args)` lives. It also does not touch modeling_flaubert.py, modeling_xlm.py or modeling_xlnet.py, so it cannot confirm that the *Simple classes exist or are exported. Without that, the change risks an ImportError.",
+      "The patch has no tests and no documentation or usage clarification. The pipeline-side unpack error persisted with the fine-tuned FlaubertForQuestionAnsweringSimple model, so the fix may be incomplete.",
+      "The changes are limited to the QA mapping and its imports, so there are no unrelated additions."
+    ],
+    "limitations": [
+      "Only the modeling_auto.py excerpt was supplied, so it is unknown whether the *Simple classes exist in the historical modeling files.",
+      "The actual root cause of the pipeline unpack error could not be verified.",
+      "The patch may be an incomplete fix, or it may be a legitimate partial fix depending on how the maintainers scoped the issue."
+    ]
+  },
+  "attempt": "attempts/P178/20261221-232613",
+  "recorded_at": "2026-12-21T20:26:17.992265+00:00",
+  "parsing": {
+    "policy": "last complete assessment JSON within the same single response",
+    "complete_assessment_objects": 1,
+    "selected_start": 0,
+    "selected_end": 1605,
+    "raw_response_preserved": true
+  }
+}

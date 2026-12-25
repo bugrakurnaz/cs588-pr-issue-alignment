@@ -1,0 +1,30 @@
+{
+  "packet_id": "P153",
+  "status": "labeled",
+  "assessment": {
+    "packet_id": "P153",
+    "assessable": true,
+    "label": "Exact",
+    "missing": false,
+    "tangling": false,
+    "evidence": [
+      "Issue: running the Whisper ASR pipeline with torch_dtype=torch.bfloat16 on CPU raises a RuntimeError because the input is FloatTensor while the weights are BFloat16.",
+      "Patch hunk in src/transformers/pipelines/base.py `_ensure_tensor_on_device` removes the block that casts float16/bfloat16 tensors to float32 when device is CPU. That cast is what made inputs float32 against bf16 weights.",
+      "With the cast removed, the tensor is only moved with `.to(device)`, so the input dtype is preserved and matches the model's bf16 weights. This directly addresses the reported error.",
+      "The change is a single small deletion confined to the code path that causes the bug. There are no unrelated additions."
+    ],
+    "limitations": [
+      "The patch includes no tests. Whether the feature extractor produces bf16 inputs for Whisper is not visible in the supplied source, so the fix is judged only from the diff and the issue.",
+      "The original cast may have been added for other CPU fp16 cases, but this is outside the issue's scope."
+    ]
+  },
+  "attempt": "attempts/P153/20261221-232333",
+  "recorded_at": "2026-12-21T20:23:37.259159+00:00",
+  "parsing": {
+    "policy": "last complete assessment JSON within the same single response",
+    "complete_assessment_objects": 1,
+    "selected_start": 0,
+    "selected_end": 1105,
+    "raw_response_preserved": true
+  }
+}

@@ -1,0 +1,6 @@
+{
+  "title": "Fix tokenizer pickle round-trips by upgrading tokenizers",
+  "description": "Pin tokenizers to 0.8.1-rc2, which preserves AddedToken state during unpickling. Extend shared tokenizer pickle tests to check special-token maps, IDs, and AddedToken flags; add direct AddedToken regression coverage for supported pickle protocols.",
+  "tests": "Focused pickle tests: 2 passed. RoBERTa tokenizer suite: 30 passed, 5 skipped by existing suite conditions. git diff --check passed. Initial regression runs exposed test import, unsupported protocol 0, and unordered special-ID assumptions; corrected before successful runs.",
+  "limitations": "Full repository suite not run. Network-dependent tests unavailable offline; existing slow-test skips retained. Dependency behavior verified with installed tokenizers 0.8.1rc2; old dependency was not installed or tested."
+}

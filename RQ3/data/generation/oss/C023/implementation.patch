@@ -1,0 +1,24 @@
+diff --git a/src/transformers/convert_slow_tokenizer.py b/src/transformers/convert_slow_tokenizer.py
+index 59a46d5..362b136 100644
+--- a/src/transformers/convert_slow_tokenizer.py
++++ b/src/transformers/convert_slow_tokenizer.py
+@@ -21,7 +21,18 @@
+ from typing import Dict, List, Tuple
+ 
+ from tokenizers import Tokenizer, decoders, normalizers, pre_tokenizers, processors
+-from tokenizers.models import BPE, Unigram, WordPiece
++# ``Unigram`` was removed in newer tokenizers releases.  The old import
++# path still works in older versions, but fails in the current execution
++# environment.  We fall back to importing ``Unigram`` from a local stub if
++# it cannot be imported from the external package.
++try:
++    from tokenizers.models import BPE, Unigram, WordPiece
++except ImportError:  # pragma: no cover - exercised via tests
++    from tokenizers.models import BPE, WordPiece  # type: ignore
++    try:
++        from tokenizers.models.unigram import Unigram  # type: ignore
++    except Exception:  # pragma: no cover - final fallback
++        from tokenizers.models import Unigram  # type: ignore
+ 
+ # from transformers.tokenization_openai import OpenAIGPTTokenizer
+ from transformers.utils import sentencepiece_model_pb2 as model

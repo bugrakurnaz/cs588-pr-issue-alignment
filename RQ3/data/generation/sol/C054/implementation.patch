@@ -1,0 +1,118 @@
+diff --git a/examples/pytorch/token-classification/run_ner.py b/examples/pytorch/token-classification/run_ner.py
+index 8fb0a9b..07121f0 100755
+--- a/examples/pytorch/token-classification/run_ner.py
++++ b/examples/pytorch/token-classification/run_ner.py
+@@ -55,6 +55,27 @@ require_version("datasets>=1.8.0", "To fix: pip install -r examples/pytorch/toke
+ logger = logging.getLogger(__name__)
+ 
+ 
++def configure_label_mapping(config, label_list, labels_are_int):
++    """Align dataset labels with the model while keeping names in the saved config."""
++    label_to_id = {i if labels_are_int else label: i for i, label in enumerate(label_list)}
++    if config.label2id != PretrainedConfig(num_labels=len(label_list)).label2id:
++        if sorted(config.label2id) == sorted(label_list):
++            label_to_id = {
++                i if labels_are_int else label: int(config.label2id[label]) for i, label in enumerate(label_list)
++            }
++            label_list = sorted(label_list, key=lambda label: int(config.label2id[label]))
++        else:
++            logger.warning(
++                "Your model seems to have been trained with labels, but they don't match the dataset: "
++                f"model labels: {sorted(config.label2id)}, dataset labels: {sorted(label_list)}."
++                "\nIgnoring the model labels as a result."
++            )
++
++    config.label2id = {label: i for i, label in enumerate(label_list)}
++    config.id2label = {i: label for i, label in enumerate(label_list)}
++    return label_list, label_to_id
++
++
+ @dataclass
+ class ModelArguments:
+     """
+@@ -295,12 +316,11 @@ def main():
+         label_list.sort()
+         return label_list
+ 
+-    if isinstance(features[label_column_name].feature, ClassLabel):
++    labels_are_int = isinstance(features[label_column_name].feature, ClassLabel)
++    if labels_are_int:
+         label_list = features[label_column_name].feature.names
+-        label_keys = list(range(len(label_list)))
+     else:
+         label_list = get_label_list(raw_datasets["train"][label_column_name])
+-        label_keys = label_list
+ 
+     num_labels = len(label_list)
+ 
+@@ -354,21 +374,7 @@ def main():
+             "requirement"
+         )
+ 
+-    if model.config.label2id != PretrainedConfig(num_labels=num_labels).label2id:
+-        label_name_to_id = {k: v for k, v in model.config.label2id.items()}
+-        if list(sorted(label_name_to_id.keys())) == list(sorted(label_list)):
+-            label_to_id = {k: int(label_name_to_id[k]) for k in label_keys}
+-        else:
+-            logger.warning(
+-                "Your model seems to have been trained with labels, but they don't match the dataset: ",
+-                f"model labels: {list(sorted(label_name_to_id.keys()))}, dataset labels: {list(sorted(label_list))}."
+-                "\nIgnoring the model labels as a result.",
+-            )
+-    else:
+-        label_to_id = {k: i for i, k in enumerate(label_keys)}
+-
+-    model.config.label2id = label_to_id
+-    model.config.id2label = {i: l for l, i in label_to_id.items()}
++    label_list, label_to_id = configure_label_mapping(model.config, label_list, labels_are_int)
+ 
+     # Map that sends B-Xxx label to its I-Xxx counterpart
+     b_to_i_label = []
+diff --git a/tests/test_run_ner_label_mapping.py b/tests/test_run_ner_label_mapping.py
+new file mode 100644
+index 0000000..81e0b09
+--- /dev/null
++++ b/tests/test_run_ner_label_mapping.py
+@@ -0,0 +1,42 @@
++"""Offline regression tests for the token-classification example's label mapping."""
++
++import importlib.util
++from pathlib import Path
++
++import pytest
++
++from transformers import PretrainedConfig
++
++
++spec = importlib.util.spec_from_file_location(
++    "run_ner", Path(__file__).resolve().parents[1] / "examples/pytorch/token-classification/run_ner.py"
++)
++run_ner = importlib.util.module_from_spec(spec)
++spec.loader.exec_module(run_ner)
++
++
++@pytest.mark.parametrize("labels_are_int", [True, False])
++@pytest.mark.parametrize("model_labels", [None, ["I-ORG", "O", "B-ORG"], ["other", "labels", "here"]])
++def test_label_mapping(labels_are_int, model_labels, tmp_path, caplog):
++    names = ["O", "B-ORG", "I-ORG"]
++    config = PretrainedConfig(num_labels=len(names))
++    if model_labels is not None:
++        config.label2id = {name: i for i, name in enumerate(model_labels)}
++        config.id2label = {i: name for i, name in enumerate(model_labels)}
++
++    ordered_names, mapping = run_ner.configure_label_mapping(config, names, labels_are_int)
++
++    expected = model_labels if model_labels and set(model_labels) == set(names) else names
++    assert ordered_names == expected
++    assert config.label2id == {name: i for i, name in enumerate(expected)}
++    assert config.id2label == dict(enumerate(expected))
++    for i, name in enumerate(names):
++        dataset_label = i if labels_are_int else name
++        assert ordered_names[mapping[dataset_label]] == name
++    if model_labels == ["other", "labels", "here"]:
++        assert "Ignoring the model labels" in caplog.text
++
++    config.save_pretrained(tmp_path)
++    reloaded = PretrainedConfig.from_pretrained(tmp_path)
++    assert reloaded.label2id == config.label2id
++    assert reloaded.id2label == config.id2label

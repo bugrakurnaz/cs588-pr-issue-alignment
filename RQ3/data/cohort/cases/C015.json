@@ -1,0 +1,36 @@
+{
+  "case_id": "pair-081-pr-19191-issue-19079",
+  "dataset_index": 81,
+  "pr_id": 19191,
+  "issue_id": 19079,
+  "repository": "huggingface/transformers",
+  "metadata_status": "ready",
+  "development_candidate": true,
+  "base_commit": "fa4eeb4fd342cdbad50d1eeacdd7d7d7bc23b080",
+  "base_commit_date": "2022-09-23T14:52:09.000-04:00",
+  "pr_opened_at": "2022-09-25T23:34:16Z",
+  "issue_created_at": "2022-09-16T22:10:30Z",
+  "eligible_for_generation": true,
+  "eligibility_reason": "ready",
+  "temporal_flags": {
+    "base_after_pr_open": false,
+    "archived_issue_body_asof_unverified": true,
+    "pre_pr_discussion_incomplete": false,
+    "excluded_later_edited_comments": [],
+    "archived_issue_body_references_human_pr": false
+  },
+  "agent_input": {
+    "issue_title": "Small Typo in Docs GenerationMixin for use_cache parameter",
+    "issue_body": "### System Info\n\nIn the text_generation docs (https://huggingface.co/docs/transformers/main_classes/text_generation), `use_cache` does not show up as its own line in the list of parameters.\r\n\r\n<img width=\"973\" alt=\"Screen Shot 2022-09-16 at 6 09 30 PM\" src=\"https://user-images.githubusercontent.com/565363/190812185-35c6eb4d-fbbf-4d17-ad86-6c1d2083c0e0.png\">\r\n\r\nI think this is a small typo due to an extra `:` in the code. Happy to fix.\n\n### Who can help?\n\n@LysandreJik \n\n### Information\n\n- [ ] The official example scripts\n- [ ] My own modified scripts\n\n### Tasks\n\n- [ ] An officially supported task in the `examples` folder (such as GLUE/SQuAD, ...)\n- [ ] My own task or dataset (give details below)\n\n### Reproduction\n\nThe website link\n\n### Expected behavior\n\n`use_cache` should be on its own line",
+    "pre_pr_comments": [
+      {
+        "created_at": "2022-09-22T14:23:42Z",
+        "body": "@ankrgyl that's a good finding 👍 A PR contribution would be deeply appreciated (for TF and FLAX as well, if the typo also exists there), but I will pick it up otherwise :)"
+      }
+    ]
+  },
+  "source_urls": {
+    "pull": "https://github.com/huggingface/transformers/pull/19191",
+    "issue": "https://github.com/huggingface/transformers/issues/19079"
+  }
+}

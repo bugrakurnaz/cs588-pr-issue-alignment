@@ -1,0 +1,4 @@
+{
+  "returncode": 0,
+  "output": "/workspace/src/transformers/utils/generic.py:441: UserWarning: torch.utils._pytree._register_pytree_node is deprecated. Please use torch.utils._pytree.register_pytree_node instead.\n  _torch_pytree._register_pytree_node(\n/workspace/src/transformers/__init__.py\n4.37.0.dev0 2.2.2+cpu 0.15.2\n"
+}

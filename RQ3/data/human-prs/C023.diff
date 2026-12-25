@@ -1,0 +1,12 @@
+diff --git a/tests/test_modeling_gpt2.py b/tests/test_modeling_gpt2.py
+index f7fe21e0482f..2fd4256f6b7e 100644
+--- a/tests/test_modeling_gpt2.py
++++ b/tests/test_modeling_gpt2.py
+@@ -446,7 +446,6 @@ def test_batch_generation(self):
+ 
+         inputs = tokenizer(sentences, return_tensors="pt", padding=True)
+ 
+-        torch.manual_seed(0)
+         outputs = model.generate(
+             input_ids=inputs["input_ids"].to(torch_device),
+             attention_mask=inputs["attention_mask"].to(torch_device),

@@ -1,0 +1,30 @@
+diff --git a/src/transformers/pipelines/question_answering.py b/src/transformers/pipelines/question_answering.py
+index bbffa3471f82..67190aad0287 100644
+--- a/src/transformers/pipelines/question_answering.py
++++ b/src/transformers/pipelines/question_answering.py
+@@ -298,7 +298,8 @@ def preprocess(self, example, padding="do_not_pad", doc_stride=None, max_questio
+                 [
+                     [tok != 1 if question_first else 0 for tok in encoded_inputs.sequence_ids(span_id)]
+                     for span_id in range(num_spans)
+-                ]
++                ],
++                dtype=object,
+             )
+ 
+             features = []
+diff --git a/src/transformers/tokenization_utils_base.py b/src/transformers/tokenization_utils_base.py
+index 43d37e67cc50..bc48d075f2ed 100644
+--- a/src/transformers/tokenization_utils_base.py
++++ b/src/transformers/tokenization_utils_base.py
+@@ -704,7 +704,10 @@ def convert_to_tensors(
+                     value = [value]
+ 
+                 if not is_tensor(value):
+-                    tensor = as_tensor(value)
++                    if as_tensor == np.asarray:
++                        tensor = as_tensor(value, dtype=object)
++                    else:
++                        tensor = as_tensor(value)
+ 
+                     # Removing this for now in favor of controlling the shape with `prepend_batch_axis`
+                     # # at-least2d

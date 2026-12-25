@@ -1,0 +1,31 @@
+{
+  "packet_id": "P157",
+  "status": "labeled",
+  "assessment": {
+    "packet_id": "P157",
+    "assessable": true,
+    "label": "Exact",
+    "missing": false,
+    "tangling": false,
+    "evidence": [
+      "The issue asks for TFAutoModelForMultipleChoice to work with DeBERTa-v2, which the maintainer says needs a TF multiple-choice class. modeling_tf_deberta_v2.py adds TFDebertaV2ForMultipleChoice, with a pooler, dropout, a 1-unit classifier and reshaping to num_choices, following the pattern of the other models.",
+      "modeling_tf_auto.py adds (\"deberta-v2\", \"TFDebertaV2ForMultipleChoice\") to TF_MODEL_FOR_MULTIPLE_CHOICE_MAPPING_NAMES, which fixes the reported ValueError.",
+      "The new class is exported in src/transformers/__init__.py (both the import structure and TYPE_CHECKING blocks), models/deberta_v2/__init__.py, and dummy_tf_objects.py. These are required library plumbing.",
+      "The docs entry in deberta-v2.md and the test_for_multiple_choice test with the all_model_classes addition are supporting changes tied directly to the new class. The test also covers the auto mapping, save and load, and embeddings inputs.",
+      "Nothing in the diff is unrelated to the issue."
+    ],
+    "limitations": [
+      "The patch was not executed. Runtime correctness, such as the stable dropout behaviour on pooled output, is unverified.",
+      "The 'Copied from' consistency checks are not assessed."
+    ]
+  },
+  "attempt": "attempts/P157/20261221-232358",
+  "recorded_at": "2026-12-21T20:24:03.263848+00:00",
+  "parsing": {
+    "policy": "last complete assessment JSON within the same single response",
+    "complete_assessment_objects": 1,
+    "selected_start": 0,
+    "selected_end": 1265,
+    "raw_response_preserved": true
+  }
+}

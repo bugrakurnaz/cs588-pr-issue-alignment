@@ -1,0 +1,23 @@
+{
+  "packet_id": "P053",
+  "status": "labeled",
+  "assessment": {
+    "packet_id": "P053",
+    "assessable": true,
+    "label": "Exact",
+    "missing": false,
+    "tangling": false,
+    "evidence": [
+      "Issue requires casting inputs to tf.int64 in DataCollatorForWholeWordMask.tf_call so numpy int32 inputs work; the patch adds `tf.cast(batch_input, tf.int64)` before `self.tf_mask_tokens(...)` in data_collator.py.",
+      "The added `import tensorflow as tf` inside tf_call is a necessary supporting change for the cast, not unrelated.",
+      "The new test `test_whole_word_mask_with_numpy_inputs` in tests/trainer/test_data_collator.py reproduces the issue (numpy int32/int64, dict and non-dict, padded and unpadded) and checks shapes and dtypes, so it is directly relevant.",
+      "No changes touch the torch or numpy code paths or any other unrelated behavior."
+    ],
+    "limitations": [
+      "Runtime behavior was not executed; the assessment rests on reading the diff.",
+      "The test's padding assertions assume labels are padded with -100 and inputs with pad_token_id, which was not verified against the unseen helper source."
+    ]
+  },
+  "attempt": "attempts/P053/20261221-222834",
+  "recorded_at": "2026-12-21T19:28:38.206038+00:00"
+}

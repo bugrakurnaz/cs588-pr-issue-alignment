@@ -1,0 +1,32 @@
+{
+  "packet_id": "P144",
+  "status": "labeled",
+  "assessment": {
+    "packet_id": "P144",
+    "assessable": true,
+    "label": "Exact",
+    "missing": false,
+    "tangling": false,
+    "evidence": [
+      "Issue: UnboundLocalError in get_parameter_dtype under DataParallel replicas, where parameters() is empty so the for-else references an unbound `t`.",
+      "Patch rewrites get_parameter_dtype in modeling_utils.py: initializes last_dtype=None, iterates parameters, and no longer relies on the unbound loop variable.",
+      "The fallback to tensor attributes (the DataParallel path) is now reached when parameters() is empty, since the old code only reached it via StopIteration, which a for loop never raises. The patch moves it out of the try/except, which fixes the bug.",
+      "The fallback loop also returns last_dtype instead of using the unbound `tuple`, so the same bug is fixed there.",
+      "The new tests in tests/test_modeling_utils.py cover registered parameters, non-floating parameters, replica tensor attributes, and an empty module, all directly exercising the fixed function.",
+      "Changes are confined to get_parameter_dtype plus its tests; no unrelated modifications."
+    ],
+    "limitations": [
+      "Runtime behavior was not executed.",
+      "Returning None for an empty module is a design choice not specified by the issue, but it is minor and within the scope of the fix."
+    ]
+  },
+  "attempt": "attempts/P144/20261221-232240",
+  "recorded_at": "2026-12-21T20:22:44.571983+00:00",
+  "parsing": {
+    "policy": "last complete assessment JSON within the same single response",
+    "complete_assessment_objects": 1,
+    "selected_start": 0,
+    "selected_end": 1245,
+    "raw_response_preserved": true
+  }
+}

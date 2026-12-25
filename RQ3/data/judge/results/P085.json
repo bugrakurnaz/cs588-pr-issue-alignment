@@ -1,0 +1,29 @@
+{
+  "packet_id": "P085",
+  "status": "labeled",
+  "assessment": {
+    "packet_id": "P085",
+    "assessable": true,
+    "label": "Exact",
+    "missing": false,
+    "tangling": false,
+    "evidence": [
+      "Issue: GenerationConfig.from_pretrained(..., num_beams=X) raises 'got multiple values for keyword argument' because from_dict calls cls(**config_dict, **kwargs). The patch in configuration_utils.py from_dict replaces this with cls(**{**config_dict, **kwargs}), so kwargs override config_dict values without duplicates, as the issue requests.",
+      "The subsequent config.update(**kwargs) is unchanged, so unused kwargs handling and return_unused_kwargs behavior are preserved. The stale misleading comment was replaced with an accurate one, which is part of the same fix.",
+      "The _commit_hash handling stays intact; the new test checks that the original commit hash is preserved, consistent with existing behavior.",
+      "Tests added in tests/generation/test_configuration_utils.py (test_from_dict_overrides, test_from_pretrained_overrides) directly exercise the override scenario from the issue and are supporting tests, not unrelated changes."
+    ],
+    "limitations": [
+      "Tests were not run; the assessment is based on static reading of the diff and the supplied source excerpt."
+    ]
+  },
+  "attempt": "attempts/P085/20261221-231625",
+  "recorded_at": "2026-12-21T20:16:29.807056+00:00",
+  "parsing": {
+    "policy": "last complete assessment JSON within the same single response",
+    "complete_assessment_objects": 1,
+    "selected_start": 0,
+    "selected_end": 1160,
+    "raw_response_preserved": true
+  }
+}

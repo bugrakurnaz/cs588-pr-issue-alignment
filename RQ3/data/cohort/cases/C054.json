@@ -1,0 +1,36 @@
+{
+  "case_id": "pair-005-pr-15482-issue-15474",
+  "dataset_index": 5,
+  "pr_id": 15482,
+  "issue_id": 15474,
+  "repository": "huggingface/transformers",
+  "metadata_status": "ready",
+  "development_candidate": false,
+  "base_commit": "37800f136576b75859710a49a7e8827f246cd746",
+  "base_commit_date": "2022-02-01T20:59:24.000+01:00",
+  "pr_opened_at": "2022-02-02T18:33:47Z",
+  "issue_created_at": "2022-02-02T10:34:23Z",
+  "eligible_for_generation": true,
+  "eligibility_reason": "ready",
+  "temporal_flags": {
+    "base_after_pr_open": false,
+    "archived_issue_body_asof_unverified": true,
+    "pre_pr_discussion_incomplete": false,
+    "excluded_later_edited_comments": [],
+    "archived_issue_body_references_human_pr": false
+  },
+  "agent_input": {
+    "issue_title": "token-classification example looses ner_tags labels in trained model",
+    "issue_body": "## Environment info\r\n<!-- You can run the command `transformers-cli env` and copy-and-paste its output below.\r\n     Don't forget to fill out the missing fields in that output! -->\r\n\r\n- `transformers` version: 4.16.2\r\n- Platform: Linux-5.10.81.1-microsoft-standard-WSL2-x86_64-with-debian-bullseye-sid\r\n- Python version: 3.6.13\r\n- PyTorch version (GPU?): 1.10.1+cu102 (True)\r\n- Tensorflow version (GPU?): not installed (NA)\r\n- Flax version (CPU?/GPU?/TPU?): not installed (NA)\r\n- Jax version: not installed\r\n- JaxLib version: not installed\r\n- Using GPU in script?: yes\r\n- Using distributed or parallel set-up in script?: no\r\n\r\n### Who can help\r\n\r\n @sgugger, @patil-suraj\r\n\r\n## Information\r\n\r\nModel I am using (Bert, XLNet ...): distilbert-base-uncased\r\n\r\nThe problem arises when using:\r\n* [x] the official example scripts: (give details below)\r\n* [ ] my own modified scripts: (give details below)\r\n\r\n## To reproduce\r\n\r\nSteps to reproduce the behavior:\r\n\r\n1. Run script run_ner.py with for example the https://huggingface.co/datasets/darentang/sroie dataset\r\n2. The generated model does not contain expected id2label mapping but the labels are also the id numbers. The correct names are available in the `'ner_tags'` column of the dataset.\r\n\r\nThe incorrect mapping happens when [setting up the config](https://github.com/huggingface/transformers/blob/master/examples/pytorch/token-classification/run_ner.py#L312). It only feeds the number of labels and not a proper label_to_id/id_to_label mapping.\r\n\r\nHere is a rough patch to work around it and to illustrate the issue:\r\n\r\n```patch\r\nIndex: examples/pytorch/token-classification/run_ner.py\r\nIDEA additional info:\r\nSubsystem: com.intellij.openapi.diff.impl.patch.CharsetEP\r\n<+>UTF-8\r\n===================================================================\r\ndiff --git a/examples/pytorch/token-classification/run_ner.py b/examples/pytorch/token-classification/run_ner.py\r\n--- a/examples/pytorch/token-classification/run_ner.py\t(revision 1d94d575461a76cb1dcb3ebe6e85f1c85d1dafcd)\r\n+++ b/examples/pytorch/token-classification/run_ner.py\t(date 1643797832215)\r\n@@ -48,7 +48,7 @@\r\n \r\n \r\n # Will error if the minimal version of Transformers is not installed. Remove at your own risks.\r\n-check_min_version(\"4.17.0.dev0\")\r\n+check_min_version(\"4.16.2.dev0\")\r\n \r\n require_version(\"datasets>=1.8.0\", \"To fix: pip install -r examples/pytorch/token-classification/requirements.txt\")\r\n \r\n@@ -309,9 +309,13 @@\r\n     # Distributed training:\r\n     # The .from_pretrained methods guarantee that only one local process can concurrently\r\n     # download model & vocab.\r\n+    id_to_label = {str(i): label for i, label in enumerate(label_list)}\r\n+    label_to_id = {v: k for k, v in id_to_label.items()}\r\n     config = AutoConfig.from_pretrained(\r\n         model_args.config_name if model_args.config_name else model_args.model_name_or_path,\r\n         num_labels=num_labels,\r\n+        id2label=id_to_label,\r\n+        label2id=label_to_id,\r\n         finetuning_task=data_args.task_name,\r\n         cache_dir=model_args.cache_dir,\r\n         revision=model_args.model_revision,\r\n@@ -354,22 +358,6 @@\r\n             \"requirement\"\r\n         )\r\n \r\n-    if model.config.label2id != PretrainedConfig(num_labels=num_labels).label2id:\r\n-        label_name_to_id = {k: v for k, v in model.config.label2id.items()}\r\n-        if list(sorted(label_name_to_id.keys())) == list(sorted(label_list)):\r\n-            label_to_id = {k: int(label_name_to_id[k]) for k in label_keys}\r\n-        else:\r\n-            logger.warning(\r\n-                \"Your model seems to have been trained with labels, but they don't match the dataset: \",\r\n-                f\"model labels: {list(sorted(label_name_to_id.keys()))}, dataset labels: {list(sorted(label_list))}.\"\r\n-                \"\\nIgnoring the model labels as a result.\",\r\n-            )\r\n-    else:\r\n-        label_to_id = {k: i for i, k in enumerate(label_keys)}\r\n-\r\n-    model.config.label2id = label_to_id\r\n-    model.config.id2label = {i: l for l, i in label_to_id.items()}\r\n-\r\n     # Map that sends B-Xxx label to its I-Xxx counterpart\r\n     b_to_i_label = []\r\n     for idx, label in enumerate(label_list):\r\n@@ -404,12 +392,12 @@\r\n                     label_ids.append(-100)\r\n                 # We set the label for the first token of each word.\r\n                 elif word_idx != previous_word_idx:\r\n-                    label_ids.append(label_to_id[label[word_idx]])\r\n+                    label_ids.append(label[word_idx])\r\n                 # For the other tokens in a word, we set the label to either the current label or -100, depending on\r\n                 # the label_all_tokens flag.\r\n                 else:\r\n                     if data_args.label_all_tokens:\r\n-                        label_ids.append(b_to_i_label[label_to_id[label[word_idx]]])\r\n+                        label_ids.append(b_to_i_label[label[word_idx]])\r\n                     else:\r\n                         label_ids.append(-100)\r\n                 previous_word_idx = word_idx\r\n\r\n```\r\n## Expected behavior\r\n\r\nThe label2id map should be properly populated by the `'ner_tags'`.\r\n",
+    "pre_pr_comments": [
+      {
+        "created_at": "2022-02-02T14:26:23Z",
+        "body": "I can reproduce and see the problem. The fix is a tiny bit more complex than what you're suggesting (to work in all settings), I'll work on that this morning."
+      }
+    ]
+  },
+  "source_urls": {
+    "pull": "https://github.com/huggingface/transformers/pull/15482",
+    "issue": "https://github.com/huggingface/transformers/issues/15474"
+  }
+}

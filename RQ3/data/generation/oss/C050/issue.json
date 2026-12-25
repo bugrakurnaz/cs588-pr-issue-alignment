@@ -1,0 +1,10 @@
+{
+  "issue_title": "Invalid hyperlink error 404 in Transformer Doc for RayTune",
+  "issue_body": "Greetings,\r\n\r\nSmall issue here: following the HuggingFace Transformer Docs on Hyperparameter Search using Trainer API, for raytune the hyperlink for 'object_parameter' is now invalid and should be updated.\r\n\r\nThe other backends (sigopt, optuna, wandb) have correctly working hyperlinks for the 'object_parameter'.\r\n\r\nLink to doc page:\r\nhttps://huggingface.co/docs/transformers/hpo_train#how-to-enable-hyperparameter-search-in-example\r\n\r\nLink to git markdown file:\r\nhttps://github.com/huggingface/transformers/blob/main/docs/source/en/hpo_train.mdx",
+  "pre_pr_comments": [
+    {
+      "created_at": "2023-06-09T10:14:15Z",
+      "body": "feel free to open a PR to fix if you can:)"
+    }
+  ]
+}

@@ -1,0 +1,19 @@
+{
+  "policy": "At most three existing test modules matched by changed source basename or changed test path; sorted lexicographically. Original baseline tests are restored before candidate checking. Network unavailable. A pass is not an alignment label.",
+  "selected_modules": [
+    "tests/test_activations.py"
+  ],
+  "apply_check": {
+    "returncode": 0,
+    "output": ""
+  },
+  "baseline": {
+    "returncode": 2,
+    "output": "\n==================================== ERRORS ====================================\n__________________ ERROR collecting tests/test_activations.py __________________\nImportError while importing test module '/workspace/tests/test_activations.py'.\nHint: make sure your test modules/packages have valid Python names.\nTraceback:\n/usr/local/lib/python3.8/importlib/__init__.py:127: in import_module\n    return _bootstrap._gcd_import(name[level:], package, level)\ntests/test_activations.py:3: in <module>\n    from transformers import is_torch_available\nsrc/transformers/__init__.py:22: in <module>\n    from .configuration_albert import ALBERT_PRETRAINED_CONFIG_ARCHIVE_MAP, AlbertConfig\nsrc/transformers/configuration_albert.py:18: in <module>\n    from .configuration_utils import PretrainedConfig\nsrc/transformers/configuration_utils.py:25: in <module>\n    from .file_utils import CONFIG_NAME, cached_path, hf_bucket_url, is_remote_url\nsrc/transformers/file_utils.py:22: in <module>\n    import boto3\nE   ModuleNotFoundError: No module named 'boto3'\n=========================== short test summary info ============================\nERROR tests/test_activations.py\n!!!!!!!!!!!!!!!!!!!! Interrupted: 1 error during collection !!!!!!!!!!!!!!!!!!!!\n1 error in 0.06s\n"
+  },
+  "candidate_with_original_tests": {
+    "returncode": 2,
+    "output": "\n==================================== ERRORS ====================================\n__________________ ERROR collecting tests/test_activations.py __________________\nImportError while importing test module '/workspace/tests/test_activations.py'.\nHint: make sure your test modules/packages have valid Python names.\nTraceback:\n/usr/local/lib/python3.8/importlib/__init__.py:127: in import_module\n    return _bootstrap._gcd_import(name[level:], package, level)\ntests/test_activations.py:3: in <module>\n    from transformers import is_torch_available\nsrc/transformers/__init__.py:22: in <module>\n    from .configuration_albert import ALBERT_PRETRAINED_CONFIG_ARCHIVE_MAP, AlbertConfig\nsrc/transformers/configuration_albert.py:18: in <module>\n    from .configuration_utils import PretrainedConfig\nsrc/transformers/configuration_utils.py:25: in <module>\n    from .file_utils import CONFIG_NAME, cached_path, hf_bucket_url, is_remote_url\nsrc/transformers/file_utils.py:22: in <module>\n    import boto3\nE   ModuleNotFoundError: No module named 'boto3'\n=========================== short test summary info ============================\nERROR tests/test_activations.py\n!!!!!!!!!!!!!!!!!!!! Interrupted: 1 error during collection !!!!!!!!!!!!!!!!!!!!\n1 error in 0.05s\n"
+  },
+  "status": "checks_recorded"
+}

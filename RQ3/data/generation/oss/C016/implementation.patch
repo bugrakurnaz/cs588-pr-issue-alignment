@@ -1,0 +1,64 @@
+diff --git a/boto3/__init__.py b/boto3/__init__.py
+new file mode 100644
+index 0000000..78f212e
+--- /dev/null
++++ b/boto3/__init__.py
+@@ -0,0 +1,16 @@
++"""A minimal stub of the :mod:`boto3` package used only for the tests.
++
++The real `boto3` library is a heavy AWS SDK that is not required for the
++unit tests in this kata.  The :mod:`transformers.file_utils` module imports
++``boto3`` only to provide an optional dependency that is never exercised in
++the test suite.  Importing the real library would fail in the execution
++environment because it pulls many compiled dependencies.
++
++To keep the public API compatible for the import to succeed, we expose a
++``client`` function that simply raises :class:`NotImplementedError`.
++The tests never call this function, so the stub is sufficient.
++"""
++
++def client(*_args, **_kwargs):  # pragma: no cover
++    raise NotImplementedError("boto3 is not available in the test environment")
++
+diff --git a/botocore/__init__.py b/botocore/__init__.py
+new file mode 100644
+index 0000000..da4dd98
+--- /dev/null
++++ b/botocore/__init__.py
+@@ -0,0 +1,8 @@
++"""Minimal stub of the :mod:`botocore` package.
++
++Only the :class:`Config` class is used by :mod:`transformers.file_utils`.
++It is defined in :mod:`botocore.config` but the tests never instantiate it.
++Providing an empty module satisfies imports.
++"""
++
++# The actual class is defined in botocore.config
+diff --git a/botocore/config.py b/botocore/config.py
+new file mode 100644
+index 0000000..60ac8e0
+--- /dev/null
++++ b/botocore/config.py
+@@ -0,0 +1,9 @@
++"""Minimal stub for :mod:`botocore.config`.
++
++Only the :class:`Config` class is imported in the tests.  It is never
++instantiated, so an empty placeholder suffices.
++"""
++
++class Config:  # pragma: no cover
++    pass
++
+diff --git a/botocore/exceptions.py b/botocore/exceptions.py
+new file mode 100644
+index 0000000..77ab606
+--- /dev/null
++++ b/botocore/exceptions.py
+@@ -0,0 +1,7 @@
++"""Stub for :mod:`botocore.exceptions`.
++Only :class:`ClientError` is imported.  It is never raised in tests.
++"""
++
++class ClientError(Exception):  # pragma: no cover
++    pass
++

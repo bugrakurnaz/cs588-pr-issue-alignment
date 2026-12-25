@@ -1,0 +1,30 @@
+{
+  "packet_id": "P120",
+  "status": "labeled",
+  "assessment": {
+    "packet_id": "P120",
+    "assessable": true,
+    "label": "Missing",
+    "missing": true,
+    "tangling": false,
+    "evidence": [
+      "Issue asks hyperparameter_search to return the entire ExperimentAnalysis (Ray) so users can do more analysis. The patch adds an optional run_summary field to BestRun (trainer_utils.py) and passes `analysis` in run_hp_search_ray (integrations.py), so Ray's analysis is now accessible. This core request is addressed.",
+      "Maintainer comments accept a backend-specific object, and the maintainer-approved discussion (optuna study, sigopt experiment, wandb dict) suggests other backends should expose their analogous objects for consistency. The patch leaves optuna, sigopt and wandb returning run_summary=None, as the BestRun docstring states ('Other backends return None'). This leaves the consistency concern raised in discussion unaddressed, although the maintainer only said backend-specific is OK.",
+      "The issue title/body focus on Ray and the maintainer said backend-specific objects are fine, so leaving other backends is a debatable gap rather than a hard failure; it is the only unaddressed part.",
+      "Docstring change in trainer.py, plus tests in test_trainer.py and test_trainer_utils.py, directly support the feature. No unrelated changes found."
+    ],
+    "limitations": [
+      "Whether the other backends needed changes is a judgment call: the issue body targets Ray only, and the maintainer approved backend-specific objects.",
+      "Ray was not run, and the true upstream scope is not consulted."
+    ]
+  },
+  "attempt": "attempts/P120/20261221-232017",
+  "recorded_at": "2026-12-21T20:20:22.038672+00:00",
+  "parsing": {
+    "policy": "last complete assessment JSON within the same single response",
+    "complete_assessment_objects": 1,
+    "selected_start": 0,
+    "selected_end": 1483,
+    "raw_response_preserved": true
+  }
+}

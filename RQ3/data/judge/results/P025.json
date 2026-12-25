@@ -1,0 +1,24 @@
+{
+  "packet_id": "P025",
+  "status": "labeled",
+  "assessment": {
+    "packet_id": "P025",
+    "assessable": true,
+    "label": "Missing",
+    "missing": true,
+    "tangling": false,
+    "evidence": [
+      "Issue asks that the VisibleDeprecationWarning from np.array on ragged nested sequences be eliminated; the issue suggests specifying dtype=object.",
+      "Patch changes only postprocess in question_answering.py: `p_mask_obj = np.array(output[\"p_mask\"], dtype=object)` then `np.abs(p_mask_obj - 1)`.",
+      "In the pipeline, output['p_mask'] is a tensor of shape (1, seq_len) (unsqueezed in preprocess), so the array is not ragged there; the warning likely arises elsewhere (e.g., np.array of ragged data in the non-fast path or in the `example.char_to_word_offset`, or in feature handling). The patch targets a line that is likely not the source of the warning, so the issue is probably not fixed.",
+      "Also, converting to dtype=object makes `np.abs(p_mask_obj - 1)` produce an object array; the subsequent `undesired_tokens & attention_mask.numpy()`, `== 0.0` and decode operations on object arrays risk changing behavior or failing, so the requested fix is not safely achieved.",
+      "The patch only adds comments plus the dtype change in a single place; no unrelated changes."
+    ],
+    "limitations": [
+      "Cannot run the code to confirm which np.array call raises the warning.",
+      "Only an excerpt of the source file is visible; the warning's actual origin (e.g., decode or other pipeline parts) is not visible."
+    ]
+  },
+  "attempt": "attempts/P025/20261221-222536",
+  "recorded_at": "2026-12-21T19:25:41.829228+00:00"
+}

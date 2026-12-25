@@ -1,0 +1,31 @@
+{
+  "packet_id": "P106",
+  "status": "labeled",
+  "assessment": {
+    "packet_id": "P106",
+    "assessable": true,
+    "label": "Exact",
+    "missing": false,
+    "tangling": false,
+    "evidence": [
+      "Issue root cause: WhisperTimeStampLogitsProcessor is always added in _forward, causing the leading '!'. The patch changes automatic_speech_recognition.py _forward to add it only `if return_timestamps` (else None).",
+      "Maintainer discussion (Narsil) suggested keeping `return_timestamps` and passing it to _forward; the patch adds it to forward_params[\"generate_kwargs\"] in _sanitize_parameters and pops it in _forward before calling generate, so it is not passed to generate().",
+      "The postprocess_params still receive return_timestamps and the forced_decoder_ids=None behavior is unchanged, so timestamp output is preserved.",
+      "The added test test_return_timestamps_in_preprocess checks both the default (no timestamps, no '!') and return_timestamps=True cases, directly supporting the fix.",
+      "No unrelated changes in the diff."
+    ],
+    "limitations": [
+      "Cannot run the tests; the expected values in the test (text and timestamps) cannot be verified.",
+      "The pop of return_timestamps occurs for all pipeline types, but it is only present in generate_kwargs when explicitly passed, so this is benign."
+    ]
+  },
+  "attempt": "attempts/P106/20261221-231900",
+  "recorded_at": "2026-12-21T20:19:04.419665+00:00",
+  "parsing": {
+    "policy": "last complete assessment JSON within the same single response",
+    "complete_assessment_objects": 1,
+    "selected_start": 0,
+    "selected_end": 1188,
+    "raw_response_preserved": true
+  }
+}

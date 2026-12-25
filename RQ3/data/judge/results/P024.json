@@ -1,0 +1,23 @@
+{
+  "packet_id": "P024",
+  "status": "labeled",
+  "assessment": {
+    "packet_id": "P024",
+    "assessable": true,
+    "label": "Tangling",
+    "missing": false,
+    "tangling": true,
+    "evidence": [
+      "Issue requires OpenAIGPTTokenizer to work with spaCy 3.x; the maintainer suggests replacing `_nlp.Defaults.create_tokenizer(_nlp)` with `_nlp.tokenizer`. The tokenization_openai.py hunk makes exactly this change, so the core requirement is addressed.",
+      "Adding is_spacy_available/is_ftfy_available in file_utils.py, require_spacy/require_ftfy in testing_utils.py, and the OpenAIGPTTokenizationTestWithSpacy test class are supporting tests for the fix and are not unrelated.",
+      "The CircleCI config adds spacy and ftfy to the custom tokenizers install and runs test_tokenization_openai.py there, which is necessary to exercise the new test, so it is related.",
+      "The .circleci/config.yml hunks that strip trailing whitespace on blank lines (e.g. `-    ` to `+`, in many jobs such as run_tests_torch_and_tf_all, run_tests_flax_all, run_tests_hub_all) are unrelated formatting churn."
+    ],
+    "limitations": [
+      "Runtime behavior with spaCy 3.x was not verified.",
+      "The new test class inherits the whole mixin test suite, but with a tiny vocab file it may behave differently; this could not be checked."
+    ]
+  },
+  "attempt": "attempts/P024/20261221-222529",
+  "recorded_at": "2026-12-21T19:25:33.723290+00:00"
+}

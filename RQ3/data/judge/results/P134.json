@@ -1,0 +1,29 @@
+{
+  "packet_id": "P134",
+  "status": "labeled",
+  "assessment": {
+    "packet_id": "P134",
+    "assessable": true,
+    "label": "Tangling",
+    "missing": false,
+    "tangling": true,
+    "evidence": [
+      "Issue expects either no crash or a clear fatal error for multi-GPU (DP) use of underflow_overflow debug. trainer.py hunk raises a ValueError when args.n_gpu > 1 with a clear message pointing to DDP, which satisfies this expectation.",
+      "docs/debugging.rst hunk adds a note that multi-GPU requires DDP; this is a supporting documentation change relevant to the fix.",
+      "trainer_utils.py hunks only reword docstrings in TrainerMemoryTracker.update_metrics and stop_and_update_metrics; these are unrelated to the DebugUnderflowOverflow multi-GPU issue.",
+      "docs/debugging.rst also adds a trailing period to the existing 'any nn.Module-based model' note, which is a trivial cosmetic edit."
+    ],
+    "limitations": [
+      "The fix in trainer.py is a guard rather than making debug work under DP, but the issue explicitly accepts an error as expected behavior."
+    ]
+  },
+  "attempt": "attempts/P134/20261221-232137",
+  "recorded_at": "2026-12-21T20:21:40.765394+00:00",
+  "parsing": {
+    "policy": "last complete assessment JSON within the same single response",
+    "complete_assessment_objects": 1,
+    "selected_start": 0,
+    "selected_end": 938,
+    "raw_response_preserved": true
+  }
+}
