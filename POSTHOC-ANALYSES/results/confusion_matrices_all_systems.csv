@@ -1,0 +1,37 @@
+system,truth,Exact,Missing,Tangling,Missing and Tangling
+Majority class,Exact,132,0,0,0
+Majority class,Missing,26,0,0,0
+Majority class,Tangling,32,0,0,0
+Majority class,Missing and Tangling,4,0,0,0
+TF-IDF + LR,Exact,111,11,10,0
+TF-IDF + LR,Missing,13,9,4,0
+TF-IDF + LR,Tangling,16,7,9,0
+TF-IDF + LR,Missing and Tangling,4,0,0,0
+TF-IDF + SVM,Exact,128,1,3,0
+TF-IDF + SVM,Missing,23,0,3,0
+TF-IDF + SVM,Tangling,25,2,5,0
+TF-IDF + SVM,Missing and Tangling,4,0,0,0
+"Claude Sonnet 5.6, minimal",Exact,101,14,10,7
+"Claude Sonnet 5.6, minimal",Missing,12,10,4,0
+"Claude Sonnet 5.6, minimal",Tangling,9,3,18,2
+"Claude Sonnet 5.6, minimal",Missing and Tangling,3,1,0,0
+"Claude Sonnet 5.6, rubric",Exact,97,16,11,8
+"Claude Sonnet 5.6, rubric",Missing,14,12,0,0
+"Claude Sonnet 5.6, rubric",Tangling,11,3,15,3
+"Claude Sonnet 5.6, rubric",Missing and Tangling,3,1,0,0
+"Claude Sonnet 5.6, decomposed",Exact,92,20,12,8
+"Claude Sonnet 5.6, decomposed",Missing,15,11,0,0
+"Claude Sonnet 5.6, decomposed",Tangling,11,3,15,3
+"Claude Sonnet 5.6, decomposed",Missing and Tangling,3,1,0,0
+"GPT-6.1 Sol, minimal",Exact,91,14,18,9
+"GPT-6.1 Sol, minimal",Missing,14,8,2,2
+"GPT-6.1 Sol, minimal",Tangling,10,1,15,6
+"GPT-6.1 Sol, minimal",Missing and Tangling,3,1,0,0
+"GPT-6.1 Sol, rubric",Exact,78,24,18,12
+"GPT-6.1 Sol, rubric",Missing,14,11,1,0
+"GPT-6.1 Sol, rubric",Tangling,8,3,14,7
+"GPT-6.1 Sol, rubric",Missing and Tangling,3,1,0,0
+"GPT-6.1 Sol, decomposed",Exact,71,22,28,11
+"GPT-6.1 Sol, decomposed",Missing,14,10,1,1
+"GPT-6.1 Sol, decomposed",Tangling,6,3,14,9
+"GPT-6.1 Sol, decomposed",Missing and Tangling,3,1,0,0

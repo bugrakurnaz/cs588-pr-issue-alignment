@@ -1,0 +1,17 @@
+decision,cases,agreeing_cases,coefficient,chance_agreement,estimate,ci_low,ci_high,undefined_resamples
+four labels,60,47,agreement,,0.783333,0.666667,0.883333,0
+four labels,60,47,krippendorff_alpha,0.705742,0.263684,-0.030600,0.528022,0
+four labels,60,47,gwet_ac1,0.097269,0.759988,0.625915,0.874352,0
+four labels,60,47,fleiss_kappa,0.708194,0.257496,-0.039261,0.524055,0
+Exact or not,60,48,agreement,,0.800000,0.700000,0.900000,0
+Exact or not,60,48,krippendorff_alpha,0.719888,0.286000,-0.037037,0.570947,0
+Exact or not,60,48,gwet_ac1,0.277778,0.723077,0.532872,0.865772,0
+Exact or not,60,48,fleiss_kappa,0.722222,0.280000,-0.045752,0.567341,0
+requirement missing,60,51,agreement,,0.850000,0.750000,0.933333,0
+requirement missing,60,51,krippendorff_alpha,0.779412,0.320000,-0.072072,0.643000,0
+requirement missing,60,51,gwet_ac1,0.218750,0.808000,0.656863,0.921311,0
+requirement missing,60,51,fleiss_kappa,0.781250,0.314286,-0.081081,0.640000,0
+unrelated change,60,55,agreement,,0.916667,0.833333,0.983333,0
+unrelated change,60,55,krippendorff_alpha,0.889216,0.247788,-0.072072,0.660969,16
+unrelated change,60,55,gwet_ac1,0.109861,0.906382,0.803279,0.982479,0
+unrelated change,60,55,fleiss_kappa,0.890139,0.241466,-0.081081,0.658120,16

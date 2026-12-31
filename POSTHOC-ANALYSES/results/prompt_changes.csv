@@ -1,0 +1,9 @@
+model,first,second,changed,correct_to_incorrect,incorrect_to_correct,between_incorrect,correct_with_both
+Claude Sonnet 5.6,any,any,29,,,,
+Claude Sonnet 5.6,minimal,rubric,21,10.000000,5.000000,6.000000,119.000000
+Claude Sonnet 5.6,rubric,decomposed,10,7.000000,1.000000,2.000000,117.000000
+Claude Sonnet 5.6,minimal,decomposed,27,15.000000,4.000000,8.000000,114.000000
+GPT-6.1 Sol,any,any,45,,,,
+GPT-6.1 Sol,minimal,rubric,33,19.000000,8.000000,6.000000,95.000000
+GPT-6.1 Sol,rubric,decomposed,18,10.000000,2.000000,6.000000,93.000000
+GPT-6.1 Sol,minimal,decomposed,41,25.000000,6.000000,10.000000,89.000000

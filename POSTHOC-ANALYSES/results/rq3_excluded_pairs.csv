@@ -1,0 +1,9 @@
+pr,issue,label,reason
+21772,21737,Missing,archived issue body references the human PR; pre-PR text not reconstructed
+9988,9814,Exact,archived issue body references the human PR; pre-PR text not reconstructed
+27141,923,Exact,"linked request is another pull request, not an issue"
+30379,29786,Exact,archived issue body references the human PR; pre-PR text not reconstructed
+4243,4272,Exact,linked issue postdates human PR opening
+28881,29626,Tangling,linked issue postdates human PR opening
+31661,31664,Tangling,linked issue postdates human PR opening; archived issue body references the human PR; pre-PR text not reconstructed
+29478,27453,Missing,original PR base cannot be reconstructed from current zero-commit PR history

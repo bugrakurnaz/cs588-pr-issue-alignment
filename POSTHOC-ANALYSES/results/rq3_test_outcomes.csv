@@ -1,0 +1,3 @@
+condition,tasks,nonempty,with_matching_tests,pass_before_and_after,test_failures_before_and_after,not_runnable_before_and_after,exit_status_changed,no_matching_tests,empty_patch,core_import_failures
+oss,60,30,9,3,2,4,0,21,30,8
+sol,60,60,39,19,11,9,0,21,0,8

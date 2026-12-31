@@ -1,0 +1,7 @@
+model,contrast,false_alarms_first,false_alarms_second,new,removed,p_mcnemar,p_holm
+Claude Sonnet 5.6,rubric - minimal,35,31,6,2,0.289062,0.289062
+Claude Sonnet 5.6,decomposed - minimal,40,31,10,1,0.011719,0.046875
+Claude Sonnet 5.6,decomposed - rubric,40,35,5,0,0.062500,0.125000
+GPT-6.1 Sol,rubric - minimal,54,41,15,2,0.002350,0.011749
+GPT-6.1 Sol,decomposed - minimal,61,41,21,1,0.000011,0.000066
+GPT-6.1 Sol,decomposed - rubric,61,54,8,1,0.039062,0.117188

@@ -1,0 +1,4 @@
+decision,pairs,agreement,cohen_kappa
+four classes,194,0.840206,0.643488
+missing,194,0.932990,0.724612
+tangling,194,0.902062,0.630883

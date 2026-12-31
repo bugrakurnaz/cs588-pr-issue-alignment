@@ -1,0 +1,23 @@
+check,result,detail
+194 reference labels equal the original spreadsheet,pass,"{'Exact': 132, 'Tangling': 32, 'Missing': 26, 'Missing and Tangling': 4}"
+189 dependency groups,pass,189
+binary decisions follow from the label,pass,
+"claude/minimal: 194 answers, one per pair, label equals the raw answer",pass,
+"claude/minimal: one attempt each, model name as registered",pass,
+"claude/rubric: 194 answers, one per pair, label equals the raw answer",pass,
+"claude/rubric: one attempt each, model name as registered",pass,
+"claude/decomposed: 194 answers, one per pair, label equals the raw answer",pass,
+"claude/decomposed: one attempt each, model name as registered",pass,
+"claude/decomposed: decisions, evidence lists and label agree with each other",pass,
+"gpt/minimal: 194 answers, one per pair, label equals the raw answer",pass,
+"gpt/minimal: one attempt each, model name as registered",pass,
+"gpt/rubric: 194 answers, one per pair, label equals the raw answer",pass,
+"gpt/rubric: one attempt each, model name as registered",pass,
+"gpt/decomposed: 194 answers, one per pair, label equals the raw answer",pass,
+"gpt/decomposed: one attempt each, model name as registered",pass,
+"gpt/decomposed: decisions, evidence lists and label agree with each other",pass,
+"1,164 archived answers",pass,1164
+majority: 10 repeats with one out-of-fold prediction per pair,pass,
+tfidf_logreg: 10 repeats with one out-of-fold prediction per pair,pass,
+tfidf_linsvm: 10 repeats with one out-of-fold prediction per pair,pass,
+509 files of the released package equal its manifest,pass,
