@@ -1,0 +1,14 @@
+case_id,votes,final_label,adjudicator_voted_before,adjudicator_kept_own_vote,final_is_one_of_the_votes,rationale_recorded
+C006,C: Missing / D: Exact,Missing,True,False,True,False
+C013,B: Missing / D: Exact,Missing,True,False,True,False
+C016,A: Missing / C: Missing and Tangling,Missing and Tangling,False,,True,False
+C020,B: Missing / C: Exact,Missing,False,,True,False
+C025,B: Missing / C: Exact,Missing,False,,True,False
+C026,A: Exact / B: Tangling,Tangling,False,,True,False
+C030,A: Missing / B: Exact,Exact,False,,True,False
+C041,A: Exact / C: Tangling,Exact,False,,True,False
+C043,A: Missing / B: Exact,Exact,False,,True,False
+C044,B: Missing / D: Exact,Exact,True,True,True,False
+C046,A: Exact / C: Tangling,Tangling,False,,True,False
+C049,A: Exact / B: Missing and Tangling,Missing and Tangling,False,,True,False
+C056,A: Exact / B: Missing,Missing,False,,True,False

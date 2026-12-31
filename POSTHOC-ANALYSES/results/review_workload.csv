@@ -1,0 +1,10 @@
+system,flagged,false_alarms,misaligned_found,of_these_wrong_type,misaligned_missed,wrong_labels,precision,recall
+Majority class,0,0,0,0,62,62,0.000000,0.000000
+TF-IDF + LR,50,21,29,11,33,65,0.580000,0.467742
+TF-IDF + SVM,14,4,10,5,52,61,0.714286,0.161290
+"Claude Sonnet 5.6, minimal",69,31,38,10,24,65,0.550725,0.612903
+"Claude Sonnet 5.6, rubric",69,35,34,7,28,70,0.492754,0.548387
+"Claude Sonnet 5.6, decomposed",73,40,33,7,29,76,0.452055,0.532258
+"GPT-6.1 Sol, minimal",76,41,35,12,27,80,0.460526,0.564516
+"GPT-6.1 Sol, rubric",91,54,37,12,25,91,0.406593,0.596774
+"GPT-6.1 Sol, decomposed",100,61,39,15,23,99,0.390000,0.629032

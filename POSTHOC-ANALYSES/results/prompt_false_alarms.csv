@@ -1,0 +1,7 @@
+model,first,second,exact_pairs,false_alarms_first,false_alarms_second,new,removed,in_both
+Claude Sonnet 5.6,minimal,rubric,132,31,35,6,2,29
+Claude Sonnet 5.6,rubric,decomposed,132,35,40,5,0,35
+Claude Sonnet 5.6,minimal,decomposed,132,31,40,10,1,30
+GPT-6.1 Sol,minimal,rubric,132,41,54,15,2,39
+GPT-6.1 Sol,rubric,decomposed,132,54,61,8,1,53
+GPT-6.1 Sol,minimal,decomposed,132,41,61,21,1,40

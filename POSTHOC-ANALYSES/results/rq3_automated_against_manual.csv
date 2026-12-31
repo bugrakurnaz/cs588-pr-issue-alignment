@@ -1,0 +1,3 @@
+prs,cases,equal_labels,cohen_kappa,exact_manual,exact_automated,exact_manual_but_not_automated,exact_automated_but_not_manual
+human-written PRs (labels of the original study),60,28,0.146667,41,26,21,6
+AI-generated PRs (labels of our team),60,40,0.204244,48,42,11,5

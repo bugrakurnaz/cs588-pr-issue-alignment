@@ -1,0 +1,3 @@
+outcome,difference_pp,p_mcnemar,all_resolutions_min_pp,all_resolutions_max_pp,smallest_p,largest_p,share_of_resolutions_p_below_005,share_of_resolutions_p_holm_below_005,agreed_cases_only,agreed_difference_pp,agreed_p
+Exact,11.666667,0.189247,5.000000,25.000000,0.001490,0.677639,0.255615,0.142822,47,23.404255,0.007385
+any tangling,-10.000000,0.210114,-16.666667,-8.333333,0.006348,0.332306,0.187500,0.187500,47,-14.893617,0.039062

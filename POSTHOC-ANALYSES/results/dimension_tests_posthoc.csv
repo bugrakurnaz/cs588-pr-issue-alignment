@@ -1,0 +1,49 @@
+dimension,system,baseline,unit,metric,difference,p,p_holm,family_size
+missing,"Claude Sonnet 5.6, minimal",TF-IDF + LR,pair,f1,0.012569,0.906805,1.000000,12
+missing,"Claude Sonnet 5.6, minimal",TF-IDF + LR,pair,balanced_accuracy,0.008943,0.906805,1.000000,12
+missing,"Claude Sonnet 5.6, minimal",TF-IDF + LR,dependency_group,f1,0.012569,0.927254,1.000000,12
+missing,"Claude Sonnet 5.6, minimal",TF-IDF + LR,dependency_group,balanced_accuracy,0.008943,0.927254,1.000000,12
+missing,"Claude Sonnet 5.6, rubric",TF-IDF + LR,pair,f1,0.040375,0.728114,1.000000,12
+missing,"Claude Sonnet 5.6, rubric",TF-IDF + LR,pair,balanced_accuracy,0.030081,0.658417,1.000000,12
+missing,"Claude Sonnet 5.6, rubric",TF-IDF + LR,dependency_group,f1,0.040375,0.779661,1.000000,12
+missing,"Claude Sonnet 5.6, rubric",TF-IDF + LR,dependency_group,balanced_accuracy,0.030081,0.725114,1.000000,12
+missing,"Claude Sonnet 5.6, decomposed",TF-IDF + LR,pair,f1,0.000000,1.000000,1.000000,12
+missing,"Claude Sonnet 5.6, decomposed",TF-IDF + LR,pair,balanced_accuracy,0.001220,1.000000,1.000000,12
+missing,"Claude Sonnet 5.6, decomposed",TF-IDF + LR,dependency_group,f1,0.000000,1.000000,1.000000,12
+missing,"Claude Sonnet 5.6, decomposed",TF-IDF + LR,dependency_group,balanced_accuracy,0.001220,1.000000,1.000000,12
+missing,"GPT-6.1 Sol, minimal",TF-IDF + LR,pair,f1,-0.005930,0.960202,1.000000,12
+missing,"GPT-6.1 Sol, minimal",TF-IDF + LR,pair,balanced_accuracy,-0.003252,0.960202,1.000000,12
+missing,"GPT-6.1 Sol, minimal",TF-IDF + LR,dependency_group,f1,-0.005930,0.966702,1.000000,12
+missing,"GPT-6.1 Sol, minimal",TF-IDF + LR,dependency_group,balanced_accuracy,-0.003252,0.966702,1.000000,12
+missing,"GPT-6.1 Sol, rubric",TF-IDF + LR,pair,f1,-0.043062,0.659867,1.000000,12
+missing,"GPT-6.1 Sol, rubric",TF-IDF + LR,pair,balanced_accuracy,-0.035366,0.600320,1.000000,12
+missing,"GPT-6.1 Sol, rubric",TF-IDF + LR,dependency_group,f1,-0.043062,0.711764,1.000000,12
+missing,"GPT-6.1 Sol, rubric",TF-IDF + LR,dependency_group,balanced_accuracy,-0.035366,0.665267,1.000000,12
+missing,"GPT-6.1 Sol, decomposed",TF-IDF + LR,pair,f1,-0.039927,0.684666,1.000000,12
+missing,"GPT-6.1 Sol, decomposed",TF-IDF + LR,pair,balanced_accuracy,-0.032317,0.626619,1.000000,12
+missing,"GPT-6.1 Sol, decomposed",TF-IDF + LR,dependency_group,f1,-0.039927,0.738563,1.000000,12
+missing,"GPT-6.1 Sol, decomposed",TF-IDF + LR,dependency_group,balanced_accuracy,-0.032317,0.689566,1.000000,12
+tangling,"Claude Sonnet 5.6, minimal",TF-IDF + LR,pair,f1,0.214396,0.033448,0.401380,12
+tangling,"Claude Sonnet 5.6, minimal",TF-IDF + LR,pair,balanced_accuracy,0.130626,0.025449,0.305385,12
+tangling,"Claude Sonnet 5.6, minimal",TF-IDF + LR,dependency_group,f1,0.214396,0.040948,0.491375,12
+tangling,"Claude Sonnet 5.6, minimal",TF-IDF + LR,dependency_group,balanced_accuracy,0.130626,0.031398,0.376781,12
+tangling,"Claude Sonnet 5.6, rubric",TF-IDF + LR,pair,f1,0.188066,0.051647,0.516474,12
+tangling,"Claude Sonnet 5.6, rubric",TF-IDF + LR,pair,balanced_accuracy,0.109177,0.049348,0.493475,12
+tangling,"Claude Sonnet 5.6, rubric",TF-IDF + LR,dependency_group,f1,0.188066,0.062797,0.627969,12
+tangling,"Claude Sonnet 5.6, rubric",TF-IDF + LR,dependency_group,balanced_accuracy,0.109177,0.061197,0.611969,12
+tangling,"Claude Sonnet 5.6, decomposed",TF-IDF + LR,pair,f1,0.181402,0.055297,0.516474,12
+tangling,"Claude Sonnet 5.6, decomposed",TF-IDF + LR,pair,balanced_accuracy,0.106013,0.055247,0.493475,12
+tangling,"Claude Sonnet 5.6, decomposed",TF-IDF + LR,dependency_group,f1,0.181402,0.067847,0.627969,12
+tangling,"Claude Sonnet 5.6, decomposed",TF-IDF + LR,dependency_group,balanced_accuracy,0.106013,0.067847,0.611969,12
+tangling,"GPT-6.1 Sol, minimal",TF-IDF + LR,pair,f1,0.172188,0.043948,0.483426,12
+tangling,"GPT-6.1 Sol, minimal",TF-IDF + LR,pair,balanced_accuracy,0.112869,0.038798,0.426779,12
+tangling,"GPT-6.1 Sol, minimal",TF-IDF + LR,dependency_group,f1,0.172188,0.054897,0.603870,12
+tangling,"GPT-6.1 Sol, minimal",TF-IDF + LR,dependency_group,balanced_accuracy,0.112869,0.049448,0.543923,12
+tangling,"GPT-6.1 Sol, rubric",TF-IDF + LR,pair,f1,0.172188,0.057497,0.516474,12
+tangling,"GPT-6.1 Sol, rubric",TF-IDF + LR,pair,balanced_accuracy,0.112869,0.051347,0.493475,12
+tangling,"GPT-6.1 Sol, rubric",TF-IDF + LR,dependency_group,f1,0.172188,0.069597,0.627969,12
+tangling,"GPT-6.1 Sol, rubric",TF-IDF + LR,dependency_group,balanced_accuracy,0.112869,0.064547,0.611969,12
+tangling,"GPT-6.1 Sol, decomposed",TF-IDF + LR,pair,f1,0.154915,0.097295,0.681066,12
+tangling,"GPT-6.1 Sol, decomposed",TF-IDF + LR,pair,balanced_accuracy,0.109001,0.077246,0.540723,12
+tangling,"GPT-6.1 Sol, decomposed",TF-IDF + LR,dependency_group,f1,0.154915,0.114244,0.799710,12
+tangling,"GPT-6.1 Sol, decomposed",TF-IDF + LR,dependency_group,balanced_accuracy,0.109001,0.092045,0.644318,12

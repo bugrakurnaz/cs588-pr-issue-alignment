@@ -1,0 +1,13 @@
+model,first,second,dimension,changed,new_false_alarm,false_alarm_removed,new_hit,hit_lost,flagged_first,flagged_second
+Claude Sonnet 5.6,minimal,rubric,missing,6,4,0,2,0,37,43
+Claude Sonnet 5.6,minimal,rubric,tangling,16,4,6,2,4,41,37
+Claude Sonnet 5.6,rubric,decomposed,missing,5,4,0,0,1,43,46
+Claude Sonnet 5.6,rubric,decomposed,tangling,5,2,1,1,1,37,38
+Claude Sonnet 5.6,minimal,decomposed,missing,11,8,0,2,1,37,46
+Claude Sonnet 5.6,minimal,decomposed,tangling,17,5,6,2,4,41,38
+GPT-6.1 Sol,minimal,rubric,missing,19,17,1,1,0,41,58
+GPT-6.1 Sol,minimal,rubric,tangling,16,5,5,3,3,52,52
+GPT-6.1 Sol,rubric,decomposed,missing,5,2,3,0,0,58,57
+GPT-6.1 Sol,rubric,decomposed,tangling,14,11,1,2,0,52,64
+GPT-6.1 Sol,minimal,decomposed,missing,18,16,1,1,0,41,57
+GPT-6.1 Sol,minimal,decomposed,tangling,26,15,5,4,2,52,64

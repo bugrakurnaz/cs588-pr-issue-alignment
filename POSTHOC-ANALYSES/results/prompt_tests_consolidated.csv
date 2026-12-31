@@ -1,0 +1,7 @@
+model,contrast,tests_h2,macro_f1_difference,ci_low,ci_high,p_permutation,p_permutation_holm,p_permutation_holm_groups,accuracy_difference,only_first_correct,only_second_correct,p_mcnemar,p_mcnemar_holm
+claude-sonnet-5-6,rubric - minimal,True,-0.008241,-0.050678,0.034146,0.717928,1.000000,1.000000,-0.025773,5,10,0.301758,0.301758
+claude-sonnet-5-6,decomposed - minimal,True,-0.030615,-0.077061,0.014990,0.198680,0.596040,0.583142,-0.056701,4,15,0.019211,0.096054
+claude-sonnet-5-6,decomposed - rubric,False,-0.022374,-0.051783,0.005339,0.137186,0.548745,0.549545,-0.030928,1,7,0.070312,0.156717
+gpt-6.1-sol,rubric - minimal,True,-0.015675,-0.061322,0.032259,0.525447,1.000000,1.000000,-0.056701,8,19,0.052239,0.156717
+gpt-6.1-sol,decomposed - minimal,True,-0.042882,-0.088994,0.004502,0.078392,0.391961,0.418458,-0.097938,6,25,0.000878,0.005267
+gpt-6.1-sol,decomposed - rubric,False,-0.027207,-0.055913,-0.000466,0.052195,0.313169,0.289771,-0.041237,2,10,0.038574,0.154297
